@@ -14781,7 +14781,7 @@
       ],
       "path": "novels/10442A1_R18--7502c7b62e396930.json",
       "scenario_name": "10442A1_R18",
-      "sha256": "0ddd75b338f8a4641ce2aabc0b63c4ea86b167cbd20ad4d8ebe8d985ce270bfd"
+      "sha256": "1ceb6a0540a042be2bb1a6e0e864bc0550252cfb8a19d0a429a01404b1134f69"
     },
     {
       "grid_names": [
@@ -15670,6 +15670,14 @@
       "path": "novels/10475B1_R18--693548811cac3c70.json",
       "scenario_name": "10475B1_R18",
       "sha256": "3f48824fad37e9df50a0d31f97c29e4544fdad3a68bb1737d1e3e5b5c840ef07"
+    },
+    {
+      "grid_names": [
+        "Assets/AdvScene/ScenarioExcel/character/10480/10480A1_R18.xlsx:10480A1_R18"
+      ],
+      "path": "novels/10480A1_R18--3cffdac97a11929a.json",
+      "scenario_name": "10480A1_R18",
+      "sha256": "18a7ed159c01d631bd4082f484fc2cfab47e1079d6c3e62c3a2e8bf7ff1ec966"
     },
     {
       "grid_names": [
@@ -27456,7 +27464,7 @@
       ],
       "path": "novels/Ev1022051Nml--496f1bb3eeee0704.json",
       "scenario_name": "Ev1022051Nml",
-      "sha256": "7d9ddbcfd4393e0f05abec8ec8463548641c2efc5f2156110399ad890d69bcf5"
+      "sha256": "3baf3af0e87683e343c0acfe396ccf355a1279dd9fd72654f016f7b2a231a779"
     },
     {
       "grid_names": [
@@ -27464,7 +27472,7 @@
       ],
       "path": "novels/Ev1022071Nml--5b3f168394807291.json",
       "scenario_name": "Ev1022071Nml",
-      "sha256": "5a4ab67d2e0c62102c09ba480c6624e5d291a7b152ff89140a0ef68c390a3082"
+      "sha256": "eeb008e3e481d0e66ecaf0b9aa5362bfc08a611e0e3726afe09bc699af947566"
     },
     {
       "grid_names": [
