@@ -20,7 +20,7 @@ internal static class UiLanguage
         public bool Matches(string value) => Pair.Matches(value) || Caption?.Text == value;
         public string Current => RuntimeLanguage.Korean && Caption != null ? Caption.Text : Pair.Current;
         // A prefab can be enabled before it is attached to the final page.
-        // Only carry a literal, forward-verified UI pair across that move.
+        // Only carry a forward-verified UI pair across that move.
         // The same Korean label may have several different Japanese sources.
         public bool ValidAt(string path)
         {
@@ -30,8 +30,8 @@ internal static class UiLanguage
             // still belong to the same help body inside the new hierarchy.
             if (HelpBody.IsBody(Path) && HelpBody.IsBody(path) &&
                 (PendingHelp || ResolveBody(Renderer, Pair.Jp, true) == (Pair.Jp, Pair.Ko))) return true;
-            if (Plugin.Instance.Package?.MasterUi.TranslateUi(Pair.Jp) is { } ko &&
-                UiDisplayText.ContextLabel(Pair.Jp, ko, path) == Pair.Ko) return true;
+            if (UiDisplayText.MatchesLabel(Pair.Jp, Pair.Ko, path,
+                static key => Plugin.Instance.Package?.MasterUi.TranslateUi(key))) return true;
             return UiDisplayText.FormattedLabel(path, Pair.Jp, UiLanguageMaster.ToKorean,
                 UiLanguageMaster.ToJapanese) == (Pair.Jp, Pair.Ko);
         }

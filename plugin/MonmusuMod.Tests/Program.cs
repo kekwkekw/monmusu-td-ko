@@ -140,6 +140,31 @@ try
         Check(Resolve(cool, "準備時間 <color=#78F9D3>?</color>秒") == null &&
               Resolve("/Other", "이름: 에테지아") == null && Resolve(name, "이름: ") == null, "not matching");
     });
+    Test("Deck tabs use the approved default label without rewriting custom names or inputs", () =>
+    {
+        const string tab = "DeckView_Main/RightZone/DeckObject/Tab/TeamName(Clone)/";
+        string RenderTeam(string value, string path) => UiDisplayText.Render(value, path, key => key == "チーム{0}" ? "팀 {0}" : null);
+        string? Lookup(string key) => key == "チーム{0}" ? "팀 {0}" : null;
+        Check(UiDisplayText.MatchesLabel("チーム2", "팀 2", "Home/Page/" + tab + "Off/Text", Lookup) &&
+              !UiDisplayText.MatchesLabel("팀 2", "팀 2", "Home/Page/" + tab + "Off/Text", Lookup) &&
+              !UiDisplayText.MatchesLabel("チーム2", "팀 2", "Home/Page/Other/Text", Lookup), "reparent without reverse guessing");
+        foreach (string state in new[] { "On/Text", "Off/Text" })
+            for (int i = 1; i <= 5; ++i)
+                Check(RenderTeam("チーム" + i, tab + state) == "팀 " + i, "formatted deck tab");
+        foreach (string value in new[] { "チーム1改", "チーム02", "チーム0", "チーム6", "팀 3" })
+            Check(RenderTeam(value, tab + "On/Text") == value, "custom name changed");
+        Check(RenderTeam("チーム2", tab + "Input/Text") == "チーム2" &&
+              RenderTeam("チーム2", "Profile/Off/Text") == "チーム2" &&
+              UiDisplayText.Render("チーム2", tab + "Off/Text", _ => null) == "チーム2", "scope");
+    });
+    Test("Reparented quest labels validate the compact display only at the right destination", () =>
+    {
+        const string source = "推<cspace=1>奨<cspace=-0.6>ﾓﾝｽﾀｰ<cspace=1>娘<cspace=-2>L<cspace=4>v:";
+        string? Lookup(string key) => key == source ? "권<cspace=1>장<cspace=-0.6> 몬스터<cspace=1> 소녀<cspace=-2>L<cspace=4>v:" : null;
+        Check(UiDisplayText.MatchesLabel(source, "권장 Lv:", "Quest/Dialog/RecomDaughterLV/Title", Lookup) &&
+              !UiDisplayText.MatchesLabel(source, "권장 Lv:", "Quest/Other/Title", Lookup) &&
+              !UiDisplayText.MatchesLabel(source, "권장 Lv:", "Quest/Dialog/RecomDaughterLV/Title", _ => null), "compact title");
+    });
     Test("News titles are scoped and must match the entire headline", () =>
     {
         const string headline = "ガチャ更新のお知らせ";

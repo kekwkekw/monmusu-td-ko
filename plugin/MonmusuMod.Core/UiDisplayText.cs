@@ -18,8 +18,24 @@ public static class UiDisplayText
         path?.EndsWith("Canvas-AdvUI/Config/Buttons/Button-BackTitle/Label", StringComparison.Ordinal) == true
             ? "타이틀로" : translated;
 
+    // A popup may be reparented after its labels are populated. Verify the
+    // displayed form from the original, including path-specific abbreviations.
+    public static bool MatchesLabel(string source, string displayed, string path, Func<string, string?> translate)
+    {
+        if (source == displayed) return false;
+        string? direct = translate(source);
+        string text = direct == null ? source : ContextLabel(source, direct, path);
+        return Render(text, path, translate) == displayed;
+    }
+
     public static string Render(string value, string path, Func<string, string?> translate)
     {
+        // Deck tabs receive the already formatted default name. Never write it back to the deck or edit field.
+        if (value.Length == 4 && value.StartsWith("チーム", StringComparison.Ordinal) && value[3] is >= '1' and <= '5' &&
+            (path.EndsWith("/DeckObject/Tab/TeamName(Clone)/On/Text", StringComparison.Ordinal) ||
+             path.EndsWith("/DeckObject/Tab/TeamName(Clone)/Off/Text", StringComparison.Ordinal)) &&
+            translate("チーム{0}") is { } team)
+            return team.Replace("{0}", value[3..], StringComparison.Ordinal);
         value = CompactWeapon(value, path);
         if (value.Length > 0 && value[0] is 'ゲ' or 'ダ')
             return Download(value, path, translate);
