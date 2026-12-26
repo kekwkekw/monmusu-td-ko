@@ -10,8 +10,16 @@ public sealed class FileEntry
     [JsonPropertyName("grid_names")] public List<string>? GridNames { get; set; }
 }
 
+public sealed class ArtworkDescriptor
+{
+    [JsonPropertyName("images")] public FileEntry? Catalog { get; set; }
+    [JsonPropertyName("image_files")] public List<FileEntry> Files { get; set; } = new();
+}
+
 public sealed class RuntimeManifest
 {
+    [JsonPropertyName("artwork_v2")] public ArtworkDescriptor? Artwork { get; set; }
+    [JsonIgnore] public bool UsingV2 { get; set; }
     [JsonPropertyName("schema")] public string Schema { get; set; } = "";
     [JsonPropertyName("policy_sha256")] public string PolicySha256 { get; set; } = "";
     [JsonPropertyName("names")] public FileEntry Names { get; set; } = new();
@@ -23,7 +31,7 @@ public sealed class RuntimeManifest
     [JsonPropertyName("image_files")] public List<FileEntry> ImageFiles { get; set; } = new();
     [JsonIgnore] public IEnumerable<FileEntry> Files => new[] { Names }.Concat(Scenarios)
         .Concat(new[] { Master, Ui, MasterBindings, Images }.Where(x => x != null).Cast<FileEntry>()).Concat(ImageFiles);
-    [JsonIgnore] public IEnumerable<FileEntry> StartupFiles => Files.Except(Scenarios);
+    [JsonIgnore] public IEnumerable<FileEntry> StartupFiles => Files.Except(Scenarios).Except(ImageFiles);
 }
 
 public sealed class NovelHeader

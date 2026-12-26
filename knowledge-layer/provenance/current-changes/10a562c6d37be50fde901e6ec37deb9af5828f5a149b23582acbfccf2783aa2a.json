@@ -1,0 +1,906 @@
+{
+  "changes": [
+    {
+      "approved": true,
+      "jp": "アイドル",
+      "kind": "name",
+      "ko": "아이돌",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アテエルフェネクス",
+      "kind": "name",
+      "ko": "아테엘(페넥스)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アンセ水着",
+      "kind": "name",
+      "ko": "안세(수영복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "イリアス大人",
+      "kind": "name",
+      "ko": "일리아스(성인)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ウスコ水着",
+      "kind": "name",
+      "ko": "우스코(수영복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "エテジア水着",
+      "kind": "name",
+      "ko": "에테지아(수영복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "エリル",
+      "kind": "name",
+      "ko": "에릴",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "エロイーズたち",
+      "kind": "name",
+      "ko": "엘로이즈 일행",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "オシュネー水着",
+      "kind": "name",
+      "ko": "오슈네(수영복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ガルア",
+      "kind": "name",
+      "ko": "가루아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "クリフォライトニンググリフォン",
+      "kind": "name",
+      "ko": "클리포(라이트닝 그리폰)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "クロミ水着",
+      "kind": "name",
+      "ko": "쿠로미(수영복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "クロミ＆タンタル",
+      "kind": "name",
+      "ko": "쿠로미&탄탈",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "クロミ＆リン",
+      "kind": "name",
+      "ko": "쿠로미&린",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ゴースト娘たち",
+      "kind": "name",
+      "ko": "고스트 소녀들",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ゴースト娘（Ｉｎ騎士）",
+      "kind": "name",
+      "ko": "고스트 소녀(기사 빙의)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "シエルナ",
+      "kind": "name",
+      "ko": "시엘나",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "シンギュラリティ",
+      "kind": "name",
+      "ko": "싱귤래리티",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "スズ＆セレン",
+      "kind": "name",
+      "ko": "스즈&세렌",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ストリオーネ",
+      "kind": "name",
+      "ko": "스트리오네",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "セリンダ",
+      "kind": "name",
+      "ko": "세린다",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "セレン＆リン＆スズ",
+      "kind": "name",
+      "ko": "세렌&린&스즈",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "タンタル＆クロミ",
+      "kind": "name",
+      "ko": "탄탈&쿠로미",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "チュピナ水着",
+      "kind": "name",
+      "ko": "추피나(수영복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ティアマリア",
+      "kind": "name",
+      "ko": "티아마리아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "デカイオー",
+      "kind": "name",
+      "ko": "데카이오",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ドルゼフィーダ",
+      "kind": "name",
+      "ko": "돌제피다",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ナナエ水着",
+      "kind": "name",
+      "ko": "나나에(수영복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ネリス",
+      "kind": "name",
+      "ko": "네리스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ハロウィンカヅネ",
+      "kind": "name",
+      "ko": "카즈네(할로윈)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ハロウィンネル",
+      "kind": "name",
+      "ko": "넬(할로윈)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ハロウィンルネルカ",
+      "kind": "name",
+      "ko": "루네르카(할로윈)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "パルミエル",
+      "kind": "name",
+      "ko": "팔미엘",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ビッキーヌ",
+      "kind": "name",
+      "ko": "비키누",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ブレイデン",
+      "kind": "name",
+      "ko": "브레이든",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ペッシェバエル",
+      "kind": "name",
+      "ko": "페셰(바엘)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ペリリ&オキシー",
+      "kind": "name",
+      "ko": "페리리&옥시",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "マイナード",
+      "kind": "name",
+      "ko": "마이너드",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ミニ",
+      "kind": "name",
+      "ko": "미니",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ミャルナ",
+      "kind": "name",
+      "ko": "먀루나",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "メイジー",
+      "kind": "name",
+      "ko": "메이지",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "メイジー&カミラ",
+      "kind": "name",
+      "ko": "메이지&카밀라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "メテリナ",
+      "kind": "name",
+      "ko": "메테리나",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "メロンベルグリシ",
+      "kind": "name",
+      "ko": "멜론(벨그리시)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラキオン水着",
+      "kind": "name",
+      "ko": "라키온(수영복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リグラーナ花嫁",
+      "kind": "name",
+      "ko": "리그라나(신부)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リン(分裂体２)",
+      "kind": "name",
+      "ko": "린(분열체 2)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リン＆スズ",
+      "kind": "name",
+      "ko": "린&스즈",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リン＆ペリリ＆オキシー",
+      "kind": "name",
+      "ko": "린&페리리&옥시",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ルカ",
+      "kind": "name",
+      "ko": "루카",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ルキーナ",
+      "kind": "name",
+      "ko": "루키나",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ルシフィナ",
+      "kind": "name",
+      "ko": "루시피나",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ワイバーン",
+      "kind": "name",
+      "ko": "와이번",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ヴォミラ",
+      "kind": "name",
+      "ko": "보미라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "主人公　",
+      "kind": "name",
+      "ko": "주인공",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "主人公＆マイナード",
+      "kind": "name",
+      "ko": "주인공&마이너드",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "少年",
+      "kind": "name",
+      "ko": "소년",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "巡洋艦",
+      "kind": "name",
+      "ko": "순양함",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "帝国兵Ａ",
+      "kind": "name",
+      "ko": "제국 병사 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "手下のオークたち",
+      "kind": "name",
+      "ko": "부하 오크들",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "水ピー",
+      "kind": "name",
+      "ko": "미즈피",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "襲撃者",
+      "kind": "name",
+      "ko": "습격자",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "観覧者たち",
+      "kind": "name",
+      "ko": "관객들",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "部下たち",
+      "kind": "name",
+      "ko": "부하들",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "食堂店主",
+      "kind": "name",
+      "ko": "식당 주인",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "騎士A",
+      "kind": "name",
+      "ko": "기사 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "騎士Ｂ",
+      "kind": "name",
+      "ko": "기사 B",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "黒のアリス",
+      "kind": "name",
+      "ko": "검은 앨리스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "？？？",
+      "kind": "name",
+      "ko": "???",
+      "old_ko": null
+    }
+  ],
+  "entries": [
+    {
+      "after": "아이돌",
+      "before": null,
+      "key": "アイドル",
+      "kind": "name"
+    },
+    {
+      "after": "아테엘(페넥스)",
+      "before": null,
+      "key": "アテエルフェネクス",
+      "kind": "name"
+    },
+    {
+      "after": "안세(수영복)",
+      "before": null,
+      "key": "アンセ水着",
+      "kind": "name"
+    },
+    {
+      "after": "일리아스(성인)",
+      "before": null,
+      "key": "イリアス大人",
+      "kind": "name"
+    },
+    {
+      "after": "우스코(수영복)",
+      "before": null,
+      "key": "ウスコ水着",
+      "kind": "name"
+    },
+    {
+      "after": "에테지아(수영복)",
+      "before": null,
+      "key": "エテジア水着",
+      "kind": "name"
+    },
+    {
+      "after": "에릴",
+      "before": null,
+      "key": "エリル",
+      "kind": "name"
+    },
+    {
+      "after": "엘로이즈 일행",
+      "before": null,
+      "key": "エロイーズたち",
+      "kind": "name"
+    },
+    {
+      "after": "오슈네(수영복)",
+      "before": null,
+      "key": "オシュネー水着",
+      "kind": "name"
+    },
+    {
+      "after": "가루아",
+      "before": null,
+      "key": "ガルア",
+      "kind": "name"
+    },
+    {
+      "after": "클리포(라이트닝 그리폰)",
+      "before": null,
+      "key": "クリフォライトニンググリフォン",
+      "kind": "name"
+    },
+    {
+      "after": "쿠로미(수영복)",
+      "before": null,
+      "key": "クロミ水着",
+      "kind": "name"
+    },
+    {
+      "after": "쿠로미&탄탈",
+      "before": null,
+      "key": "クロミ＆タンタル",
+      "kind": "name"
+    },
+    {
+      "after": "쿠로미&린",
+      "before": null,
+      "key": "クロミ＆リン",
+      "kind": "name"
+    },
+    {
+      "after": "고스트 소녀들",
+      "before": null,
+      "key": "ゴースト娘たち",
+      "kind": "name"
+    },
+    {
+      "after": "고스트 소녀(기사 빙의)",
+      "before": null,
+      "key": "ゴースト娘（Ｉｎ騎士）",
+      "kind": "name"
+    },
+    {
+      "after": "시엘나",
+      "before": null,
+      "key": "シエルナ",
+      "kind": "name"
+    },
+    {
+      "after": "싱귤래리티",
+      "before": null,
+      "key": "シンギュラリティ",
+      "kind": "name"
+    },
+    {
+      "after": "스즈&세렌",
+      "before": null,
+      "key": "スズ＆セレン",
+      "kind": "name"
+    },
+    {
+      "after": "스트리오네",
+      "before": null,
+      "key": "ストリオーネ",
+      "kind": "name"
+    },
+    {
+      "after": "세린다",
+      "before": null,
+      "key": "セリンダ",
+      "kind": "name"
+    },
+    {
+      "after": "세렌&린&스즈",
+      "before": null,
+      "key": "セレン＆リン＆スズ",
+      "kind": "name"
+    },
+    {
+      "after": "탄탈&쿠로미",
+      "before": null,
+      "key": "タンタル＆クロミ",
+      "kind": "name"
+    },
+    {
+      "after": "추피나(수영복)",
+      "before": null,
+      "key": "チュピナ水着",
+      "kind": "name"
+    },
+    {
+      "after": "티아마리아",
+      "before": null,
+      "key": "ティアマリア",
+      "kind": "name"
+    },
+    {
+      "after": "데카이오",
+      "before": null,
+      "key": "デカイオー",
+      "kind": "name"
+    },
+    {
+      "after": "돌제피다",
+      "before": null,
+      "key": "ドルゼフィーダ",
+      "kind": "name"
+    },
+    {
+      "after": "나나에(수영복)",
+      "before": null,
+      "key": "ナナエ水着",
+      "kind": "name"
+    },
+    {
+      "after": "네리스",
+      "before": null,
+      "key": "ネリス",
+      "kind": "name"
+    },
+    {
+      "after": "카즈네(할로윈)",
+      "before": null,
+      "key": "ハロウィンカヅネ",
+      "kind": "name"
+    },
+    {
+      "after": "넬(할로윈)",
+      "before": null,
+      "key": "ハロウィンネル",
+      "kind": "name"
+    },
+    {
+      "after": "루네르카(할로윈)",
+      "before": null,
+      "key": "ハロウィンルネルカ",
+      "kind": "name"
+    },
+    {
+      "after": "팔미엘",
+      "before": null,
+      "key": "パルミエル",
+      "kind": "name"
+    },
+    {
+      "after": "비키누",
+      "before": null,
+      "key": "ビッキーヌ",
+      "kind": "name"
+    },
+    {
+      "after": "브레이든",
+      "before": null,
+      "key": "ブレイデン",
+      "kind": "name"
+    },
+    {
+      "after": "페셰(바엘)",
+      "before": null,
+      "key": "ペッシェバエル",
+      "kind": "name"
+    },
+    {
+      "after": "페리리&옥시",
+      "before": null,
+      "key": "ペリリ&オキシー",
+      "kind": "name"
+    },
+    {
+      "after": "마이너드",
+      "before": null,
+      "key": "マイナード",
+      "kind": "name"
+    },
+    {
+      "after": "미니",
+      "before": null,
+      "key": "ミニ",
+      "kind": "name"
+    },
+    {
+      "after": "먀루나",
+      "before": null,
+      "key": "ミャルナ",
+      "kind": "name"
+    },
+    {
+      "after": "메이지",
+      "before": null,
+      "key": "メイジー",
+      "kind": "name"
+    },
+    {
+      "after": "메이지&카밀라",
+      "before": null,
+      "key": "メイジー&カミラ",
+      "kind": "name"
+    },
+    {
+      "after": "메테리나",
+      "before": null,
+      "key": "メテリナ",
+      "kind": "name"
+    },
+    {
+      "after": "멜론(벨그리시)",
+      "before": null,
+      "key": "メロンベルグリシ",
+      "kind": "name"
+    },
+    {
+      "after": "라키온(수영복)",
+      "before": null,
+      "key": "ラキオン水着",
+      "kind": "name"
+    },
+    {
+      "after": "리그라나(신부)",
+      "before": null,
+      "key": "リグラーナ花嫁",
+      "kind": "name"
+    },
+    {
+      "after": "린(분열체 2)",
+      "before": null,
+      "key": "リン(分裂体２)",
+      "kind": "name"
+    },
+    {
+      "after": "린&스즈",
+      "before": null,
+      "key": "リン＆スズ",
+      "kind": "name"
+    },
+    {
+      "after": "린&페리리&옥시",
+      "before": null,
+      "key": "リン＆ペリリ＆オキシー",
+      "kind": "name"
+    },
+    {
+      "after": "루카",
+      "before": null,
+      "key": "ルカ",
+      "kind": "name"
+    },
+    {
+      "after": "루키나",
+      "before": null,
+      "key": "ルキーナ",
+      "kind": "name"
+    },
+    {
+      "after": "루시피나",
+      "before": null,
+      "key": "ルシフィナ",
+      "kind": "name"
+    },
+    {
+      "after": "와이번",
+      "before": null,
+      "key": "ワイバーン",
+      "kind": "name"
+    },
+    {
+      "after": "보미라",
+      "before": null,
+      "key": "ヴォミラ",
+      "kind": "name"
+    },
+    {
+      "after": "주인공",
+      "before": null,
+      "key": "主人公　",
+      "kind": "name"
+    },
+    {
+      "after": "주인공&마이너드",
+      "before": null,
+      "key": "主人公＆マイナード",
+      "kind": "name"
+    },
+    {
+      "after": "소년",
+      "before": null,
+      "key": "少年",
+      "kind": "name"
+    },
+    {
+      "after": "순양함",
+      "before": null,
+      "key": "巡洋艦",
+      "kind": "name"
+    },
+    {
+      "after": "제국 병사 A",
+      "before": null,
+      "key": "帝国兵Ａ",
+      "kind": "name"
+    },
+    {
+      "after": "부하 오크들",
+      "before": null,
+      "key": "手下のオークたち",
+      "kind": "name"
+    },
+    {
+      "after": "미즈피",
+      "before": null,
+      "key": "水ピー",
+      "kind": "name"
+    },
+    {
+      "after": "습격자",
+      "before": null,
+      "key": "襲撃者",
+      "kind": "name"
+    },
+    {
+      "after": "관객들",
+      "before": null,
+      "key": "観覧者たち",
+      "kind": "name"
+    },
+    {
+      "after": "부하들",
+      "before": null,
+      "key": "部下たち",
+      "kind": "name"
+    },
+    {
+      "after": "식당 주인",
+      "before": null,
+      "key": "食堂店主",
+      "kind": "name"
+    },
+    {
+      "after": "기사 A",
+      "before": null,
+      "key": "騎士A",
+      "kind": "name"
+    },
+    {
+      "after": "기사 B",
+      "before": null,
+      "key": "騎士Ｂ",
+      "kind": "name"
+    },
+    {
+      "after": "검은 앨리스",
+      "before": null,
+      "key": "黒のアリス",
+      "kind": "name"
+    },
+    {
+      "after": "???",
+      "before": null,
+      "key": "？？？",
+      "kind": "name"
+    }
+  ],
+  "review_id": "monmusu-pro-b010-20261107-same-model-pass2-r1",
+  "schema": "gc-current-knowledge-change-v1",
+  "translation_input": false
+}

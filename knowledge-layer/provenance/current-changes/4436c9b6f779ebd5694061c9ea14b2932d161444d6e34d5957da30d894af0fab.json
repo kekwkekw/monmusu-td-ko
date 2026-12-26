@@ -1,0 +1,139 @@
+{
+  "changes": [
+    {
+      "approved": true,
+      "jp": "リンコス",
+      "kind": "name",
+      "ko": "린코스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リッチアイギス",
+      "kind": "name",
+      "ko": "리치 아이기스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ペリリコス",
+      "kind": "name",
+      "ko": "페리리코스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "グリム",
+      "kind": "name",
+      "ko": "그림",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ソラス",
+      "kind": "name",
+      "ko": "소라스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "シャディア",
+      "kind": "name",
+      "ko": "샤디아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "フローガ",
+      "kind": "name",
+      "ko": "플로가",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "姫路城",
+      "kind": "name",
+      "ko": "히메지성",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "江戸城",
+      "kind": "name",
+      "ko": "에도성",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "安土城",
+      "kind": "name",
+      "ko": "아즈치성",
+      "old_ko": null
+    }
+  ],
+  "entries": [
+    {
+      "after": "그림",
+      "before": null,
+      "key": "グリム",
+      "kind": "name"
+    },
+    {
+      "after": "샤디아",
+      "before": null,
+      "key": "シャディア",
+      "kind": "name"
+    },
+    {
+      "after": "소라스",
+      "before": null,
+      "key": "ソラス",
+      "kind": "name"
+    },
+    {
+      "after": "플로가",
+      "before": null,
+      "key": "フローガ",
+      "kind": "name"
+    },
+    {
+      "after": "페리리코스",
+      "before": null,
+      "key": "ペリリコス",
+      "kind": "name"
+    },
+    {
+      "after": "리치 아이기스",
+      "before": null,
+      "key": "リッチアイギス",
+      "kind": "name"
+    },
+    {
+      "after": "린코스",
+      "before": null,
+      "key": "リンコス",
+      "kind": "name"
+    },
+    {
+      "after": "히메지성",
+      "before": null,
+      "key": "姫路城",
+      "kind": "name"
+    },
+    {
+      "after": "아즈치성",
+      "before": null,
+      "key": "安土城",
+      "kind": "name"
+    },
+    {
+      "after": "에도성",
+      "before": null,
+      "key": "江戸城",
+      "kind": "name"
+    }
+  ],
+  "review_id": "pro-b014-20261109-same-model-pass2-501bd9d2-hold15",
+  "schema": "gc-current-knowledge-change-v1",
+  "translation_input": false
+}

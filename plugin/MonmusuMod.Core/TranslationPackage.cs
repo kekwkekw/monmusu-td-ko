@@ -23,6 +23,11 @@ public sealed class TranslationPackage
         => headers.TryGetValue(grid, out var expected) && expected.All(item =>
             read(item.Key) is { } actual && actual.SequenceEqual(item.Value));
     public string? TranslateName(string exact) => names.TryGetValue(exact, out var value) ? value : null;
+    // A reused native grid can already contain Korean. Recover its JP by exact row identity.
+    public string? OriginalFor(string grid, int index, RowMatch match) =>
+        match.Kind is MatchKind.Apply or MatchKind.AlreadyApplied &&
+        rows.TryGetValue((grid, index), out var found) && found.Row.Hold == false &&
+        found.Row.RowId == match.RowId ? found.Row.Jp : null;
     public IEnumerable<string> KoreanTexts => rows.Values.Where(x => x.Row.Hold == false).Select(x => x.Row.Ko!).Concat(names.Values).Concat(MasterUi.KoreanTexts);
 
     TranslationPackage(RuntimeManifest manifest, string identity, Dictionary<string, string> names)
@@ -44,6 +49,15 @@ public sealed class TranslationPackage
         Require(IsHash(value.PolicySha256), "Invalid policy hash");
         var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         Require(value.Names.Path == "names.json", "Invalid Names path");
+        if (value.Artwork is { } art)
+        {
+            Require(value.Images == null && value.ImageFiles.Count == 0 && art.Catalog != null && art.Files.Count > 0,
+                "Ambiguous or incomplete v2 artwork");
+            value.Images = art.Catalog;
+            value.ImageFiles = art.Files;
+            value.UsingV2 = true;
+            value.Artwork = null;
+        }
         Require(value.Images == null ? value.ImageFiles.Count == 0 : value.Images.Path == "images.json", "Invalid image descriptor");
         if (value.Master != null || value.Ui != null || value.MasterBindings != null)
             Require(value.Master?.Path == "master.json" && value.Ui?.Path == "ui.json" &&
@@ -76,7 +90,11 @@ public sealed class TranslationPackage
         Require(names.All(x => !string.IsNullOrEmpty(x.Key) && !string.IsNullOrWhiteSpace(x.Value) && !x.Value.Contains('\0')), "Invalid Names");
         var package = new TranslationPackage(manifest, Hash(manifestBytes), names) { RootDirectory = root };
         if (manifest.Images != null)
-            package.Images = new ImagePackage(root, ImageCatalog.Parse(Read(manifest.Images)), manifest.ImageFiles);
+        {
+            var catalog = ImageCatalog.Parse(Read(manifest.Images));
+            Require(manifest.UsingV2 == catalog.IsV2, "Image schema does not match descriptor");
+            package.Images = new ImagePackage(root, catalog, manifest.ImageFiles);
+        }
         if (manifest.Master != null)
             package.MasterUi = new MasterUiTranslations(Parse<Dictionary<string, string>>(Read(manifest.Ui!)),
                 Parse<Dictionary<string, Dictionary<string, Dictionary<string, string>>>>(Read(manifest.Master)),

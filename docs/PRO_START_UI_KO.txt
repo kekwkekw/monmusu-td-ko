@@ -1,19 +1,43 @@
-몬타디 일반 UI 텍스트 — Pro 번역 및 자체 재검수
+몬타디 UI 전용 — Pro 번역 + Pro 자체 재검수
 
-첨부 INPUT_UI*.zip을 풀고 INPUT_MANIFEST.json, 이 문서, HOLD_POLICY.md, FONT_SELECTION_KO.md를 읽는다. INPUT_MANIFEST가 배치와 파일명을 지정한다. HOLD 판정은 동봉한 동결 정책을 따른다. 일반 UI 텍스트만 작업한다.
+첨부 INPUT_UI_RESTART001.zip을 풀고 INPUT_MANIFEST.json, START_HERE_KO.txt(이 문서), HOLD_POLICY.md, FONT_SELECTION_KO.md를 읽는다. 실제 배치 ID와 반환 파일명은 manifest를 따른다. 이 ZIP만으로 새 채팅에서 시작할 수 있다. Master와 이미지 번역은 별도 작업이다.
 
-1. UI_SOURCE.json의 id와 JP를 기준으로 UI_LOCATIONS.jsonl의 resource_id를 연결한다. asset_name, class, pointer, containers와 동일 문자열의 다른 용도를 확인한다. literal부터 시작하고 code_literal을 이어서 본다. code_literal이라는 이유만으로 표시 또는 비표시라고 단정하지 않는다. 기존 승인 UI, Names, 적용 범위가 맞는 Knowledge를 reference/에서 확인한다. 동일한 JP는 전역 exact 매핑 하나를 공유하므로 등장 위치마다 다른 뜻이 필요하면 임의로 통일하지 말고 확인이 필요한 위치를 보고한다.
+작업 범위
+- UI_SOURCE.json은 Codex가 로컬에서 선정한 번역 대상만 담고 있다. Pro에게 표시 여부, 내부 식별자, keep_source 분류를 맡기는 입력이 아니다. 모든 행을 번역하거나 행별 HOLD 사유를 판단한다.
+- group/context, UI_LOCATIONS.jsonl의 resource_id·containers·class·pointer를 문맥으로 이용한다. 위치가 없는 code_literal도 선정된 UI 용어/안내/표시 서식이다. 호출 화면이 없다는 이유로 keep_source나 pending으로 되돌리지 않는다. pending은 실제로 아직 작업하지 못한 행에만 쓴다.
+- 코드 전용 문구와 동적 서식이 실제로 어떤 경로로 화면에 표시되는지 확인하는 일은 로컬 구현 단계의 일이다. Pro는 주어진 문구를 번역하고 실제 게임 표시를 확인했다고 주장하지 않는다.
+- reference/names.json과 적용 범위가 맞는 knowledge.jsonl을 참고한다. previous_ui_decisions.json은 과거 43건의 용어 참고 자료다. 이번 초벌과 재검수는 새로 수행한다. 같은 JP는 전역 UI exact 매핑 하나를 공유하므로 여러 위치에서 쓸 수 있는 번역을 선택한다.
+- 시나리오 RHR Medium, 일반 UI RHR Bold, 장식 UI 메이플스토리 Bold를 기준으로 짧고 읽기 쉬운 문구를 쓴다. 글꼴 적용용 태그를 추가하지 않는다.
+- HOLD_POLICY.md는 사용자가 동결한 프로젝트 판단 자료다. 실제 서비스 제한이 적용되는 행은 그 사유를 별도로 정확히 기록한다. HOLD 정책이나 원문을 수정하지 않는다.
 
-2. Stage A에서 실제 초벌을 작성하고 stageA/draft.json에 원문, id, 초벌, 임시 판정과 근거를 보존한다. 미처리 항목은 pending으로 남긴다. 완료된 Stage A를 고정한 뒤 Stage B에서 모든 대상의 원문, 위치와 초벌을 대조한다. 표시 용도와 문맥, 의미, 용어, 태그·변수·개행·숫자, 버튼·좁은 목록의 문구 길이를 확인한다. 기존 용어는 가능한 한 일관되게 쓴다. 문구만 번역하고 글꼴 태그는 추가하지 않는다. 시나리오 본문은 RHR Medium, 일반 UI는 RHR Bold, 장식 텍스트는 메이플스토리 Bold가 기준이다.
+Stage A — 초벌
+1. stageA/draft.json의 모든 행을 순서대로 채운다. schema, batch, id, jp는 그대로 둔다. translate는 실제 한국어 ko, hold는 빈 ko와 행별 reason을 쓴다. notes는 필요한 문맥 설명이다. WORK_UNITS.json은 화면/기능별 작업 순서이며 종료 기준이 아니다.
+2. 태그의 철자·순서, 실제 개행(CRLF/LF 구별), 이스케이프 개행, 변수와 숫자를 보존한다. UI_SOURCE의 expected_controls와 expected_numbers가 정확한 기준이다. 일본어 한 글자씩 들어간 cspace 태그도 삭제·추가·재배열하지 않는다.
+3. ZIP을 푼 디렉터리에서 다음 명령을 실행한다.
+   python -X utf8 ui_packet.py draft-check
+   오류가 있으면 출력의 id, expected, actual을 보고 초벌을 고친다. 검사 통과는 의미 검수를 대신하지 않는다.
+4. Stage A 전체 완료 후 다음 명령으로 정확한 초벌 바이트를 고정한다.
+   python -X utf8 ui_packet.py freeze
+   stageB/review.json과 EVIDENCE.json이 생성된다. freeze는 검수를 수행하거나 행을 승인하지 않는다. 이후 stageA/draft.json은 수정하지 않는다.
 
-3. 최종 검수는 review.template.json을 복사한 review.json에 기록한다. schema, policy_sha256, review_id, reviewer, 각 행의 lane/ui와 jp를 그대로 유지한다. 위치와 의미를 확인한 행에 approved:true와 구체적인 evidence를 쓴다.
-   - translate: 표시 텍스트로 확인된 경우에만 한국어 ko를 쓴다. 정확한 JP, 태그·플레이스홀더·제어문자의 철자/순서 및 개행, 숫자와 수치 단위를 보존한다.
-   - keep_source: 내부 조회 키, 번역하지 않는 고유 표기 등 원문 유지 판단이 확정된 행이다. ko를 비운다.
-   - hold: HOLD_POLICY의 사유를 적용하는 행이다. ko를 비우고 행별 reason을 쓴다.
-   - pending: 작업이 끝나지 않았거나 표시 여부나 문맥을 확정하지 못한 행이다. ko를 비우고 approved:false를 유지한다. 미확정 사유는 보고에 남긴다.
+Stage B — 실제 원문 재대조
+5. 모든 대상의 원문·위치·고정 초벌을 다시 읽고 의미, UI 용어, 버튼 길이, 태그·개행·변수·숫자와 HOLD를 재검수한다. 최종 수정은 stageB/review.json에만 기록한다. 변경 없는 행도 실제 대조한 뒤 approved:true와 구체적인 evidence를 쓴다. disposition은 translate 또는 hold다. keep_source는 반환 형식에 없다.
+6. 모든 행의 재검수가 끝나면 review의 pro_review_complete:true를 기록한다. EVIDENCE의 stage_a_author와 stage_b_reviewer에 실제 수행 주체를 적는다. 같은 Pro가 수행했다면 둘 다 ChatGPT Pro로 적고 review_method는 "Pro translation + Pro self-review"를 유지한다. freeze가 만든 draft_sha256, input_manifest_sha256, policy_sha256과 review_id는 변경하지 않는다.
+7. REPORT_KO.txt에 대상/초벌 완료/승인 번역/HOLD/미처리/기술 오류 수, 용어 결정, HOLD 사유, 실제 수행 범위를 쓴다. 로컬 check/apply·게임 표시·Git/CDN 게시는 이 채팅에서 실행하지 않았으면 NOT_RUN으로 쓴다.
+8. 같은 디렉터리에서 다음 명령을 실행한다.
+   python -X utf8 ui_packet.py check
+   READY_TO_APPLY이면 manifest의 return_zip 이름(이번에는 RETURN_UI_RESTART001.zip)으로 다음 네 파일을 ZIP에 넣어 반환한다.
+   stageA/draft.json
+   stageB/review.json
+   EVIDENCE.json
+   REPORT_KO.txt
 
-4. RETURN_UI001.zip처럼 INPUT_MANIFEST.json의 return_zip 이름으로 돌려준다. ZIP 루트에 review.json, stageA/draft.json, REPORT_KO.txt를 둔다. 보고서에 배치, translate/keep_source/hold/pending 수, 확인이 필요한 위치, 길이 점검 대상, 실제 로컬 check/apply 실행 여부를 적는다. 같은 Pro가 초벌과 재검수를 했다고 정확히 기록한다. 중단되면 초벌·검수 파일과 다음 id를 담은 PARTIAL_<배치>.zip을 제공한다.
+전체 Stage A → freeze → 전체 Stage B → 최종 ZIP까지가 정상 완료 경로다. 실제 플랫폼 중단이면 작성한 파일과 CHECKPOINT.json(완료 id, 다음 위치, 단계)을 PARTIAL_UI_RESTART001.zip에 보존한다. 재개에는 원본 INPUT과 이 PARTIAL을 함께 사용한다. 처리하지 못한 행이나 기술 오류를 HOLD/승인으로 바꾸지 않는다. 모델 외 번역기·MT fallback으로 초벌이나 검수를 대체하지 않는다.
 
-사용자는 반환 ZIP을 푼 뒤 D:\monmusu_workspace에서 review.json의 실제 경로로 아래 두 명령을 실행한다. check가 CHECKED이면 apply를 실행한다.
-python -X utf8 tools/update/cli.py ui check --review '<압축을 푼 폴더>\review.json'
-python -X utf8 tools/update/cli.py ui apply --review '<압축을 푼 폴더>\review.json'
+최종 응답에는 아래 명령을 check → apply → 상태 확인 순서로 제공한다. D:\monmusu_workspace에서 PowerShell을 연 기준이며 반환 ZIP을 work로 옮길 필요가 없다. check가 READY_TO_APPLY일 때 apply한다.
+
+python -X utf8 tools/update/cli.py ui check --return-zip 'D:\Downloads\RETURN_UI_RESTART001.zip'
+python -X utf8 tools/update/cli.py ui apply --return-zip 'D:\Downloads\RETURN_UI_RESTART001.zip'
+python -X utf8 tools/update/cli.py ui status
+
+다른 배치라면 manifest의 return_zip으로 경로를 맞춘다. UI_COMPLETE이면 이번 UI 번역은 판정·적용 완료다. HOLD 수는 따로 보고한다. 다음 UI002를 생성하지 않는다. Master 입력 생성도 실행하지 않는다.

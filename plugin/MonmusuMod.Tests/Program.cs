@@ -41,6 +41,164 @@ void WritePackage(string folder)
 }
 try
 {
+    MasterDisplayTests.Run(Test);
+    HelpBodyTests.Run(Test);
+    Test("Novel speaker display and Korean readings keep approved overrides and unrelated markup", () =>
+    {
+        Check(NovelDisplay.Speaker("謎の声", null) == "의문의 목소리", "supplement");
+        Check(NovelDisplay.Speaker("謎の声", "기존") == "기존", "approved first");
+        Check(NovelDisplay.Speaker("謎の声!", null) == null, "exact only");
+        Check(NovelDisplay.Speaker("リン（左右）", null) == "린(양쪽)" &&
+            NovelDisplay.Speaker("スライム娘（正面）", null) == "슬라임 소녀(정면)", "page and log Param overrides");
+        string text = "<b><ruby=ライバル>호적수</ruby></b><interval=0.8>";
+        string ko = "<b><ruby=라이벌>호적수</ruby></b><interval=0.8>";
+        Check(NovelDisplay.Korean(text) == ko && NovelDisplay.Korean(ko) == ko, "reading");
+        Check(NovelDisplay.Korean("<ruby=ライバル>敵</ruby>") == "<ruby=ライバル>敵</ruby>", "unknown");
+    });
+    Test("Decorative captions remove JP positioning only from short Korean labels", () =>
+    {
+        const string replay = "<indent=-7%><cspace=-4.5>리<cspace=-3.5>플<cspace=-4>레<voffset=0.03em>이";
+        Check(DecorativeCaption.Parse(replay)?.Text == "리플레이", "per-glyph baseline");
+        Check(DecorativeCaption.Parse("<cspace=-2>육<cspace=2>성&<cspace=-2>상세")?.Text == "육성&상세" &&
+            DecorativeCaption.Parse("E<indent=20>X<cspace=-6> 스<cspace=-3>킬")?.Text == "EX 스킬", "mixed native glyphs");
+        Check(DecorativeCaption.Parse("육성&") == null && DecorativeCaption.Parse("EX 10 스킬") == null, "mixed counters");
+        var colored = DecorativeCaption.Parse("<pos=-2%><color=#fa0>공<voffset=.03em>유</color> 중지");
+        Check(colored?.Text == "<color=#fa0>공유</color> 중지" && colored.Plain == "공유 중지", "paint and space");
+        var popup = DecorativeCaption.Parse("<scale=0.9><cspace=-4>성<cspace=-3>인<cspace=-6> <cspace=-4>장<cspace=-6>면<scale=0.7><cspace=-1><scale=0.9>");
+        Check(popup?.Text == "성인 장면" && DecorativeCaption.Parse(popup.Text) == popup, "trailing tags");
+        foreach (string value in new[] { "<cspace=2>キャンセル", "두\n줄", "<cspace=0\r\n>구매",
+            "{0}장", "<sprite=3>구매", "최대 10명", "짧은<br>문구", "<size=20>이름", "설명문이어서 한 줄을 넘는 긴 글" })
+            Check(DecorativeCaption.Parse(value) == null, value);
+    });
+    Test("Maple spacing follows the closest pair, preserves padding and handles narrow slots", () =>
+    {
+        DecorativeCaption.Glyph Sample(char c) => c is '닫' or '기' ? new(.88f, .005f, .005f) : new(.88f, .04f, .04f);
+        DecorativeCaption.Metrics Measure(string s) => DecorativeCaption.Parse(s)!.Measure(Sample);
+        var close = Measure("닫기");
+        Check(close.Fit(66.7f, 18, -12.98f, false) == (20, 18), "small negative tracking");
+        Check(Measure("취소").Fit(189, 28, 0, true) == (16, 28), "two letters");
+        Check(Measure("모두 닫기").Fit(173, 23, 0, false).Tracking > Measure("리플레이").Fit(115, 24, 0, false).Tracking, "tight internal pair");
+        var narrow = Measure("팔로우 완료");
+        var (spacing, point) = narrow.Fit(111, 24, 0, false);
+        Check(point < 24 && (narrow.Advance + spacing * .01f * 5) * point < 111, "narrow fixed label");
+        Check(narrow.Fit(111, 24, 0, true).Size == 24 && close.Fit(26, 30, 0, false) == (0, 30), "native sizing and stacked labels");
+    });
+    Test("Korean TMP weight presets preserve plain labels and custom values", () =>
+    {
+        var balanced = MonmusuMod.UiWeightSettings.Default;
+        Check(balanced.Resolve(.26f, .26f, false) == (.36f, .36f), "normal");
+        Check(balanced.Resolve(.20f, .20f, true) == (.31f, .31f), "decorative");
+        var emphasis = balanced with { Mode = 2 };
+        Check(emphasis.Resolve(.20f, .20f, true) == (.35f, .33f), "decorative emphasis");
+        Check(emphasis.Resolve(.03f, 0, true) == (.10f, 0), "plain decorative emphasis");
+        Check(balanced.TuneShadow(true, .2f) && emphasis.TuneShadow(true, .2f) &&
+              !balanced.TuneShadow(false, .26f) && !balanced.TuneShadow(true, 0) &&
+              !(balanced with { Mode = 0 }).TuneShadow(true, .2f) &&
+              !(balanced with { Mode = 3 }).TuneShadow(true, .2f), "decorative shadows only");
+        Check(balanced.Resolve(.36f, .36f, false) == (.36f, .36f), "no doubled outline");
+        Check(balanced.Resolve(.03f, 0, false) == (.08f, 0f) && balanced.Resolve(0, 0, true) == (.08f, 0f), "no added border");
+        var custom = new MonmusuMod.UiWeightSettings(3, 34, 27, 29, 22, 5);
+        Check(custom.Resolve(.20f, .20f, false) == (.34f, .27f), "general custom");
+        Check(custom.Resolve(.20f, .20f, true) == (.29f, .22f), "decorative custom");
+        Check(custom.Resolve(.03f, 0, false) == (.05f, 0), "plain custom");
+        Check((custom with { Mode = 2 }).Resolve(.26f, .26f, false) == (.40f, .36f), "strong");
+        Check((custom with { Mode = 0 }).Resolve(.03f, 0, false) == (.03f, 0), "original");
+    });
+    Test("Gacha medal title swaps the exact item only and preserves its separator", () =>
+    {
+        const string title = "Canvas/Home_Gacha/ExtraPrizeView(Clone)/TextGroup/Text_Title";
+        const string jp = "叡智の魔公と霜天の女王メダル";
+        const string ko = "예지의 마공과 서리 하늘의 여왕 메달";
+        string? K(string s) => s == jp ? ko : null;
+        string? J(string s) => s == ko ? jp : null;
+        foreach (var suffix in new[] { "：", " :", ": ", "　： " })
+            foreach (var label in new[] { jp, ko })
+                Check(UiDisplayText.FormattedLabel(title,label+suffix,K,J) == (jp+suffix,ko+suffix), "title");
+        Check(UiDisplayText.FormattedLabel(title,ko+":",K,_ => null) == null, "ambiguous item");
+        Check(UiDisplayText.FormattedLabel("Canvas/Other/TextGroup/Text_Title",jp+":",K,J) == null, "unrelated title");
+        Check(UiDisplayText.FormattedLabel(title,jp+": 20",K,J) == null, "balance");
+    });
+    Test("Profile and skill templates follow F2 in both directions without swallowing markup", () =>
+    {
+        var pairs = new Dictionary<string, string> {
+            ["名前： {0}"] = "이름: {0}", ["種族名： {0}"] = "종족명: {0}", ["エテジア"] = "에테지아",
+            ["{0}専用武器"] = "{0} 전용 무기", ["クラスチェンジ{0}回目で開放"] = "클래스 체인지 {0}회째에 개방",
+            ["準備時間 <color=#78F9D3>{0}</color>秒"] = "준비 시간 <color=#78F9D3>{0}</color>초"
+        };
+        var reverse = pairs.ToDictionary(p => p.Value, p => p.Key);
+        (string, string)? Resolve(string path, string text) =>
+            UiDisplayText.FormattedLabel(path, text, s => pairs.GetValueOrDefault(s), s => reverse.GetValueOrDefault(s));
+        const string name = "Canvas/Story_Detail(Clone)/RightZone/Profile/ProfileNameText";
+        const string cool = "Canvas/CoolTime/CoolTimeText";
+        foreach (var s in new[] { "名前： エテジア", "이름: 에테지아", "이름: エテジア" })
+            Check(Resolve(name, s) == ("名前： エテジア", "이름: 에테지아"), "profile pair");
+        Check(Resolve("/UniqueWeapon_NameView/OwnerText", "에테지아 전용 무기") == ("エテジア専用武器", "에테지아 전용 무기"), "weapon");
+        Check(Resolve(cool, "준비 시간 <color=#78F9D3>17</color>초") ==
+            ("準備時間 <color=#78F9D3>17</color>秒", "준비 시간 <color=#78F9D3>17</color>초"), "colored timer");
+        Check(Resolve("/SubSkillTextArea(Clone)/LockImage/Text", "クラスチェンジ2回目で開放") ==
+            ("クラスチェンジ2回目で開放", "클래스 체인지 2회째에 개방"), "unlock");
+        Check(Resolve(cool, "準備時間 <color=#78F9D3>?</color>秒") == null &&
+              Resolve("/Other", "이름: 에테지아") == null && Resolve(name, "이름: ") == null, "not matching");
+    });
+    Test("News titles are scoped and must match the entire headline", () =>
+    {
+        const string headline = "ガチャ更新のお知らせ";
+        Check(UiDisplayText.FormattedLabel("Page/News_List/Title", headline, _=>null, _=>null)
+            == (headline,"뽑기 갱신 안내"), "news");
+        Check(UiDisplayText.FormattedLabel("Page/News_List/Title", headline+"！", _=>null, _=>null) == null
+            && UiDisplayText.FormattedLabel("Page/Other/Title",headline,_=>null,_=>null) == null, "changed and unrelated");
+    });
+    Test("Secret quest F2 preserves ranks and clickable deployment requirements", () =>
+    {
+        var pairs = new Dictionary<string,string> {
+            ["ハイスコア : {0}"]="최고 점수: {0}", ["順位 : 上位{0}％"]="순위: 상위 {0}％",
+            ["【{0}】タイプボーナス"]="【{0}】 타입 보너스", ["{0}のみ出撃可能"]="{0}만 출격 가능", ["魔獣"]="마수" };
+        var reverse = pairs.ToDictionary(p => p.Value,p => p.Key);
+        const string page = "Page/Quest_Secret_Main/Main/Text";
+        const string link = "<color=yellow><link=\"123\">";
+        foreach (var (jp,ko) in new[] { ("ハイスコア : -","최고 점수: -"), ("ハイスコア : 15,200","최고 점수: 15,200"),
+            ("順位 : 上位-％","순위: 상위 -％"), ("【魔獣】タイプボーナス","【마수】 타입 보너스"),
+            (link+"魔獣</link></color>のみ出撃可能", link+"마수</link></color>만 출격 가능") })
+            foreach (var value in new[]{jp,ko})
+                Check(UiDisplayText.FormattedLabel(page,value,s=>pairs.GetValueOrDefault(s),
+                    s=>reverse.GetValueOrDefault(s)) == (jp,ko),value);
+    });
+    Test("The scenario return button does not rename shared title labels", () =>
+    {
+        const string button = "Canvas-AdvUI/Config/Buttons/Button-BackTitle/Label";
+        Check(UiDisplayText.ContextLabel("タイトル", "제목", button) == "타이틀로", "scenario button");
+        Check(UiDisplayText.ContextLabel("タイトル", "제목", "Help/Title/Label") == "제목", "shared title");
+        Check(UiDisplayText.ContextLabel("タイトル", "제목", null) == "제목", "missing path");
+        Check(UiDisplayText.ContextLabel("タイトル", "시작 화면", button) == "시작 화면", "newer translation");
+    });
+    Test("Approved UI countdown and count templates are bound only to observed renderers", () =>
+    {
+        string? Translate(string key) => key switch
+        {
+            "あと {0}日" => "{0}일 남음", "あと {0:00}:{1:00}" => "남은 시간 {0:00}:{1:00}",
+            "{0}章" => "{0}장", "あと{0}体で" => "{0}마리 남음", "所持数：{0}" => "보유 수: {0}",
+            _ => null
+        };
+        string timer = "Home_Home(Clone)/UI/LeftMenu/ShopButtonRoot/GridParent/Grid1/HomeSugorokuEventButton/Period";
+        Check(UiDisplayText.Render("あと 02:04", timer, Translate) == "남은 시간 02:04", "clock padding lost");
+        Check(UiDisplayText.Render("あと 04日", timer, Translate) == "04일 남음", "day count lost");
+        Check(UiDisplayText.Render("あと 04日", timer, _ => null) == "あと 04日", "unapproved template used");
+        Check(UiDisplayText.Render("あと 02:04", "Name/Period", Translate) == "あと 02:04", "unrelated clock changed");
+        Check(UiDisplayText.Render("12章", "Quest_Story/LeftZone/Section(Clone)/On/Text", Translate) == "12장", "chapter");
+        Check(UiDisplayText.Render("あと123体で", "event_back/SelfTotalKillScore/Image/FirstText", Translate) == "123마리 남음", "count");
+        Check(UiDisplayText.Render("所持数：2,500", "SubSkillRecipeBanner/PossText/NumText", Translate) == "보유 수: 2,500", "amount");
+    });
+    Test("Resolve renumbered preload iterators and reject ambiguous owners", () =>
+    {
+        Check(PreloadResolver.Resolve(typeof(ManagerFixture), "Preload") == typeof(ManagerFixture._Preload_d__901),
+            "must bind by owner and signature, independently of the generated number");
+        foreach (string method in new[] { "Missing", "Invalid", "Ambiguous" })
+        {
+            try { PreloadResolver.Resolve(typeof(ManagerFixture), method); }
+            catch (MissingMethodException) { continue; }
+            throw new Exception("Unexpected match for " + method);
+        }
+    });
     Test("Null TMP buffers, scoped dates and compact labels", () =>
     {
         Check(!UiDisplayText.ContainsHangul(null) && !UiDisplayText.ContainsHangul("123") && UiDisplayText.ContainsHangul("가"), "null/numeric buffer");
@@ -90,19 +248,88 @@ try
         var image = new ImageEntry { Id = "sample", Kind = "sprite", Name = "repeated-name", Width = 1, Height = 1,
             File = "images/" + digest + ".png", Sha256 = digest, Bytes = png.Length,
             SourceIds = new[] { "source:1" }, ContextSuffixes = new[] { "Gallery/Label" },
-            SourceTextures = new[] { new ImageTextureIdentity { Name = "original-atlas", Width = 2048, Height = 2048 } },
+            SourceTextures = new[] { new ImageTextureIdentity { Name = "sactx-0-2048x2048-BC7-Common-abcd1234", Width = 2048, Height = 2048 } },
             Jp = "原文", Ko = "번역", ReviewStatus = "reviewed", ReviewId = "test-review" };
         var images = new ImageCatalog { Schema = "monmusu-images-v1", Entries = new() { image } };
         byte[] CatalogBytes() => JsonSerializer.SerializeToUtf8Bytes(images, jsonOptions);
+        Test("Legacy samples never authorize texture replacements or publication", () =>
+        {
+            var local = ImageCatalog.Parse(CatalogBytes());
+            var item = local.Entries.Single();
+            item.ReviewStatus = "local_visual_review_passed";
+            item.ContextSuffixes = Array.Empty<string>();
+            item.Kind = "texture";
+            item.SourceRgba = new byte[32 * 16 * 4];
+            var bytes = JsonSerializer.SerializeToUtf8Bytes(local);
+            Throws(() => ImageCatalog.Parse(bytes));
+            var selected = ImageCatalog.Parse(bytes, localPreview: true);
+            Check(selected.Match("texture", item.Name, 1, 1, "Menu", item.SourceTextures[0].Name, 2048, 2048) == null,
+                "legacy sample permitted a texture");
+        });
+        Test("Local v2 requires exact art, geometry, path and a unique Korean result", () =>
+        {
+            var draft = ImageCatalog.Parse(CatalogBytes());
+            draft.Schema = "monmusu-images-v2";
+            draft.AssetVersion = "test";
+            var item = draft.Entries.Single();
+            var source = item.SourceTextures.Single();
+            source.Region = new[]{50,70,1,1,0,0,0};
+            source.Digests = new[]{new string('a',64), new string('b',64)};
+            source.Evidence = "fixture";
+            byte[] Serialize() => JsonSerializer.SerializeToUtf8Bytes(draft);
+            Throws(() => ImageCatalog.Parse(Serialize()));
+            var c = ImageCatalog.Parse(Serialize(), true);
+            const string future = "sactx-0-2048x2048-BC7-Common-01234567";
+            ImageDecision Pick(string? digest, string texture = future, int x = 1, string path = "Canvas/Gallery/Label")
+                => c.Choose("sprite",item.Name,1,1,path,texture,2048,2048,new ImageRegion(x,70,1,1,0,0,0),digest,out _);
+            string ok = source.Digests[0];
+            Check(Pick(null) == ImageDecision.Pending && Pick(ok) == ImageDecision.Accepted &&
+                  Pick(source.Digests[1]) == ImageDecision.Accepted, "exact variant moved");
+            Check(Pick(ok, source.Name) == ImageDecision.Mismatch && Pick(ok, source.Name, 50) == ImageDecision.Accepted,
+                  "known atlas coordinates");
+            Check(Pick(ok,"other") == ImageDecision.Mismatch && Pick(new string('0',64)) == ImageDecision.Mismatch &&
+                  Pick(ok, path:"Shop/Label") == ImageDecision.Context, "unsafe match");
+            var second = ImageCatalog.Parse(Serialize(), true).Entries.Single();
+            second.Sha256 = new string('d',64);
+            c.Entries.Add(second);
+            Check(Pick(ok) == ImageDecision.Ambiguous, "conflicting Korean results");
+            source.Region[0] = 2048;
+            Throws(() => ImageCatalog.Parse(Serialize(), true));
+            source.Region = null;
+            source.Digests = null;
+            source.Evidence = "pinned-atlas";
+            Throws(() => ImageCatalog.Parse(Serialize(), true));
+        });
+        Test("Image reads are lazy and shared, with budget eviction and isolated corrupt payloads", () =>
+        {
+            var file = new FileEntry { Path = image.File, Sha256 = digest };
+            var local = new ImagePackage("not-installed", images, new[] { file });
+            int calls = 0;
+            local.PayloadReader = (descriptor, token) =>
+            {
+                Interlocked.Increment(ref calls);
+                return Task.FromResult(png);
+            };
+            var cache = new ImageReads(local, budget: 1);
+            var first = cache.RequestBytes(image)!;
+            Check(first == cache.RequestBytes(image), "duplicated read");
+            Check(first.GetAwaiter().GetResult() == png && calls == 1, "lazy read failed");
+            cache.Trim();
+            local.PayloadReader = (_, _) => Task.FromResult(new byte[9]);
+            Throws(() => cache.RequestBytes(image)!.GetAwaiter().GetResult());
+            cache.Trim();
+            local.PayloadReader = (_, _) => Task.FromResult(png);
+            Check(cache.RequestBytes(image)!.GetAwaiter().GetResult() == png, "failure persisted");
+        });
         Test("Image selectors distinguish repeated names by component and original texture", () =>
         {
             var c = ImageCatalog.Parse(CatalogBytes());
-            Check(c.Match("sprite", image.Name, 1, 1, "Canvas/Gallery/Label", "original-atlas", 2048, 2048) != null, "valid target missed");
-            Check(c.Match("sprite", image.Name, 1, 1, "Canvas/Shop/Label", "original-atlas", 2048, 2048) == null, "wrong screen matched");
+            Check(c.Match("sprite", image.Name, 1, 1, "Canvas/Gallery/Label", "sactx-0-2048x2048-BC7-Common-abcd1234", 2048, 2048) != null, "valid target missed");
+            Check(c.Match("sprite", image.Name, 1, 1, "Canvas/Shop/Label", "sactx-0-2048x2048-BC7-Common-abcd1234", 2048, 2048) == null, "wrong screen matched");
             Check(c.Match("sprite", image.Name, 1, 1, "Canvas/Gallery/Label", "new-atlas", 2048, 2048) == null, "new source revision matched");
             c.Entries.Add(new ImageEntry { Id = "conflict", Kind = image.Kind, Name = image.Name, Width = 1, Height = 1,
                 ContextSuffixes = image.ContextSuffixes, SourceTextures = image.SourceTextures });
-            Check(c.Match("sprite", image.Name, 1, 1, "Canvas/Gallery/Label", "original-atlas", 2048, 2048) == null, "ambiguous target selected");
+            Check(c.Match("sprite", image.Name, 1, 1, "Canvas/Gallery/Label", "sactx-0-2048x2048-BC7-Common-abcd1234", 2048, 2048) == null, "ambiguous target selected");
         });
         Test("Image content drift, wrong dimensions and unreviewed catalogs are rejected", () =>
         {
@@ -120,22 +347,22 @@ try
         manifest.Images = new() { Path = "images.json", Sha256 = TranslationPackage.Hash(CatalogBytes()) };
         manifest.ImageFiles.Add(new() { Path = image.File, Sha256 = digest });
         File.WriteAllBytes(Path.Combine(root, "manifest.json"), JsonSerializer.SerializeToUtf8Bytes(manifest, jsonOptions));
-        Test("Image publication joins the verified package and interrupted download keeps active version", () =>
+        EditionTests.Run(Test, root);
+        Test("Image publication joins the verified package and an interrupted catalog download keeps active version", () =>
         {
             Check(TranslationPackage.Load(root).Images!.Catalog.Entries.Count == 1, "images not loaded");
             string cache = Path.Combine(root, "image-cache");
             using (var client = new HttpClient(new LocalHandler(root)))
                 PackageCache.RefreshAsync(client, new Uri("https://example.invalid/"), cache, CancellationToken.None).GetAwaiter().GetResult();
             string active = File.ReadAllText(Path.Combine(cache, "active.txt"));
-            // A changed image is required: unchanged validated bytes must not be requested again.
-            image.File = "images/changed.png";
-            image.Sha256 = new string('b', 64);
+            // The catalog must be available before activation. Individual PNGs are lazy.
+            image.ReviewId = "changed-catalog";
             var changedCatalog = CatalogBytes();
             File.WriteAllBytes(Path.Combine(root, "images.json"), changedCatalog);
             manifest.Images!.Sha256 = TranslationPackage.Hash(changedCatalog);
             manifest.ImageFiles = new() { new() { Path = image.File, Sha256 = image.Sha256 } };
             File.WriteAllBytes(Path.Combine(root, "manifest.json"), JsonSerializer.SerializeToUtf8Bytes(manifest, jsonOptions));
-            using (var client = new HttpClient(new LocalHandler(root, image.File)))
+            using (var client = new HttpClient(new LocalHandler(root, "images.json")))
             {
                 bool failed = false;
                 try { PackageCache.RefreshAsync(client, new Uri("https://example.invalid/"), cache, CancellationToken.None).GetAwaiter().GetResult(); }
@@ -224,6 +451,39 @@ try
     {
         var actual = TranslationPackage.Load(Path.GetFullPath(args[0]));
         Test("Exported approved package loads", () => Check(actual.RowCount > 0, "empty actual package"));
+        if (actual.Manifest.UsingV2)
+            Test("All published v2 images pass runtime checks", () =>
+            {
+                var images = actual.Images!;
+                var unique = images.Catalog.Entries.GroupBy(e => e.File).ToArray();
+                Check(unique.Length == actual.Manifest.ImageFiles.Count && unique.Length > 0, "image coverage");
+                foreach (var group in unique)
+                    images.ReadAsync(group.First(), CancellationToken.None).GetAwaiter().GetResult();
+            });
+        if (actual.Manifest.UsingV2)
+            Test("CDN v2 startup is lazy, caches one requested PNG and rejects legacy downgrade", () =>
+            {
+                string path = Path.GetFullPath(args[0]);
+                string cache = Path.Combine(root, "published-cache");
+                var uri = new Uri("https://example.invalid/");
+                var requests = new List<string>();
+                var token = CancellationToken.None;
+                using var client = new HttpClient(new LocalHandler(path));
+                var staged = PackageCache.RefreshAsync(client, uri, cache, token, requests.Add).GetAwaiter().GetResult();
+                var image = staged.Images!.Catalog.Entries.First();
+                Check(!requests.Any(x => x.Contains(".png") || x.Contains("novels/")), "startup fetched lazy payloads");
+                staged.Images.PayloadReader = (entry, ct) => PackageCache.ReadFileAsync(entry, staged.RootDirectory,
+                    cache, client, uri, ct, requests.Add, materialize: false);
+                for (int i = 0; i < 2; i++) staged.Images.ReadAsync(image, token).GetAwaiter().GetResult();
+                Check(requests.Count(x => x.Contains("MM_CDN_REQUEST") && x.Contains(".png")) == 1, "PNG not reused");
+                var old = JsonNode.Parse(File.ReadAllBytes(Path.Combine(path, "manifest.json")))!.AsObject();
+                old.Remove("artwork_v2");
+                Directory.CreateDirectory(Path.Combine(root, "legacy"));
+                File.WriteAllText(Path.Combine(root, "legacy/manifest.json"), old.ToJsonString());
+                using var legacy = new HttpClient(new LocalHandler(Path.Combine(root, "legacy")));
+                Throws(() => PackageCache.RefreshAsync(legacy, uri, cache, token, current: staged).GetAwaiter().GetResult());
+                Check(File.ReadAllText(Path.Combine(cache, "active.txt")).Trim() == staged.Identity, "lost v2 pointer");
+            });
         Test("All exported scenes load lazily with exact source and per-row HOLD", () =>
         {
             var common = TranslationPackage.Load(Path.GetFullPath(args[0]), false);
@@ -307,6 +567,16 @@ sealed class LocalHandler : HttpMessageHandler
         string path = TranslationPackage.ResolvePath(root, request.RequestUri!.AbsolutePath.TrimStart('/'));
         return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(File.ReadAllBytes(path)) });
     }
+}
+
+sealed class ManagerFixture
+{
+    public class State { public ManagerFixture __4__this => new(); }
+    public class _Preload_d__901 : State { public bool MoveNext() => false; }
+    public class _Preload_d__902 : State { public void MoveNext() { } }
+    public class _Invalid_d__1 { public object __4__this => new(); public bool MoveNext() => true; }
+    public class _Ambiguous_d__2 : State { public bool MoveNext() => false; }
+    public class _Ambiguous_d__3 : State { public bool MoveNext() => false; }
 }
 
 sealed class JsonMasterNode : IMasterNode

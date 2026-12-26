@@ -30,7 +30,25 @@ PowerShell에서 workspace를 기준으로 실행한다.
 
 `sources.json`에 실제 IL2CPP 게임, 공개 번들 수집 목록, DataTable과 데이터 사이트의 JSON을 지정한다. 전체 입력의 SHA-256과 출처를 `output-current/inputs.jsonl`에 기록하고 내용이 완전히 같은 파일만 한 번 처리한다. 다른 버전·다른 경로·같은 이름은 출처 목록에 남는다. 파일 크기나 시나리오 이름으로 추출 대상을 제한하지 않는다.
 
-`crawl.py`는 `remote/ablist.json`의 현재 공개 Windows R18 목록 전체를 확보한다. 원격 파일명과 크기가 일치하는 기존 파일은 재사용한다. HTTP 전송은 끝났지만 목록의 크기와 다른 파일도 버리지 않고 별도 상태로 기록한다. manifest 크기를 실제 파일 크기로 덮어쓰지 않는다.
+`crawl.py`는 Windows R18 공개 목록 전체를 확보한다. 기존 수집본은 영수증의 SHA-256과 UnityFS 길이, 서버 목록의 크기를 다시 확인한다. Unity 캐시에서 발견한 파일은 해시별 경로와 크기, 헤더를 확인한 뒤 수집 폴더에 복사한다. 목록과 크기가 다른 과거 수집본은 다시 받는다. 서버에서 받은 파일의 크기가 계속 어긋나면 수집 실패로 기록하며 해당 응답으로 기존 파일을 덮어쓰지 않는다. 최초 수집 시 계산하는 SHA-256은 이후 동일성을 대조하기 위한 로컬 값이다.
+
+## 변경 확인과 원문 조사
+
+`--observe-only`는 새 버전 목록과 차이만 `manifests/`에 저장한다. 다운로드까지 진행하려면 `--refresh-manifest`를 쓴다. 수집에 실패하면 같은 `--remote`에서 두 옵션을 모두 빼고 재실행해 `pending.json`이 가리키는 목록부터 재개한다. 완료된 행의 SHA-256을 다시 사용하고 실패한 행은 재시도한다. `acquisition-final.jsonl`은 수집이 전부 끝났을 때 교체된다. 별도 원격 입력 파일이 필요할 때만 `finish-acquisition`을 실행한다.
+
+아래 예시는 기존 수집 폴더와 분리해 새 버전을 조사한다. 이전 인벤토리가 없으면 `--reuse-inventory`를 생략한다. 재실행 시 같은 폴더에서 새 목록을 받을 때는 직전 완료본과 비교하려면 이 옵션을 뺀다.
+
+```powershell
+$py = 'extractor/.venv/Scripts/python.exe'
+$remote = 'work/current-inspection/remote'
+& $py -X utf8 tools/update/cli.py crawl --remote $remote --observe-only --reuse-inventory extractor/output/remote-inputs.jsonl
+& $py -X utf8 tools/update/cli.py crawl --remote $remote --refresh-manifest --reuse-inventory extractor/output/remote-inputs.jsonl
+& $py -X utf8 tools/update/cli.py index-remote --remote $remote --output work/current-inspection --focus work/current-inspection/books-and-mdf
+```
+
+`index-remote`는 모든 번들을 열어 내부 경로와 객체 종류를 `containers.jsonl`에 기록한다. `--focus`는 새 폴더에 Utage `.book.asset`과 `mdf_output`을 담은 번들만 별도 입력으로 만든다. 목록 자체만 필요하면 생략한다. 이 단계에서는 모든 직렬화 객체의 본문을 파싱하지 않는다. 선택 범위의 본문을 읽으려면 `extract`, `classify`, `verify-extraction`에 해당 폴더를 `--output`으로 준다. `audit_coverage.py`와 `report.py`도 같은 `--output`과 `--remote`를 받는다. 범위가 좁은 입력으로 전체 UI/번역 원문을 다시 만들지 않는다.
+
+전체 추출은 위의 기본 절차를 따른다. 별도 수집본으로 전체 추출을 할 때는 `sources.json` 사본에서 `current_remote`의 경로를 해당 `acquisition-final.jsonl`로 바꿔 `--config`로 지정한다. 설치 폴더의 `Caches`는 `game_cache`로 분리한다. 같은 SHA-256이 현재 서버 목록에도 있으면 두 출처가 모두 기록된다.
 
 ## 보존 형식
 

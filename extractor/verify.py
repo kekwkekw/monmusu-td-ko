@@ -47,12 +47,21 @@ def main():
     parser.add_argument('--workers', type=int, default=16)
     args = parser.parse_args()
     out = args.output
+    (out / 'verification.json').unlink(missing_ok=True)
     inputs = list(records(out / 'inputs.jsonl'))
     by_sha = defaultdict(list)
     for item in inputs:
         by_sha[item['sha256']].append(item)
     extraction = json.loads((out / 'extraction-summary.json').read_text())
     classification = json.loads((out / 'classification-summary.json').read_text())
+    inventory = json.loads((out / 'inventory-summary.json').read_bytes())
+    expected = {}
+    for entry in records(out / 'extraction-results.jsonl'):
+        digest = entry['sha256']
+        if digest in expected or digest not in by_sha or entry.get('fatal_error') or entry.get('errors'):
+            raise ValueError(f'Invalid extraction result for {digest}')
+        expected[digest] = entry['records']
+    actual = Counter()
     counts, kind_counts = Counter(), Counter()
     ids = set()
     missing = []
@@ -69,6 +78,9 @@ def main():
         if rec['id'] in ids:
             raise ValueError(f'Duplicate output identity: {rec["id"]}')
         ids.add(rec['id'])
+        if not rec['id'].startswith(rec['source_sha256'] + ':'):
+            raise ValueError(f'Unexpected source for {rec["id"]}')
+        actual[rec['source_sha256']] += 1
         path = Path(rec['output_path'])
         missing.extend(record_missing)
         counts[rec['category']] += 1
@@ -103,7 +115,8 @@ def main():
         if time.monotonic() - last > 20:
             print(json.dumps({'stage': 'verify', 'records': index, 'missing': len(missing)}), flush=True)
             last = time.monotonic()
-    ranks = {'current_remote': 100, 'game': 90, 'datatable': 80, 'legacy_bundles': 50, 'archived_player': 40}
+    ranks = {'current_remote': 100, 'game': 90, 'game_cache': 85, 'datatable': 80,
+             'legacy_bundles': 50, 'archived_player': 40}
     for category in counts:
         if not (out / category / 'REASONS.json').is_file():
             missing.append(str(out / category / 'REASONS.json'))
@@ -152,8 +165,12 @@ def main():
               'current_master_missing_text_without_name_alias': sum(not v['has_text_rows'] and not v['name_alias_candidates_not_merged'] for v in current_master),
               'current_master_missing_current_remote_text': sum(not v['current_remote_has_text'] for v in current_master),
               'current_master_missing_current_remote_book': sum(not v['current_remote_book'] for v in current_master)}
-    result['passed'] = (not missing and len(ids) == classification['records'] == extraction['records']
-                        and len(by_sha) == extraction['total_files'] and not extraction['fatal_files'])
+    result['scope'] = inventory.get('scope', 'configured_sources')
+    result['passed'] = (bool(inputs) and len(inputs) == inventory['files'] and not missing and not failures
+                        and expected.keys() == by_sha.keys() and actual == Counter(expected)
+                        and len(ids) == classification['records'] == extraction['records']
+                        and len(by_sha) == extraction['total_files'] == extraction['completed_files']
+                        and not extraction['fatal_files'] and not extraction['errors'])
     dump(out / 'verification.json', result)
     print(json.dumps(result, ensure_ascii=True), flush=True)
     if not result['passed']:

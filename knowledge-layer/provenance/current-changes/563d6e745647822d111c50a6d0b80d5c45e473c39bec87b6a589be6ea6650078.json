@@ -1,0 +1,139 @@
+{
+  "changes": [
+    {
+      "approved": true,
+      "jp": "シビラ",
+      "kind": "name",
+      "ko": "시빌라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "伏綺",
+      "kind": "name",
+      "ko": "후키",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラピュータ",
+      "kind": "name",
+      "ko": "라퓨타",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "キャメロット城",
+      "kind": "name",
+      "ko": "카멜롯성",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "オルドワルド",
+      "kind": "name",
+      "ko": "올드월드",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "シビルメル",
+      "kind": "name",
+      "ko": "시빌메르",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "エフトラ",
+      "kind": "name",
+      "ko": "에프트라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ファロルーチェ",
+      "kind": "name",
+      "ko": "파로루체",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "プルラルクルス",
+      "kind": "name",
+      "ko": "플루라르클루스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "喜糖岬",
+      "kind": "name",
+      "ko": "기토미사키",
+      "old_ko": null
+    }
+  ],
+  "entries": [
+    {
+      "after": "에프트라",
+      "before": null,
+      "key": "エフトラ",
+      "kind": "name"
+    },
+    {
+      "after": "올드월드",
+      "before": null,
+      "key": "オルドワルド",
+      "kind": "name"
+    },
+    {
+      "after": "카멜롯성",
+      "before": null,
+      "key": "キャメロット城",
+      "kind": "name"
+    },
+    {
+      "after": "시빌라",
+      "before": null,
+      "key": "シビラ",
+      "kind": "name"
+    },
+    {
+      "after": "시빌메르",
+      "before": null,
+      "key": "シビルメル",
+      "kind": "name"
+    },
+    {
+      "after": "파로루체",
+      "before": null,
+      "key": "ファロルーチェ",
+      "kind": "name"
+    },
+    {
+      "after": "플루라르클루스",
+      "before": null,
+      "key": "プルラルクルス",
+      "kind": "name"
+    },
+    {
+      "after": "라퓨타",
+      "before": null,
+      "key": "ラピュータ",
+      "kind": "name"
+    },
+    {
+      "after": "후키",
+      "before": null,
+      "key": "伏綺",
+      "kind": "name"
+    },
+    {
+      "after": "기토미사키",
+      "before": null,
+      "key": "喜糖岬",
+      "kind": "name"
+    }
+  ],
+  "review_id": "pro-b013-20261109-same-model-pass2-5adf61fa",
+  "schema": "gc-current-knowledge-change-v1",
+  "translation_input": false
+}

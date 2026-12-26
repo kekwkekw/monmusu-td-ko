@@ -44,8 +44,13 @@ def payloads(root):
     if (folder / 'images.json').exists():
         image_files = image_catalog.validate(folder)
         files.update(image_files)
-        manifest['images'] = entry('images.json')
-        manifest['image_files'] = [entry(name) for name in sorted(image_files) if name != 'images.json']
+        images = manifest
+        catalog = read_json(folder / 'images.json')
+        if catalog['schema'] == 'monmusu-images-v2':
+            # Older clients ignore this extension and can still read all text.
+            images = manifest['artwork_v2'] = {}
+        images['images'] = entry('images.json')
+        images['image_files'] = [entry(name) for name in sorted(image_files) if name != 'images.json']
     return files, manifest
 
 

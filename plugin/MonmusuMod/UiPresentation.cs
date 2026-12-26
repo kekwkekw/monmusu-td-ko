@@ -10,17 +10,24 @@ internal static class UiPresentation
     // Per-renderer instances leave shared game and font-atlas materials intact.
     static readonly Dictionary<int, (TMP_Text Text, Material Original, Material Styled)> materials = new();
     static readonly Dictionary<int, (TMP_Text Text, Vector4 Margin, float LineSpacing, bool Wrap, float MinSize)> layouts = new();
-    static bool SubskillName(string path) => path.EndsWith("/Name", StringComparison.Ordinal) &&
-        (path.Contains("/AttachAbilityRarityParent(Clone)/", StringComparison.Ordinal)
-        || path.Contains("/Subskill(Clone)/", StringComparison.Ordinal));
+    static bool SubskillName(string path) =>
+        path.EndsWith("/SubSkillTextArea/Title/TitleText", StringComparison.Ordinal)
+        || path.EndsWith("/SubSkillTextArea(Clone)/Title/TitleText", StringComparison.Ordinal)
+        || (path.EndsWith("/Name", StringComparison.Ordinal) &&
+            (path.Contains("/AttachAbilityRarityParent(Clone)/", StringComparison.Ordinal)
+             || path.Contains("/Subskill(Clone)/", StringComparison.Ordinal)));
     static void Layout(TMP_Text text, string path, bool korean)
     {
         bool header = path.EndsWith("/HeaderTitleCommon(Clone)/Text", StringComparison.Ordinal);
         bool slot = path.Contains("/DeckUnitSlot.", StringComparison.Ordinal) && path.EndsWith("/AbilityRoot/Image", StringComparison.Ordinal);
         bool card = SubskillName(path);
         bool ex = path.EndsWith("/ExSkillTextArea/TextArea/Text", StringComparison.Ordinal);
+        bool blessing = path.EndsWith("/LeftZone/ScrollView_BeastGodsBlessing/Title/TitleTx", StringComparison.Ordinal);
+        bool rangeBonus = path.EndsWith("/ParamsArea/AttackRange/TextMesh", StringComparison.Ordinal)
+            && (path.Contains("/UniqueWeapon_StatusView", StringComparison.Ordinal)
+                || path.Contains("/UniqueWeapon_ReinforcePopup", StringComparison.Ordinal));
         int id = text.GetInstanceID();
-        if (!korean || !(header || slot || card || ex))
+        if (!korean || !(header || slot || card || ex || rangeBonus || blessing))
         {
             if (layouts.Remove(id, out var old) && old.Text == text)
             { text.margin = old.Margin; text.lineSpacing = old.LineSpacing; text.enableWordWrapping = old.Wrap; text.fontSizeMin = old.MinSize; }
@@ -29,7 +36,11 @@ internal static class UiPresentation
         if (!layouts.TryGetValue(id, out var original) || original.Text != text)
             layouts[id] = original = (text, text.margin, text.lineSpacing, text.enableWordWrapping, text.fontSizeMin);
         var margin = original.Margin;
-        // Expand only the measured vertical padding of known one-line labels.
+        // The detail popup leaves 92 units for 射程補正 at 20pt. Borrow the
+        // gap before the right-aligned bonus for the longer 사거리 보정.
+        if (rangeBonus) margin.z -= 16;
+        // Shift the line box, preserving its height and the native hit area.
+        if (blessing) { margin.y -= 3; margin.w += 3; }
         // Do not change the font glyphs, other panels, or general overflow mode.
         if (header)
         {
@@ -41,7 +52,7 @@ internal static class UiPresentation
         if (slot || card) { margin.y = 0; margin.w = 0; }
         if (ex) { margin.w = 0; text.lineSpacing = original.LineSpacing - 20; }
         if (text.margin != margin) text.margin = margin;
-        if (header || slot || card) text.enableWordWrapping = false;
+        if (header || slot || card || rangeBonus) text.enableWordWrapping = false;
     }
     public static string PathOf(Transform t)
     {
@@ -49,10 +60,29 @@ internal static class UiPresentation
         for (int i = 0; t.parent != null && i < 48; i++) { t = t.parent; path = t.name + "/" + path; }
         return path;
     }
+    internal static void RefreshWeight() => UiWeight.Refresh();
+
+    internal static void Prune()
+    {
+        UiWeight.Prune();
+        PediaLayout.Prune();
+        DecorativeLayout.Prune();
+        foreach (int key in materials.Where(p => p.Value.Text == null).Select(p => p.Key).ToArray())
+        {
+            UnityEngine.Object.Destroy(materials[key].Styled);
+            materials.Remove(key);
+        }
+        foreach (int key in layouts.Where(p => p.Value.Text == null).Select(p => p.Key).ToArray()) layouts.Remove(key);
+    }
+
     public static void Apply(TMP_Text text, string path)
     {
-        bool korean = UiDisplayText.ContainsHangul(text.text);
+        bool hangul = UiDisplayText.ContainsHangul(text.text);
+        bool korean = RuntimeLanguage.Korean && hangul;
+        DecorativeLayout.Apply(text, korean ? UiLanguage.Caption(text) : null);
         Layout(text, path, korean);
+        PediaLayout.Apply(text, path, korean && UiWeight.Enabled);
+        UiWeight.Track(text, hangul);
         bool skill = path.EndsWith("/ExSkillTextArea/Title/TitleText", StringComparison.Ordinal)
             || path.EndsWith("/ExSkillTextArea/TextArea/Text", StringComparison.Ordinal)
             || SubskillName(path)
@@ -61,7 +91,9 @@ internal static class UiPresentation
                 (path.EndsWith("/TextArea/Text", StringComparison.Ordinal) || path.EndsWith("/Title/TitleText", StringComparison.Ordinal)))
             || (path.Contains("/Voice/ScrollView_Home/", StringComparison.Ordinal) && path.EndsWith("/Off/Text", StringComparison.Ordinal));
         int id = text.GetInstanceID();
-        if (!skill || !korean)
+        // Mode 0 reproduces 0.7's targeted primary-material fix. The other
+        // modes style Korean submeshes only, never stacking both adjustments.
+        if (!skill || !korean || UiWeight.Enabled)
         {
             if (materials.Remove(id, out var previous))
             {
@@ -71,12 +103,6 @@ internal static class UiPresentation
             return;
         }
         if (materials.TryGetValue(id, out var old) && old.Text == text && text.fontSharedMaterial == old.Styled) return;
-        foreach (int key in materials.Where(p => p.Value.Text == null).Select(p => p.Key).ToArray())
-        {
-            UnityEngine.Object.Destroy(materials[key].Styled);
-            materials.Remove(key);
-        }
-        foreach (int key in layouts.Where(p => p.Value.Text == null).Select(p => p.Key).ToArray()) layouts.Remove(key);
         var original = text.fontSharedMaterial;
         if (original == null) return;
         if (materials.Remove(id, out old)) UnityEngine.Object.Destroy(old.Styled);

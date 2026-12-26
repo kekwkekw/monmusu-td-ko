@@ -78780,7 +78780,7 @@
     {
       "class": "ntd.database.cAbilityDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000180_1216370580376380008",
+      "preferred_source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000182_1216370580376380008",
       "table": "ability_data",
       "variants": [
         {
@@ -78794,6 +78794,18 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000180_1216370580376380008"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000182_1216370580376380008"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000182_1216370580376380008"
         }
       ]
     },
@@ -78840,7 +78852,7 @@
     {
       "class": "ntd.database.cAttachAbilityDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000049_-6490629516828610897",
+      "preferred_source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000050_-6490629516828610897",
       "table": "attach_ability_data",
       "variants": [
         {
@@ -78854,6 +78866,24 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000049_-6490629516828610897"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000050_-6490629516828610897"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000050_-6490629516828610897"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000050_-6490629516828610897"
         }
       ]
     },
@@ -78928,7 +78958,7 @@
     {
       "class": "ntd.database.cAbilityDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000277_6092053886437827893",
+      "preferred_source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000279_6092053886437827893",
       "table": "battle_event",
       "variants": [
         {
@@ -78942,6 +78972,18 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000277_6092053886437827893"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000279_6092053886437827893"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000279_6092053886437827893"
         }
       ]
     },
@@ -79088,7 +79130,7 @@
     {
       "class": "ntd.database.BomDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000052_-6292886046158877457",
+      "preferred_source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000053_-6292886046158877457",
       "table": "bom_data",
       "variants": [
         {
@@ -79102,6 +79144,12 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000052_-6292886046158877457"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000053_-6292886046158877457"
         }
       ]
     },
@@ -79248,7 +79296,7 @@
     {
       "class": "ntd.database.cAbilityDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000139_-1592762091660855878",
+      "preferred_source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000140_-1592762091660855878",
       "table": "charm_ability_data",
       "variants": [
         {
@@ -79256,13 +79304,19 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000139_-1592762091660855878"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000140_-1592762091660855878"
         }
       ]
     },
     {
       "class": "ntd.database.cCharmAbilityMetaDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000210_2706178191427531834",
+      "preferred_source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000212_2706178191427531834",
       "table": "charm_ability_meta_data",
       "variants": [
         {
@@ -79270,6 +79324,12 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000210_2706178191427531834"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000212_2706178191427531834"
         }
       ]
     },
@@ -79290,7 +79350,7 @@
     {
       "class": "ntd.database.cCharmTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000030_-7557744871036793629",
+      "preferred_source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000031_-7557744871036793629",
       "table": "charm_table",
       "variants": [
         {
@@ -79298,6 +79358,12 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000030_-7557744871036793629"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000031_-7557744871036793629"
         }
       ]
     },
@@ -79384,7 +79450,7 @@
     {
       "class": "ntd.database.DetailTextDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000202_2173299182408226957",
+      "preferred_source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000204_2173299182408226957",
       "table": "detail_text_data",
       "variants": [
         {
@@ -79398,6 +79464,18 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000202_2173299182408226957"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000204_2173299182408226957"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000204_2173299182408226957"
         }
       ]
     },
@@ -79564,7 +79642,7 @@
     {
       "class": "ntd.database.EventCharacterGrowthDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000019_-8053713041095993687",
+      "preferred_source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000019_-8053713041095993687",
       "table": "event_character_growth",
       "variants": [
         {
@@ -79578,13 +79656,19 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000019_-8053713041095993687"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000019_-8053713041095993687"
         }
       ]
     },
     {
       "class": "ntd.database.cEventDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000043_-7090078332251994190",
+      "preferred_source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000044_-7090078332251994190",
       "table": "event_list_data",
       "variants": [
         {
@@ -79598,6 +79682,18 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000043_-7090078332251994190"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000044_-7090078332251994190"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000044_-7090078332251994190"
         }
       ]
     },
@@ -79644,7 +79740,7 @@
     {
       "class": "ntd.database.cEveryonesKillEventDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000166_459587155096616417",
+      "preferred_source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000167_459587155096616417",
       "table": "everyones_killevent_data",
       "variants": [
         {
@@ -79658,6 +79754,12 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000166_459587155096616417"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000167_459587155096616417"
         }
       ]
     },
@@ -79724,7 +79826,7 @@
     {
       "class": "ntd.database.cAbilityDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000245_4525084661161652511",
+      "preferred_source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000247_4525084661161652511",
       "table": "ex_ability_data",
       "variants": [
         {
@@ -79738,6 +79840,12 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000245_4525084661161652511"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000247_4525084661161652511"
         }
       ]
     },
@@ -79784,7 +79892,7 @@
     {
       "class": "ntd.database.cGachaEnclosureDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000323_8834310813741667972",
+      "preferred_source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000325_8834310813741667972",
       "table": "gacha_data",
       "variants": [
         {
@@ -79798,13 +79906,31 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000323_8834310813741667972"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000325_8834310813741667972"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000325_8834310813741667972"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000325_8834310813741667972"
         }
       ]
     },
     {
       "class": "ntd.database.cGachaDetailDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000044_-7048328162784274096",
+      "preferred_source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000045_-7048328162784274096",
       "table": "gacha_detail_data",
       "variants": [
         {
@@ -79818,6 +79944,24 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000044_-7048328162784274096"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000045_-7048328162784274096"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000045_-7048328162784274096"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000045_-7048328162784274096"
         }
       ]
     },
@@ -79898,7 +80042,7 @@
     {
       "class": "ntd.database.cGachaStampSheetDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000007_-8748557254838272283",
+      "preferred_source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000007_-8748557254838272283",
       "table": "gacha_stamp_sheet_data",
       "variants": [
         {
@@ -79912,6 +80056,18 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000007_-8748557254838272283"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000007_-8748557254838272283"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000007_-8748557254838272283"
         }
       ]
     },
@@ -79938,7 +80094,7 @@
     {
       "class": "ntd.database.cGalleryDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000154_-678122778197216469",
+      "preferred_source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000155_-678122778197216469",
       "table": "gallery_data",
       "variants": [
         {
@@ -79952,6 +80108,12 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000154_-678122778197216469"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000155_-678122778197216469"
         }
       ]
     },
@@ -80018,7 +80180,7 @@
     {
       "class": "ntd.database.cGeneralBuffDebuffTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000133_-2076233624404512180",
+      "preferred_source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000134_-2076233624404512180",
       "table": "general_buff_debuff_data",
       "variants": [
         {
@@ -80032,6 +80194,12 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000133_-2076233624404512180"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000134_-2076233624404512180"
         }
       ]
     },
@@ -80098,7 +80266,7 @@
     {
       "class": "ntd.database.cHelpWindowDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000085_-4646559565489998983",
+      "preferred_source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000086_-4646559565489998983",
       "table": "help_window_data",
       "variants": [
         {
@@ -80112,6 +80280,24 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000085_-4646559565489998983"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000086_-4646559565489998983"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000086_-4646559565489998983"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000086_-4646559565489998983"
         }
       ]
     },
@@ -80178,7 +80364,7 @@
     {
       "class": "ntd.database.cItemTemplateTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000273_5860050684334586996",
+      "preferred_source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000275_5860050684334586996",
       "table": "item_template",
       "variants": [
         {
@@ -80192,13 +80378,19 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000273_5860050684334586996"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000275_5860050684334586996"
         }
       ]
     },
     {
       "class": "ntd.database.cJobDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000058_-5913511678144568915",
+      "preferred_source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000059_-5913511678144568915",
       "table": "job_data",
       "variants": [
         {
@@ -80212,6 +80404,12 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000058_-5913511678144568915"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000059_-5913511678144568915"
         }
       ]
     },
@@ -80238,7 +80436,7 @@
     {
       "class": "ntd.database.cLoginBonusTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000326_9029725012662766025",
+      "preferred_source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000328_9029725012662766025",
       "table": "login_bonus",
       "variants": [
         {
@@ -80252,13 +80450,31 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000326_9029725012662766025"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000328_9029725012662766025"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000328_9029725012662766025"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000328_9029725012662766025"
         }
       ]
     },
     {
       "class": "ntd.database.cLoginBonusCellTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000222_3505874677198467211",
+      "preferred_source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000224_3505874677198467211",
       "table": "login_bonus_cell",
       "variants": [
         {
@@ -80272,6 +80488,24 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000222_3505874677198467211"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000224_3505874677198467211"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000224_3505874677198467211"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000224_3505874677198467211"
         }
       ]
     },
@@ -80298,7 +80532,7 @@
     {
       "class": "ntd.database.cMessageDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000278_6283163492437233516",
+      "preferred_source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000280_6283163492437233516",
       "table": "message_data",
       "variants": [
         {
@@ -80312,6 +80546,12 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000278_6283163492437233516"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000280_6283163492437233516"
         }
       ]
     },
@@ -80338,7 +80578,7 @@
     {
       "class": "cMissionCategoryCollectiveTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000122_-2427075643473963624",
+      "preferred_source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000123_-2427075643473963624",
       "table": "mission_category_collective_data",
       "variants": [
         {
@@ -80352,13 +80592,31 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000122_-2427075643473963624"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000123_-2427075643473963624"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000123_-2427075643473963624"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000123_-2427075643473963624"
         }
       ]
     },
     {
       "class": "ntd.database.cMissionDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000297_7473839843124551495",
+      "preferred_source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000299_7473839843124551495",
       "table": "mission_data",
       "variants": [
         {
@@ -80372,6 +80630,24 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000297_7473839843124551495"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000299_7473839843124551495"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000299_7473839843124551495"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000299_7473839843124551495"
         }
       ]
     },
@@ -80518,7 +80794,7 @@
     {
       "class": "ntd.database.cPaymentDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000109_-2941684996731270966",
+      "preferred_source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000110_-2941684996731270966",
       "table": "payment_data",
       "variants": [
         {
@@ -80532,13 +80808,19 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000109_-2941684996731270966"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000110_-2941684996731270966"
         }
       ]
     },
     {
       "class": "ntd.database.cPictureBookDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000158_9752175266642456",
+      "preferred_source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000159_9752175266642456",
       "table": "picturebook_data",
       "variants": [
         {
@@ -80552,6 +80834,24 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000158_9752175266642456"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000159_9752175266642456"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000159_9752175266642456"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000159_9752175266642456"
         }
       ]
     },
@@ -80638,7 +80938,7 @@
     {
       "class": "Property",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000142_-1519538050375281940",
+      "preferred_source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000143_-1519538050375281940",
       "table": "property_sheet",
       "variants": [
         {
@@ -80652,6 +80952,12 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000142_-1519538050375281940"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000143_-1519538050375281940"
         }
       ]
     },
@@ -80678,7 +80984,7 @@
     {
       "class": "ntd.database.cQuestDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000305_7900507888530904239",
+      "preferred_source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000307_7900507888530904239",
       "table": "quest_data",
       "variants": [
         {
@@ -80692,6 +80998,24 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000305_7900507888530904239"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000307_7900507888530904239"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000307_7900507888530904239"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000307_7900507888530904239"
         }
       ]
     },
@@ -80938,7 +81262,7 @@
     {
       "class": "ntd.database.cSeasonPassTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000232_3864717876002300197",
+      "preferred_source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000234_3864717876002300197",
       "table": "season_pass_data",
       "variants": [
         {
@@ -80952,6 +81276,12 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000232_3864717876002300197"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000234_3864717876002300197"
         }
       ]
     },
@@ -80992,7 +81322,7 @@
     {
       "class": "ntd.database.cShopDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000239_4103917079947604533",
+      "preferred_source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000241_4103917079947604533",
       "table": "shop_data",
       "variants": [
         {
@@ -81006,6 +81336,24 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000239_4103917079947604533"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000241_4103917079947604533"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000241_4103917079947604533"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000241_4103917079947604533"
         }
       ]
     },
@@ -81032,7 +81380,7 @@
     {
       "class": "ntd.database.cShopTabTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000235_3957507944403327958",
+      "preferred_source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000237_3957507944403327958",
       "table": "shop_tab",
       "variants": [
         {
@@ -81046,13 +81394,31 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000235_3957507944403327958"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000237_3957507944403327958"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000237_3957507944403327958"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000237_3957507944403327958"
         }
       ]
     },
     {
       "class": "ntd.database.cSkillDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000309_8016269024010905217",
+      "preferred_source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000311_8016269024010905217",
       "table": "skill_data",
       "variants": [
         {
@@ -81066,6 +81432,18 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000309_8016269024010905217"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000311_8016269024010905217"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000311_8016269024010905217"
         }
       ]
     },
@@ -81292,7 +81670,7 @@
     {
       "class": "OtherStoryDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000130_-2186821820939951981",
+      "preferred_source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000131_-2186821820939951981",
       "table": "story_data_other",
       "variants": [
         {
@@ -81306,13 +81684,19 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000130_-2186821820939951981"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000131_-2186821820939951981"
         }
       ]
     },
     {
       "class": "UnitStoryDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000129_-2229858258650262737",
+      "preferred_source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000130_-2229858258650262737",
       "table": "story_data_unit",
       "variants": [
         {
@@ -81326,6 +81710,18 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000129_-2229858258650262737"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000130_-2229858258650262737"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000130_-2229858258650262737"
         }
       ]
     },
@@ -81352,7 +81748,7 @@
     {
       "class": "ntd.database.cSubStoryDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000195_2008262677605197404",
+      "preferred_source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000197_2008262677605197404",
       "table": "sub_story_data",
       "variants": [
         {
@@ -81366,6 +81762,18 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000195_2008262677605197404"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000197_2008262677605197404"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000197_2008262677605197404"
         }
       ]
     },
@@ -81614,7 +82022,7 @@
     {
       "class": "ntd.database.cTokenDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000304_7880247143583125865",
+      "preferred_source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000306_7880247143583125865",
       "table": "token_data",
       "variants": [
         {
@@ -81628,13 +82036,19 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000304_7880247143583125865"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000306_7880247143583125865"
         }
       ]
     },
     {
       "class": "ntd.database.cTrainingEventMenuDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000300_7604992230837196355",
+      "preferred_source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000302_7604992230837196355",
       "table": "training_menu",
       "variants": [
         {
@@ -81648,6 +82062,12 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000300_7604992230837196355"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000302_7604992230837196355"
         }
       ]
     },
@@ -81714,7 +82134,7 @@
     {
       "class": "ntd.database.cTribeDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000023_-7901171356624300598",
+      "preferred_source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000023_-7901171356624300598",
       "table": "tribe_list",
       "variants": [
         {
@@ -81728,6 +82148,18 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000023_-7901171356624300598"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000023_-7901171356624300598"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000023_-7901171356624300598"
         }
       ]
     },
@@ -81774,7 +82206,7 @@
     {
       "class": "ntd.database.cAbilityDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000017_-8126224519183386184",
+      "preferred_source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000017_-8126224519183386184",
       "table": "unique_weapon_ability_data",
       "variants": [
         {
@@ -81788,13 +82220,25 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000017_-8126224519183386184"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000017_-8126224519183386184"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000017_-8126224519183386184"
         }
       ]
     },
     {
       "class": "ntd.database.cUniqueWeaponTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000045_-7031247603984713397",
+      "preferred_source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000046_-7031247603984713397",
       "table": "unique_weapon_data",
       "variants": [
         {
@@ -81808,6 +82252,18 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000045_-7031247603984713397"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000046_-7031247603984713397"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000046_-7031247603984713397"
         }
       ]
     },
@@ -81874,7 +82330,7 @@
     {
       "class": "ntd.database.cEmoteDataTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000035_-7311618031743110211",
+      "preferred_source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000036_-7311618031743110211",
       "table": "unit_emote_data",
       "variants": [
         {
@@ -81888,6 +82344,18 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000035_-7311618031743110211"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000036_-7311618031743110211"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000036_-7311618031743110211"
         }
       ]
     },
@@ -82094,7 +82562,7 @@
     {
       "class": "ntd.database.cWalletTemplateTable",
       "current": true,
-      "preferred_source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000011_-8610894166444808998",
+      "preferred_source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000011_-8610894166444808998",
       "table": "wallet_template",
       "variants": [
         {
@@ -82108,6 +82576,24 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000011_-8610894166444808998"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000011_-8610894166444808998"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000011_-8610894166444808998"
+        },
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000011_-8610894166444808998"
         }
       ]
     },
@@ -82188,6 +82674,1882 @@
             "current_remote"
           ],
           "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000251_5256443527916677597"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000016_-9162448786475833256",
+      "table": "501811",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000016_-9162448786475833256"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000064_-8814949207033207801",
+      "table": "501813",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000064_-8814949207033207801"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000135_-8411282151580302693",
+      "table": "900200",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000135_-8411282151580302693"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000137_-8396040920544275181",
+      "table": "501812",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000137_-8396040920544275181"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000144_-8373965789826637081",
+      "table": "501786",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000144_-8373965789826637081"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000214_-8033851339030488489",
+      "table": "501787",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000214_-8033851339030488489"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000266_-7811391133621761147",
+      "table": "501819",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000266_-7811391133621761147"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000278_-7758765338709970098",
+      "table": "501810",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000278_-7758765338709970098"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000327_-7553989088179656059",
+      "table": "501822",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000327_-7553989088179656059"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000428_-7051916338464972213",
+      "table": "1000009",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000428_-7051916338464972213"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000435_-7040017887865989697",
+      "table": "501789",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000435_-7040017887865989697"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000505_-6601624712006092123",
+      "table": "501807",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000505_-6601624712006092123"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000655_-5824754819730772250",
+      "table": "501816",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000655_-5824754819730772250"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000686_-5695518444108536718",
+      "table": "900206",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000686_-5695518444108536718"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000719_-5512484058484665461",
+      "table": "501803",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000719_-5512484058484665461"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000750_-5353025995553450766",
+      "table": "501785",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000750_-5353025995553450766"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000921_-4455693859787196255",
+      "table": "501782",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000921_-4455693859787196255"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000935_-4396257431508648695",
+      "table": "501802",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000935_-4396257431508648695"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000946_-4312249388884917618",
+      "table": "501791",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000946_-4312249388884917618"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000990_-4032558799881913836",
+      "table": "501783",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000990_-4032558799881913836"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001061_-3667456820784057552",
+      "table": "501798",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001061_-3667456820784057552"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001072_-3612281717476521245",
+      "table": "900205",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001072_-3612281717476521245"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001223_-2778380382506452014",
+      "table": "501806",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001223_-2778380382506452014"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001229_-2751748751991179565",
+      "table": "501821",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001229_-2751748751991179565"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001285_-2394256098694647604",
+      "table": "501772",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001285_-2394256098694647604"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001296_-2338268410243679273",
+      "table": "1000001",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001296_-2338268410243679273"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001311_-2272689188333329798",
+      "table": "501809",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001311_-2272689188333329798"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001356_-2000091725434377784",
+      "table": "1000008",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001356_-2000091725434377784"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001359_-1987900546785833959",
+      "table": "900203",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001359_-1987900546785833959"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001442_-1580066514108639986",
+      "table": "1000014",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001442_-1580066514108639986"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001455_-1506780337684964606",
+      "table": "501778",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001455_-1506780337684964606"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001520_-1126577603855556297",
+      "table": "501775",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001520_-1126577603855556297"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001545_-997796503189635695",
+      "table": "900204",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001545_-997796503189635695"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001560_-888770664282837359",
+      "table": "250048",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001560_-888770664282837359"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001588_-728659639540966913",
+      "table": "900199",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001588_-728659639540966913"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001591_-700613394525745215",
+      "table": "250047",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001591_-700613394525745215"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001601_-629604944389697516",
+      "table": "1000005",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001601_-629604944389697516"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001633_-491518393043475960",
+      "table": "900202",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001633_-491518393043475960"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001644_-432869688427965376",
+      "table": "900207",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001644_-432869688427965376"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001699_-138983148701681100",
+      "table": "501777",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001699_-138983148701681100"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001828_525596395922575953",
+      "table": "1000012",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001828_525596395922575953"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001857_735065770281853186",
+      "table": "900208",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001857_735065770281853186"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001881_909539051925067431",
+      "table": "501769",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001881_909539051925067431"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001887_931977239892965060",
+      "table": "501808",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001887_931977239892965060"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001987_1455042529649994256",
+      "table": "250046",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001987_1455042529649994256"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002046_1787875938196880508",
+      "table": "1000000",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002046_1787875938196880508"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002085_2012645220160216863",
+      "table": "501774",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002085_2012645220160216863"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002169_2509652496188387267",
+      "table": "501795",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002169_2509652496188387267"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002193_2648215116015194839",
+      "table": "501823",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002193_2648215116015194839"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002207_2705649786471996194",
+      "table": "501771",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002207_2705649786471996194"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002224_2792233358710036486",
+      "table": "900201",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002224_2792233358710036486"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002275_3004872055651923249",
+      "table": "501800",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002275_3004872055651923249"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002317_3255323060124756518",
+      "table": "501815",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002317_3255323060124756518"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002335_3349353048758260078",
+      "table": "1000006",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002335_3349353048758260078"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002357_3440289974126163257",
+      "table": "501801",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002357_3440289974126163257"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002367_3464536852727347139",
+      "table": "501788",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002367_3464536852727347139"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002438_3847253671137151476",
+      "table": "501814",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002438_3847253671137151476"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002443_3872501923813164632",
+      "table": "1000013",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002443_3872501923813164632"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002477_4008739765096361338",
+      "table": "501773",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002477_4008739765096361338"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002525_4237218299079329448",
+      "table": "501794",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002525_4237218299079329448"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002570_4482885468885110925",
+      "table": "600842",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002570_4482885468885110925"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002596_4577160368678033337",
+      "table": "1000002",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002596_4577160368678033337"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002711_5176048984271114873",
+      "table": "501796",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002711_5176048984271114873"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002803_5711162792868371276",
+      "table": "501805",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002803_5711162792868371276"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002820_5791323619875593524",
+      "table": "501779",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002820_5791323619875593524"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002822_5807662357042001396",
+      "table": "501770",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002822_5807662357042001396"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002888_6132223426541427368",
+      "table": "501804",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002888_6132223426541427368"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002898_6200169592241366201",
+      "table": "501780",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002898_6200169592241366201"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002945_6428580570387487990",
+      "table": "501790",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002945_6428580570387487990"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002947_6442053955761381620",
+      "table": "501818",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002947_6442053955761381620"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002949_6447580606747372058",
+      "table": "900209",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002949_6447580606747372058"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003038_6897107255792883660",
+      "table": "501776",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003038_6897107255792883660"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003057_6980654507936594757",
+      "table": "1000010",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003057_6980654507936594757"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003072_7073614560217399767",
+      "table": "501781",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003072_7073614560217399767"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003076_7096730567082181652",
+      "table": "501817",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003076_7096730567082181652"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003129_7371979046028516782",
+      "table": "501820",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003129_7371979046028516782"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003139_7420623156822513261",
+      "table": "501784",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003139_7420623156822513261"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003201_7792501328634817670",
+      "table": "1000004",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003201_7792501328634817670"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003205_7809475330935530276",
+      "table": "1000007",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003205_7809475330935530276"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003320_8385064087808915492",
+      "table": "501792",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003320_8385064087808915492"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003349_8519025275668251657",
+      "table": "501797",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003349_8519025275668251657"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003353_8542055841600561095",
+      "table": "501793",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003353_8542055841600561095"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003389_8718329055957842859",
+      "table": "501799",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003389_8718329055957842859"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003429_8917079903154325924",
+      "table": "1000011",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003429_8917079903154325924"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003473_9114174683556582674",
+      "table": "1000003",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003473_9114174683556582674"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cUnitCard",
+      "current": true,
+      "preferred_source_id": "75108201b4715c53d0cd9d6baa8dfab86387f8fc59ff7e409f84f97ac7129555:000004_-6312918952801108557",
+      "table": "10013",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "75108201b4715c53d0cd9d6baa8dfab86387f8fc59ff7e409f84f97ac7129555:000004_-6312918952801108557"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cUnitCard",
+      "current": true,
+      "preferred_source_id": "75108201b4715c53d0cd9d6baa8dfab86387f8fc59ff7e409f84f97ac7129555:000022_2164087731031232947",
+      "table": "10012",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "75108201b4715c53d0cd9d6baa8dfab86387f8fc59ff7e409f84f97ac7129555:000022_2164087731031232947"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cUnitCard",
+      "current": true,
+      "preferred_source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000048_-8191464738188788473",
+      "table": "491",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000048_-8191464738188788473"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cUnitCard",
+      "current": true,
+      "preferred_source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000057_-7898265788749369221",
+      "table": "490",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000057_-7898265788749369221"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cUnitCard",
+      "current": true,
+      "preferred_source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000078_-7168945192440961347",
+      "table": "480",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000078_-7168945192440961347"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cUnitCard",
+      "current": true,
+      "preferred_source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000117_-5762754299625308957",
+      "table": "476",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000117_-5762754299625308957"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cUnitCard",
+      "current": true,
+      "preferred_source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000190_-4120379329904218616",
+      "table": "471",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000190_-4120379329904218616"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cUnitCard",
+      "current": true,
+      "preferred_source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000191_-4100271452522988426",
+      "table": "489",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000191_-4100271452522988426"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cUnitCard",
+      "current": true,
+      "preferred_source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000209_-3697464365931970826",
+      "table": "50170",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000209_-3697464365931970826"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cUnitCard",
+      "current": true,
+      "preferred_source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000307_-1187628780002053495",
+      "table": "479",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000307_-1187628780002053495"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cUnitCard",
+      "current": true,
+      "preferred_source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000316_-963753723301673442",
+      "table": "50171",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000316_-963753723301673442"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cUnitCard",
+      "current": true,
+      "preferred_source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000324_-730965159899806211",
+      "table": "482",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000324_-730965159899806211"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cUnitCard",
+      "current": true,
+      "preferred_source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000345_-135554777796279388",
+      "table": "50172",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000345_-135554777796279388"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cUnitCard",
+      "current": true,
+      "preferred_source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000401_1590726343086436517",
+      "table": "493",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000401_1590726343086436517"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cUnitCard",
+      "current": true,
+      "preferred_source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000479_4046840260497324402",
+      "table": "492",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000479_4046840260497324402"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cUnitCard",
+      "current": true,
+      "preferred_source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000564_6594412728252334553",
+      "table": "463",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000564_6594412728252334553"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cUnitCard",
+      "current": true,
+      "preferred_source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000646_9018543702542961100",
+      "table": "50169",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000646_9018543702542961100"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:000108_-8572322581792840671",
+      "table": "501826",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:000108_-8572322581792840671"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:000233_-7969372259763203410",
+      "table": "501839",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:000233_-7969372259763203410"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:000302_-7675850443367300285",
+      "table": "501830",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:000302_-7675850443367300285"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:000515_-6562849976887181584",
+      "table": "501845",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:000515_-6562849976887181584"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:000622_-6019114054852828148",
+      "table": "501831",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:000622_-6019114054852828148"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:000981_-4152074884914388151",
+      "table": "501825",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:000981_-4152074884914388151"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001028_-3860357467515471981",
+      "table": "501838",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001028_-3860357467515471981"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001096_-3524877152340615815",
+      "table": "501834",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001096_-3524877152340615815"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001197_-2958257452170251654",
+      "table": "501848",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001197_-2958257452170251654"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001210_-2901814647360936909",
+      "table": "501849",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001210_-2901814647360936909"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001593_-774924127982925963",
+      "table": "501841",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001593_-774924127982925963"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001648_-476929044416524148",
+      "table": "501832",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001648_-476929044416524148"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001725_-70161364871464559",
+      "table": "501835",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001725_-70161364871464559"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001790_275632448071642313",
+      "table": "501840",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001790_275632448071642313"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001856_626988087052706216",
+      "table": "501828",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001856_626988087052706216"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001950_1220814157200615314",
+      "table": "501846",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001950_1220814157200615314"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:002004_1456082366492335444",
+      "table": "501836",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:002004_1456082366492335444"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:002167_2375275471971858767",
+      "table": "501843",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:002167_2375275471971858767"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:002196_2576083144636402271",
+      "table": "501824",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:002196_2576083144636402271"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:002296_3016985826566549640",
+      "table": "501827",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:002296_3016985826566549640"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:002323_3152424384971835760",
+      "table": "501833",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:002323_3152424384971835760"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:002443_3725494825816984054",
+      "table": "501850",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:002443_3725494825816984054"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:002460_3847235647734514997",
+      "table": "501837",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:002460_3847235647734514997"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:002640_4715562308427666916",
+      "table": "501842",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:002640_4715562308427666916"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:003008_6629173783419763247",
+      "table": "501851",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:003008_6629173783419763247"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:003165_7422864034940942723",
+      "table": "501829",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:003165_7422864034940942723"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:003245_7890601373760576864",
+      "table": "501844",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:003245_7890601373760576864"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:003292_8175549016677214299",
+      "table": "501847",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:003292_8175549016677214299"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cUnitCard",
+      "current": true,
+      "preferred_source_id": "5559b7c03f992119cb2a8d97dd7097193be2dd907f8564b94caf635d9882ef6f:000180_-4415258274018261895",
+      "table": "461",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "5559b7c03f992119cb2a8d97dd7097193be2dd907f8564b94caf635d9882ef6f:000180_-4415258274018261895"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cUnitCard",
+      "current": true,
+      "preferred_source_id": "5559b7c03f992119cb2a8d97dd7097193be2dd907f8564b94caf635d9882ef6f:000188_-4180466458903192581",
+      "table": "497",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "5559b7c03f992119cb2a8d97dd7097193be2dd907f8564b94caf635d9882ef6f:000188_-4180466458903192581"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cUnitCard",
+      "current": true,
+      "preferred_source_id": "5559b7c03f992119cb2a8d97dd7097193be2dd907f8564b94caf635d9882ef6f:000504_4873540237479309940",
+      "table": "470",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "5559b7c03f992119cb2a8d97dd7097193be2dd907f8564b94caf635d9882ef6f:000504_4873540237479309940"
+        }
+      ]
+    },
+    {
+      "class": "ntd.database.cEnemyData",
+      "current": true,
+      "preferred_source_id": "ec7bbd69f1b0177ec83a471879b70b05c49a5cd638d5a30e01b6a1a26956203b:000025_-9123457039686817994",
+      "table": "501852",
+      "variants": [
+        {
+          "labels": [
+            "current_remote"
+          ],
+          "source_id": "ec7bbd69f1b0177ec83a471879b70b05c49a5cd638d5a30e01b6a1a26956203b:000025_-9123457039686817994"
         }
       ]
     }

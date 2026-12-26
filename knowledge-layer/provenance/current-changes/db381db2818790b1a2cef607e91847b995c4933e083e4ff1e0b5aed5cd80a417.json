@@ -1,0 +1,971 @@
+{
+  "changes": [
+    {
+      "approved": true,
+      "jp": "でっかい犬",
+      "kind": "name",
+      "ko": "커다란 개",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アイレン",
+      "kind": "name",
+      "ko": "아이렌",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アテエル水着",
+      "kind": "name",
+      "ko": "아테엘(수영복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アルギュロ",
+      "kind": "name",
+      "ko": "알규로",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アンセ",
+      "kind": "name",
+      "ko": "안세",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アーラ",
+      "kind": "name",
+      "ko": "아라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ウィウィ",
+      "kind": "name",
+      "ko": "위위",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ウォルーザ",
+      "kind": "name",
+      "ko": "워루자",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "エピル",
+      "kind": "name",
+      "ko": "에피루",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "エリュート",
+      "kind": "name",
+      "ko": "에류트",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "エーティ",
+      "kind": "name",
+      "ko": "에티",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "カヅネ",
+      "kind": "name",
+      "ko": "카즈네",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ガウミィ",
+      "kind": "name",
+      "ko": "가우미",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "クレッタ",
+      "kind": "name",
+      "ko": "클레타",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ケィナ",
+      "kind": "name",
+      "ko": "케이나",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "サウラ",
+      "kind": "name",
+      "ko": "사우라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "シャバフ",
+      "kind": "name",
+      "ko": "샤바프",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "スゥノ",
+      "kind": "name",
+      "ko": "스우노",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ソレイア",
+      "kind": "name",
+      "ko": "소레이아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ティア",
+      "kind": "name",
+      "ko": "티아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "テティ",
+      "kind": "name",
+      "ko": "테티",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "テルル水着",
+      "kind": "name",
+      "ko": "테룰(수영복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ディリオ",
+      "kind": "name",
+      "ko": "딜리오",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "デルボア",
+      "kind": "name",
+      "ko": "델보아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ドネ",
+      "kind": "name",
+      "ko": "도네",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ナルケパフネ",
+      "kind": "name",
+      "ko": "나르케파프네",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ニグリュ",
+      "kind": "name",
+      "ko": "니그류",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ニホ",
+      "kind": "name",
+      "ko": "니호",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ネクロマンサー",
+      "kind": "name",
+      "ko": "네크로맨서",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ハギナ",
+      "kind": "name",
+      "ko": "하기나",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "バウ",
+      "kind": "name",
+      "ko": "바우",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "バーダギ",
+      "kind": "name",
+      "ko": "바다기",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ファンたち",
+      "kind": "name",
+      "ko": "팬들",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "フリス",
+      "kind": "name",
+      "ko": "프리스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "マウロ",
+      "kind": "name",
+      "ko": "마우로",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "マズル",
+      "kind": "name",
+      "ko": "머즐",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "マミーＡ",
+      "kind": "name",
+      "ko": "미라 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "マミーＢ",
+      "kind": "name",
+      "ko": "미라 B",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "マミーＣ",
+      "kind": "name",
+      "ko": "미라 C",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ミィマ",
+      "kind": "name",
+      "ko": "미마",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ミテラス",
+      "kind": "name",
+      "ko": "미테라스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ミヨ",
+      "kind": "name",
+      "ko": "미요",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "メアルス",
+      "kind": "name",
+      "ko": "메알스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "メド",
+      "kind": "name",
+      "ko": "메드",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ユラ",
+      "kind": "name",
+      "ko": "유라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ユラ（右の首）",
+      "kind": "name",
+      "ko": "유라(오른쪽 머리)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ユラ（左の首）",
+      "kind": "name",
+      "ko": "유라(왼쪽 머리)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ユラ（左右の首）",
+      "kind": "name",
+      "ko": "유라(양쪽 머리)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラキオン",
+      "kind": "name",
+      "ko": "라키온",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラタ",
+      "kind": "name",
+      "ko": "라타",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラフ―カ",
+      "kind": "name",
+      "ko": "라후카",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラフーカ",
+      "kind": "name",
+      "ko": "라후카",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラプワーン",
+      "kind": "name",
+      "ko": "라프완",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リクリフ",
+      "kind": "name",
+      "ko": "리클리프",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リコ",
+      "kind": "name",
+      "ko": "리코",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ルキュレ",
+      "kind": "name",
+      "ko": "루큐레",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ルナミーラ",
+      "kind": "name",
+      "ko": "루나미라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "レントープ",
+      "kind": "name",
+      "ko": "렌토프",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ロイエ",
+      "kind": "name",
+      "ko": "로이에",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ロジカ",
+      "kind": "name",
+      "ko": "로지카",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ロトーナ",
+      "kind": "name",
+      "ko": "로토나",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ロヴィリス",
+      "kind": "name",
+      "ko": "로빌리스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ワエマワ",
+      "kind": "name",
+      "ko": "와에마와",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ヴァリナ",
+      "kind": "name",
+      "ko": "바리나",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ヴィルエ",
+      "kind": "name",
+      "ko": "빌에",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ヴェラートゥ",
+      "kind": "name",
+      "ko": "베라투",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "主人公（ダッチワイフ）",
+      "kind": "name",
+      "ko": "주인공(더치와이프)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "女勇者Ａ",
+      "kind": "name",
+      "ko": "여성 용사 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "女吟遊詩人Ｂ",
+      "kind": "name",
+      "ko": "여성 음유시인 B",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "女武闘家Ａ",
+      "kind": "name",
+      "ko": "여성 무투가 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "密猟者",
+      "kind": "name",
+      "ko": "밀렵꾼",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "密猟者A",
+      "kind": "name",
+      "ko": "밀렵꾼 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "給仕係",
+      "kind": "name",
+      "ko": "시중 담당",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "馬",
+      "kind": "name",
+      "ko": "말",
+      "old_ko": null
+    }
+  ],
+  "entries": [
+    {
+      "after": "커다란 개",
+      "before": null,
+      "key": "でっかい犬",
+      "kind": "name"
+    },
+    {
+      "after": "아이렌",
+      "before": null,
+      "key": "アイレン",
+      "kind": "name"
+    },
+    {
+      "after": "아테엘(수영복)",
+      "before": null,
+      "key": "アテエル水着",
+      "kind": "name"
+    },
+    {
+      "after": "알규로",
+      "before": null,
+      "key": "アルギュロ",
+      "kind": "name"
+    },
+    {
+      "after": "안세",
+      "before": null,
+      "key": "アンセ",
+      "kind": "name"
+    },
+    {
+      "after": "아라",
+      "before": null,
+      "key": "アーラ",
+      "kind": "name"
+    },
+    {
+      "after": "위위",
+      "before": null,
+      "key": "ウィウィ",
+      "kind": "name"
+    },
+    {
+      "after": "워루자",
+      "before": null,
+      "key": "ウォルーザ",
+      "kind": "name"
+    },
+    {
+      "after": "에피루",
+      "before": null,
+      "key": "エピル",
+      "kind": "name"
+    },
+    {
+      "after": "에류트",
+      "before": null,
+      "key": "エリュート",
+      "kind": "name"
+    },
+    {
+      "after": "에티",
+      "before": null,
+      "key": "エーティ",
+      "kind": "name"
+    },
+    {
+      "after": "카즈네",
+      "before": null,
+      "key": "カヅネ",
+      "kind": "name"
+    },
+    {
+      "after": "가우미",
+      "before": null,
+      "key": "ガウミィ",
+      "kind": "name"
+    },
+    {
+      "after": "클레타",
+      "before": null,
+      "key": "クレッタ",
+      "kind": "name"
+    },
+    {
+      "after": "케이나",
+      "before": null,
+      "key": "ケィナ",
+      "kind": "name"
+    },
+    {
+      "after": "사우라",
+      "before": null,
+      "key": "サウラ",
+      "kind": "name"
+    },
+    {
+      "after": "샤바프",
+      "before": null,
+      "key": "シャバフ",
+      "kind": "name"
+    },
+    {
+      "after": "스우노",
+      "before": null,
+      "key": "スゥノ",
+      "kind": "name"
+    },
+    {
+      "after": "소레이아",
+      "before": null,
+      "key": "ソレイア",
+      "kind": "name"
+    },
+    {
+      "after": "티아",
+      "before": null,
+      "key": "ティア",
+      "kind": "name"
+    },
+    {
+      "after": "테티",
+      "before": null,
+      "key": "テティ",
+      "kind": "name"
+    },
+    {
+      "after": "테룰(수영복)",
+      "before": null,
+      "key": "テルル水着",
+      "kind": "name"
+    },
+    {
+      "after": "딜리오",
+      "before": null,
+      "key": "ディリオ",
+      "kind": "name"
+    },
+    {
+      "after": "델보아",
+      "before": null,
+      "key": "デルボア",
+      "kind": "name"
+    },
+    {
+      "after": "도네",
+      "before": null,
+      "key": "ドネ",
+      "kind": "name"
+    },
+    {
+      "after": "나르케파프네",
+      "before": null,
+      "key": "ナルケパフネ",
+      "kind": "name"
+    },
+    {
+      "after": "니그류",
+      "before": null,
+      "key": "ニグリュ",
+      "kind": "name"
+    },
+    {
+      "after": "니호",
+      "before": null,
+      "key": "ニホ",
+      "kind": "name"
+    },
+    {
+      "after": "네크로맨서",
+      "before": null,
+      "key": "ネクロマンサー",
+      "kind": "name"
+    },
+    {
+      "after": "하기나",
+      "before": null,
+      "key": "ハギナ",
+      "kind": "name"
+    },
+    {
+      "after": "바우",
+      "before": null,
+      "key": "バウ",
+      "kind": "name"
+    },
+    {
+      "after": "바다기",
+      "before": null,
+      "key": "バーダギ",
+      "kind": "name"
+    },
+    {
+      "after": "팬들",
+      "before": null,
+      "key": "ファンたち",
+      "kind": "name"
+    },
+    {
+      "after": "프리스",
+      "before": null,
+      "key": "フリス",
+      "kind": "name"
+    },
+    {
+      "after": "마우로",
+      "before": null,
+      "key": "マウロ",
+      "kind": "name"
+    },
+    {
+      "after": "머즐",
+      "before": null,
+      "key": "マズル",
+      "kind": "name"
+    },
+    {
+      "after": "미라 A",
+      "before": null,
+      "key": "マミーＡ",
+      "kind": "name"
+    },
+    {
+      "after": "미라 B",
+      "before": null,
+      "key": "マミーＢ",
+      "kind": "name"
+    },
+    {
+      "after": "미라 C",
+      "before": null,
+      "key": "マミーＣ",
+      "kind": "name"
+    },
+    {
+      "after": "미마",
+      "before": null,
+      "key": "ミィマ",
+      "kind": "name"
+    },
+    {
+      "after": "미테라스",
+      "before": null,
+      "key": "ミテラス",
+      "kind": "name"
+    },
+    {
+      "after": "미요",
+      "before": null,
+      "key": "ミヨ",
+      "kind": "name"
+    },
+    {
+      "after": "메알스",
+      "before": null,
+      "key": "メアルス",
+      "kind": "name"
+    },
+    {
+      "after": "메드",
+      "before": null,
+      "key": "メド",
+      "kind": "name"
+    },
+    {
+      "after": "유라",
+      "before": null,
+      "key": "ユラ",
+      "kind": "name"
+    },
+    {
+      "after": "유라(오른쪽 머리)",
+      "before": null,
+      "key": "ユラ（右の首）",
+      "kind": "name"
+    },
+    {
+      "after": "유라(왼쪽 머리)",
+      "before": null,
+      "key": "ユラ（左の首）",
+      "kind": "name"
+    },
+    {
+      "after": "유라(양쪽 머리)",
+      "before": null,
+      "key": "ユラ（左右の首）",
+      "kind": "name"
+    },
+    {
+      "after": "라키온",
+      "before": null,
+      "key": "ラキオン",
+      "kind": "name"
+    },
+    {
+      "after": "라타",
+      "before": null,
+      "key": "ラタ",
+      "kind": "name"
+    },
+    {
+      "after": "라후카",
+      "before": null,
+      "key": "ラフ―カ",
+      "kind": "name"
+    },
+    {
+      "after": "라후카",
+      "before": null,
+      "key": "ラフーカ",
+      "kind": "name"
+    },
+    {
+      "after": "라프완",
+      "before": null,
+      "key": "ラプワーン",
+      "kind": "name"
+    },
+    {
+      "after": "리클리프",
+      "before": null,
+      "key": "リクリフ",
+      "kind": "name"
+    },
+    {
+      "after": "리코",
+      "before": null,
+      "key": "リコ",
+      "kind": "name"
+    },
+    {
+      "after": "루큐레",
+      "before": null,
+      "key": "ルキュレ",
+      "kind": "name"
+    },
+    {
+      "after": "루나미라",
+      "before": null,
+      "key": "ルナミーラ",
+      "kind": "name"
+    },
+    {
+      "after": "렌토프",
+      "before": null,
+      "key": "レントープ",
+      "kind": "name"
+    },
+    {
+      "after": "로이에",
+      "before": null,
+      "key": "ロイエ",
+      "kind": "name"
+    },
+    {
+      "after": "로지카",
+      "before": null,
+      "key": "ロジカ",
+      "kind": "name"
+    },
+    {
+      "after": "로토나",
+      "before": null,
+      "key": "ロトーナ",
+      "kind": "name"
+    },
+    {
+      "after": "로빌리스",
+      "before": null,
+      "key": "ロヴィリス",
+      "kind": "name"
+    },
+    {
+      "after": "와에마와",
+      "before": null,
+      "key": "ワエマワ",
+      "kind": "name"
+    },
+    {
+      "after": "바리나",
+      "before": null,
+      "key": "ヴァリナ",
+      "kind": "name"
+    },
+    {
+      "after": "빌에",
+      "before": null,
+      "key": "ヴィルエ",
+      "kind": "name"
+    },
+    {
+      "after": "베라투",
+      "before": null,
+      "key": "ヴェラートゥ",
+      "kind": "name"
+    },
+    {
+      "after": "주인공(더치와이프)",
+      "before": null,
+      "key": "主人公（ダッチワイフ）",
+      "kind": "name"
+    },
+    {
+      "after": "여성 용사 A",
+      "before": null,
+      "key": "女勇者Ａ",
+      "kind": "name"
+    },
+    {
+      "after": "여성 음유시인 B",
+      "before": null,
+      "key": "女吟遊詩人Ｂ",
+      "kind": "name"
+    },
+    {
+      "after": "여성 무투가 A",
+      "before": null,
+      "key": "女武闘家Ａ",
+      "kind": "name"
+    },
+    {
+      "after": "밀렵꾼",
+      "before": null,
+      "key": "密猟者",
+      "kind": "name"
+    },
+    {
+      "after": "밀렵꾼 A",
+      "before": null,
+      "key": "密猟者A",
+      "kind": "name"
+    },
+    {
+      "after": "시중 담당",
+      "before": null,
+      "key": "給仕係",
+      "kind": "name"
+    },
+    {
+      "after": "말",
+      "before": null,
+      "key": "馬",
+      "kind": "name"
+    }
+  ],
+  "review_id": "monmusu-pro-b003-20261105-same-model-pass2-r1",
+  "schema": "gc-current-knowledge-change-v1",
+  "translation_input": false
+}

@@ -1,5 +1,5 @@
 {
-  "document_sha256": "03c9f481b29af39a54fabb11b060423c747e0af7bfecfae9533e040ce2e3b083",
+  "document_sha256": "e71bc677acbafe62b182b5581fd943f5b22c606b41bb69e94def68489590edfd",
   "headers": [
     {
       "columns": [
@@ -361,7 +361,7 @@
     },
     {
       "command": "",
-      "draft_row_sha256": "a05d4e85a7c27be23246c24a7a3391f076d63d234515cc9f588acf7d957de287",
+      "draft_row_sha256": "86540c2982b5c3cb3f52b2081242d5449a0ea965f404b8b28e82f7c1643ba132",
       "grid_index": 0,
       "grid_message_index_0based": 7,
       "header_row_index_0based": 0,
@@ -371,14 +371,14 @@
       "jp": "なのにモンスター娘たちが花嫁衣装で着飾って、\n美少年連れてるのが羨ま――げ",
       "jp_sha256": "1384ea94a1ab53680e49eef0187999307e935db51281442064c97ded9675ab84",
       "kind": "dialogue",
-      "ko": "그런데 몬스터 소녀들이 신부 의상으로 치장하고,\n美소년까지 데리고 다니는 게 부러――웁",
+      "ko": "그런데 몬스터 소녀들이 신부 의상으로 치장하고,\n미소년까지 데리고 다니는 게 부러――웁",
       "message_index_0based": 7,
       "page_ctrl": "Next",
       "physical_line_1based": 49,
       "policy_sha256": "b5e7fd3e9caca00c1d40cf24880559ba1b79d6fec6b53af3006698eb26c34f6b",
       "reason": "",
-      "review_id": "pro-b013-20261109-same-model-pass2-5adf61fa",
-      "review_note": "",
+      "review_id": "codex-phase4-residual-3-v1",
+      "review_note": "밀렵꾼이 누님의 혼활을 이야기하다가 질투를 발설할 뻔한다. 美는 장식 기호가 아니므로 미소년으로 읽고, 다음 행까지 이어지는 말끝과 끊김 기호를 보존했다.",
       "review_status": "reviewed",
       "row_id": "685fc812f580130aa6f4f7a2a4fb399d1d34cf4168d58809ea666167e48236cf:000000_-3860691055796616339:g0:r48",
       "row_index_0based": 48,

@@ -1,0 +1,339 @@
+{
+  "changes": [
+    {
+      "approved": true,
+      "jp": "クリネリア",
+      "kind": "name",
+      "ko": "클리네리아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ベラガラ",
+      "kind": "name",
+      "ko": "베라가라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ミザリローゼ",
+      "kind": "name",
+      "ko": "미자리로제",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "シーちゃん",
+      "kind": "name",
+      "ko": "시짱",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "魔物",
+      "kind": "name",
+      "ko": "마물",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "狼の魔物",
+      "kind": "name",
+      "ko": "늑대 마물",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "id": "term:belagara-master",
+      "kind": "knowledge",
+      "old_sha256": null,
+      "value": {
+        "content_available": true,
+        "id": "term:belagara-master",
+        "kind": "term",
+        "origin": {
+          "evidence": "10497A0_Nml e9ec44c65f27126f74aae2721f498efc131ecfe628fc104eb68095df1184d035:000002_4409521403688390174:g0:r20",
+          "review_id": "monmusu-codex-b019-20261221-pro-role-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10497A0_Nml",
+            "10497A1_R18",
+            "10497B0_Nml",
+            "10497B1_R18",
+            "Ev1120031Nml"
+          ]
+        },
+        "source_ids": [
+          "10497A0_Nml",
+          "10497A1_R18",
+          "10497B0_Nml",
+          "10497B1_R18",
+          "Ev1120031Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "주인 도령",
+          "source_text": "ご主人坊"
+        }
+      }
+    },
+    {
+      "approved": true,
+      "id": "term:cailleach-bheur",
+      "kind": "knowledge",
+      "old_sha256": null,
+      "value": {
+        "content_available": true,
+        "id": "term:cailleach-bheur",
+        "kind": "term",
+        "origin": {
+          "evidence": "10497A0_Nml e9ec44c65f27126f74aae2721f498efc131ecfe628fc104eb68095df1184d035:000002_4409521403688390174:g0:r57",
+          "review_id": "monmusu-codex-b019-20261221-pro-role-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10497A0_Nml",
+            "10497B0_Nml",
+            "Ev1120031Nml"
+          ]
+        },
+        "source_ids": [
+          "10497A0_Nml",
+          "10497B0_Nml",
+          "Ev1120031Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "칼리어흐 베라 소녀",
+          "source_text": "カリアッハベーラ娘"
+        }
+      }
+    },
+    {
+      "approved": true,
+      "id": "term:astaroth",
+      "kind": "knowledge",
+      "old_sha256": null,
+      "value": {
+        "content_available": true,
+        "id": "term:astaroth",
+        "kind": "term",
+        "origin": {
+          "evidence": "10470A0_Nml 7c37eabb860e007824e97c25ac14b97c45ce3ce46e1b4c12d427d56a83bc71b5:000002_7559754129660513112:g0:r13",
+          "review_id": "monmusu-codex-b019-20261221-pro-role-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10470A0_Nml",
+            "Ev1120031Nml"
+          ]
+        },
+        "source_ids": [
+          "10470A0_Nml",
+          "Ev1120031Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "아스타로트 소녀",
+          "source_text": "アスタロト娘"
+        }
+      }
+    },
+    {
+      "approved": true,
+      "id": "term:brownie",
+      "kind": "knowledge",
+      "old_sha256": null,
+      "value": {
+        "content_available": true,
+        "id": "term:brownie",
+        "kind": "term",
+        "origin": {
+          "evidence": "10461A0_Nml b8eba3003fbc80d7fe7ea4739ff0da6d516329d52d4302320adde6b86ec12949:000002_2710096795803884075:g0:r18",
+          "review_id": "monmusu-codex-b019-20261221-pro-role-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10461A0_Nml",
+            "Ev1120011Nml"
+          ]
+        },
+        "source_ids": [
+          "10461A0_Nml",
+          "Ev1120011Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "브라우니 소녀",
+          "source_text": "ブラウニー娘"
+        }
+      }
+    }
+  ],
+  "entries": [
+    {
+      "after": {
+        "content_available": true,
+        "id": "term:astaroth",
+        "kind": "term",
+        "origin": {
+          "evidence": "10470A0_Nml 7c37eabb860e007824e97c25ac14b97c45ce3ce46e1b4c12d427d56a83bc71b5:000002_7559754129660513112:g0:r13",
+          "review_id": "monmusu-codex-b019-20261221-pro-role-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10470A0_Nml",
+            "Ev1120031Nml"
+          ]
+        },
+        "source_ids": [
+          "10470A0_Nml",
+          "Ev1120031Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "아스타로트 소녀",
+          "source_text": "アスタロト娘"
+        }
+      },
+      "before": null,
+      "key": "term:astaroth",
+      "kind": "knowledge"
+    },
+    {
+      "after": {
+        "content_available": true,
+        "id": "term:belagara-master",
+        "kind": "term",
+        "origin": {
+          "evidence": "10497A0_Nml e9ec44c65f27126f74aae2721f498efc131ecfe628fc104eb68095df1184d035:000002_4409521403688390174:g0:r20",
+          "review_id": "monmusu-codex-b019-20261221-pro-role-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10497A0_Nml",
+            "10497A1_R18",
+            "10497B0_Nml",
+            "10497B1_R18",
+            "Ev1120031Nml"
+          ]
+        },
+        "source_ids": [
+          "10497A0_Nml",
+          "10497A1_R18",
+          "10497B0_Nml",
+          "10497B1_R18",
+          "Ev1120031Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "주인 도령",
+          "source_text": "ご主人坊"
+        }
+      },
+      "before": null,
+      "key": "term:belagara-master",
+      "kind": "knowledge"
+    },
+    {
+      "after": {
+        "content_available": true,
+        "id": "term:brownie",
+        "kind": "term",
+        "origin": {
+          "evidence": "10461A0_Nml b8eba3003fbc80d7fe7ea4739ff0da6d516329d52d4302320adde6b86ec12949:000002_2710096795803884075:g0:r18",
+          "review_id": "monmusu-codex-b019-20261221-pro-role-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10461A0_Nml",
+            "Ev1120011Nml"
+          ]
+        },
+        "source_ids": [
+          "10461A0_Nml",
+          "Ev1120011Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "브라우니 소녀",
+          "source_text": "ブラウニー娘"
+        }
+      },
+      "before": null,
+      "key": "term:brownie",
+      "kind": "knowledge"
+    },
+    {
+      "after": {
+        "content_available": true,
+        "id": "term:cailleach-bheur",
+        "kind": "term",
+        "origin": {
+          "evidence": "10497A0_Nml e9ec44c65f27126f74aae2721f498efc131ecfe628fc104eb68095df1184d035:000002_4409521403688390174:g0:r57",
+          "review_id": "monmusu-codex-b019-20261221-pro-role-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10497A0_Nml",
+            "10497B0_Nml",
+            "Ev1120031Nml"
+          ]
+        },
+        "source_ids": [
+          "10497A0_Nml",
+          "10497B0_Nml",
+          "Ev1120031Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "칼리어흐 베라 소녀",
+          "source_text": "カリアッハベーラ娘"
+        }
+      },
+      "before": null,
+      "key": "term:cailleach-bheur",
+      "kind": "knowledge"
+    },
+    {
+      "after": "클리네리아",
+      "before": null,
+      "key": "クリネリア",
+      "kind": "name"
+    },
+    {
+      "after": "시짱",
+      "before": null,
+      "key": "シーちゃん",
+      "kind": "name"
+    },
+    {
+      "after": "베라가라",
+      "before": null,
+      "key": "ベラガラ",
+      "kind": "name"
+    },
+    {
+      "after": "미자리로제",
+      "before": null,
+      "key": "ミザリローゼ",
+      "kind": "name"
+    },
+    {
+      "after": "늑대 마물",
+      "before": null,
+      "key": "狼の魔物",
+      "kind": "name"
+    },
+    {
+      "after": "마물",
+      "before": null,
+      "key": "魔物",
+      "kind": "name"
+    }
+  ],
+  "review_id": "monmusu-codex-b019-20261221-pro-role-r1",
+  "schema": "gc-current-knowledge-change-v1",
+  "translation_input": false
+}

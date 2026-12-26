@@ -1,0 +1,757 @@
+{
+  "changes": [
+    {
+      "approved": true,
+      "jp": "ゼルレギア",
+      "kind": "name",
+      "ko": "젤레기아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "オルフェリアーヌ",
+      "kind": "name",
+      "ko": "오르페리안",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ユラナ・ゾッタ",
+      "kind": "name",
+      "ko": "유라나 조타",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ナーチィ",
+      "kind": "name",
+      "ko": "나치",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラーワル",
+      "kind": "name",
+      "ko": "라와르",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ツガリ",
+      "kind": "name",
+      "ko": "츠가리",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "カンリネ",
+      "kind": "name",
+      "ko": "칸리네",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ネリカ",
+      "kind": "name",
+      "ko": "네리카",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "フウカ",
+      "kind": "name",
+      "ko": "후우카",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "館林城",
+      "kind": "name",
+      "ko": "다테바야시성",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "フィロス",
+      "kind": "name",
+      "ko": "필로스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "イーファ",
+      "kind": "name",
+      "ko": "이파",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アルプトラウム",
+      "kind": "name",
+      "ko": "알프트라움",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ナルケパフネXmas",
+      "kind": "name",
+      "ko": "나르케파프네(크리스마스)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "オルメアクリスマス",
+      "kind": "name",
+      "ko": "오르메아(크리스마스)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "スクラティクリスマス",
+      "kind": "name",
+      "ko": "스크라티(크리스마스)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラーワルＡ",
+      "kind": "name",
+      "ko": "라와르 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラーワルＢ",
+      "kind": "name",
+      "ko": "라와르 B",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラーワルＣ",
+      "kind": "name",
+      "ko": "라와르 C",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラーワルＢ,Ｃ",
+      "kind": "name",
+      "ko": "라와르 B, C",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "暗黒サンタ",
+      "kind": "name",
+      "ko": "암흑 산타",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "暗黒サンタ第二形態",
+      "kind": "name",
+      "ko": "암흑 산타 제2형태",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ﾉｲｼｭｳﾞｧﾝｼｭﾀｲﾝ城",
+      "kind": "name",
+      "ko": "노이슈반슈타인성",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "クリフォ＆アテエル",
+      "kind": "name",
+      "ko": "클리포 & 아테엘",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "妖怪",
+      "kind": "name",
+      "ko": "요괴",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "古風な旅人？",
+      "kind": "name",
+      "ko": "옛 차림의 여행자?",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "殿",
+      "kind": "name",
+      "ko": "영주님",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "モンスター娘",
+      "kind": "name",
+      "ko": "몬스터 소녀",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ゴブリンたち",
+      "kind": "name",
+      "ko": "고블린들",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "謎の魔物",
+      "kind": "name",
+      "ko": "수수께끼의 마물",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "妖怪たち",
+      "kind": "name",
+      "ko": "요괴들",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "観光客たち",
+      "kind": "name",
+      "ko": "관광객들",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ポイ捨て犯",
+      "kind": "name",
+      "ko": "쓰레기를 버린 범인",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "カエル（妹）",
+      "kind": "name",
+      "ko": "개구리(동생)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "カエルの姉妹",
+      "kind": "name",
+      "ko": "개구리 자매",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "観光客の人間",
+      "kind": "name",
+      "ko": "인간 관광객",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "陰陽師",
+      "kind": "name",
+      "ko": "음양사",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "その仲間",
+      "kind": "name",
+      "ko": "그 일행",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "女忍者",
+      "kind": "name",
+      "ko": "여닌자",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "みんな",
+      "kind": "name",
+      "ko": "모두",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "人間",
+      "kind": "name",
+      "ko": "인간",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "王子",
+      "kind": "name",
+      "ko": "왕자",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "観光客のモンスター娘",
+      "kind": "name",
+      "ko": "몬스터 소녀 관광객",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "id": "term:wanyurin",
+      "kind": "knowledge",
+      "old_sha256": null,
+      "value": {
+        "content_available": true,
+        "id": "term:wanyurin",
+        "kind": "term",
+        "origin": {
+          "evidence": "10491A0_Nml 321dfa25756102b758eb5be465a8602cfea40f77785a6263162cb1936512b9e4:000002_7784489017518880677:g0:r97",
+          "review_id": "monmusu-codex-b018-20261212-pro-role-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10491A0_Nml",
+            "10491A1_R18",
+            "10491B1_R18"
+          ]
+        },
+        "source_ids": [
+          "10491A0_Nml",
+          "10491A1_R18",
+          "10491B1_R18"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "와뉴린",
+          "source_text": "輪入輪"
+        }
+      }
+    },
+    {
+      "approved": true,
+      "id": "term:balance-observer",
+      "kind": "knowledge",
+      "old_sha256": null,
+      "value": {
+        "content_available": true,
+        "id": "term:balance-observer",
+        "kind": "term",
+        "origin": {
+          "evidence": "10463A0_Nml 11675d054d938d6cfb395b4b7e4ca43870cd7e2338a31d0819c3b2054d587b07:000000_-4092870752451640272:g0:r27",
+          "review_id": "monmusu-codex-b018-20261212-pro-role-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10463A0_Nml",
+            "10463A1_R18",
+            "10463B0_Nml",
+            "10463B1_R18"
+          ]
+        },
+        "source_ids": [
+          "10463A0_Nml",
+          "10463A1_R18",
+          "10463B0_Nml",
+          "10463B1_R18"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "천칭의 관측자",
+          "source_text": "天秤の観測者"
+        }
+      }
+    },
+    {
+      "approved": true,
+      "id": "term:tear-seed",
+      "kind": "knowledge",
+      "old_sha256": null,
+      "value": {
+        "content_available": true,
+        "id": "term:tear-seed",
+        "kind": "term",
+        "origin": {
+          "evidence": "10482B0_Nml fa327b79524286fd8c828509d152c27f0f744ab3fc8385cd6473105bdaf60847:000001_-973676590369780418:g0:r85",
+          "review_id": "monmusu-codex-b018-20261212-pro-role-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10482B0_Nml",
+            "10482B1_R18"
+          ]
+        },
+        "source_ids": [
+          "10482B0_Nml",
+          "10482B1_R18"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "티어 시드",
+          "source_text": "ティアシード"
+        }
+      }
+    }
+  ],
+  "entries": [
+    {
+      "after": {
+        "content_available": true,
+        "id": "term:balance-observer",
+        "kind": "term",
+        "origin": {
+          "evidence": "10463A0_Nml 11675d054d938d6cfb395b4b7e4ca43870cd7e2338a31d0819c3b2054d587b07:000000_-4092870752451640272:g0:r27",
+          "review_id": "monmusu-codex-b018-20261212-pro-role-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10463A0_Nml",
+            "10463A1_R18",
+            "10463B0_Nml",
+            "10463B1_R18"
+          ]
+        },
+        "source_ids": [
+          "10463A0_Nml",
+          "10463A1_R18",
+          "10463B0_Nml",
+          "10463B1_R18"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "천칭의 관측자",
+          "source_text": "天秤の観測者"
+        }
+      },
+      "before": null,
+      "key": "term:balance-observer",
+      "kind": "knowledge"
+    },
+    {
+      "after": {
+        "content_available": true,
+        "id": "term:tear-seed",
+        "kind": "term",
+        "origin": {
+          "evidence": "10482B0_Nml fa327b79524286fd8c828509d152c27f0f744ab3fc8385cd6473105bdaf60847:000001_-973676590369780418:g0:r85",
+          "review_id": "monmusu-codex-b018-20261212-pro-role-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10482B0_Nml",
+            "10482B1_R18"
+          ]
+        },
+        "source_ids": [
+          "10482B0_Nml",
+          "10482B1_R18"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "티어 시드",
+          "source_text": "ティアシード"
+        }
+      },
+      "before": null,
+      "key": "term:tear-seed",
+      "kind": "knowledge"
+    },
+    {
+      "after": {
+        "content_available": true,
+        "id": "term:wanyurin",
+        "kind": "term",
+        "origin": {
+          "evidence": "10491A0_Nml 321dfa25756102b758eb5be465a8602cfea40f77785a6263162cb1936512b9e4:000002_7784489017518880677:g0:r97",
+          "review_id": "monmusu-codex-b018-20261212-pro-role-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10491A0_Nml",
+            "10491A1_R18",
+            "10491B1_R18"
+          ]
+        },
+        "source_ids": [
+          "10491A0_Nml",
+          "10491A1_R18",
+          "10491B1_R18"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "와뉴린",
+          "source_text": "輪入輪"
+        }
+      },
+      "before": null,
+      "key": "term:wanyurin",
+      "kind": "knowledge"
+    },
+    {
+      "after": "그 일행",
+      "before": null,
+      "key": "その仲間",
+      "kind": "name"
+    },
+    {
+      "after": "모두",
+      "before": null,
+      "key": "みんな",
+      "kind": "name"
+    },
+    {
+      "after": "알프트라움",
+      "before": null,
+      "key": "アルプトラウム",
+      "kind": "name"
+    },
+    {
+      "after": "이파",
+      "before": null,
+      "key": "イーファ",
+      "kind": "name"
+    },
+    {
+      "after": "오르페리안",
+      "before": null,
+      "key": "オルフェリアーヌ",
+      "kind": "name"
+    },
+    {
+      "after": "오르메아(크리스마스)",
+      "before": null,
+      "key": "オルメアクリスマス",
+      "kind": "name"
+    },
+    {
+      "after": "개구리 자매",
+      "before": null,
+      "key": "カエルの姉妹",
+      "kind": "name"
+    },
+    {
+      "after": "개구리(동생)",
+      "before": null,
+      "key": "カエル（妹）",
+      "kind": "name"
+    },
+    {
+      "after": "칸리네",
+      "before": null,
+      "key": "カンリネ",
+      "kind": "name"
+    },
+    {
+      "after": "클리포 & 아테엘",
+      "before": null,
+      "key": "クリフォ＆アテエル",
+      "kind": "name"
+    },
+    {
+      "after": "고블린들",
+      "before": null,
+      "key": "ゴブリンたち",
+      "kind": "name"
+    },
+    {
+      "after": "스크라티(크리스마스)",
+      "before": null,
+      "key": "スクラティクリスマス",
+      "kind": "name"
+    },
+    {
+      "after": "젤레기아",
+      "before": null,
+      "key": "ゼルレギア",
+      "kind": "name"
+    },
+    {
+      "after": "츠가리",
+      "before": null,
+      "key": "ツガリ",
+      "kind": "name"
+    },
+    {
+      "after": "나르케파프네(크리스마스)",
+      "before": null,
+      "key": "ナルケパフネXmas",
+      "kind": "name"
+    },
+    {
+      "after": "나치",
+      "before": null,
+      "key": "ナーチィ",
+      "kind": "name"
+    },
+    {
+      "after": "네리카",
+      "before": null,
+      "key": "ネリカ",
+      "kind": "name"
+    },
+    {
+      "after": "필로스",
+      "before": null,
+      "key": "フィロス",
+      "kind": "name"
+    },
+    {
+      "after": "후우카",
+      "before": null,
+      "key": "フウカ",
+      "kind": "name"
+    },
+    {
+      "after": "쓰레기를 버린 범인",
+      "before": null,
+      "key": "ポイ捨て犯",
+      "kind": "name"
+    },
+    {
+      "after": "몬스터 소녀",
+      "before": null,
+      "key": "モンスター娘",
+      "kind": "name"
+    },
+    {
+      "after": "유라나 조타",
+      "before": null,
+      "key": "ユラナ・ゾッタ",
+      "kind": "name"
+    },
+    {
+      "after": "라와르",
+      "before": null,
+      "key": "ラーワル",
+      "kind": "name"
+    },
+    {
+      "after": "라와르 A",
+      "before": null,
+      "key": "ラーワルＡ",
+      "kind": "name"
+    },
+    {
+      "after": "라와르 B",
+      "before": null,
+      "key": "ラーワルＢ",
+      "kind": "name"
+    },
+    {
+      "after": "라와르 B, C",
+      "before": null,
+      "key": "ラーワルＢ,Ｃ",
+      "kind": "name"
+    },
+    {
+      "after": "라와르 C",
+      "before": null,
+      "key": "ラーワルＣ",
+      "kind": "name"
+    },
+    {
+      "after": "인간",
+      "before": null,
+      "key": "人間",
+      "kind": "name"
+    },
+    {
+      "after": "옛 차림의 여행자?",
+      "before": null,
+      "key": "古風な旅人？",
+      "kind": "name"
+    },
+    {
+      "after": "여닌자",
+      "before": null,
+      "key": "女忍者",
+      "kind": "name"
+    },
+    {
+      "after": "요괴",
+      "before": null,
+      "key": "妖怪",
+      "kind": "name"
+    },
+    {
+      "after": "요괴들",
+      "before": null,
+      "key": "妖怪たち",
+      "kind": "name"
+    },
+    {
+      "after": "암흑 산타",
+      "before": null,
+      "key": "暗黒サンタ",
+      "kind": "name"
+    },
+    {
+      "after": "암흑 산타 제2형태",
+      "before": null,
+      "key": "暗黒サンタ第二形態",
+      "kind": "name"
+    },
+    {
+      "after": "영주님",
+      "before": null,
+      "key": "殿",
+      "kind": "name"
+    },
+    {
+      "after": "왕자",
+      "before": null,
+      "key": "王子",
+      "kind": "name"
+    },
+    {
+      "after": "관광객들",
+      "before": null,
+      "key": "観光客たち",
+      "kind": "name"
+    },
+    {
+      "after": "몬스터 소녀 관광객",
+      "before": null,
+      "key": "観光客のモンスター娘",
+      "kind": "name"
+    },
+    {
+      "after": "인간 관광객",
+      "before": null,
+      "key": "観光客の人間",
+      "kind": "name"
+    },
+    {
+      "after": "수수께끼의 마물",
+      "before": null,
+      "key": "謎の魔物",
+      "kind": "name"
+    },
+    {
+      "after": "음양사",
+      "before": null,
+      "key": "陰陽師",
+      "kind": "name"
+    },
+    {
+      "after": "다테바야시성",
+      "before": null,
+      "key": "館林城",
+      "kind": "name"
+    },
+    {
+      "after": "노이슈반슈타인성",
+      "before": null,
+      "key": "ﾉｲｼｭｳﾞｧﾝｼｭﾀｲﾝ城",
+      "kind": "name"
+    }
+  ],
+  "review_id": "monmusu-codex-b018-20261212-pro-role-r1",
+  "schema": "gc-current-knowledge-change-v1",
+  "translation_input": false
+}

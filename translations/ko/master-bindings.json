@@ -17,6 +17,10 @@
       "class": "ntd.database.cUnitCard",
       "source_id": "7e74bf38d61dcdd0de303f01c25d098563f4abf983b691b613fdb811cac2525f:000015_-959460488425311094"
     },
+    "1000000": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002046_1787875938196880508"
+    },
     "10000000": {
       "class": "ntd.database.cEnemyData",
       "source_id": "243f0216ad86fb628086a43e0012f9151f1c6035bc6b5873b065cf621d5c5afd:001840_915125669493438236"
@@ -56,6 +60,62 @@
     "10000009": {
       "class": "ntd.database.cEnemyData",
       "source_id": "243f0216ad86fb628086a43e0012f9151f1c6035bc6b5873b065cf621d5c5afd:000146_-8346461119907012983"
+    },
+    "1000001": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001296_-2338268410243679273"
+    },
+    "1000002": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002596_4577160368678033337"
+    },
+    "1000003": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003473_9114174683556582674"
+    },
+    "1000004": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003201_7792501328634817670"
+    },
+    "1000005": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001601_-629604944389697516"
+    },
+    "1000006": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002335_3349353048758260078"
+    },
+    "1000007": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003205_7809475330935530276"
+    },
+    "1000008": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001356_-2000091725434377784"
+    },
+    "1000009": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000428_-7051916338464972213"
+    },
+    "1000010": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003057_6980654507936594757"
+    },
+    "1000011": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003429_8917079903154325924"
+    },
+    "1000012": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001828_525596395922575953"
+    },
+    "1000013": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002443_3872501923813164632"
+    },
+    "1000014": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001442_-1580066514108639986"
     },
     "10001": {
       "class": "ntd.database.cUnitCard",
@@ -100,6 +160,14 @@
     "10011": {
       "class": "ntd.database.cUnitCard",
       "source_id": "7e74bf38d61dcdd0de303f01c25d098563f4abf983b691b613fdb811cac2525f:000026_5480792642683051614"
+    },
+    "10012": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "75108201b4715c53d0cd9d6baa8dfab86387f8fc59ff7e409f84f97ac7129555:000022_2164087731031232947"
+    },
+    "10013": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "75108201b4715c53d0cd9d6baa8dfab86387f8fc59ff7e409f84f97ac7129555:000004_-6312918952801108557"
     },
     "101": {
       "class": "ntd.database.cUnitCard",
@@ -1613,6 +1681,18 @@
       "class": "ntd.database.cEnemyData",
       "source_id": "243f0216ad86fb628086a43e0012f9151f1c6035bc6b5873b065cf621d5c5afd:000128_-8420965966121029160"
     },
+    "250046": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001987_1455042529649994256"
+    },
+    "250047": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001591_-700613394525745215"
+    },
+    "250048": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001560_-888770664282837359"
+    },
     "251": {
       "class": "ntd.database.cUnitCard",
       "source_id": "3ac97ca0fd1e8390db9f17c71e79b5e5ad5ccb11a47f4daf129c9fbb925e3f06:000312_-807582899318333831"
@@ -2889,9 +2969,17 @@
       "class": "ntd.database.cUnitCard",
       "source_id": "3ac97ca0fd1e8390db9f17c71e79b5e5ad5ccb11a47f4daf129c9fbb925e3f06:000231_-2891765935965397755"
     },
+    "461": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "5559b7c03f992119cb2a8d97dd7097193be2dd907f8564b94caf635d9882ef6f:000180_-4415258274018261895"
+    },
     "462": {
       "class": "ntd.database.cUnitCard",
       "source_id": "3ac97ca0fd1e8390db9f17c71e79b5e5ad5ccb11a47f4daf129c9fbb925e3f06:000034_-8509212669130381014"
+    },
+    "463": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000564_6594412728252334553"
     },
     "464": {
       "class": "ntd.database.cUnitCard",
@@ -2917,6 +3005,14 @@
       "class": "ntd.database.cUnitCard",
       "source_id": "3ac97ca0fd1e8390db9f17c71e79b5e5ad5ccb11a47f4daf129c9fbb925e3f06:000489_4880071360167740529"
     },
+    "470": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "5559b7c03f992119cb2a8d97dd7097193be2dd907f8564b94caf635d9882ef6f:000504_4873540237479309940"
+    },
+    "471": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000190_-4120379329904218616"
+    },
     "472": {
       "class": "ntd.database.cUnitCard",
       "source_id": "3ac97ca0fd1e8390db9f17c71e79b5e5ad5ccb11a47f4daf129c9fbb925e3f06:000092_-6636379965513789340"
@@ -2928,6 +3024,22 @@
     "475": {
       "class": "ntd.database.cUnitCard",
       "source_id": "3ac97ca0fd1e8390db9f17c71e79b5e5ad5ccb11a47f4daf129c9fbb925e3f06:000419_2550668968901998412"
+    },
+    "476": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000117_-5762754299625308957"
+    },
+    "479": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000307_-1187628780002053495"
+    },
+    "480": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000078_-7168945192440961347"
+    },
+    "482": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000324_-730965159899806211"
     },
     "483": {
       "class": "ntd.database.cUnitCard",
@@ -2953,9 +3065,33 @@
       "class": "ntd.database.cUnitCard",
       "source_id": "3ac97ca0fd1e8390db9f17c71e79b5e5ad5ccb11a47f4daf129c9fbb925e3f06:000179_-4227210554386527208"
     },
+    "489": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000191_-4100271452522988426"
+    },
     "49": {
       "class": "ntd.database.cUnitCard",
       "source_id": "3ac97ca0fd1e8390db9f17c71e79b5e5ad5ccb11a47f4daf129c9fbb925e3f06:000028_-8575093304655176592"
+    },
+    "490": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000057_-7898265788749369221"
+    },
+    "491": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000048_-8191464738188788473"
+    },
+    "492": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000479_4046840260497324402"
+    },
+    "493": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000401_1590726343086436517"
+    },
+    "497": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "5559b7c03f992119cb2a8d97dd7097193be2dd907f8564b94caf635d9882ef6f:000188_-4180466458903192581"
     },
     "5": {
       "class": "ntd.database.cUnitCard",
@@ -10049,6 +10185,10 @@
       "class": "ntd.database.cEnemyData",
       "source_id": "243f0216ad86fb628086a43e0012f9151f1c6035bc6b5873b065cf621d5c5afd:001371_-1795194071335477394"
     },
+    "50169": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000646_9018543702542961100"
+    },
     "501690": {
       "class": "ntd.database.cEnemyData",
       "source_id": "243f0216ad86fb628086a43e0012f9151f1c6035bc6b5873b065cf621d5c5afd:000801_-4965969683487480862"
@@ -10088,6 +10228,10 @@
     "501699": {
       "class": "ntd.database.cEnemyData",
       "source_id": "243f0216ad86fb628086a43e0012f9151f1c6035bc6b5873b065cf621d5c5afd:002308_3458846497934930582"
+    },
+    "50170": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000209_-3697464365931970826"
     },
     "501700": {
       "class": "ntd.database.cEnemyData",
@@ -10129,6 +10273,10 @@
       "class": "ntd.database.cEnemyData",
       "source_id": "243f0216ad86fb628086a43e0012f9151f1c6035bc6b5873b065cf621d5c5afd:002649_5184483859150040460"
     },
+    "50171": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000316_-963753723301673442"
+    },
     "501710": {
       "class": "ntd.database.cEnemyData",
       "source_id": "243f0216ad86fb628086a43e0012f9151f1c6035bc6b5873b065cf621d5c5afd:002579_4844230371498470014"
@@ -10168,6 +10316,10 @@
     "501719": {
       "class": "ntd.database.cEnemyData",
       "source_id": "243f0216ad86fb628086a43e0012f9151f1c6035bc6b5873b065cf621d5c5afd:003401_9183121530315469454"
+    },
+    "50172": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000345_-135554777796279388"
     },
     "501720": {
       "class": "ntd.database.cEnemyData",
@@ -10364,6 +10516,342 @@
     "501768": {
       "class": "ntd.database.cEnemyData",
       "source_id": "243f0216ad86fb628086a43e0012f9151f1c6035bc6b5873b065cf621d5c5afd:001995_1754513066339455976"
+    },
+    "501769": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001881_909539051925067431"
+    },
+    "501770": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002822_5807662357042001396"
+    },
+    "501771": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002207_2705649786471996194"
+    },
+    "501772": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001285_-2394256098694647604"
+    },
+    "501773": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002477_4008739765096361338"
+    },
+    "501774": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002085_2012645220160216863"
+    },
+    "501775": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001520_-1126577603855556297"
+    },
+    "501776": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003038_6897107255792883660"
+    },
+    "501777": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001699_-138983148701681100"
+    },
+    "501778": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001455_-1506780337684964606"
+    },
+    "501779": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002820_5791323619875593524"
+    },
+    "501780": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002898_6200169592241366201"
+    },
+    "501781": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003072_7073614560217399767"
+    },
+    "501782": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000921_-4455693859787196255"
+    },
+    "501783": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000990_-4032558799881913836"
+    },
+    "501784": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003139_7420623156822513261"
+    },
+    "501785": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000750_-5353025995553450766"
+    },
+    "501786": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000144_-8373965789826637081"
+    },
+    "501787": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000214_-8033851339030488489"
+    },
+    "501788": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002367_3464536852727347139"
+    },
+    "501789": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000435_-7040017887865989697"
+    },
+    "501790": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002945_6428580570387487990"
+    },
+    "501791": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000946_-4312249388884917618"
+    },
+    "501792": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003320_8385064087808915492"
+    },
+    "501793": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003353_8542055841600561095"
+    },
+    "501794": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002525_4237218299079329448"
+    },
+    "501795": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002169_2509652496188387267"
+    },
+    "501796": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002711_5176048984271114873"
+    },
+    "501797": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003349_8519025275668251657"
+    },
+    "501798": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001061_-3667456820784057552"
+    },
+    "501799": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003389_8718329055957842859"
+    },
+    "501800": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002275_3004872055651923249"
+    },
+    "501801": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002357_3440289974126163257"
+    },
+    "501802": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000935_-4396257431508648695"
+    },
+    "501803": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000719_-5512484058484665461"
+    },
+    "501804": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002888_6132223426541427368"
+    },
+    "501805": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002803_5711162792868371276"
+    },
+    "501806": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001223_-2778380382506452014"
+    },
+    "501807": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000505_-6601624712006092123"
+    },
+    "501808": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001887_931977239892965060"
+    },
+    "501809": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001311_-2272689188333329798"
+    },
+    "501810": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000278_-7758765338709970098"
+    },
+    "501811": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000016_-9162448786475833256"
+    },
+    "501812": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000137_-8396040920544275181"
+    },
+    "501813": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000064_-8814949207033207801"
+    },
+    "501814": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002438_3847253671137151476"
+    },
+    "501815": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002317_3255323060124756518"
+    },
+    "501816": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000655_-5824754819730772250"
+    },
+    "501817": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003076_7096730567082181652"
+    },
+    "501818": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002947_6442053955761381620"
+    },
+    "501819": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000266_-7811391133621761147"
+    },
+    "501820": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:003129_7371979046028516782"
+    },
+    "501821": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001229_-2751748751991179565"
+    },
+    "501822": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000327_-7553989088179656059"
+    },
+    "501823": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002193_2648215116015194839"
+    },
+    "501824": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:002196_2576083144636402271"
+    },
+    "501825": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:000981_-4152074884914388151"
+    },
+    "501826": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:000108_-8572322581792840671"
+    },
+    "501827": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:002296_3016985826566549640"
+    },
+    "501828": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001856_626988087052706216"
+    },
+    "501829": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:003165_7422864034940942723"
+    },
+    "501830": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:000302_-7675850443367300285"
+    },
+    "501831": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:000622_-6019114054852828148"
+    },
+    "501832": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001648_-476929044416524148"
+    },
+    "501833": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:002323_3152424384971835760"
+    },
+    "501834": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001096_-3524877152340615815"
+    },
+    "501835": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001725_-70161364871464559"
+    },
+    "501836": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:002004_1456082366492335444"
+    },
+    "501837": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:002460_3847235647734514997"
+    },
+    "501838": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001028_-3860357467515471981"
+    },
+    "501839": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:000233_-7969372259763203410"
+    },
+    "501840": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001790_275632448071642313"
+    },
+    "501841": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001593_-774924127982925963"
+    },
+    "501842": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:002640_4715562308427666916"
+    },
+    "501843": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:002167_2375275471971858767"
+    },
+    "501844": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:003245_7890601373760576864"
+    },
+    "501845": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:000515_-6562849976887181584"
+    },
+    "501846": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001950_1220814157200615314"
+    },
+    "501847": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:003292_8175549016677214299"
+    },
+    "501848": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001197_-2958257452170251654"
+    },
+    "501849": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:001210_-2901814647360936909"
+    },
+    "501850": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:002443_3725494825816984054"
+    },
+    "501851": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "23391e5cb8d2572785ca30d0f0f43fcdd525b03d61ab5507cc08319ee37cf914:003008_6629173783419763247"
+    },
+    "501852": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "ec7bbd69f1b0177ec83a471879b70b05c49a5cd638d5a30e01b6a1a26956203b:000025_-9123457039686817994"
     },
     "51": {
       "class": "ntd.database.cUnitCard",
@@ -13593,6 +14081,10 @@
       "class": "ntd.database.cEnemyData",
       "source_id": "243f0216ad86fb628086a43e0012f9151f1c6035bc6b5873b065cf621d5c5afd:000340_-7471083841689535776"
     },
+    "600842": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002570_4482885468885110925"
+    },
     "61": {
       "class": "ntd.database.cUnitCard",
       "source_id": "3ac97ca0fd1e8390db9f17c71e79b5e5ad5ccb11a47f4daf129c9fbb925e3f06:000168_-4503750725160001802"
@@ -16053,9 +16545,53 @@
       "class": "ntd.database.cEnemyData",
       "source_id": "243f0216ad86fb628086a43e0012f9151f1c6035bc6b5873b065cf621d5c5afd:000291_-7678395771573585846"
     },
+    "900199": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001588_-728659639540966913"
+    },
     "9002": {
       "class": "ntd.database.cUnitCard",
       "source_id": "7e74bf38d61dcdd0de303f01c25d098563f4abf983b691b613fdb811cac2525f:000001_-8189206159117159521"
+    },
+    "900200": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000135_-8411282151580302693"
+    },
+    "900201": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002224_2792233358710036486"
+    },
+    "900202": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001633_-491518393043475960"
+    },
+    "900203": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001359_-1987900546785833959"
+    },
+    "900204": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001545_-997796503189635695"
+    },
+    "900205": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001072_-3612281717476521245"
+    },
+    "900206": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:000686_-5695518444108536718"
+    },
+    "900207": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001644_-432869688427965376"
+    },
+    "900208": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:001857_735065770281853186"
+    },
+    "900209": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "45e4db51f856ed76a0bd01dad49141819045bb1547bcc91b928f9d0b81175739:002949_6447580606747372058"
     },
     "9003": {
       "class": "ntd.database.cUnitCard",
@@ -16263,7 +16799,7 @@
     },
     "ability_data": {
       "class": "ntd.database.cAbilityDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000180_1216370580376380008"
+      "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000182_1216370580376380008"
     },
     "additional_login_bonus": {
       "class": "ntd.database.cAdditionalLoginBonusDataTable",
@@ -16271,7 +16807,7 @@
     },
     "attach_ability_data": {
       "class": "ntd.database.cAttachAbilityDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000049_-6490629516828610897"
+      "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000050_-6490629516828610897"
     },
     "attr_list": {
       "class": "ntd.database.AttributeDataTable",
@@ -16279,7 +16815,7 @@
     },
     "battle_event": {
       "class": "ntd.database.cAbilityDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000277_6092053886437827893"
+      "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000279_6092053886437827893"
     },
     "beast_gods_blessing_table": {
       "class": "ntd.database.BeastGodsBlessingTable",
@@ -16291,7 +16827,7 @@
     },
     "bom_data": {
       "class": "ntd.database.BomDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000052_-6292886046158877457"
+      "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000053_-6292886046158877457"
     },
     "bonus_pass_data": {
       "class": "ntd.database.cBonusPassTable",
@@ -16307,11 +16843,11 @@
     },
     "charm_ability_data": {
       "class": "ntd.database.cAbilityDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000139_-1592762091660855878"
+      "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000140_-1592762091660855878"
     },
     "charm_ability_meta_data": {
       "class": "ntd.database.cCharmAbilityMetaDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000210_2706178191427531834"
+      "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000212_2706178191427531834"
     },
     "charm_rarity": {
       "class": "RarityTable",
@@ -16319,7 +16855,7 @@
     },
     "charm_table": {
       "class": "ntd.database.cCharmTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000030_-7557744871036793629"
+      "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000031_-7557744871036793629"
     },
     "class_action_data": {
       "class": "ntd.database.cClassActionDataTable",
@@ -16331,7 +16867,7 @@
     },
     "detail_text_data": {
       "class": "ntd.database.DetailTextDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000202_2173299182408226957"
+      "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000204_2173299182408226957"
     },
     "endless_challenge_buff": {
       "class": "ntd.database.cEndlessChallengeBuffDataTable",
@@ -16347,19 +16883,19 @@
     },
     "event_character_growth": {
       "class": "ntd.database.EventCharacterGrowthDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000019_-8053713041095993687"
+      "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000019_-8053713041095993687"
     },
     "event_list_data": {
       "class": "ntd.database.cEventDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000043_-7090078332251994190"
+      "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000044_-7090078332251994190"
     },
     "everyones_killevent_data": {
       "class": "ntd.database.cEveryonesKillEventDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000166_459587155096616417"
+      "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000167_459587155096616417"
     },
     "ex_ability_data": {
       "class": "ntd.database.cAbilityDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000245_4525084661161652511"
+      "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000247_4525084661161652511"
     },
     "faq_data": {
       "class": "ntd.database.cDescriptionDataTable",
@@ -16367,19 +16903,19 @@
     },
     "gacha_data": {
       "class": "ntd.database.cGachaEnclosureDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000323_8834310813741667972"
+      "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000325_8834310813741667972"
     },
     "gacha_detail_data": {
       "class": "ntd.database.cGachaDetailDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000044_-7048328162784274096"
+      "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000045_-7048328162784274096"
     },
     "gacha_stamp_sheet_data": {
       "class": "ntd.database.cGachaStampSheetDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000007_-8748557254838272283"
+      "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000007_-8748557254838272283"
     },
     "gallery_data": {
       "class": "ntd.database.cGalleryDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000154_-678122778197216469"
+      "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000155_-678122778197216469"
     },
     "game_start_loading_image": {
       "class": "ntd.database.cGameStartLoadingImageTable",
@@ -16391,7 +16927,7 @@
     },
     "general_buff_debuff_data": {
       "class": "ntd.database.cGeneralBuffDebuffTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000133_-2076233624404512180"
+      "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000134_-2076233624404512180"
     },
     "header_message_data": {
       "class": "ntd.database.cHeaderMessageDataTable",
@@ -16403,7 +16939,7 @@
     },
     "help_window_data": {
       "class": "ntd.database.cHelpWindowDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000085_-4646559565489998983"
+      "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000086_-4646559565489998983"
     },
     "interact_story_data": {
       "class": "ntd.database.cStoryDataTable",
@@ -16411,11 +16947,11 @@
     },
     "item_template": {
       "class": "ntd.database.cItemTemplateTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000273_5860050684334586996"
+      "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000275_5860050684334586996"
     },
     "job_data": {
       "class": "ntd.database.cJobDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000058_-5913511678144568915"
+      "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000059_-5913511678144568915"
     },
     "job_weapon_data": {
       "class": "ntd.database.JobWeaponDataTable",
@@ -16423,11 +16959,11 @@
     },
     "login_bonus": {
       "class": "ntd.database.cLoginBonusTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000326_9029725012662766025"
+      "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000328_9029725012662766025"
     },
     "login_bonus_cell": {
       "class": "ntd.database.cLoginBonusCellTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000222_3505874677198467211"
+      "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000224_3505874677198467211"
     },
     "main_story_data": {
       "class": "ntd.database.cStoryDataTable",
@@ -16435,15 +16971,15 @@
     },
     "message_data": {
       "class": "ntd.database.cMessageDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000278_6283163492437233516"
+      "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000280_6283163492437233516"
     },
     "mission_category_collective_data": {
       "class": "cMissionCategoryCollectiveTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000122_-2427075643473963624"
+      "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000123_-2427075643473963624"
     },
     "mission_data": {
       "class": "ntd.database.cMissionDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000297_7473839843124551495"
+      "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000299_7473839843124551495"
     },
     "mission_panel_content": {
       "class": "ntd.database.PanelMissionContentDataTable",
@@ -16459,11 +16995,11 @@
     },
     "payment_data": {
       "class": "ntd.database.cPaymentDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000109_-2941684996731270966"
+      "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000110_-2941684996731270966"
     },
     "picturebook_data": {
       "class": "ntd.database.cPictureBookDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000158_9752175266642456"
+      "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000159_9752175266642456"
     },
     "pray_ability_data": {
       "class": "ntd.database.cAbilityDataTable",
@@ -16471,7 +17007,7 @@
     },
     "property_sheet": {
       "class": "Property",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000142_-1519538050375281940"
+      "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000143_-1519538050375281940"
     },
     "quest_chapter_data": {
       "class": "cQuestChapterTable",
@@ -16479,7 +17015,7 @@
     },
     "quest_data": {
       "class": "ntd.database.cQuestDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000305_7900507888530904239"
+      "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000307_7900507888530904239"
     },
     "quest_guide_message_data": {
       "class": "ntd.database.cQuestGuideMessageDataTable",
@@ -16495,7 +17031,7 @@
     },
     "season_pass_data": {
       "class": "ntd.database.cSeasonPassTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000232_3864717876002300197"
+      "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000234_3864717876002300197"
     },
     "serial_code_campaign_data": {
       "class": "ntd.database.cSerialCodeCampaignDataTable",
@@ -16503,7 +17039,7 @@
     },
     "shop_data": {
       "class": "ntd.database.cShopDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000239_4103917079947604533"
+      "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000241_4103917079947604533"
     },
     "shop_guide_message_data": {
       "class": "ntd.database.cShopGuideMessageDataTable",
@@ -16511,11 +17047,11 @@
     },
     "shop_tab": {
       "class": "ntd.database.cShopTabTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000235_3957507944403327958"
+      "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000237_3957507944403327958"
     },
     "skill_data": {
       "class": "ntd.database.cSkillDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000309_8016269024010905217"
+      "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000311_8016269024010905217"
     },
     "sound_voice_data": {
       "class": "ntd.database.cSoundVoiceDataTable",
@@ -16539,15 +17075,15 @@
     },
     "story_data_other": {
       "class": "OtherStoryDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000130_-2186821820939951981"
+      "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000131_-2186821820939951981"
     },
     "story_data_unit": {
       "class": "UnitStoryDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000129_-2229858258650262737"
+      "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000130_-2229858258650262737"
     },
     "sub_story_data": {
       "class": "ntd.database.cSubStoryDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000195_2008262677605197404"
+      "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000197_2008262677605197404"
     },
     "sub_story_tab_data": {
       "class": "ntd.database.SubStoryTabDataTable",
@@ -16571,11 +17107,11 @@
     },
     "token_data": {
       "class": "ntd.database.cTokenDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000304_7880247143583125865"
+      "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000306_7880247143583125865"
     },
     "training_menu": {
       "class": "ntd.database.cTrainingEventMenuDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000300_7604992230837196355"
+      "source_id": "a8f6d666a8aeb74c2a8515c18f6ae3442bf5834db96e6522f8806ac6cd485b5d:000302_7604992230837196355"
     },
     "trait_group_table": {
       "class": "TraitGroupTable",
@@ -16587,19 +17123,19 @@
     },
     "tribe_list": {
       "class": "ntd.database.cTribeDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000023_-7901171356624300598"
+      "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000023_-7901171356624300598"
     },
     "unique_weapon_ability_data": {
       "class": "ntd.database.cAbilityDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000017_-8126224519183386184"
+      "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000017_-8126224519183386184"
     },
     "unique_weapon_data": {
       "class": "ntd.database.cUniqueWeaponTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000045_-7031247603984713397"
+      "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000046_-7031247603984713397"
     },
     "unit_emote_data": {
       "class": "ntd.database.cEmoteDataTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000035_-7311618031743110211"
+      "source_id": "e19477c16aa643893c4cb908d3116de5385472fdf6781994ba6fc9deff504214:000036_-7311618031743110211"
     },
     "unit_rarity": {
       "class": "RarityTable",
@@ -16611,7 +17147,7 @@
     },
     "wallet_template": {
       "class": "ntd.database.cWalletTemplateTable",
-      "source_id": "5c39af0a85d1c2cc059a66d97d5edc91903d4dd7ab09c0cfeaba64e1f63c6fb3:000011_-8610894166444808998"
+      "source_id": "d636495464098d367d59267d5a0e350752a26b8c4d50e499d5f0f5839030ad6a:000011_-8610894166444808998"
     },
     "weather_list": {
       "class": "ntd.database.cWeatherDataTable",

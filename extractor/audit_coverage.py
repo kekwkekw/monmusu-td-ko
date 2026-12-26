@@ -1,7 +1,8 @@
 """Explain master/book coverage gaps using the preserved public manifest and rows."""
+import argparse
 import hashlib
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from core import dump, json_line, load_tree
@@ -27,30 +28,37 @@ def scenario_references(value, pointer=''):
 
 
 def main():
-    verification = json.loads((OUTPUT / 'verification.json').read_text(encoding='utf-8'))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, default=OUTPUT)
+    parser.add_argument('--remote', type=Path, default=HERE / 'remote')
+    args = parser.parse_args()
+    out = args.output
+    verification = json.loads((out / 'verification.json').read_text(encoding='utf-8'))
     if not verification['passed']:
         raise RuntimeError('Complete output verification before auditing coverage')
-    manifest = json.loads((HERE / 'remote/ablist.json').read_text(encoding='utf-8'))
+    manifest = json.loads((args.remote / 'ablist.json').read_text(encoding='utf-8'))
     assets = {asset['path']: asset for asset in manifest['data']}
     master_suffix = bundle_suffix('MdF_Output/Data')
-    master_sources = [r for r in records(OUTPUT / 'inputs.jsonl')
+    master_sources = [r for r in records(out / 'inputs.jsonl')
                       if r['label'] == 'current_remote' and r.get('remote_asset', {}).get('path') == master_suffix]
+    if not master_sources or any(assets.get(master_suffix) != row['remote_asset'] for row in master_sources):
+        raise ValueError('Missing or mismatched current MDF catalog')
     references = defaultdict(list)
     for item in master_sources:
         digest = item['sha256']
-        source = OUTPUT / 'raw' / digest[:2] / digest
+        source = out / 'raw' / digest[:2] / digest
         for record in records(source / 'classification-records.jsonl'):
             if record['category'] != 'kept/masterdata':
                 continue
             for name, pointer, context in scenario_references(load_tree(Path(record['output_path']))):
                 references[name].append({'source_id': record['id'], 'table': record.get('name'),
                                          'output_path': record['output_path'], 'pointer': pointer, 'row': context})
-    coverage = list(records(OUTPUT / 'indexes/master-scenario-coverage.jsonl'))
+    coverage = list(records(out / 'indexes/master-scenario-coverage.jsonl'))
     current = [row for row in coverage if 'current_remote' in row['master_sources']]
     expected = {row['scenario_name'] for row in current}
     if set(references) != expected:
         raise RuntimeError('Current master audit does not cover the same names as full verification')
-    with (OUTPUT / 'indexes/current-master-references.jsonl').open('w', encoding='utf-8') as stream:
+    with (out / 'indexes/current-master-references.jsonl').open('w', encoding='utf-8') as stream:
         for name, refs in sorted(references.items()):
             stream.write(json_line({'scenario_name': name, 'references': refs}))
     gaps = []
@@ -79,9 +87,9 @@ def main():
               'current_master_reference_rows': sum(map(len, references.values())),
               'gaps': gaps,
               'note': 'Missing public entries are not extraction failures. Test titles are source evidence; runtime reachability is not inferred.'}
-    dump(OUTPUT / 'coverage-audit.json', result)
+    dump(out / 'coverage-audit.json', result)
     print(json.dumps({'current_master_names': len(current), 'gaps': len(gaps),
-                      'statuses': [gap['status'] for gap in gaps]}), flush=True)
+                      'statuses': dict(Counter(gap['status'] for gap in gaps))}), flush=True)
 
 
 if __name__ == '__main__':

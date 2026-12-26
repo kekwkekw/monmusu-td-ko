@@ -12,32 +12,54 @@ foreach ($name in @('UnityEngine.CoreModule.dll','UnityEngine.AssetBundleModule.
     $modules[$name] = [Mono.Cecil.ModuleDefinition]::ReadModule((Join-Path $game "BepInEx/interop/$name"))
 }
 try {
+    $manager = $assembly.GetType('ntd.database.DataBaseManager')
+    $preloads = foreach ($methodName in @('Preload', 'PreloadBeforeTitle')) {
+        $matching = @($manager.NestedTypes | Where-Object {
+            $_.Name -cmatch ('^_' + $methodName + '_d__[0-9]+$') -and
+            @($_.Properties | Where-Object {
+                $_.Name -ceq '__4__this' -and $_.PropertyType.FullName -ceq $manager.FullName -and
+                $_.GetMethod.IsPublic -and -not $_.GetMethod.IsStatic -and $_.Parameters.Count -eq 0
+            }).Count -eq 1 -and
+            @($_.Methods | Where-Object {
+                $_.Name -ceq 'MoveNext' -and -not $_.IsStatic -and
+                $_.ReturnType.FullName -ceq 'System.Boolean' -and $_.Parameters.Count -eq 0
+            }).Count -eq 1
+        })
+        if ($matching.Count -ne 1) { throw "Expected one $methodName iterator, found $($matching.Count)" }
+        @{ Type=$matching[0].FullName; Method='MoveNext'; Parameters=@() }
+    }
     $expected = @(
         @{ Type='StoryDataBase'; Method='PlayStoryAdv'; Parameters=@('StoryData','Il2CppSystem.Collections.Generic.Dictionary`2<StoryData,Il2CppSystem.Collections.Generic.Dictionary`2<StoryData,StoryData>>','Il2CppSystem.Action`1<StoryData>') },
         @{ Type='Utage.AdvChapterData'; Method='BootInit'; Parameters=@('Utage.AdvSettingDataManager') },
         @{ Type='AdvScene'; Method='ActBootAction'; Parameters=@('System.String') },
+        @{ Type='Utage.AdvSystemSaveData'; Method='Init'; Parameters=@('Utage.AdvEngine') },
+        @{ Type='Utage.UtageScenarioMain'; Method='OnOpen'; Parameters=@() },
+        @{ Type='Utage.UguiNovelText'; Method='set_LengthOfView'; Parameters=@('System.Int32') },
+        @{ Type='Utage.InputUtil'; Method='IsInputScrollWheelUp'; Parameters=@() },
+        @{ Type='Utage.InputUtil'; Method='IsInputScrollWheelDown'; Parameters=@() },
+        @{ Module='UnityEngine.UI.dll'; Type='UnityEngine.EventSystems.EventSystem'; Method='RaycastAll'; Parameters=@('UnityEngine.EventSystems.PointerEventData','Il2CppSystem.Collections.Generic.List`1<UnityEngine.EventSystems.RaycastResult>') },
         @{ Type='Utage.AdvScenarioData'; Method='Init'; Parameters=@('Utage.AdvSettingDataManager') },
         @{ Type='Utage.AdvImportScenarioSheet'; Method='CreateCommandList'; Parameters=@('Utage.AdvSettingDataManager') },
         @{ Type='Utage.AdvUguiMessageWindow'; Method='OnTextChanged'; Parameters=@('Utage.AdvMessageWindow') },
         @{ Type='Utage.AdvUguiBacklog'; Method='Init'; Parameters=@('Utage.AdvBacklog') },
         @{ Type='Utage.AdvUguiSelection'; Method='Init'; Parameters=@('Utage.AdvSelection','Il2CppSystem.Action`1<Utage.AdvUguiSelection>') },
-        @{ Type='ntd.database.DataBaseManager/_Preload_d__184'; Method='MoveNext'; Parameters=@() },
-        @{ Type='ntd.database.DataBaseManager/_PreloadBeforeTitle_d__183'; Method='MoveNext'; Parameters=@() },
         @{ Module='UnityEngine.UI.dll'; Type='UnityEngine.UI.Text'; Method='set_text'; Parameters=@('System.String') },
         @{ Module='UnityEngine.UI.dll'; Type='UnityEngine.UI.Text'; Method='OnEnable'; Parameters=@() },
         @{ Module='UnityEngine.UI.dll'; Type='UnityEngine.UI.Text'; Method='OnPopulateMesh'; Parameters=@('UnityEngine.UI.VertexHelper') },
         @{ Module='Unity.TextMeshPro.dll'; Type='TMPro.TMP_Text'; Method='set_text'; Parameters=@('System.String') },
         @{ Module='Unity.TextMeshPro.dll'; Type='TMPro.TextMeshProUGUI'; Method='OnEnable'; Parameters=@() },
         @{ Module='Unity.TextMeshPro.dll'; Type='TMPro.TextMeshProUGUI'; Method='OnPreRenderCanvas'; Parameters=@() },
+        @{ Module='Unity.TextMeshPro.dll'; Type='TMPro.TMP_SubMeshUI'; Method='UpdateMaterial'; Parameters=@() },
         @{ Type='cUnitStatusDialog'; Method='Setup'; Parameters=@('System.Int32') },
         @{ Type='cUnitStatusDialog'; Method='Setup'; Parameters=@('PlayerData') },
         @{ Module='UnityEngine.UI.dll'; Type='UnityEngine.UI.Image'; Method='set_sprite'; Parameters=@('UnityEngine.Sprite') },
         @{ Module='UnityEngine.UI.dll'; Type='UnityEngine.UI.Image'; Method='set_overrideSprite'; Parameters=@('UnityEngine.Sprite') },
         @{ Module='UnityEngine.UI.dll'; Type='UnityEngine.UI.Image'; Method='OnEnable'; Parameters=@() },
         @{ Module='UnityEngine.UI.dll'; Type='UnityEngine.UI.RawImage'; Method='set_texture'; Parameters=@('UnityEngine.Texture') },
+        @{ Module='UnityEngine.UI.dll'; Type='UnityEngine.UI.RawImage'; Method='set_uvRect'; Parameters=@('UnityEngine.Rect') },
         @{ Module='UnityEngine.UI.dll'; Type='UnityEngine.UI.MaskableGraphic'; Method='OnEnable'; Parameters=@() }
     )
-    $hooks = foreach ($spec in $expected) {
+    $hooks = foreach ($spec in ($expected + $preloads)) {
         $source = if ($spec.Module) { $modules[$spec.Module] } else { $assembly }
         $type = $source.GetType($spec.Type)
         $methods = @($type.Methods | Where-Object { $_.Name -eq $spec.Method -and
@@ -63,6 +85,7 @@ try {
     }
     $files = @('GameAssembly.dll','UnityPlayer.dll','monster_musume_tdx_Data/il2cpp_data/Metadata/global-metadata.dat',
         'BepInEx/interop/Assembly-CSharp.dll','BepInEx/interop/UnityEngine.UI.dll','BepInEx/interop/UnityEngine.CoreModule.dll',
+        'BepInEx/interop/UnityEngine.InputLegacyModule.dll','BepInEx/interop/UnityEngine.UIModule.dll','BepInEx/interop/UnityEngine.IMGUIModule.dll',
         'BepInEx/interop/UnityEngine.TextRenderingModule.dll','BepInEx/interop/Il2Cppmscorlib.dll','BepInEx/interop/UnityEngine.ImageConversionModule.dll',
         'BepInEx/interop/Unity.TextMeshPro.dll','BepInEx/interop/UnityEngine.AssetBundleModule.dll','BepInEx/interop/UnityEngine.TextCoreFontEngineModule.dll',
         'BepInEx/core/BepInEx.Core.dll','BepInEx/core/BepInEx.Unity.IL2CPP.dll',

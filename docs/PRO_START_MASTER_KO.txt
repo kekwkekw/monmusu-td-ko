@@ -1,0 +1,54 @@
+몬타디 Master 전용 — Pro 번역 + Pro 자체 재검수
+
+첨부 INPUT_MASTER001.zip을 풀고 INPUT_MANIFEST.json, START_HERE_KO.txt(이 문서), HOLD_POLICY.md, FONT_SELECTION_KO.md를 읽는다. 실제 배치 번호와 반환 파일명은 manifest를 따른다. 새 채팅에서 이 입력 ZIP만으로 시작한다. UI 재번역과 이미지 번역은 이번 작업에 포함하지 않는다.
+
+입력과 작업 범위
+- MASTER_SOURCE.json에는 로컬에서 선정한 번역 대상만 있다. 표시 문구/식별자/keep_source 분류를 Pro에게 맡기지 않는다. 모든 행을 번역하거나 행별 HOLD를 판단한다. pending은 실제 미처리에만 사용한다.
+- id는 table + field + exact JP를 식별한다. 같은 JP라도 table/field가 다르면 별도 행이다. 임의로 행을 합치거나 다른 필드로 옮기지 않는다. schema, batch, id, jp를 보존한다.
+- MASTER_CONTEXT.json은 실제 원본 레코드의 부모 ID·이름·종류·희귀도 등을 담고 있다. MASTER_LOCATIONS.jsonl은 전체 등장 위치다. source_id는 출처, pointer는 원본 경로이며 번역하지 않는다. 표에 있는 ID와 숫자는 문맥으로만 참고한다.
+- reference/characters.json은 캐릭터/적 데이터의 ID→일본어 이름·종족 표기다. 대사·이모트의 부모 unitId 등과 연결해 화자를 파악한다. 숫자 ID가 같다는 이유만으로 다른 종류의 ID를 혼동하지 않는다.
+- reference/names.json, 적용 범위가 맞는 knowledge.jsonl, approved_ui.json, UI_TERMS_REPORT_KO.txt(있는 경우), approved_master.json을 참고한다. Names의 고유명과 이미 승인한 UI 용어를 일관되게 사용한다. approved_master는 앞 배치까지의 최신 승인 번역이다. 이전 채팅 기억은 필요하지 않다.
+- previous_batch_decisions.json의 과거 표본은 용어 참고 자료다. 이번 대상의 실제 초벌·재검수를 수행한다. 기존 번역을 이용하더라도 현재 원문과 문맥을 읽고 판단한다.
+- 관리 배치는 용도·테이블별로 묶으며 큰 묶음은 원문 글자 수를 고려해 나눈다. 이번 입력의 범위와 행 수는 INPUT_MANIFEST.json을 따른다. WORK_UNITS는 레코드·기능별 작업 순서이며 중단 기준이 아니다. 한 배치의 모든 Stage A → freeze → 모든 Stage B → 최종 반환을 진행한다.
+- HOLD_POLICY는 사용자가 동결한 프로젝트 판단 자료다. 실제 서비스 제한이 있는 행은 그 제한 사유를 별도로 정확히 기록한다. 정책이나 원문은 수정하지 않는다.
+
+Stage A
+1. stageA/draft.json의 각 행에 초벌을 작성한다. disposition:translate는 한국어 ko를 쓴다. disposition:hold는 빈 ko와 행별 reason을 쓴다. notes에는 문맥 판단을 기록한다. keep_source 판정은 반환하지 않는다.
+2. 원문의 태그 철자·순서, 변수, 실제 개행(CRLF/LF/CR 구별), 이스케이프 개행과 숫자를 보존한다. 각 source 행의 expected_controls와 expected_numbers가 기준이다. 숫자·레벨·효과 수치와 조건을 바꾸지 않는다. 이름/설명과 효과 조건이 연관된 레코드는 함께 읽는다.
+3. 일반 UI의 이름·도감·스킬 설명은 RHR Bold, 시나리오 본문은 RHR Medium, 장식 표시에는 메이플스토리 Bold라는 표시 역할 계약을 따른다. 데이터가 Master라는 이유로 폰트를 하나로 고정하지 않으며, 번역에 새 폰트 태그를 넣지 않는다.
+4. ZIP을 푼 디렉터리에서 다음을 실행하고 오류의 id, expected, actual에 따라 초벌을 고친다.
+   python -X utf8 master_packet.py draft-check
+5. Stage A 전체 완료 후 정확한 초벌 바이트를 고정한다.
+   python -X utf8 master_packet.py freeze
+   stageB/review.json과 EVIDENCE.json이 생성된다. freeze는 의미 검수나 승인을 수행하지 않는다. 이후 초벌은 수정하지 않는다.
+
+Stage B
+6. 전 행의 원문·레코드 문맥·고정 초벌을 다시 대조한다. 이름, 주체, 대상, 부정, 조건, 수치, UI 용어, 대사 말투와 HOLD를 확인한다. 최종 번역 수정은 stageB/review.json에만 기록한다. 변경 없는 행도 실제 대조 후 approved:true와 구체적인 evidence를 작성한다.
+7. 전체 검수를 끝내면 pro_review_complete:true를 기록한다. EVIDENCE의 stage_a_author, stage_b_reviewer에 실제 수행자를 적는다. 같은 Pro라면 둘 다 ChatGPT Pro로 적으며 review_method는 "Pro translation + Pro self-review"다. freeze가 만든 해시·review_id·batch는 변경하지 않는다.
+8. REPORT_KO.txt에 대상/초벌 완료/승인 번역/HOLD/미처리/기술 오류 수, 중요한 용어 결정과 HOLD 이유를 쓴다. 새 용어나 지식 후보는 보고서에 근거를 남긴다. 이번 적용 형식은 Master 승인 번역을 누적하며 Names·Knowledge 자체를 자동 수정하지 않는다. 다음 입력에는 누적 승인 Master가 참고 자료로 포함된다.
+9. 다음 명령으로 최종 파일을 확인한다. 구조 검사 통과는 의미 검수를 대신하지 않는다.
+   python -X utf8 master_packet.py check
+   READY_TO_APPLY이면 manifest의 return_zip 이름으로 반환한다. MASTER001은 RETURN_MASTER001.zip, MASTER002는 RETURN_MASTER002.zip이다.
+
+반환 ZIP 필수 파일
+stageA/draft.json
+stageB/review.json
+EVIDENCE.json
+REPORT_KO.txt
+
+실제 플랫폼 중단이면 작성한 파일과 CHECKPOINT.json(현재 단계, 완료 id, 다음 위치)을 PARTIAL_<배치>.zip에 보존한다. 원본 INPUT과 PARTIAL을 함께 올려 재개한다. 미처리/기술 오류를 HOLD나 승인으로 바꾸지 않는다. MT fallback으로 Pro 번역·검수를 대체하지 않는다.
+
+최종 응답에는 D:\monmusu_workspace에서 PowerShell을 연 기준으로 check → apply → 다음 입력 export 명령을 각각 제공한다. 다운로드 ZIP을 work에 옮기지 않는다. 실제 배치에 맞춰 return_zip 파일명만 바꾼다.
+
+python -X utf8 tools/update/cli.py master check --return-zip 'D:\Downloads\RETURN_MASTER001.zip'
+
+READY_TO_APPLY이면:
+python -X utf8 tools/update/cli.py master apply --return-zip 'D:\Downloads\RETURN_MASTER001.zip'
+
+APPLIED_LOCAL 또는 ALREADY_APPLIED이면:
+python -X utf8 tools/update/cli.py master export
+
+전체 현황:
+python -X utf8 tools/update/cli.py master status
+
+로컬 check/apply·게임 확인·Git/CDN 게시를 실제 실행하지 않았다면 NOT_RUN으로 보고한다. 이 채팅의 portable check와 사용자 PC의 apply를 구분한다. 마지막 배치 적용 후 export는 MASTER_COMPLETE를 반환하며 추가 배치를 만들지 않는다.

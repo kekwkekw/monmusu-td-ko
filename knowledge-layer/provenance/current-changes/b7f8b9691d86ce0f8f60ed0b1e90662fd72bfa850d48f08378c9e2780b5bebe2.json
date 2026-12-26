@@ -1,0 +1,789 @@
+{
+  "changes": [
+    {
+      "approved": true,
+      "jp": "きつねもんくえ",
+      "kind": "name",
+      "ko": "여우(몬퀘)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "たまももんくえ",
+      "kind": "name",
+      "ko": "타마모(몬퀘)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アリスもんくえ",
+      "kind": "name",
+      "ko": "앨리스(몬퀘)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アルマエルマもんくえ",
+      "kind": "name",
+      "ko": "알마 엘마(몬퀘)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "イチ",
+      "kind": "name",
+      "ko": "이치",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "イチ(分身)",
+      "kind": "name",
+      "ko": "이치(분신)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "イフィジャール",
+      "kind": "name",
+      "ko": "이피자르",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ウキスサ",
+      "kind": "name",
+      "ko": "우키스사",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ウシオ",
+      "kind": "name",
+      "ko": "우시오",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ウルネッラ",
+      "kind": "name",
+      "ko": "울네라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "エルフの族長",
+      "kind": "name",
+      "ko": "엘프 족장",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "エルベティエもんくえ",
+      "kind": "name",
+      "ko": "엘베티에(몬퀘)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "グランベリアもんくえ",
+      "kind": "name",
+      "ko": "그란베리아(몬퀘)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ショタキストＡ",
+      "kind": "name",
+      "ko": "쇼타키스트 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ショタキストＢ",
+      "kind": "name",
+      "ko": "쇼타키스트 B",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "シリコ",
+      "kind": "name",
+      "ko": "시리코",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "シルバ(絶頂中)",
+      "kind": "name",
+      "ko": "실바(절정 중)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ソーヴェグラー",
+      "kind": "name",
+      "ko": "소베글러",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ダナディリー",
+      "kind": "name",
+      "ko": "다나딜리",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "チファ",
+      "kind": "name",
+      "ko": "치파",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ヌイ",
+      "kind": "name",
+      "ko": "누이",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ヌタバ",
+      "kind": "name",
+      "ko": "누타바",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ネイス",
+      "kind": "name",
+      "ko": "네이스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ノーティー",
+      "kind": "name",
+      "ko": "노티",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ハリエラ",
+      "kind": "name",
+      "ko": "하리에라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ピューリ",
+      "kind": "name",
+      "ko": "퓨리",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ブンコ",
+      "kind": "name",
+      "ko": "분코",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "プテリア",
+      "kind": "name",
+      "ko": "프테리아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "プラチナ晴着",
+      "kind": "name",
+      "ko": "플라티나(새해 의상)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "プリン",
+      "kind": "name",
+      "ko": "푸린",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ヘディア",
+      "kind": "name",
+      "ko": "헤디아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ベルティオ",
+      "kind": "name",
+      "ko": "벨티오",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ペロロス",
+      "kind": "name",
+      "ko": "페로로스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ペロロス肉",
+      "kind": "name",
+      "ko": "페로로스(육체)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ペント",
+      "kind": "name",
+      "ko": "펜토",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ホヅキ",
+      "kind": "name",
+      "ko": "호즈키",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "マギー",
+      "kind": "name",
+      "ko": "매기",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "マズルXmas",
+      "kind": "name",
+      "ko": "머즐(크리스마스)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "マリドゥーラ",
+      "kind": "name",
+      "ko": "마리둘라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "マージェル",
+      "kind": "name",
+      "ko": "마젤",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ミスレナ",
+      "kind": "name",
+      "ko": "미스레나",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ミテラスXmas",
+      "kind": "name",
+      "ko": "미테라스(크리스마스)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ヤナギ",
+      "kind": "name",
+      "ko": "야나기",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ヤーセファ",
+      "kind": "name",
+      "ko": "야세파",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ライムもんくえ",
+      "kind": "name",
+      "ko": "라임(몬퀘)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラピス",
+      "kind": "name",
+      "ko": "라피스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラミもんくえ",
+      "kind": "name",
+      "ko": "라미(몬퀘)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リッティ",
+      "kind": "name",
+      "ko": "리티",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リデル",
+      "kind": "name",
+      "ko": "리델",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リュプチェ",
+      "kind": "name",
+      "ko": "류프체",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ルカもんくえ",
+      "kind": "name",
+      "ko": "루카(몬퀘)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ルププ",
+      "kind": "name",
+      "ko": "루푸푸",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "レップ",
+      "kind": "name",
+      "ko": "레프",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ワエマワ晴着",
+      "kind": "name",
+      "ko": "와에마와(새해 의상)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "兵士Ａ・ミカ",
+      "kind": "name",
+      "ko": "병사 A·미카",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "副ギルドマスター",
+      "kind": "name",
+      "ko": "부길드 마스터",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "女吟遊詩人Ａ",
+      "kind": "name",
+      "ko": "여성 음유시인 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "密猟者Ｏ",
+      "kind": "name",
+      "ko": "밀렵꾼 O",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "密猟者Ｓ",
+      "kind": "name",
+      "ko": "밀렵꾼 S",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "密猟者Ｘ(HEAVEN状態)",
+      "kind": "name",
+      "ko": "밀렵꾼 X(HEAVEN 상태)",
+      "old_ko": null
+    }
+  ],
+  "entries": [
+    {
+      "after": "여우(몬퀘)",
+      "before": null,
+      "key": "きつねもんくえ",
+      "kind": "name"
+    },
+    {
+      "after": "타마모(몬퀘)",
+      "before": null,
+      "key": "たまももんくえ",
+      "kind": "name"
+    },
+    {
+      "after": "앨리스(몬퀘)",
+      "before": null,
+      "key": "アリスもんくえ",
+      "kind": "name"
+    },
+    {
+      "after": "알마 엘마(몬퀘)",
+      "before": null,
+      "key": "アルマエルマもんくえ",
+      "kind": "name"
+    },
+    {
+      "after": "이치",
+      "before": null,
+      "key": "イチ",
+      "kind": "name"
+    },
+    {
+      "after": "이치(분신)",
+      "before": null,
+      "key": "イチ(分身)",
+      "kind": "name"
+    },
+    {
+      "after": "이피자르",
+      "before": null,
+      "key": "イフィジャール",
+      "kind": "name"
+    },
+    {
+      "after": "우키스사",
+      "before": null,
+      "key": "ウキスサ",
+      "kind": "name"
+    },
+    {
+      "after": "우시오",
+      "before": null,
+      "key": "ウシオ",
+      "kind": "name"
+    },
+    {
+      "after": "울네라",
+      "before": null,
+      "key": "ウルネッラ",
+      "kind": "name"
+    },
+    {
+      "after": "엘프 족장",
+      "before": null,
+      "key": "エルフの族長",
+      "kind": "name"
+    },
+    {
+      "after": "엘베티에(몬퀘)",
+      "before": null,
+      "key": "エルベティエもんくえ",
+      "kind": "name"
+    },
+    {
+      "after": "그란베리아(몬퀘)",
+      "before": null,
+      "key": "グランベリアもんくえ",
+      "kind": "name"
+    },
+    {
+      "after": "쇼타키스트 A",
+      "before": null,
+      "key": "ショタキストＡ",
+      "kind": "name"
+    },
+    {
+      "after": "쇼타키스트 B",
+      "before": null,
+      "key": "ショタキストＢ",
+      "kind": "name"
+    },
+    {
+      "after": "시리코",
+      "before": null,
+      "key": "シリコ",
+      "kind": "name"
+    },
+    {
+      "after": "실바(절정 중)",
+      "before": null,
+      "key": "シルバ(絶頂中)",
+      "kind": "name"
+    },
+    {
+      "after": "소베글러",
+      "before": null,
+      "key": "ソーヴェグラー",
+      "kind": "name"
+    },
+    {
+      "after": "다나딜리",
+      "before": null,
+      "key": "ダナディリー",
+      "kind": "name"
+    },
+    {
+      "after": "치파",
+      "before": null,
+      "key": "チファ",
+      "kind": "name"
+    },
+    {
+      "after": "누이",
+      "before": null,
+      "key": "ヌイ",
+      "kind": "name"
+    },
+    {
+      "after": "누타바",
+      "before": null,
+      "key": "ヌタバ",
+      "kind": "name"
+    },
+    {
+      "after": "네이스",
+      "before": null,
+      "key": "ネイス",
+      "kind": "name"
+    },
+    {
+      "after": "노티",
+      "before": null,
+      "key": "ノーティー",
+      "kind": "name"
+    },
+    {
+      "after": "하리에라",
+      "before": null,
+      "key": "ハリエラ",
+      "kind": "name"
+    },
+    {
+      "after": "퓨리",
+      "before": null,
+      "key": "ピューリ",
+      "kind": "name"
+    },
+    {
+      "after": "분코",
+      "before": null,
+      "key": "ブンコ",
+      "kind": "name"
+    },
+    {
+      "after": "프테리아",
+      "before": null,
+      "key": "プテリア",
+      "kind": "name"
+    },
+    {
+      "after": "플라티나(새해 의상)",
+      "before": null,
+      "key": "プラチナ晴着",
+      "kind": "name"
+    },
+    {
+      "after": "푸린",
+      "before": null,
+      "key": "プリン",
+      "kind": "name"
+    },
+    {
+      "after": "헤디아",
+      "before": null,
+      "key": "ヘディア",
+      "kind": "name"
+    },
+    {
+      "after": "벨티오",
+      "before": null,
+      "key": "ベルティオ",
+      "kind": "name"
+    },
+    {
+      "after": "페로로스",
+      "before": null,
+      "key": "ペロロス",
+      "kind": "name"
+    },
+    {
+      "after": "페로로스(육체)",
+      "before": null,
+      "key": "ペロロス肉",
+      "kind": "name"
+    },
+    {
+      "after": "펜토",
+      "before": null,
+      "key": "ペント",
+      "kind": "name"
+    },
+    {
+      "after": "호즈키",
+      "before": null,
+      "key": "ホヅキ",
+      "kind": "name"
+    },
+    {
+      "after": "매기",
+      "before": null,
+      "key": "マギー",
+      "kind": "name"
+    },
+    {
+      "after": "머즐(크리스마스)",
+      "before": null,
+      "key": "マズルXmas",
+      "kind": "name"
+    },
+    {
+      "after": "마리둘라",
+      "before": null,
+      "key": "マリドゥーラ",
+      "kind": "name"
+    },
+    {
+      "after": "마젤",
+      "before": null,
+      "key": "マージェル",
+      "kind": "name"
+    },
+    {
+      "after": "미스레나",
+      "before": null,
+      "key": "ミスレナ",
+      "kind": "name"
+    },
+    {
+      "after": "미테라스(크리스마스)",
+      "before": null,
+      "key": "ミテラスXmas",
+      "kind": "name"
+    },
+    {
+      "after": "야나기",
+      "before": null,
+      "key": "ヤナギ",
+      "kind": "name"
+    },
+    {
+      "after": "야세파",
+      "before": null,
+      "key": "ヤーセファ",
+      "kind": "name"
+    },
+    {
+      "after": "라임(몬퀘)",
+      "before": null,
+      "key": "ライムもんくえ",
+      "kind": "name"
+    },
+    {
+      "after": "라피스",
+      "before": null,
+      "key": "ラピス",
+      "kind": "name"
+    },
+    {
+      "after": "라미(몬퀘)",
+      "before": null,
+      "key": "ラミもんくえ",
+      "kind": "name"
+    },
+    {
+      "after": "리티",
+      "before": null,
+      "key": "リッティ",
+      "kind": "name"
+    },
+    {
+      "after": "리델",
+      "before": null,
+      "key": "リデル",
+      "kind": "name"
+    },
+    {
+      "after": "류프체",
+      "before": null,
+      "key": "リュプチェ",
+      "kind": "name"
+    },
+    {
+      "after": "루카(몬퀘)",
+      "before": null,
+      "key": "ルカもんくえ",
+      "kind": "name"
+    },
+    {
+      "after": "루푸푸",
+      "before": null,
+      "key": "ルププ",
+      "kind": "name"
+    },
+    {
+      "after": "레프",
+      "before": null,
+      "key": "レップ",
+      "kind": "name"
+    },
+    {
+      "after": "와에마와(새해 의상)",
+      "before": null,
+      "key": "ワエマワ晴着",
+      "kind": "name"
+    },
+    {
+      "after": "병사 A·미카",
+      "before": null,
+      "key": "兵士Ａ・ミカ",
+      "kind": "name"
+    },
+    {
+      "after": "부길드 마스터",
+      "before": null,
+      "key": "副ギルドマスター",
+      "kind": "name"
+    },
+    {
+      "after": "여성 음유시인 A",
+      "before": null,
+      "key": "女吟遊詩人Ａ",
+      "kind": "name"
+    },
+    {
+      "after": "밀렵꾼 O",
+      "before": null,
+      "key": "密猟者Ｏ",
+      "kind": "name"
+    },
+    {
+      "after": "밀렵꾼 S",
+      "before": null,
+      "key": "密猟者Ｓ",
+      "kind": "name"
+    },
+    {
+      "after": "밀렵꾼 X(HEAVEN 상태)",
+      "before": null,
+      "key": "密猟者Ｘ(HEAVEN状態)",
+      "kind": "name"
+    }
+  ],
+  "review_id": "monmusu-pro-b004-20261105-same-model-pass2-r1",
+  "schema": "gc-current-knowledge-change-v1",
+  "translation_input": false
+}

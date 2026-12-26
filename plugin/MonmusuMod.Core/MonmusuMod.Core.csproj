@@ -5,4 +5,7 @@
     <Nullable>enable</Nullable>
     <Deterministic>true</Deterministic>
   </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="NovelSpeakers.json;NovelReadings.json" />
+  </ItemGroup>
 </Project>

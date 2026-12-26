@@ -3,24 +3,24 @@
     {
       "kind": "master",
       "path": "master.json",
-      "sha256": "e03a8163512d40f2dc3e8ac18b085366c1d0d62f10dd42b7322f64e78a7d1aa1",
-      "size": 22149800
+      "sha256": "dd2c2f2988eb9b0f349e8a5dd6008a6b0b7a80d3c873e7a9a7a21e8fb5aed616",
+      "size": 23000642
     },
     {
       "kind": "general_ui",
       "path": "ui.json",
-      "sha256": "31a5c5e86e8c73c72038132266164a6a28d5ad3552ca23156007ce85729de978",
-      "size": 99211
+      "sha256": "fcbcab286d40c031bf5f227a0ad03da30a96496a5a2bf190d52b20bc88a865aa",
+      "size": 103250
     },
     {
       "kind": "master_bindings",
       "path": "master-bindings.json",
-      "sha256": "5d74c7e452625c782097afb3c4c68fe2ed6d2c230be1cf92e7b61ae33a08cc48",
-      "size": 740455
+      "sha256": "5c50a8d2bee4a765bb4d03485c82299cdf4744a4c5e976bbebcb447170bb22f4",
+      "size": 764301
     }
   ],
   "locale": "ko",
   "origin": "local",
-  "revision": "mm-ui-67304a5d743ed564206e98b1",
+  "revision": "mm-ui-5b476ef7acaa0f4810b6c0e1",
   "schema_version": 1
 }

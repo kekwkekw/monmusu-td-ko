@@ -20,9 +20,25 @@ internal sealed class KoreanFont
     readonly HashSet<char> reportedMissing = new();
     Font? font;
     TMP_FontAsset? tmpFont;
+    internal bool Owns(TMP_FontAsset asset) => tmpFont != null && tmpFont == asset;
+    internal DecorativeCaption.Glyph GlyphFor(char ch, TMP_FontAsset primary)
+    {
+        // TMP keeps Latin capitals and punctuation on the game's primary face.
+        var face = ch is >= '가' and <= '힣' ? tmpFont : primary;
+        if (face != null && face.characterLookupTable != null && face.characterLookupTable.TryGetValue(ch, out var character) &&
+            character.glyph is { } glyph && face.faceInfo.pointSize > 0)
+        {
+            float em = face.faceInfo.scale * character.scale * glyph.scale / face.faceInfo.pointSize;
+            var m = glyph.metrics;
+            return new(m.horizontalAdvance * em, m.horizontalBearingX * em,
+                (m.horizontalAdvance - m.horizontalBearingX - m.width) * em);
+        }
+        return new(1, 0, 0);
+    }
     AssetBundle? fontBundle;
     AssetBundle? legacyFontBundle;
     bool tmpAttempted;
+    bool registeredFallback;
     readonly HashSet<char> tmpCharacters = new();
     readonly Dictionary<int, (Font Font, FontStyle Style)> originalFonts = new();
     bool attempted;
@@ -31,8 +47,10 @@ internal sealed class KoreanFont
         => (this.family, this.bundlePath, this.enabled, this.info, this.warning, this.legacyBundlePath, this.globalFallback) =
             (family, bundlePath, enabled, info, warning, legacyBundlePath, globalFallback);
     static bool ContainsHangul(string? value) => UiDisplayText.ContainsHangul(value);
-    Font? EnsureFont()
+    internal Font? EnsureFont()
     {
+        // Managed handles do not keep native assets alive on scene unload.
+        if (attempted && font is not null && font == null) attempted = false;
         if (!attempted)
         {
             attempted = true;
@@ -40,12 +58,15 @@ internal sealed class KoreanFont
             {
                 try
                 {
-                    var bundle = AssetBundle.LoadFromFile(legacyBundlePath);
-                    var embedded = bundle?.LoadAsset_Internal("rhr-bold-novel", Il2CppType.Of<Font>())?.TryCast<Font>();
+                    var bundle = legacyFontBundle != null ? legacyFontBundle : AssetBundle.LoadFromFile(legacyBundlePath);
+                    var address = bundle?.GetAllAssetNames().FirstOrDefault(x =>
+                        x == "rhr-medium-novel" || x == "rhr-bold-novel");
+                    var embedded = address == null ? null : bundle!.LoadAsset_Internal(address, Il2CppType.Of<Font>())?.TryCast<Font>();
                     if (embedded == null || !embedded.dynamic || !embedded.HasCharacter('\uAC00'))
                         throw new InvalidDataException("Embedded dynamic Korean Font missing");
                     legacyFontBundle = bundle;
                     font = embedded;
+                    font.hideFlags |= HideFlags.DontUnloadUnusedAsset;
                     info($"MM_NOVEL_BODY_FONT_READY asset={font.name} dynamic={font.dynamic}");
                     return font;
                 }
@@ -68,6 +89,7 @@ internal sealed class KoreanFont
                     return null;
                 }
                 UnityEngine.Object.DontDestroyOnLoad(candidate);
+                candidate.hideFlags |= HideFlags.DontUnloadUnusedAsset;
                 font = candidate;
                 info("MM_FONT_READY family=" + family + " route=Internal_CreateDynamicFont");
             }
@@ -108,7 +130,7 @@ internal sealed class KoreanFont
     }
     public void Apply(TMP_Text? text)
     {
-        if (!enabled || text == null || !ContainsHangul(text.text) || EnsureFont() == null) return;
+        if (!enabled || text == null || !ContainsHangul(text.text)) return;
         if (!tmpAttempted)
         {
             tmpAttempted = true;
@@ -124,7 +146,8 @@ internal sealed class KoreanFont
                         if (tmpFont != null) break;
                     }
             }
-            tmpFont ??= TMP_FontAsset.CreateFontAsset(font!);
+            // A prebuilt TMP fallback has no dependency on the legacy Font.
+            if (tmpFont == null && EnsureFont() != null) tmpFont = TMP_FontAsset.CreateFontAsset(font!);
             if (tmpFont == null) { warning("MM_TMP_FONT_MISSING family=" + family); return; }
             if (tmpFont.material == null && fontBundle != null)
             {
@@ -152,17 +175,38 @@ internal sealed class KoreanFont
             }
             var gameMaterial = text.fontSharedMaterial;
             if (gameMaterial != null && gameMaterial.shader != null) tmpFont.material.shader = gameMaterial.shader;
-            if (tmpFont.atlasTexture != null) tmpFont.material.mainTexture = tmpFont.atlasTexture;
+            // Unloading AdvScene can collect unused native assets even when
+            // their managed wrappers survive. Keep only our own assets alive.
+            tmpFont.hideFlags |= HideFlags.DontUnloadUnusedAsset;
+            tmpFont.material.hideFlags |= HideFlags.DontUnloadUnusedAsset;
+            if (tmpFont.atlasTexture != null)
+            {
+                tmpFont.atlasTexture.hideFlags |= HideFlags.DontUnloadUnusedAsset;
+                tmpFont.material.mainTexture = tmpFont.atlasTexture;
+            }
             UnityEngine.Object.DontDestroyOnLoad(tmpFont);
             tmpFont.ReadFontAssetDefinition();
-            // Korean prose wraps at spaces, while the existing CJK rules still
-            // govern Japanese. This does not modify source strings or tags.
-            TMP_Settings.instance.m_UseModernHangulLineBreakingRules = true;
-            if (globalFallback && !TMP_Settings.fallbackFontAssets.Contains(tmpFont)) TMP_Settings.fallbackFontAssets.Add(tmpFont);
             info("MM_TMP_FONT_READY asset=" + tmpFont.name + " route=" + (fontBundle != null ? "bundle" : "dynamic"));
             info($"MM_TMP_FONT_INFO glyphs={tmpFont.characterTable.Count} atlas={tmpFont.atlasWidth}x{tmpFont.atlasHeight} point={tmpFont.faceInfo.pointSize} scale={tmpFont.faceInfo.scale} texture={tmpFont.material.mainTexture?.name} shader={tmpFont.material.shader?.name}");
         }
         if (tmpFont == null) return;
+        // The game can reload TMP_Settings independently of the font bundles.
+        // Keep RHR global and Maple confined to Kurokane's own fallback list.
+        var settings = TMP_Settings.instance;
+        if (settings != null)
+        {
+            if (!settings.m_UseModernHangulLineBreakingRules) settings.m_UseModernHangulLineBreakingRules = true;
+            if (globalFallback)
+            {
+                var fallbacks = settings.m_fallbackFontAssets ??= new Il2CppSystem.Collections.Generic.List<TMP_FontAsset>();
+                if (!fallbacks.Contains(tmpFont))
+                {
+                    fallbacks.Add(tmpFont);
+                    if (registeredFallback) info("MM_TMP_FALLBACK_RESTORED asset=" + tmpFont.name);
+                }
+                registeredFallback = true;
+            }
+        }
         string missing = new(text.text.Where(ch => ContainsHangul(ch.ToString()) && tmpCharacters.Add(ch)).Distinct().ToArray());
         if (missing.Length > 0)
         {
@@ -172,6 +216,7 @@ internal sealed class KoreanFont
         }
         var primary = text.font;
         if (primary == null) { text.font = tmpFont; return; }
+        if (primary == tmpFont) return;
         // Retain each UI's primary font/material and use Korean only as a fallback.
         // Japanese/numeric labels therefore keep their original appearance.
         primary.fallbackFontAssetTable ??= new Il2CppSystem.Collections.Generic.List<TMP_FontAsset>();

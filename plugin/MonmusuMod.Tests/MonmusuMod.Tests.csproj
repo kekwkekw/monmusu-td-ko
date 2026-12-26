@@ -4,4 +4,6 @@
     <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup><ProjectReference Include="../MonmusuMod.Core/MonmusuMod.Core.csproj" /></ItemGroup>
+  <ItemGroup><Compile Include="../MonmusuMod/UiWeightSettings.cs" Link="UiWeightSettings.cs" /></ItemGroup>
+  <ItemGroup><Compile Include="../MonmusuMod/HelpBody.cs" Link="HelpBody.cs" /></ItemGroup>
 </Project>
