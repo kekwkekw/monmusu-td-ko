@@ -49,7 +49,14 @@ function Restore-Fixture {
 }
 Write-Host "PowerShell $($PSVersionTable.PSVersion) $root"
 Put-Fixture "$game\monster_musume_tdx.exe" ''
-Put-Fixture "$bep\core\BepInEx.Core.dll" ''
+function New-LoaderFixture($Base) {
+    Put-Fixture "$Base/doorstop_config.ini" "[General]`nenabled=true`ntarget_assembly=BepInEx/core/BepInEx.Unity.IL2CPP.dll`n[Il2Cpp]`ncoreclr_path=dotnet/coreclr.dll`ncorlib_dir=dotnet"
+    foreach ($file in 'BepInEx/core/BepInEx.Core.dll','BepInEx/core/BepInEx.Unity.IL2CPP.dll','winhttp.dll','dotnet/coreclr.dll','dotnet/System.Private.CoreLib.dll') {
+        Put-Fixture "$Base/$file" ''
+        [IO.File]::Copy("$env:SystemRoot/System32/where.exe","$Base/$file",$true)
+    }
+}
+New-LoaderFixture $game
 $full = !!$PackageDir
 if ($full) {
     $pkg = (Get-Item -LiteralPath $PackageDir).FullName
@@ -107,6 +114,19 @@ Check-Fixture ([IO.File]::Exists("$plugins/ThirdParty.dll") -and [IO.File]::Exis
     [IO.File]::Exists("$bep/disabled-plugins/$($first.id)/XUnity.ResourceRedirector/old")) 'only named directories moved'
 if (!$full) {
     $second = Install-Fixture
+    $outer = Install-Fixture
+    $offsite = Join-Path ([IO.Path]::GetTempPath()) ('mm-archive-'+[guid]::NewGuid().ToString('N'))
+    [void][IO.Directory]::CreateDirectory($offsite)
+    $arch = & $restore -GameDir $game -BackupId $second.id -ArchiveTo $offsite | ConvertFrom-Json
+    Check-Fixture ($arch.status -eq 'ARCHIVED' -and [IO.File]::Exists("$($second.backup)/archived.json") -and
+        ![IO.Directory]::Exists("$($second.backup)/previous")) "offload older plugin to $offsite"
+    Check-Fixture ((Restore-Fixture).status -eq 'RESTORED') 'restore latest without archive'
+    $savedId = "$($arch.backup)/installation.id"
+    $savedBytes = [IO.File]::ReadAllBytes($savedId)
+    Put-Fixture $savedId 'changed'
+    Fail-Fixture { Restore-Fixture } '보관본'
+    Check-Fixture ([IO.File]::ReadAllText("$target/installation.id") -eq $second.id) 'changed archive leaves current plugin intact'
+    [IO.File]::WriteAllBytes($savedId,$savedBytes)
     Check-Fixture ($second.id -ne $first.id -and $second.manifest_sha256 -eq $first.manifest_sha256) 'same data reinstall'
     $lock = [IO.File]::Open($config,'Open','Read','Read')
     try { Fail-Fixture { Restore-Fixture } '.+' } finally { $lock.Dispose() }
@@ -153,7 +173,7 @@ $outside = "$root\unrelated"
 $linked = "$root\linked"
 Put-Fixture "$outside\sentinel" 'test'
 Put-Fixture "$linked\monster_musume_tdx.exe" ''
-Put-Fixture "$linked\BepInEx\core\BepInEx.Core.dll" ''
+New-LoaderFixture $linked
 $link = "$linked\BepInEx\plugins"
 [void](New-Item -ItemType Junction -Path $link -Target $outside)
 try {
@@ -165,7 +185,7 @@ try {
 
 $deep = Join-Path $root ('d' * [Math]::Max(1,154 - $root.Length))
 Put-Fixture "$deep\monster_musume_tdx.exe" ''
-Put-Fixture "$deep\BepInEx\core\BepInEx.Core.dll" ''
+New-LoaderFixture $deep
 $long = & $install -GameDir $deep -PackageDir $pkg | ConvertFrom-Json
 $actual = "$deep\BepInEx\plugins\MonmusuMod\$png".Replace('/','\')
 Check-Fixture ($actual.Length -ge 260 -and [IO.File]::ReadAllText("\\?\$actual") -eq $png) "deep path ($($actual.Length) characters)"
@@ -176,7 +196,7 @@ Check-Fixture ($result.status -eq 'RESTORED' -and ![IO.Directory]::Exists("$deep
 $real = Join-Path $root '실제 위치'
 $aliasGame = Join-Path $root 'DMM Link'
 Put-Fixture "$real\monster_musume_tdx.exe" ''
-Put-Fixture "$real\BepInEx\core\BepInEx.Core.dll" ''
+New-LoaderFixture $real
 $cfgPath = "$real\BepInEx\config\kekwkekw.monmusu.ko.cfg"
 Put-Fixture $cfgPath ''
 [void](New-Item -ItemType Junction -Path $aliasGame -Target $real)

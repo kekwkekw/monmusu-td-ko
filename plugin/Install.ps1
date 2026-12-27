@@ -1,30 +1,27 @@
 ﻿#requires -Version 5.1
 param(
     [Parameter(Mandatory)][string]$GameDir,
-    [string]$PackageDir = $(if (Test-Path -LiteralPath "$PSScriptRoot/BUILD.json") { $PSScriptRoot } else { "$PSScriptRoot/../dist/MonmusuMod" }),
-    [AllowEmptyString()][string]$CdnBaseUrl
+    [string]$PackageDir,
+    [AllowEmptyString()][string]$CdnBaseUrl,
+    [switch]$RepairLoader
 )
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/Install.Common.ps1"
+$embeddedSetup = $false
+# Windows PowerShell 5.1 can evaluate param defaults before PSScriptRoot is set.
+if (!$PackageDir) {
+    $PackageDir = if (Test-Path -LiteralPath "$PSScriptRoot/BUILD.json") { $PSScriptRoot } else { "$PSScriptRoot/../dist/MonmusuMod" }
+}
 $package = Get-ModDirectory $PackageDir
 Assert-ModSource $package
 Assert-ModSource $PSScriptRoot
 Assert-ModLocation $package
 Assert-ModLocation "$package/BUILD.json"
-if (!(Test-Path -LiteralPath "$bep/core/BepInEx.Core.dll" -PathType Leaf)) {
-    throw 'BepInEx 6 IL2CPP를 먼저 설치하세요.'
-}
-if (!([IO.File]::Exists("$game/winhttp.dll") -or [IO.File]::Exists("$game/version.dll")) -or
-    ![IO.File]::Exists("$game/doorstop_config.ini") -or
-    ![IO.File]::Exists("$bep/core/BepInEx.Unity.IL2CPP.dll")) {
-    Write-Warning '일반적인 BepInEx IL2CPP 로더 구성이 확인되지 않습니다. 설치 후 LogOutput.log를 확인하세요.'
-} else {
-    try {
-        if ([IO.File]::ReadAllText("$game/doorstop_config.ini",$utf8) -match '(?im)^\s*enabled\s*=\s*false\b') {
-            Write-Warning 'Doorstop이 비활성화되어 있습니다. 플러그인이 로드되지 않을 수 있습니다.'
-        }
-    } catch { Write-Warning "로더 설정 확인 실패. $_" }
-}
+$origin = Get-ModOrigin
+$loaderMode = Get-ModLoaderMode
+if ($RepairLoader -and $loaderMode -ne 'repair') { throw '복구할 수 있는 동봉 로더가 없습니다.' }
+if (!$RepairLoader -and $loaderMode -eq 'repair') { throw '동봉 로더 복구가 필요합니다. Setup.exe에서 로더 복구를 선택하세요.' }
+$loaderFiles = $null
 
 $disabled = "$bep/disabled-plugins"
 Assert-ModLocation $disabled
@@ -46,7 +43,7 @@ $files = @{}
 foreach ($field in $build.sha256.PSObject.Properties) {
     $name = $field.Name
     if ($name -match '(^/|\\|:|//|(^|/)\.\.?(/|$)|[. ](/|$))' -or
-        (!$name.StartsWith($prefix,[StringComparison]::Ordinal) -and $name -notin 'Install.ps1','Restore.ps1','Install.Common.ps1','README_KO.md') -or
+        (!$name.StartsWith($prefix,[StringComparison]::Ordinal) -and $name -notin 'Install.ps1','Restore.ps1','Install.Common.ps1','README_KO.md','loader/BepInEx.zip') -or
         $field.Value -notmatch '^[0-9a-f]{64}$') { throw "잘못된 패키지 항목입니다. $name" }
     $files.Add($name,$field.Value)
 }
@@ -86,22 +83,32 @@ $backup = Join-Path $backups $id
 # Keep the transient copy outside plugins and the deeply nested backup tree.
 $stage = Join-Path $bep ('.mm-' + $id.Substring(0,16))
 if (Test-Path -LiteralPath $stage) { throw "임시 폴더가 이미 있습니다. $stage" }
+$loaderStage = Join-Path $game ('.ml-' + $id.Substring(0,16))
+if (Test-Path -LiteralPath $loaderStage) { throw "임시 경로가 이미 있습니다. $loaderStage" }
 $hasher = [Security.Cryptography.SHA256]::Create()
 $directories = @{}
 $isolated = [Collections.Generic.List[string]]::new()
 try {
-    foreach ($name in 'Install.ps1','Install.Common.ps1','Restore.ps1') {
-        Assert-ModLocation "$package/$name"
-        if ((Get-ModDigest "$package/$name") -ne $files[$name]) {
-            throw "설치 스크립트 해시 불일치. 같은 ZIP에서 전체를 다시 풀어 주세요. $name"
+    if (!$embeddedSetup) {
+        foreach ($name in 'Install.ps1','Install.Common.ps1','Restore.ps1') {
+            Assert-ModLocation "$package/$name"
+            if ((Get-ModDigest "$package/$name") -ne $files[$name]) {
+                throw "설치 스크립트 해시 불일치. 같은 ZIP에서 전체를 다시 풀어 주세요. $name"
+            }
         }
     }
     try {
         Assert-ModLocation "$package/README_KO.md"
         if ((Get-ModDigest "$package/README_KO.md") -ne $files['README_KO.md']) { throw 'README' }
     } catch { Write-Warning 'README_KO.md가 없거나 변경되었습니다. 설치를 계속합니다.' }
+    if ($RepairLoader) {
+        Assert-ModLocation "$package/loader"
+        Expand-ModLoader "$package/loader/BepInEx.zip" $loaderStage
+        Repair-ModLoader $loaderStage
+        return
+    }
     $payloadFiles = @($files.Keys | Where-Object { $_.StartsWith($prefix,[StringComparison]::Ordinal) })
-    [long]$required = 0
+    [long]$required = if ($loaderMode -eq 'new') { 100MB } else { 0 }
     foreach ($name in $payloadFiles) {
         $info = [IO.FileInfo]::new((Get-ModIoPath "$package/$name"))
         if (!$info.Exists) { throw "파일 누락. ZIP 전체 압축 해제와 백신 격리 내역을 확인하세요. $name" }
@@ -112,8 +119,17 @@ try {
     if ($null -ne $free -and $free -lt $required) {
         throw "설치 공간이 부족합니다. 게임 드라이브에서 최소 $([Math]::Ceiling($required/1MB)) MiB를 확보하세요."
     }
-    [void][IO.Directory]::CreateDirectory($stage)
+    if ($loaderMode -eq 'new') {
+        Assert-ModLocation "$package/loader"
+        Expand-ModLoader "$package/loader/BepInEx.zip" $loaderStage
+        $loaderFiles = Get-ModLoaderInventory $loaderStage
+    }
+    [void](Invoke-ModIo { [IO.Directory]::CreateDirectory($stage) })
+    $copied = 0
     foreach ($name in $payloadFiles) {
+        if (($copied++ % 100) -eq 0) {
+            Write-Progress -Activity '한국어 패치 설치' -Status '파일 복사 및 확인' -PercentComplete ([int](95 * $copied / $payloadFiles.Count))
+        }
         $path = Get-ModIoPath "$package/$name"
         if ($name.StartsWith($prefix,[StringComparison]::Ordinal)) {
             $relative = $name.Substring($prefix.Length)
@@ -125,7 +141,7 @@ try {
                     $parent += "\$part"
                     Assert-ModLocation $parent
                 }
-                [void][IO.Directory]::CreateDirectory((Get-ModIoPath "$stage/$dir"))
+                [void](Invoke-ModIo { [IO.Directory]::CreateDirectory((Get-ModIoPath "$stage/$dir")) })
                 $directories[$dir] = $true
             }
             if ([IO.File]::GetAttributes($path) -band [IO.FileAttributes]::ReparsePoint) { Assert-ModLocation $path }
@@ -135,27 +151,34 @@ try {
         }
         if ((Get-ModDigest $path) -ne $files[$name]) { throw "파일 해시 불일치. ZIP을 다시 확인하고 전체를 새 폴더에 풀어 주세요. $name" }
     }
+    if (Get-Process -Name monster_musume_tdx -ErrorAction SilentlyContinue) { throw '게임을 완전히 종료하세요.' }
     [IO.File]::WriteAllText("$stage/installation.id",$id,$utf8)
-    [void][IO.Directory]::CreateDirectory($backup)
-    [void][IO.Directory]::CreateDirectory($plugins)
-    [void][IO.Directory]::CreateDirectory("$bep/config")
+    [void](Invoke-ModIo { [IO.Directory]::CreateDirectory($backup) })
+    [void](Invoke-ModIo { [IO.Directory]::CreateDirectory($plugins) })
+    [void](Invoke-ModIo { [IO.Directory]::CreateDirectory("$bep/config") })
     $hadConfig = [IO.File]::Exists($config)
     $hadPlugin = [IO.Directory]::Exists($target)
-    [IO.File]::WriteAllLines("$backup/next.cfg",$lines,$utf8)
+    [IO.File]::WriteAllLines((Get-ModIoPath "$backup/next.cfg"),$lines,$utf8)
     foreach ($name in $xunity) {
         if ([IO.Directory]::Exists("$plugins/$name")) {
-            [void][IO.Directory]::CreateDirectory("$disabled/$id")
+            [void](Invoke-ModIo { [IO.Directory]::CreateDirectory("$disabled/$id") })
             Move-ModItem "$plugins/$name" "$disabled/$id/$name" -Directory
             $isolated.Add($name)
         }
     }
-    $state = @{version=$build.version; previous=$hadPlugin; config=$hadConfig; disabled=$isolated.ToArray()
+    $ownerId = if ($loaderFiles) { $id } elseif ($origin) { $origin.id }
+    $state = @{loader_origin=$ownerId; loader=$loaderFiles; version=$build.version; previous=$hadPlugin; config=$hadConfig; disabled=$isolated.ToArray()
         manifest_sha256=$build.manifest_sha256}
-    [IO.File]::WriteAllText("$backup/pending.json",($state | ConvertTo-Json),$utf8)
+    [IO.File]::WriteAllText((Get-ModIoPath "$backup/pending.json"),($state | ConvertTo-Json),$utf8)
     if ($hadPlugin) { Move-ModItem $target "$backup/previous" -Directory }
     Move-ModItem $stage $target -Directory
     if ($hadConfig) { Move-ModItem $config "$backup/previous.cfg" }
     Move-ModItem "$backup/next.cfg" $config
+    if ($loaderMode -eq 'new') {
+        foreach ($part in $loaderParts) {
+            Move-ModItem "$loaderStage/$part" "$game/$part" -Directory:([IO.Directory]::Exists("$loaderStage/$part"))
+        }
+    }
     Move-ModItem "$backup/pending.json" "$backup/install.json"
 } catch {
     Undo-ModMoves
@@ -167,9 +190,14 @@ try {
     throw
 } finally {
     $hasher.Dispose()
+    if ([IO.Directory]::Exists($loaderStage) -and [IO.Path]::GetDirectoryName($loaderStage) -eq $game -and
+        [IO.Path]::GetFileName($loaderStage) -ceq ('.ml-' + $id.Substring(0,16))) {
+        try { Assert-ModLocation $loaderStage; [IO.Directory]::Delete((Get-ModIoPath $loaderStage -Extended),$true) }
+        catch { Write-Warning "로더 임시 경로 정리 실패. $loaderStage" }
+    }
 }
 try {
     $count = @([IO.Directory]::EnumerateDirectories($backups) | Where-Object { [IO.Path]::GetFileName($_) -match '^[0-9a-f]{32}$' }).Count
     if ($count -ge 3) { Write-Warning "설치 백업 ${count}개 보존 중. 현재 설치 용량 $([Math]::Ceiling($required/1MB)) MiB. 백업별 용량과 정리 방법은 README_KO.md를 참고하세요." }
 } catch { Write-Warning '설치는 완료됐지만 백업 수를 확인하지 못했습니다.' }
-@{status='INSTALLED'; version=$build.version; backup=$backup; id=$id; manifest_sha256=$build.manifest_sha256} | ConvertTo-Json
+@{status='INSTALLED'; loader=$loaderMode; version=$build.version; backup=$backup; id=$id; manifest_sha256=$build.manifest_sha256} | ConvertTo-Json

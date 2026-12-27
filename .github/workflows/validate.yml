@@ -52,6 +52,16 @@ jobs:
         shell: pwsh
         run: ${{ matrix.shell }} -NoProfile -NonInteractive -File ./plugin/Test-Install.ps1
 
+      - uses: actions/setup-python@v5
+        if: matrix.shell == 'powershell'
+        with:
+          python-version: '3.14'
+      - name: Compile Setup.exe and exercise offline loader recovery
+        if: matrix.shell == 'powershell'
+        env:
+          MONMUSU_MOCK_LOADER: '1'
+        run: python -X utf8 -m unittest discover -s tools -p test_setup.py -v
+
   runtime-core-tests:
     name: Runtime core (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
