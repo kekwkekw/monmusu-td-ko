@@ -49,15 +49,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Parse scripts and test staged installation, rollback and restore
-        shell: ${{ matrix.shell }}
-        run: |
-          foreach ($name in 'Install.Common.ps1','Install.ps1','Restore.ps1','Test-Install.ps1') {
-            $tokens = $errors = $null
-            $path = (Get-Item -LiteralPath "plugin/$name").FullName
-            [void][System.Management.Automation.Language.Parser]::ParseFile($path,[ref]$tokens,[ref]$errors)
-            if ($errors) { throw ($errors -join [Environment]::NewLine) }
-          }
-          & ./plugin/Test-Install.ps1
+        shell: pwsh
+        run: ${{ matrix.shell }} -NoProfile -NonInteractive -File ./plugin/Test-Install.ps1
 
   runtime-core-tests:
     name: Runtime core (${{ matrix.os }})

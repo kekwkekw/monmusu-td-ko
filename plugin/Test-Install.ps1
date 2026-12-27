@@ -2,6 +2,13 @@
 # Isolated Windows fixtures only. No real game, loader, CDN or changes to the registry.
 param([string]$PackageDir)
 $ErrorActionPreference = 'Stop'
+foreach ($name in 'Install.Common.ps1','Install.ps1','Restore.ps1','Test-Install.ps1') {
+  $tokens = $errors = $null
+  $path = Join-Path $PSScriptRoot $name
+  [void][System.Management.Automation.Language.Parser]::ParseFile($path,[ref]$tokens,[ref]$errors)
+  if ($errors) { throw ($errors -join [Environment]::NewLine) }
+}
+
 $base = [IO.Path]::GetFullPath("$PSScriptRoot/../work/phase14")
 $root = Join-Path $base ([guid]::NewGuid().ToString('N'))
 $game = Join-Path $root '게임 폴더 [모의]'
