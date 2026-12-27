@@ -1,0 +1,29 @@
+name: "설치·업데이트·복구 오류"
+description: "설치기 실행, 업데이트, 백업 또는 복원에 실패했어요."
+labels: ["installer"]
+body:
+  - type: markdown
+    attributes:
+      value: "계정 ID, 인증 정보, 개인 경로와 민감한 화면은 올리지 마세요. [보안 문제는 비공개로 제보해 주세요.](https://github.com/kekwkekw/monmusu-td-ko/security/advisories/new)"
+  - type: textarea
+    id: details
+    attributes:
+      label: "어느 단계에서 어떤 오류가 표시되나요?"
+      description: "설치 방식과 오류 문구, 발생 직전에 한 작업을 적어 주세요."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "Windows 버전과 기존 설치 상태"
+      placeholder: "예) Windows 11, 0.9.8에서 업데이트, BepInEx 설치됨"
+  - type: input
+    id: version
+    attributes:
+      label: "패치 버전과 게임 버전"
+      placeholder: "알고 있는 것만 적어 주세요."
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "참고 자료"
+      description: "필요하면 개인 정보를 가린 화면이나 관련 로그 몇 줄만 첨부해 주세요."

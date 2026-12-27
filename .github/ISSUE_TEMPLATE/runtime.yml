@@ -1,0 +1,29 @@
+name: "게임 동작 오류"
+description: "게임 기동, 언어 전환, 스토리나 전투 중 문제가 생겨요."
+labels: ["runtime"]
+body:
+  - type: markdown
+    attributes:
+      value: "계정 ID, 인증 정보, 개인 경로와 민감한 화면은 올리지 마세요. [보안 문제는 비공개로 제보해 주세요.](https://github.com/kekwkekw/monmusu-td-ko/security/advisories/new)"
+  - type: textarea
+    id: details
+    attributes:
+      label: "무엇을 하면 어떤 현상이 발생하나요?"
+      description: "재현 순서와 기대한 동작을 적어 주세요."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "발생 조건"
+      placeholder: "퀘스트, 캐릭터, 배속, FPS 설정, 발생 빈도 등 확인 가능한 범위만 적어 주세요."
+  - type: input
+    id: version
+    attributes:
+      label: "패치 버전과 게임 버전"
+      placeholder: "알고 있는 것만 적어 주세요."
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "참고 자료"
+      description: "필요하면 개인 정보를 가린 화면이나 관련 로그 몇 줄만 첨부해 주세요."

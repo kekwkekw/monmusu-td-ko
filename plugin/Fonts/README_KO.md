@@ -14,3 +14,13 @@
 2026-11-16 빌드 작업 및 공식 배포본 출처 자료는 로컬 `work/ui-display-fix-20261116/`, `work/font-study-20261101/`, `work/font-ab-20261102/downloads/`에 있다. RHR TTF SHA-256은 `796587d75f77924294637ca3c2e0a79a5b257a1f753f99a24aa046f87daa62eb`, Maple TTF는 `d57eaff48a793ff872a0f33bba2943d058d07c81ed64c68054858a287b85811a`다.
 
 이번 정적 아틀라스는 2,949자(현대 한글 2,803자, 호환 자모 51자, ASCII 95자)를 포함한다. 원본 TTF의 한글 11,172자 지원과 구분한다. 번역에 새 글자가 추가되면 corpus를 다시 만들고 아틀라스의 포함 여부를 확인한다. 글꼴의 무단 개조나 게임 원본 폰트의 재배포를 하지 않는다.
+
+## 설정창용 동적 RHR Bold 만들기
+
+설치본의 네 번째 폰트인 `rhr-bold-novel.bundle`은 설정창의 `MenuBundle`이다. 이름에 novel이 남아 있지만 본문은 Medium을 사용한다. 초기 생성에 사용한 [NovelFontBuilder](Editor/NovelFontBuilder.cs)를 별도 Unity 2021.3.45f2 프로젝트에 넣는다.
+
+1. [RHR KR 0.990](https://github.com/CyanoHao/Resource-Han-Rounded/releases/tag/v0.990)의 Bold TTF를 `Assets/Fonts/ResourceHanRoundedKR-Bold.ttf`로 둔다. 사용한 입력의 SHA-256은 `796587d75f77924294637ca3c2e0a79a5b257a1f753f99a24aa046f87daa62eb`이다.
+2. `Assets/Editor/NovelFontBuilder.cs`를 배치하고 Unity에서 `-batchmode -nographics -quit -projectPath <UnityProject> -executeMethod NovelFontBuilder.Build -logFile <log>`로 실행한다. 다른 빌드와 출력 폴더를 분리한다.
+3. 프로젝트 옆 `bundles/rhr-bold-novel.bundle`이 생성된다. 동적 Font라서 TMP 지표 파일은 필요하지 않다. [승인된 번들 해시](bundles.json)와 비교한다. 재빌드 결과가 다르면 별도 실기 검수 후 교체한다.
+
+원본 TTF는 프로젝트에 커밋하지 않는다. 넥슨 서체는 원본 파일을 편집하지 않고 [UiFontBuilder](Editor/UiFontBuilder.cs)에서 정적 TMP 아틀라스를 만들고 원본 참조를 해제한다. [사용 조건](../THIRD_PARTY/Maple-notice.txt)을 동봉한다. 정적 아틀라스 배포에 관한 별도의 권리자 확인은 확보되지 않았다. 이용 형태를 변경할 때에는 원 배포처 조건을 다시 확인한다.

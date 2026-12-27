@@ -1,5 +1,7 @@
 # MonmusuMod 0.2.0 UI/master 실기 기록
 
+> 당시 환경의 실기 기록입니다. [현재 설치 안내](../README.md)와 [버전별 검증 이력](../docs/HISTORY_INDEX_KO.md)을 참고하세요.
+
 2026-11-01, Unity 2022.3.62f2 / BepInEx 6.0.0-be.752 / IL2CPP 게임에서 지정된 dmm-ex-launcher.ps1로 실행했다. XUnity AutoTranslator와 ResourceRedirector는 계속 비활성이다. 테스트 중 구매·강화·소모품 사용은 하지 않았다.
 
 ## 데이터와 실제 확인

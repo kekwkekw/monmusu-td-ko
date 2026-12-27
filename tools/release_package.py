@@ -12,6 +12,7 @@ from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 from ui_font_corpus import build
 from setup_package import compile_setup, loader_files
+from release_sources import write_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / 'plugin'
@@ -41,6 +42,7 @@ def assets():
             if data['bundle_sha256'] != digest or data['point_size'] <= 0 or data['asset'] != ('Maple' if name.startswith('maple') else 'RHR'):
                 raise ValueError('Invalid metrics: ' + name)
             yield metrics, 'fonts/' + metrics.name
+    yield ROOT / 'LICENSE', 'THIRD_PARTY/LICENSE'
     for name in ('GCMod-upstream-LICENSE', 'Maple-notice.txt', 'RHR-OFL.txt', 'README.md'):
         path = PLUGIN / 'THIRD_PARTY' / name
         if not path.stat().st_size:
@@ -85,6 +87,15 @@ def publish_local(pairs, previous):
         raise
 
 
+def check_binaries(stage):
+    # Setup.exe is built after this check. The upstream loader stays in its pinned ZIP.
+    for path in stage.rglob('*'):
+        name = path.relative_to(stage).as_posix()
+        if path.suffix.lower() in {'.exe', '.dll'} and name not in (
+                'payload/MonmusuMod.dll', 'payload/MonmusuMod.Core.dll'):
+            raise ValueError(f'Unexpected executable in staging directory: {name}')
+
+
 def finish(stage, published):
     stage = stage.resolve()
     if stage.parent != DIST or not stage.name.startswith('.build-'):
@@ -107,7 +118,9 @@ def finish(stage, published):
     for src, rel in loader_files():
         (stage / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, stage / rel)
+    write_sources(stage / 'notices', version)
     files = {f.relative_to(stage).as_posix(): sha(f) for f in sorted(stage.rglob('*')) if f.is_file() and f.relative_to(stage).parts[0] != 'notices'}
+    check_binaries(stage)
     for item in covered:
         if files['payload/data/' + item['path']] != item['sha256']:
             raise ValueError(item['path'])

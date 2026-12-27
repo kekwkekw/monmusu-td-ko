@@ -1,12 +1,17 @@
 # 몬스터 소녀 TD X 한국어 패치 · MonmusuMod
 
-Windows PC판의 시나리오, 메뉴, 캐릭터·장비·스킬 설명과 게임 내 이미지에 한국어를 적용합니다. 플레이 중 **F2**를 누르면 같은 화면에서 일본어 원문과 비교할 수 있습니다.
+[![최신 정식 버전](https://img.shields.io/github/v/release/kekwkekw/monmusu-td-ko?label=Release)](https://github.com/kekwkekw/monmusu-td-ko/releases/latest)
+![Windows x64](https://img.shields.io/badge/Windows-x64-0078D4)
+[![AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-267759)](docs/LICENSING_KO.md)
+[![빌드 및 검사](https://github.com/kekwkekw/monmusu-td-ko/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/kekwkekw/monmusu-td-ko/actions/workflows/validate.yml)
+
+Windows PC판을 위한 **비공식 한국어 패치**입니다. 시나리오, 메뉴, 캐릭터·장비·스킬 설명과 게임 내 이미지에 한국어를 적용합니다. 플레이 중 **F2**를 누르면 같은 화면에서 일본어 원문과 비교할 수 있습니다.
 
 **[MonmusuMod 0.9.9 설치용 ZIP 다운로드 · 약 606 MiB](https://github.com/kekwkekw/monmusu-td-ko/releases/download/v0.9.9/MonmusuMod-0.9.9.zip)** · [최신 릴리스](https://github.com/kekwkekw/monmusu-td-ko/releases/latest) · [SHA256SUMS](https://github.com/kekwkekw/monmusu-td-ko/releases/download/v0.9.9/SHA256SUMS)
 
 **처음 설치할 때도 `Setup.exe` 하나면 됩니다.** BepInEx 6 IL2CPP가 포함되어 있어 따로 설치하거나 PowerShell 명령을 입력할 필요가 없습니다.
 
-[설치 방법](#설치-방법) · [주요 기능](#주요-기능) · [단축키](#단축키) · [업데이트와 복원](#업데이트와-복원) · [문제 해결](#문제-해결)
+[설치 방법](#설치-방법) · [주요 기능](#주요-기능) · [단축키](#단축키) · [업데이트와 복원](#업데이트와-복원) · [문제 해결](#문제-해결) · [변경 이력](CHANGELOG.md)
 
 ## 설치 방법
 
@@ -41,6 +46,19 @@ Get-Content .\SHA256SUMS
 - **시나리오 감상** — CG를 최대 3.5배로 확대하고, 대화창과 버튼을 숨긴 상태로 스크린샷을 찍을 수 있습니다.
 - **프레임 설정** — 창 제목에 현재 FPS를 표시합니다. 비전투 화면은 FPS 제한을 선택할 수 있고, 전투와 리플레이는 게임 기본 설정을 따릅니다.
 
+<details>
+<summary><strong>게임 화면 보기</strong> · 시나리오, 능력치, 전투, 모드 설정</summary>
+
+| 시나리오 | 능력치 및 스킬 설명 |
+|:---:|:---:|
+| ![토르스의 이름과 한국어 대사](docs/screenshots/story.jpg) | ![능력치와 EX 스킬 설명](docs/screenshots/status.jpg) |
+| **전투 리플레이** | **F1 모드 설정** |
+| ![전투 중 비용 및 출격 인원](docs/screenshots/battle.jpg) | ![비전투 FPS와 언어 설정](docs/screenshots/settings.jpg) |
+
+개발 중 촬영한 실제 화면입니다. 버전에 따라 설정 항목과 배치가 다를 수 있습니다.
+
+</details>
+
 ## 단축키
 
 | 조작 | 기능 |
@@ -74,8 +92,14 @@ Get-Content .\SHA256SUMS
 - **F1이 열리지 않아요.** 게임 폴더의 `BepInEx\LogOutput.log`에서 `MM_READY`를 찾아보세요. 기록이 없다면 BepInEx 종류와 설치 경로를 확인하세요.
 - **일부 이미지가 일본어로 보여요.** 처음 연 화면에서는 다운로드가 끝날 때까지 잠시 원본이 보일 수 있습니다. 계속 보인다면 F1의 **이미지 번역** 설정을 확인하세요. 게임 업데이트로 원본이 바뀌었거나 번역이 없는 이미지는 일본어로 남을 수 있습니다.
 
-[상세 설정과 설치 오류 안내](plugin/README_KO.md) · [문제 제보](https://github.com/kekwkekw/monmusu-td-ko/issues)
+[상세 설정과 설치 오류 안내](plugin/README_KO.md) · [알려진 제약](docs/KNOWN_LIMITATIONS_KO.md) · [문제 제보](https://github.com/kekwkekw/monmusu-td-ko/issues/new/choose)
 
 ---
 
-번역 작업에 참여하거나 직접 빌드하려면 [개발자 안내](docs/DEVELOPER_KO.md)를 참고하세요.
+## 참여 및 라이선스
+
+[기여 방법](CONTRIBUTING.md) · [보안 문제 제보](SECURITY.md) · [문서 목록](docs/README.md) · [개발자 안내](docs/DEVELOPER_KO.md)
+
+Copyright (c) 2026 kekwkekw. 자체 코드·도구·설치 스크립트와 권리를 보유한 독자 작성 번역 기여분은 **[AGPL-3.0-only](LICENSE)**로 제공합니다.
+
+게임 제작사·서비스사와 제휴하지 않은 팬 프로젝트입니다. 게임 원문, 고유 명칭, 캐릭터, 일러스트와 가공 UI 이미지의 원작 권리는 각 권리자에게 있으며 이 라이선스로 재허가하지 않습니다. 외부 코드·로더·폰트는 각각의 이용 조건을 따릅니다. [적용 범위](docs/LICENSING_KO.md) · [외부 구성요소와 고지](THIRD_PARTY.md)

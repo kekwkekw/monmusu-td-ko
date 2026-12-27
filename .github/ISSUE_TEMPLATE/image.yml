@@ -1,0 +1,29 @@
+name: "이미지 오류"
+description: "이미지가 일본어로 남거나 다른 그림이 표시돼요."
+labels: ["image"]
+body:
+  - type: markdown
+    attributes:
+      value: "계정 ID, 인증 정보, 개인 경로와 민감한 화면은 올리지 마세요. [보안 문제는 비공개로 제보해 주세요.](https://github.com/kekwkekw/monmusu-td-ko/security/advisories/new)"
+  - type: textarea
+    id: details
+    attributes:
+      label: "어느 화면의 어떤 이미지인가요?"
+      description: "배너·버튼·캐릭터 이름과 실제 표시를 적어 주세요."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "F1 이미지 번역 설정과 F2 전환 결과"
+      placeholder: "잠시 기다리거나 다시 열었을 때의 차이도 도움이 됩니다."
+  - type: input
+    id: version
+    attributes:
+      label: "패치 버전과 게임 버전"
+      placeholder: "알고 있는 것만 적어 주세요."
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "참고 자료"
+      description: "필요하면 개인 정보를 가린 화면이나 관련 로그 몇 줄만 첨부해 주세요."
