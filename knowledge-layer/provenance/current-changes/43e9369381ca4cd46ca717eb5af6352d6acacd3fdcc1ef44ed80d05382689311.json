@@ -1,0 +1,385 @@
+{
+  "changes": [
+    {
+      "approved": true,
+      "id": "term:brownie",
+      "kind": "knowledge",
+      "old_sha256": "07329c67a76eeea09a64c4f613dfee90d9f17aff6734ec189fc910496e3b6a31",
+      "value": {
+        "content_available": true,
+        "id": "term:brownie",
+        "kind": "term",
+        "origin": {
+          "evidence": "Ev1120011Nml 1e977607c48a80ec4e8471bb065c0dafadb0494a1518685b972fda6e91aaade7:000002_235831368201583189:g0:r36; Ev1120051Nml dd232d51fb387b5e7731e8d6f465cfcffc2e75bd14a58dc10229406749bf72e3:000000_-4802259907394202190:g0:r7; Ev1120051Nml dd232d51fb387b5e7731e8d6f465cfcffc2e75bd14a58dc10229406749bf72e3:000000_-4802259907394202190:g0:r74; Ev1120071Nml 9b16ffb3f73649b1022af179bc9450c168b693c2e2f3437d411bc24c64e15a26:000002_5329200258217895704:g0:r34",
+          "review_id": "monmusu-codex-b020-20261226-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10461A0_Nml",
+            "Ev1120011Nml",
+            "Ev1120051Nml",
+            "Ev1120071Nml"
+          ]
+        },
+        "source_ids": [
+          "10461A0_Nml",
+          "Ev1120011Nml",
+          "Ev1120051Nml",
+          "Ev1120071Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "브라우니 소녀",
+          "source_text": "ブラウニー娘"
+        }
+      }
+    },
+    {
+      "approved": true,
+      "id": "term:astaroth",
+      "kind": "knowledge",
+      "old_sha256": "10ab6f7705f8580e51359f7f9040f36f69fdb9d2ae19b6da103bbfc7feef4698",
+      "value": {
+        "content_available": true,
+        "id": "term:astaroth",
+        "kind": "term",
+        "origin": {
+          "evidence": "Ev1120051Nml dd232d51fb387b5e7731e8d6f465cfcffc2e75bd14a58dc10229406749bf72e3:000000_-4802259907394202190:g0:r9",
+          "review_id": "monmusu-codex-b020-20261226-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10470A0_Nml",
+            "Ev1120031Nml",
+            "Ev1120051Nml"
+          ]
+        },
+        "source_ids": [
+          "10470A0_Nml",
+          "Ev1120031Nml",
+          "Ev1120051Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "아스타로트 소녀",
+          "source_text": "アスタロト娘"
+        }
+      }
+    },
+    {
+      "approved": true,
+      "id": "term:cailleach-bheur",
+      "kind": "knowledge",
+      "old_sha256": "6b3195bdf79f6e8daac30a2a9d99049ef57a46482431a07f85c90768b71d83fe",
+      "value": {
+        "content_available": true,
+        "id": "term:cailleach-bheur",
+        "kind": "term",
+        "origin": {
+          "evidence": "Ev1120051Nml dd232d51fb387b5e7731e8d6f465cfcffc2e75bd14a58dc10229406749bf72e3:000000_-4802259907394202190:g0:r9",
+          "review_id": "monmusu-codex-b020-20261226-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10497A0_Nml",
+            "10497B0_Nml",
+            "Ev1120031Nml",
+            "Ev1120051Nml"
+          ]
+        },
+        "source_ids": [
+          "10497A0_Nml",
+          "10497B0_Nml",
+          "Ev1120031Nml",
+          "Ev1120051Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "칼리어흐 베라 소녀",
+          "source_text": "カリアッハベーラ娘"
+        }
+      }
+    },
+    {
+      "approved": true,
+      "id": "term:belagara-master",
+      "kind": "knowledge",
+      "old_sha256": "568f870bd82b3de5000b4a01bf42714c21bf93d8861d293cc6221b9b5c5e8d28",
+      "value": {
+        "content_available": true,
+        "id": "term:belagara-master",
+        "kind": "term",
+        "origin": {
+          "evidence": "Eb112006ANml 0525bb8564a4f9267c880b01ed5568ea62df6e9dd46951caa9cf4452285d2247:000002_3670174636121409932:g0:r11; Ev1120051Nml dd232d51fb387b5e7731e8d6f465cfcffc2e75bd14a58dc10229406749bf72e3:000000_-4802259907394202190:g0:r36",
+          "review_id": "monmusu-codex-b020-20261226-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10497A0_Nml",
+            "10497A1_R18",
+            "10497B0_Nml",
+            "10497B1_R18",
+            "Eb112006ANml",
+            "Ev1120031Nml",
+            "Ev1120051Nml"
+          ]
+        },
+        "source_ids": [
+          "10497A0_Nml",
+          "10497A1_R18",
+          "10497B0_Nml",
+          "10497B1_R18",
+          "Eb112006ANml",
+          "Ev1120031Nml",
+          "Ev1120051Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "주인 도령",
+          "source_text": "ご主人坊"
+        }
+      }
+    }
+  ],
+  "entries": [
+    {
+      "after": {
+        "content_available": true,
+        "id": "term:astaroth",
+        "kind": "term",
+        "origin": {
+          "evidence": "Ev1120051Nml dd232d51fb387b5e7731e8d6f465cfcffc2e75bd14a58dc10229406749bf72e3:000000_-4802259907394202190:g0:r9",
+          "review_id": "monmusu-codex-b020-20261226-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10470A0_Nml",
+            "Ev1120031Nml",
+            "Ev1120051Nml"
+          ]
+        },
+        "source_ids": [
+          "10470A0_Nml",
+          "Ev1120031Nml",
+          "Ev1120051Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "아스타로트 소녀",
+          "source_text": "アスタロト娘"
+        }
+      },
+      "before": {
+        "content_available": true,
+        "id": "term:astaroth",
+        "kind": "term",
+        "origin": {
+          "evidence": "10470A0_Nml 7c37eabb860e007824e97c25ac14b97c45ce3ce46e1b4c12d427d56a83bc71b5:000002_7559754129660513112:g0:r13",
+          "review_id": "monmusu-codex-b019-20261221-pro-role-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10470A0_Nml",
+            "Ev1120031Nml"
+          ]
+        },
+        "source_ids": [
+          "10470A0_Nml",
+          "Ev1120031Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "아스타로트 소녀",
+          "source_text": "アスタロト娘"
+        }
+      },
+      "key": "term:astaroth",
+      "kind": "knowledge"
+    },
+    {
+      "after": {
+        "content_available": true,
+        "id": "term:belagara-master",
+        "kind": "term",
+        "origin": {
+          "evidence": "Eb112006ANml 0525bb8564a4f9267c880b01ed5568ea62df6e9dd46951caa9cf4452285d2247:000002_3670174636121409932:g0:r11; Ev1120051Nml dd232d51fb387b5e7731e8d6f465cfcffc2e75bd14a58dc10229406749bf72e3:000000_-4802259907394202190:g0:r36",
+          "review_id": "monmusu-codex-b020-20261226-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10497A0_Nml",
+            "10497A1_R18",
+            "10497B0_Nml",
+            "10497B1_R18",
+            "Eb112006ANml",
+            "Ev1120031Nml",
+            "Ev1120051Nml"
+          ]
+        },
+        "source_ids": [
+          "10497A0_Nml",
+          "10497A1_R18",
+          "10497B0_Nml",
+          "10497B1_R18",
+          "Eb112006ANml",
+          "Ev1120031Nml",
+          "Ev1120051Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "주인 도령",
+          "source_text": "ご主人坊"
+        }
+      },
+      "before": {
+        "content_available": true,
+        "id": "term:belagara-master",
+        "kind": "term",
+        "origin": {
+          "evidence": "10497A0_Nml e9ec44c65f27126f74aae2721f498efc131ecfe628fc104eb68095df1184d035:000002_4409521403688390174:g0:r20",
+          "review_id": "monmusu-codex-b019-20261221-pro-role-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10497A0_Nml",
+            "10497A1_R18",
+            "10497B0_Nml",
+            "10497B1_R18",
+            "Ev1120031Nml"
+          ]
+        },
+        "source_ids": [
+          "10497A0_Nml",
+          "10497A1_R18",
+          "10497B0_Nml",
+          "10497B1_R18",
+          "Ev1120031Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "주인 도령",
+          "source_text": "ご主人坊"
+        }
+      },
+      "key": "term:belagara-master",
+      "kind": "knowledge"
+    },
+    {
+      "after": {
+        "content_available": true,
+        "id": "term:brownie",
+        "kind": "term",
+        "origin": {
+          "evidence": "Ev1120011Nml 1e977607c48a80ec4e8471bb065c0dafadb0494a1518685b972fda6e91aaade7:000002_235831368201583189:g0:r36; Ev1120051Nml dd232d51fb387b5e7731e8d6f465cfcffc2e75bd14a58dc10229406749bf72e3:000000_-4802259907394202190:g0:r7; Ev1120051Nml dd232d51fb387b5e7731e8d6f465cfcffc2e75bd14a58dc10229406749bf72e3:000000_-4802259907394202190:g0:r74; Ev1120071Nml 9b16ffb3f73649b1022af179bc9450c168b693c2e2f3437d411bc24c64e15a26:000002_5329200258217895704:g0:r34",
+          "review_id": "monmusu-codex-b020-20261226-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10461A0_Nml",
+            "Ev1120011Nml",
+            "Ev1120051Nml",
+            "Ev1120071Nml"
+          ]
+        },
+        "source_ids": [
+          "10461A0_Nml",
+          "Ev1120011Nml",
+          "Ev1120051Nml",
+          "Ev1120071Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "브라우니 소녀",
+          "source_text": "ブラウニー娘"
+        }
+      },
+      "before": {
+        "content_available": true,
+        "id": "term:brownie",
+        "kind": "term",
+        "origin": {
+          "evidence": "10461A0_Nml b8eba3003fbc80d7fe7ea4739ff0da6d516329d52d4302320adde6b86ec12949:000002_2710096795803884075:g0:r18",
+          "review_id": "monmusu-codex-b019-20261221-pro-role-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10461A0_Nml",
+            "Ev1120011Nml"
+          ]
+        },
+        "source_ids": [
+          "10461A0_Nml",
+          "Ev1120011Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "브라우니 소녀",
+          "source_text": "ブラウニー娘"
+        }
+      },
+      "key": "term:brownie",
+      "kind": "knowledge"
+    },
+    {
+      "after": {
+        "content_available": true,
+        "id": "term:cailleach-bheur",
+        "kind": "term",
+        "origin": {
+          "evidence": "Ev1120051Nml dd232d51fb387b5e7731e8d6f465cfcffc2e75bd14a58dc10229406749bf72e3:000000_-4802259907394202190:g0:r9",
+          "review_id": "monmusu-codex-b020-20261226-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10497A0_Nml",
+            "10497B0_Nml",
+            "Ev1120031Nml",
+            "Ev1120051Nml"
+          ]
+        },
+        "source_ids": [
+          "10497A0_Nml",
+          "10497B0_Nml",
+          "Ev1120031Nml",
+          "Ev1120051Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "칼리어흐 베라 소녀",
+          "source_text": "カリアッハベーラ娘"
+        }
+      },
+      "before": {
+        "content_available": true,
+        "id": "term:cailleach-bheur",
+        "kind": "term",
+        "origin": {
+          "evidence": "10497A0_Nml e9ec44c65f27126f74aae2721f498efc131ecfe628fc104eb68095df1184d035:000002_4409521403688390174:g0:r57",
+          "review_id": "monmusu-codex-b019-20261221-pro-role-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10497A0_Nml",
+            "10497B0_Nml",
+            "Ev1120031Nml"
+          ]
+        },
+        "source_ids": [
+          "10497A0_Nml",
+          "10497B0_Nml",
+          "Ev1120031Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "칼리어흐 베라 소녀",
+          "source_text": "カリアッハベーラ娘"
+        }
+      },
+      "key": "term:cailleach-bheur",
+      "kind": "knowledge"
+    }
+  ],
+  "review_id": "monmusu-codex-b020-20261226-r1",
+  "schema": "gc-current-knowledge-change-v1",
+  "translation_input": false
+}

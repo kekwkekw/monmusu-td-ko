@@ -26,8 +26,10 @@ public sealed class MasterUiTranslations
     readonly Dictionary<string, string> ui;
     readonly Dictionary<string, Dictionary<string, Dictionary<string, string>>> master;
     readonly MasterBindings bindings;
+    readonly HashSet<string> displayMessages = new(StringComparer.Ordinal);
     static readonly Regex Segment = new(@"^[A-Za-z_][A-Za-z_0-9]*(?:\[\])*$");
     static readonly Regex Numeric = new(@"\d+(?:[.,]\d+)*");
+    public MasterDisplay Display { get; } = new();
     public int UiCount => ui.Count;
     public int MasterCount => master.Values.Sum(t => t.Values.Sum(f => f.Count));
     public IEnumerable<string> KoreanTexts => ui.Values.Concat(master.Values.SelectMany(t => t.Values).SelectMany(f => f.Values));
@@ -48,6 +50,13 @@ public sealed class MasterUiTranslations
                 foreach (var pair in field.Value) ValidatePair(pair.Key, pair.Value);
             }
         }
+        // Distinct static labels (e.g. 確認 and O K) can share one Korean
+        // spelling. Let the UI hook retain their individual Japanese sources
+        // only when it can translate every label in the group exactly.
+        if (master.TryGetValue("message_data", out var messages))
+            foreach (var group in messages.Values.SelectMany(f => f).Distinct().GroupBy(p => p.Value))
+                if (group.Count() > 1 && group.All(p => !p.Key.Contains('{') && TranslateUi(p.Key) == p.Value))
+                    displayMessages.Add(group.Key);
     }
     public static bool Structural(string path)
     {
@@ -65,12 +74,22 @@ public sealed class MasterUiTranslations
     public string? TranslateUi(string exact) => ui.TryGetValue(exact, out var result) ? result : null;
     public bool HasMasterAsset(string name) => master.ContainsKey(name);
     public bool HasMaster(string name, string className) => master.ContainsKey(name) && bindings.Tables[name].Class == className;
-    public int ApplyMaster(string name, string className, IMasterNode root, Action<string>? missingField = null)
+    // Keep legacy snapshots from writing lookup keys excluded by tools/ui_workflow.py.
+    static bool Lookup(string table, string field) => (table, field) is
+        ("help_window_data", "table[].helpId") or
+        ("mission_data", "table[].target") or
+        ("ability_data", "table[].talentList[].activeData[].option[]" or "table[].talentList[].triggerData[].option[]") or
+        ("charm_ability_meta_data", "table[].searchName");
+
+    public int ApplyMaster(string name, string className, IMasterNode root, Action<string>? missingField = null,
+        bool displayEnabled = false)
     {
         if (!HasMaster(name, className)) return 0;
         int count = 0;
         foreach (var field in master[name])
         {
+            if (Lookup(name, field.Key)) continue;
+            var slot = displayEnabled ? MasterDisplay.Source(name, className, field.Key) : MasterSlot.None;
             var nodes = new List<IMasterNode> { root };
             foreach (string segment in field.Key.Split('.'))
             {
@@ -94,7 +113,15 @@ public sealed class MasterUiTranslations
             }
             foreach (var node in nodes)
                 if (node.Text is { } text && !UiDisplayText.IsDateFormat(text) && field.Value.TryGetValue(text, out var translated))
-                { node.Text = translated; count++; }
+                {
+                    if (displayEnabled && name == "message_data" && displayMessages.Contains(translated)) continue;
+                    // Ability tables also feed native formatters outside the
+                    // observed panels. Index them without disabling those writes.
+                    if (slot != MasterSlot.None && Display.Register(slot, text, translated) &&
+                        slot is not (MasterSlot.Ability or MasterSlot.UniqueWeapon)) continue;
+                    node.Text = translated;
+                    count++;
+                }
         }
         return count;
     }

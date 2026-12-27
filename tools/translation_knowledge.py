@@ -178,7 +178,7 @@ def dump_knowledge(records):
 
 
 
-def project(records, *, speakers=(), source_ids=(), jp_texts=(), max_chars=40000):
+def project(records, *, speakers=(), source_ids=(), jp_texts=(), max_chars=40000, reference_only_ids=()):
     """Select relevant data without normalizing JP or imposing a source row cap.
 
     The size limit is a soft prompt budget. Omitted ids remain visible and can be
@@ -240,7 +240,7 @@ def project(records, *, speakers=(), source_ids=(), jp_texts=(), max_chars=40000
         size = len(json.dumps(record, ensure_ascii=False, separators=(",", ":")))
         global_scope = record["scope"] == "global"
         current_review = isinstance(record["origin"].get("review_id"), str) and bool(record["origin"]["review_id"])
-        applicable = record["status"] == "approved" and current_review and (declared or global_scope)
+        applicable = record["status"] == "approved" and current_review and (declared or global_scope) and identity not in reference_only_ids
         # Actual term matches must not disappear behind optional scene references.
         # This does not promote source-scoped records or historical evidence.
         required = (applicable and record["kind"] == "term"
@@ -266,6 +266,7 @@ def project(records, *, speakers=(), source_ids=(), jp_texts=(), max_chars=40000
         "max_chars": max_chars,
         "required_term_ids": required_terms,
         "budget_exceeded": used > max_chars,
+        "reference_only_ids": sorted(reference_only_ids),
     }
 
 
@@ -277,11 +278,15 @@ def translation_context(repo, *, jp_texts=(), speakers=(), source_ids=(), max_ch
     repo = Path(repo)
     texts, speakers = list(jp_texts), set(speakers)
     names = _json((repo / "translations/ko/names.json").read_text(encoding="utf-8-sig"))
+    records = load_current(repo)
+    overrides_path = repo / 'translation/state/knowledge-scope-overrides.json'
+    overrides = _json(overrides_path.read_text(encoding='utf-8')) if overrides_path.exists() else {}
+    reference_only = [r['id'] for r in records if overrides.get(r['id']) == record_sha256(r)]
     return {
         "names": {jp: ko for jp, ko in names.items()
                   if jp in speakers or (jp and any(jp in text for text in texts))},
-        "knowledge": project(load_current(repo), jp_texts=texts, speakers=speakers,
-                             source_ids=source_ids, max_chars=max_chars),
+        "knowledge": project(records, jp_texts=texts, speakers=speakers,
+                             source_ids=source_ids, max_chars=max_chars, reference_only_ids=reference_only),
     }
 
 
@@ -317,7 +322,8 @@ def check_context(context, records, names, *, source_ids=(), jp_texts=(), change
             raise ValueError("Used Knowledge entry changed: " + key)
     if "required_term_ids" in context["knowledge"]:
         now = project(records, source_ids=source_ids, jp_texts=jp_texts,
-                      max_chars=context["knowledge"]["max_chars"])
+                      max_chars=context["knowledge"]["max_chars"],
+                      reference_only_ids=context['knowledge'].get('reference_only_ids', []))
         new = set(now["required_term_ids"]) - {r["id"] for r in context["knowledge"]["records"]} - set(replacements)
         if new:
             raise ValueError("New applicable terms since prepare; review affected context: " + repr(sorted(new)))

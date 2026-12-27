@@ -1,0 +1,807 @@
+{
+  "changes": [
+    {
+      "approved": true,
+      "jp": "モンスター",
+      "kind": "name",
+      "ko": "몬스터",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ゴブリン",
+      "kind": "name",
+      "ko": "고블린",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "女騎馬兵Ａ",
+      "kind": "name",
+      "ko": "여성 기마병 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "フェルミ",
+      "kind": "name",
+      "ko": "페르미",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ペトラ",
+      "kind": "name",
+      "ko": "페트라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アニス",
+      "kind": "name",
+      "ko": "아니스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "冒険者",
+      "kind": "name",
+      "ko": "모험가",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "蛇",
+      "kind": "name",
+      "ko": "뱀",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "シルフィーネ",
+      "kind": "name",
+      "ko": "실피네",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "カミラ",
+      "kind": "name",
+      "ko": "카밀라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "オキシー",
+      "kind": "name",
+      "ko": "옥시",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "プネーマ",
+      "kind": "name",
+      "ko": "프네마",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "イグニ",
+      "kind": "name",
+      "ko": "이그니",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ポデル",
+      "kind": "name",
+      "ko": "포델",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "シスイ",
+      "kind": "name",
+      "ko": "시스이",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "シジメ",
+      "kind": "name",
+      "ko": "시지메",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "フランシ",
+      "kind": "name",
+      "ko": "프란시",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ユーシィ",
+      "kind": "name",
+      "ko": "유시",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "シルバ",
+      "kind": "name",
+      "ko": "실바",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "レティア",
+      "kind": "name",
+      "ko": "레티아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ティーレ",
+      "kind": "name",
+      "ko": "티레",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "聖女",
+      "kind": "name",
+      "ko": "성녀",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "女剣士Ｂ",
+      "kind": "name",
+      "ko": "여성 검사 B",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "女弓使いＡ",
+      "kind": "name",
+      "ko": "여성 궁수 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "男剣士",
+      "kind": "name",
+      "ko": "남성 검사",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "男剣士Ａ",
+      "kind": "name",
+      "ko": "남성 검사 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "女魔法剣士",
+      "kind": "name",
+      "ko": "여성 마법검사",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "精悍な騎士",
+      "kind": "name",
+      "ko": "늠름한 기사",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "オーク",
+      "kind": "name",
+      "ko": "오크",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "オークＡ",
+      "kind": "name",
+      "ko": "오크 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "騎士Ａ",
+      "kind": "name",
+      "ko": "기사 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "土人形",
+      "kind": "name",
+      "ko": "흙 인형",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アスタ",
+      "kind": "name",
+      "ko": "아스타",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "トルス",
+      "kind": "name",
+      "ko": "토르스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "侵入者",
+      "kind": "name",
+      "ko": "침입자",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "サメ",
+      "kind": "name",
+      "ko": "상어",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "モンスター娘たち",
+      "kind": "name",
+      "ko": "몬스터 소녀들",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リン(分裂体)",
+      "kind": "name",
+      "ko": "린(분열체)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リン＆リンＢ",
+      "kind": "name",
+      "ko": "린 & 린 B",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "父魚",
+      "kind": "name",
+      "ko": "아빠 물고기",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "母魚",
+      "kind": "name",
+      "ko": "엄마 물고기",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "オークたち",
+      "kind": "name",
+      "ko": "오크들",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "id": "term:go-shujin-sama",
+      "kind": "knowledge",
+      "old_sha256": null,
+      "value": {
+        "content_available": true,
+        "id": "term:go-shujin-sama",
+        "kind": "term",
+        "origin": {
+          "evidence": "10001A1_R18 98c218c16bda0c35d60b21ea5c1d5da9d20ab33e2a8f33f5fd8d9f72630f60b7:000002_5600652629021081934:g0:r33; 10001B0_Nml 7d6dea8fbd5a846d278cd0e83d843580d1a80a6bb4e5edc321818e117ac592bc:000002_6592479388365870427:g0:r37; 10001B1_R18 8d6970481ec13dfac8490ff484ac0d86189f789538e77217b8c5d7c6e240245a:000000_-8562738614737872147:g0:r23; 10004A0_Nml 978260422edcd65047988f104d7d70331dc83105cb73232686ddb2fe88b7dab7:000002_8212615815359546513:g0:r40; 10004A1_R18 53eb68de2ae8b842998b5df022734dc0d65194c63a426a2b3ab1446c593e914d:000001_-360182903536794534:g0:r8; 10004B0_Nml bc9879a57245a15944f4def898d4d72418043050a5170b8c7d89759b761bfcfa:000001_-559927815233998704:g0:r34",
+          "review_id": "monmusu-pro-b001-20261105-same-model-pass2-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10001A1_R18",
+            "10001B0_Nml",
+            "10001B1_R18",
+            "10004A0_Nml",
+            "10004A1_R18",
+            "10004B0_Nml"
+          ]
+        },
+        "source_ids": [
+          "10001A1_R18",
+          "10001B0_Nml",
+          "10001B1_R18",
+          "10004A0_Nml",
+          "10004A1_R18",
+          "10004B0_Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "주인님",
+          "source_text": "ご主人さま"
+        }
+      }
+    },
+    {
+      "approved": true,
+      "id": "term:monster-musume",
+      "kind": "knowledge",
+      "old_sha256": null,
+      "value": {
+        "content_available": true,
+        "id": "term:monster-musume",
+        "kind": "term",
+        "origin": {
+          "evidence": "10001C0_Nml 7831099ac08532e56f4bab0366036ece1994cfab9cb39d4f938160152f7da13d:000000_-3323788178890598161:g0:r16",
+          "review_id": "monmusu-pro-b001-20261105-same-model-pass2-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10001C0_Nml"
+          ]
+        },
+        "source_ids": [
+          "10001C0_Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "몬스터 소녀",
+          "source_text": "モンスター娘"
+        }
+      }
+    },
+    {
+      "approved": true,
+      "id": "term:centaur-musume",
+      "kind": "knowledge",
+      "old_sha256": null,
+      "value": {
+        "content_available": true,
+        "id": "term:centaur-musume",
+        "kind": "term",
+        "origin": {
+          "evidence": "10001A1_R18 98c218c16bda0c35d60b21ea5c1d5da9d20ab33e2a8f33f5fd8d9f72630f60b7:000002_5600652629021081934:g0:r76; 10001B1_R18 8d6970481ec13dfac8490ff484ac0d86189f789538e77217b8c5d7c6e240245a:000000_-8562738614737872147:g0:r76; 10001C0_Nml 7831099ac08532e56f4bab0366036ece1994cfab9cb39d4f938160152f7da13d:000000_-3323788178890598161:g0:r39; 10001C1_R18 210f69f66871dd81fd5d866c31047942c94023a73d5e69f2f2dca8488cf34065:000001_-1351672770319175042:g0:r7",
+          "review_id": "monmusu-pro-b001-20261105-same-model-pass2-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10001A1_R18",
+            "10001B1_R18",
+            "10001C0_Nml",
+            "10001C1_R18"
+          ]
+        },
+        "source_ids": [
+          "10001A1_R18",
+          "10001B1_R18",
+          "10001C0_Nml",
+          "10001C1_R18"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "켄타우로스 소녀",
+          "source_text": "ケンタウロス娘"
+        }
+      }
+    },
+    {
+      "approved": true,
+      "id": "term:moonlight-firefly",
+      "kind": "knowledge",
+      "old_sha256": null,
+      "value": {
+        "content_available": true,
+        "id": "term:moonlight-firefly",
+        "kind": "term",
+        "origin": {
+          "evidence": "10004A0_Nml 978260422edcd65047988f104d7d70331dc83105cb73232686ddb2fe88b7dab7:000002_8212615815359546513:g0:r94",
+          "review_id": "monmusu-pro-b001-20261105-same-model-pass2-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10004A0_Nml"
+          ]
+        },
+        "source_ids": [
+          "10004A0_Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "월광반딧불이",
+          "source_text": "月光蛍"
+        }
+      }
+    }
+  ],
+  "entries": [
+    {
+      "after": {
+        "content_available": true,
+        "id": "term:centaur-musume",
+        "kind": "term",
+        "origin": {
+          "evidence": "10001A1_R18 98c218c16bda0c35d60b21ea5c1d5da9d20ab33e2a8f33f5fd8d9f72630f60b7:000002_5600652629021081934:g0:r76; 10001B1_R18 8d6970481ec13dfac8490ff484ac0d86189f789538e77217b8c5d7c6e240245a:000000_-8562738614737872147:g0:r76; 10001C0_Nml 7831099ac08532e56f4bab0366036ece1994cfab9cb39d4f938160152f7da13d:000000_-3323788178890598161:g0:r39; 10001C1_R18 210f69f66871dd81fd5d866c31047942c94023a73d5e69f2f2dca8488cf34065:000001_-1351672770319175042:g0:r7",
+          "review_id": "monmusu-pro-b001-20261105-same-model-pass2-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10001A1_R18",
+            "10001B1_R18",
+            "10001C0_Nml",
+            "10001C1_R18"
+          ]
+        },
+        "source_ids": [
+          "10001A1_R18",
+          "10001B1_R18",
+          "10001C0_Nml",
+          "10001C1_R18"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "켄타우로스 소녀",
+          "source_text": "ケンタウロス娘"
+        }
+      },
+      "before": null,
+      "key": "term:centaur-musume",
+      "kind": "knowledge"
+    },
+    {
+      "after": {
+        "content_available": true,
+        "id": "term:go-shujin-sama",
+        "kind": "term",
+        "origin": {
+          "evidence": "10001A1_R18 98c218c16bda0c35d60b21ea5c1d5da9d20ab33e2a8f33f5fd8d9f72630f60b7:000002_5600652629021081934:g0:r33; 10001B0_Nml 7d6dea8fbd5a846d278cd0e83d843580d1a80a6bb4e5edc321818e117ac592bc:000002_6592479388365870427:g0:r37; 10001B1_R18 8d6970481ec13dfac8490ff484ac0d86189f789538e77217b8c5d7c6e240245a:000000_-8562738614737872147:g0:r23; 10004A0_Nml 978260422edcd65047988f104d7d70331dc83105cb73232686ddb2fe88b7dab7:000002_8212615815359546513:g0:r40; 10004A1_R18 53eb68de2ae8b842998b5df022734dc0d65194c63a426a2b3ab1446c593e914d:000001_-360182903536794534:g0:r8; 10004B0_Nml bc9879a57245a15944f4def898d4d72418043050a5170b8c7d89759b761bfcfa:000001_-559927815233998704:g0:r34",
+          "review_id": "monmusu-pro-b001-20261105-same-model-pass2-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10001A1_R18",
+            "10001B0_Nml",
+            "10001B1_R18",
+            "10004A0_Nml",
+            "10004A1_R18",
+            "10004B0_Nml"
+          ]
+        },
+        "source_ids": [
+          "10001A1_R18",
+          "10001B0_Nml",
+          "10001B1_R18",
+          "10004A0_Nml",
+          "10004A1_R18",
+          "10004B0_Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "주인님",
+          "source_text": "ご主人さま"
+        }
+      },
+      "before": null,
+      "key": "term:go-shujin-sama",
+      "kind": "knowledge"
+    },
+    {
+      "after": {
+        "content_available": true,
+        "id": "term:monster-musume",
+        "kind": "term",
+        "origin": {
+          "evidence": "10001C0_Nml 7831099ac08532e56f4bab0366036ece1994cfab9cb39d4f938160152f7da13d:000000_-3323788178890598161:g0:r16",
+          "review_id": "monmusu-pro-b001-20261105-same-model-pass2-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10001C0_Nml"
+          ]
+        },
+        "source_ids": [
+          "10001C0_Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "몬스터 소녀",
+          "source_text": "モンスター娘"
+        }
+      },
+      "before": null,
+      "key": "term:monster-musume",
+      "kind": "knowledge"
+    },
+    {
+      "after": {
+        "content_available": true,
+        "id": "term:moonlight-firefly",
+        "kind": "term",
+        "origin": {
+          "evidence": "10004A0_Nml 978260422edcd65047988f104d7d70331dc83105cb73232686ddb2fe88b7dab7:000002_8212615815359546513:g0:r94",
+          "review_id": "monmusu-pro-b001-20261105-same-model-pass2-r1"
+        },
+        "scope": {
+          "source_ids": [
+            "10004A0_Nml"
+          ]
+        },
+        "source_ids": [
+          "10004A0_Nml"
+        ],
+        "status": "approved",
+        "value": {
+          "ko": "월광반딧불이",
+          "source_text": "月光蛍"
+        }
+      },
+      "before": null,
+      "key": "term:moonlight-firefly",
+      "kind": "knowledge"
+    },
+    {
+      "after": "아스타",
+      "before": null,
+      "key": "アスタ",
+      "kind": "name"
+    },
+    {
+      "after": "아니스",
+      "before": null,
+      "key": "アニス",
+      "kind": "name"
+    },
+    {
+      "after": "이그니",
+      "before": null,
+      "key": "イグニ",
+      "kind": "name"
+    },
+    {
+      "after": "옥시",
+      "before": null,
+      "key": "オキシー",
+      "kind": "name"
+    },
+    {
+      "after": "오크",
+      "before": null,
+      "key": "オーク",
+      "kind": "name"
+    },
+    {
+      "after": "오크들",
+      "before": null,
+      "key": "オークたち",
+      "kind": "name"
+    },
+    {
+      "after": "오크 A",
+      "before": null,
+      "key": "オークＡ",
+      "kind": "name"
+    },
+    {
+      "after": "카밀라",
+      "before": null,
+      "key": "カミラ",
+      "kind": "name"
+    },
+    {
+      "after": "고블린",
+      "before": null,
+      "key": "ゴブリン",
+      "kind": "name"
+    },
+    {
+      "after": "상어",
+      "before": null,
+      "key": "サメ",
+      "kind": "name"
+    },
+    {
+      "after": "시지메",
+      "before": null,
+      "key": "シジメ",
+      "kind": "name"
+    },
+    {
+      "after": "시스이",
+      "before": null,
+      "key": "シスイ",
+      "kind": "name"
+    },
+    {
+      "after": "실바",
+      "before": null,
+      "key": "シルバ",
+      "kind": "name"
+    },
+    {
+      "after": "실피네",
+      "before": null,
+      "key": "シルフィーネ",
+      "kind": "name"
+    },
+    {
+      "after": "티레",
+      "before": null,
+      "key": "ティーレ",
+      "kind": "name"
+    },
+    {
+      "after": "토르스",
+      "before": null,
+      "key": "トルス",
+      "kind": "name"
+    },
+    {
+      "after": "페르미",
+      "before": null,
+      "key": "フェルミ",
+      "kind": "name"
+    },
+    {
+      "after": "프란시",
+      "before": null,
+      "key": "フランシ",
+      "kind": "name"
+    },
+    {
+      "after": "프네마",
+      "before": null,
+      "key": "プネーマ",
+      "kind": "name"
+    },
+    {
+      "after": "페트라",
+      "before": null,
+      "key": "ペトラ",
+      "kind": "name"
+    },
+    {
+      "after": "포델",
+      "before": null,
+      "key": "ポデル",
+      "kind": "name"
+    },
+    {
+      "after": "몬스터",
+      "before": null,
+      "key": "モンスター",
+      "kind": "name"
+    },
+    {
+      "after": "몬스터 소녀들",
+      "before": null,
+      "key": "モンスター娘たち",
+      "kind": "name"
+    },
+    {
+      "after": "유시",
+      "before": null,
+      "key": "ユーシィ",
+      "kind": "name"
+    },
+    {
+      "after": "린(분열체)",
+      "before": null,
+      "key": "リン(分裂体)",
+      "kind": "name"
+    },
+    {
+      "after": "린 & 린 B",
+      "before": null,
+      "key": "リン＆リンＢ",
+      "kind": "name"
+    },
+    {
+      "after": "레티아",
+      "before": null,
+      "key": "レティア",
+      "kind": "name"
+    },
+    {
+      "after": "침입자",
+      "before": null,
+      "key": "侵入者",
+      "kind": "name"
+    },
+    {
+      "after": "모험가",
+      "before": null,
+      "key": "冒険者",
+      "kind": "name"
+    },
+    {
+      "after": "흙 인형",
+      "before": null,
+      "key": "土人形",
+      "kind": "name"
+    },
+    {
+      "after": "여성 검사 B",
+      "before": null,
+      "key": "女剣士Ｂ",
+      "kind": "name"
+    },
+    {
+      "after": "여성 궁수 A",
+      "before": null,
+      "key": "女弓使いＡ",
+      "kind": "name"
+    },
+    {
+      "after": "여성 기마병 A",
+      "before": null,
+      "key": "女騎馬兵Ａ",
+      "kind": "name"
+    },
+    {
+      "after": "여성 마법검사",
+      "before": null,
+      "key": "女魔法剣士",
+      "kind": "name"
+    },
+    {
+      "after": "엄마 물고기",
+      "before": null,
+      "key": "母魚",
+      "kind": "name"
+    },
+    {
+      "after": "아빠 물고기",
+      "before": null,
+      "key": "父魚",
+      "kind": "name"
+    },
+    {
+      "after": "남성 검사",
+      "before": null,
+      "key": "男剣士",
+      "kind": "name"
+    },
+    {
+      "after": "남성 검사 A",
+      "before": null,
+      "key": "男剣士Ａ",
+      "kind": "name"
+    },
+    {
+      "after": "늠름한 기사",
+      "before": null,
+      "key": "精悍な騎士",
+      "kind": "name"
+    },
+    {
+      "after": "성녀",
+      "before": null,
+      "key": "聖女",
+      "kind": "name"
+    },
+    {
+      "after": "뱀",
+      "before": null,
+      "key": "蛇",
+      "kind": "name"
+    },
+    {
+      "after": "기사 A",
+      "before": null,
+      "key": "騎士Ａ",
+      "kind": "name"
+    }
+  ],
+  "review_id": "monmusu-pro-b001-20261105-same-model-pass2-r1",
+  "schema": "gc-current-knowledge-change-v1",
+  "translation_input": false
+}

@@ -8,6 +8,7 @@ import tempfile
 import unittest
 
 from image_catalog import validate
+from image_atlas_compare import matches
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -51,6 +52,82 @@ class ImageCatalogTests(unittest.TestCase):
         entry = copy.deepcopy(self.entry); entry['width'] = 2; self.write(entry)
         with self.assertRaisesRegex(ValueError, 'dimensions'):
             validate(self.root)
+
+    def test_public_v2_requires_the_review_and_respects_exact_exclusions(self):
+        from image_release import stage, digest, encode
+        self.entry.update(review_status='local_visual_review_passed', context_suffixes=[])
+        self.entry['source_textures'][0].update(region=[0,0,1,1,0,0,0], rgba_sha256=['a'*64], evidence='fixture')
+        self.root.joinpath('images.json').write_bytes(encode(dict(
+            schema='monmusu-images-v2', asset_version='test', entries=[self.entry])))
+        evidence = self.root / 'translation/images'
+        evidence.mkdir(parents=True)
+        reviews = dict(label=dict(entry_sha256=digest(encode(self.entry)), review_id=self.entry['review_id'],
+                                  png=self.entry['sha256'], basis='fixture'))
+        (evidence / 'reviews.json').write_bytes(encode(dict(
+            schema='monmusu-visual-reviews-v1', asset_version='test', rules=reviews)))
+        excluded = dict(pixel_sha256='b'*64, name='label', source_id='fixture:2')
+        def save():
+            (evidence / 'exclusions.json').write_bytes(encode(dict(
+                scope='exact_bitmap_only', decision='user_excluded', excluded=[excluded])))
+        save()
+        stage(self.root, self.root)
+        out = self.root / 'translations/ko'
+        self.assertIn(self.entry['file'], validate(out))
+        excluded['decoded_sha256'] = ['a'*64]
+        save()
+        with self.assertRaisesRegex(ValueError, 'Excluded'):
+            validate(out)
+        excluded.update(decoded_sha256=[], source_id='fixture:1')
+        save()
+        with self.assertRaisesRegex(ValueError, 'Excluded'):
+            validate(out)
+        changed = json.loads((out / 'images.json').read_bytes())
+        changed['entries'][0]['ko'] = '변경'
+        (out / 'images.json').write_bytes(encode(changed))
+        with self.assertRaisesRegex(ValueError, 'review mismatch'):
+            validate(out)
+
+    def test_v2_evidence_is_local_and_requires_a_complete_region(self):
+        source = self.entry['source_textures'][0]
+        source.update(name='sactx-0-2048x2048-BC7-Common-abcd1234', width=2048, height=2048,
+                      region=[50,70,1,1,0,0,0], rgba_sha256=['a'*64, 'b'*64], evidence='fixture')
+        def write():
+            (self.root / 'images.json').write_text(json.dumps(dict(
+                schema='monmusu-images-v2', asset_version='test', entries=[self.entry])), encoding='utf-8')
+        write()
+        self.assertIn(self.entry['file'], validate(self.root, local=True))
+        with self.assertRaises(ValueError):
+            validate(self.root)
+        for field, invalid in [('region', [2048,70,1,1,0,0,0]), ('region', [50,70,1,1,0,1,0]),
+                               ('rgba_sha256', []), ('rgba_sha256', ['x'*64]), ('evidence', '')]:
+            original, source[field] = source[field], invalid
+            write()
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                validate(self.root, local=True)
+            source[field] = original
+        source.update(region=None, rgba_sha256=None, evidence='pinned-atlas')
+        write()
+        with self.assertRaises(ValueError):
+            validate(self.root, local=True)
+        source['name'] = source['name'].replace('Common', 'Battle')
+        source.update(region=[50,70,1,1,0,0,0], rgba_sha256=['a'*64], evidence='battle:fixture')
+        write()
+        validate(self.root, local=True)
+        source['name'] = source['name'].replace('Battle', 'Event')
+        write()
+        with self.assertRaises(ValueError):
+            validate(self.root, local=True)
+
+    def test_next_refresh_requires_a_registered_origin(self):
+        entry = self.entry
+        region = [20, 30, 1, 1, 0, 0, 0]
+        source = entry['source_textures'][0]
+        source.update(region=region, rgba_sha256=['c'*64], evidence='verified')
+        probe = dict(name='label', width=1, height=1, texture='atlas', tw=4096, th=4096,
+                     x=20, y=30, w=1, h=1, offsetX=0, offsetY=0, rotation=0, rgba_sha256='c'*64)
+        self.assertEqual(matches([entry], probe), [entry])
+        for change in [dict(x=21), dict(texture='other'), dict(rgba_sha256='d'*64), dict(rotation=2)]:
+            self.assertEqual(matches([entry], dict(probe, **change)), [])
 
 
 if __name__ == '__main__':

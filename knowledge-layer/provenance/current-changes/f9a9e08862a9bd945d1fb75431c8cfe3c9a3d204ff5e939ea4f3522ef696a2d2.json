@@ -1,0 +1,893 @@
+{
+  "changes": [
+    {
+      "approved": true,
+      "jp": "わがままお嬢様",
+      "kind": "name",
+      "ko": "제멋대로 아가씨",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アックァ",
+      "kind": "name",
+      "ko": "아쿠아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アテエル",
+      "kind": "name",
+      "ko": "아테엘",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アニシラ",
+      "kind": "name",
+      "ko": "아니시라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アミラミ",
+      "kind": "name",
+      "ko": "아미라미",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アメリ",
+      "kind": "name",
+      "ko": "아메리",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "エロイーズ",
+      "kind": "name",
+      "ko": "엘로이즈",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "オキュー",
+      "kind": "name",
+      "ko": "오큐",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "オークＢ",
+      "kind": "name",
+      "ko": "오크 B",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "カリス",
+      "kind": "name",
+      "ko": "카리스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "クリフォ",
+      "kind": "name",
+      "ko": "클리포",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ゴブリン達",
+      "kind": "name",
+      "ko": "고블린들",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ゴブリンＡ",
+      "kind": "name",
+      "ko": "고블린 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "タンタル",
+      "kind": "name",
+      "ko": "탄탈",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "チール",
+      "kind": "name",
+      "ko": "치르",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "テナ",
+      "kind": "name",
+      "ko": "테나",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "テルル",
+      "kind": "name",
+      "ko": "테룰",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "テルルの親友",
+      "kind": "name",
+      "ko": "테룰의 절친",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ディフニラ",
+      "kind": "name",
+      "ko": "디프니라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ニィル",
+      "kind": "name",
+      "ko": "니르",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ニャルタン",
+      "kind": "name",
+      "ko": "냐르탄",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ネリー",
+      "kind": "name",
+      "ko": "넬리",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ネル",
+      "kind": "name",
+      "ko": "넬",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ノエミの部下",
+      "kind": "name",
+      "ko": "노에미의 부하",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ハンマー使い",
+      "kind": "name",
+      "ko": "망치잡이",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "パステノ",
+      "kind": "name",
+      "ko": "파스테노",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ブレイデン(ロリ)",
+      "kind": "name",
+      "ko": "브레이든(로리)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "プラチナ",
+      "kind": "name",
+      "ko": "플라티나",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ペリリ",
+      "kind": "name",
+      "ko": "페리리",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "マイナード(ロリ)",
+      "kind": "name",
+      "ko": "마이너드(로리)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ミミック",
+      "kind": "name",
+      "ko": "미믹",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "メリッサ",
+      "kind": "name",
+      "ko": "멜리사",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "メロン",
+      "kind": "name",
+      "ko": "멜론",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ユイル",
+      "kind": "name",
+      "ko": "유일",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラゴス",
+      "kind": "name",
+      "ko": "라고스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラゴス(ヤギ)",
+      "kind": "name",
+      "ko": "라고스(염소)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラゴス(ライオン)",
+      "kind": "name",
+      "ko": "라고스(사자)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラゴス(蛇)",
+      "kind": "name",
+      "ko": "라고스(뱀)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ルルゥ",
+      "kind": "name",
+      "ko": "루루",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ロッティ",
+      "kind": "name",
+      "ko": "롯티",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ロッド",
+      "kind": "name",
+      "ko": "로드",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ローレン",
+      "kind": "name",
+      "ko": "로렌",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "信者たち",
+      "kind": "name",
+      "ko": "신자들",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "兵士(ロリ）",
+      "kind": "name",
+      "ko": "병사(로리)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "兵士A",
+      "kind": "name",
+      "ko": "병사 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "兵士B",
+      "kind": "name",
+      "ko": "병사 B",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "兵士Ａ",
+      "kind": "name",
+      "ko": "병사 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "兵士Ａ(ロリ)",
+      "kind": "name",
+      "ko": "병사 A(로리)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "兵士Ｂ",
+      "kind": "name",
+      "ko": "병사 B",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "剣士Ａ",
+      "kind": "name",
+      "ko": "검사 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "勇者",
+      "kind": "name",
+      "ko": "용사",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "叫び声",
+      "kind": "name",
+      "ko": "비명",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "地味魔導師",
+      "kind": "name",
+      "ko": "수수한 마도사",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "女僧侶Ａ",
+      "kind": "name",
+      "ko": "여성 승려 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "女僧侶Ｂ",
+      "kind": "name",
+      "ko": "여성 승려 B",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "女冒険者A",
+      "kind": "name",
+      "ko": "여성 모험가 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "女剣士Ａ",
+      "kind": "name",
+      "ko": "여성 검사 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "女弓使いＢ",
+      "kind": "name",
+      "ko": "여성 궁수 B",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "女武闘家Ｂ",
+      "kind": "name",
+      "ko": "여성 무투가 B",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "女海賊Ａ",
+      "kind": "name",
+      "ko": "여성 해적 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "女盗賊Ａ",
+      "kind": "name",
+      "ko": "여성 도적 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "女魔術師Ｂ",
+      "kind": "name",
+      "ko": "여성 마술사 B",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "巫女Ａ",
+      "kind": "name",
+      "ko": "무녀 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "新米女剣士",
+      "kind": "name",
+      "ko": "신참 여성 검사",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "男冒険者A",
+      "kind": "name",
+      "ko": "남성 모험가 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "男剣士A",
+      "kind": "name",
+      "ko": "남성 검사 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "男勇者",
+      "kind": "name",
+      "ko": "남성 용사",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "騎士(ロリ）",
+      "kind": "name",
+      "ko": "기사(로리)",
+      "old_ko": null
+    }
+  ],
+  "entries": [
+    {
+      "after": "제멋대로 아가씨",
+      "before": null,
+      "key": "わがままお嬢様",
+      "kind": "name"
+    },
+    {
+      "after": "아쿠아",
+      "before": null,
+      "key": "アックァ",
+      "kind": "name"
+    },
+    {
+      "after": "아테엘",
+      "before": null,
+      "key": "アテエル",
+      "kind": "name"
+    },
+    {
+      "after": "아니시라",
+      "before": null,
+      "key": "アニシラ",
+      "kind": "name"
+    },
+    {
+      "after": "아미라미",
+      "before": null,
+      "key": "アミラミ",
+      "kind": "name"
+    },
+    {
+      "after": "아메리",
+      "before": null,
+      "key": "アメリ",
+      "kind": "name"
+    },
+    {
+      "after": "엘로이즈",
+      "before": null,
+      "key": "エロイーズ",
+      "kind": "name"
+    },
+    {
+      "after": "오큐",
+      "before": null,
+      "key": "オキュー",
+      "kind": "name"
+    },
+    {
+      "after": "오크 B",
+      "before": null,
+      "key": "オークＢ",
+      "kind": "name"
+    },
+    {
+      "after": "카리스",
+      "before": null,
+      "key": "カリス",
+      "kind": "name"
+    },
+    {
+      "after": "클리포",
+      "before": null,
+      "key": "クリフォ",
+      "kind": "name"
+    },
+    {
+      "after": "고블린들",
+      "before": null,
+      "key": "ゴブリン達",
+      "kind": "name"
+    },
+    {
+      "after": "고블린 A",
+      "before": null,
+      "key": "ゴブリンＡ",
+      "kind": "name"
+    },
+    {
+      "after": "탄탈",
+      "before": null,
+      "key": "タンタル",
+      "kind": "name"
+    },
+    {
+      "after": "치르",
+      "before": null,
+      "key": "チール",
+      "kind": "name"
+    },
+    {
+      "after": "테나",
+      "before": null,
+      "key": "テナ",
+      "kind": "name"
+    },
+    {
+      "after": "테룰",
+      "before": null,
+      "key": "テルル",
+      "kind": "name"
+    },
+    {
+      "after": "테룰의 절친",
+      "before": null,
+      "key": "テルルの親友",
+      "kind": "name"
+    },
+    {
+      "after": "디프니라",
+      "before": null,
+      "key": "ディフニラ",
+      "kind": "name"
+    },
+    {
+      "after": "니르",
+      "before": null,
+      "key": "ニィル",
+      "kind": "name"
+    },
+    {
+      "after": "냐르탄",
+      "before": null,
+      "key": "ニャルタン",
+      "kind": "name"
+    },
+    {
+      "after": "넬리",
+      "before": null,
+      "key": "ネリー",
+      "kind": "name"
+    },
+    {
+      "after": "넬",
+      "before": null,
+      "key": "ネル",
+      "kind": "name"
+    },
+    {
+      "after": "노에미의 부하",
+      "before": null,
+      "key": "ノエミの部下",
+      "kind": "name"
+    },
+    {
+      "after": "망치잡이",
+      "before": null,
+      "key": "ハンマー使い",
+      "kind": "name"
+    },
+    {
+      "after": "파스테노",
+      "before": null,
+      "key": "パステノ",
+      "kind": "name"
+    },
+    {
+      "after": "브레이든(로리)",
+      "before": null,
+      "key": "ブレイデン(ロリ)",
+      "kind": "name"
+    },
+    {
+      "after": "플라티나",
+      "before": null,
+      "key": "プラチナ",
+      "kind": "name"
+    },
+    {
+      "after": "페리리",
+      "before": null,
+      "key": "ペリリ",
+      "kind": "name"
+    },
+    {
+      "after": "마이너드(로리)",
+      "before": null,
+      "key": "マイナード(ロリ)",
+      "kind": "name"
+    },
+    {
+      "after": "미믹",
+      "before": null,
+      "key": "ミミック",
+      "kind": "name"
+    },
+    {
+      "after": "멜리사",
+      "before": null,
+      "key": "メリッサ",
+      "kind": "name"
+    },
+    {
+      "after": "멜론",
+      "before": null,
+      "key": "メロン",
+      "kind": "name"
+    },
+    {
+      "after": "유일",
+      "before": null,
+      "key": "ユイル",
+      "kind": "name"
+    },
+    {
+      "after": "라고스",
+      "before": null,
+      "key": "ラゴス",
+      "kind": "name"
+    },
+    {
+      "after": "라고스(염소)",
+      "before": null,
+      "key": "ラゴス(ヤギ)",
+      "kind": "name"
+    },
+    {
+      "after": "라고스(사자)",
+      "before": null,
+      "key": "ラゴス(ライオン)",
+      "kind": "name"
+    },
+    {
+      "after": "라고스(뱀)",
+      "before": null,
+      "key": "ラゴス(蛇)",
+      "kind": "name"
+    },
+    {
+      "after": "루루",
+      "before": null,
+      "key": "ルルゥ",
+      "kind": "name"
+    },
+    {
+      "after": "롯티",
+      "before": null,
+      "key": "ロッティ",
+      "kind": "name"
+    },
+    {
+      "after": "로드",
+      "before": null,
+      "key": "ロッド",
+      "kind": "name"
+    },
+    {
+      "after": "로렌",
+      "before": null,
+      "key": "ローレン",
+      "kind": "name"
+    },
+    {
+      "after": "신자들",
+      "before": null,
+      "key": "信者たち",
+      "kind": "name"
+    },
+    {
+      "after": "병사(로리)",
+      "before": null,
+      "key": "兵士(ロリ）",
+      "kind": "name"
+    },
+    {
+      "after": "병사 A",
+      "before": null,
+      "key": "兵士A",
+      "kind": "name"
+    },
+    {
+      "after": "병사 B",
+      "before": null,
+      "key": "兵士B",
+      "kind": "name"
+    },
+    {
+      "after": "병사 A",
+      "before": null,
+      "key": "兵士Ａ",
+      "kind": "name"
+    },
+    {
+      "after": "병사 A(로리)",
+      "before": null,
+      "key": "兵士Ａ(ロリ)",
+      "kind": "name"
+    },
+    {
+      "after": "병사 B",
+      "before": null,
+      "key": "兵士Ｂ",
+      "kind": "name"
+    },
+    {
+      "after": "검사 A",
+      "before": null,
+      "key": "剣士Ａ",
+      "kind": "name"
+    },
+    {
+      "after": "용사",
+      "before": null,
+      "key": "勇者",
+      "kind": "name"
+    },
+    {
+      "after": "비명",
+      "before": null,
+      "key": "叫び声",
+      "kind": "name"
+    },
+    {
+      "after": "수수한 마도사",
+      "before": null,
+      "key": "地味魔導師",
+      "kind": "name"
+    },
+    {
+      "after": "여성 승려 A",
+      "before": null,
+      "key": "女僧侶Ａ",
+      "kind": "name"
+    },
+    {
+      "after": "여성 승려 B",
+      "before": null,
+      "key": "女僧侶Ｂ",
+      "kind": "name"
+    },
+    {
+      "after": "여성 모험가 A",
+      "before": null,
+      "key": "女冒険者A",
+      "kind": "name"
+    },
+    {
+      "after": "여성 검사 A",
+      "before": null,
+      "key": "女剣士Ａ",
+      "kind": "name"
+    },
+    {
+      "after": "여성 궁수 B",
+      "before": null,
+      "key": "女弓使いＢ",
+      "kind": "name"
+    },
+    {
+      "after": "여성 무투가 B",
+      "before": null,
+      "key": "女武闘家Ｂ",
+      "kind": "name"
+    },
+    {
+      "after": "여성 해적 A",
+      "before": null,
+      "key": "女海賊Ａ",
+      "kind": "name"
+    },
+    {
+      "after": "여성 도적 A",
+      "before": null,
+      "key": "女盗賊Ａ",
+      "kind": "name"
+    },
+    {
+      "after": "여성 마술사 B",
+      "before": null,
+      "key": "女魔術師Ｂ",
+      "kind": "name"
+    },
+    {
+      "after": "무녀 A",
+      "before": null,
+      "key": "巫女Ａ",
+      "kind": "name"
+    },
+    {
+      "after": "신참 여성 검사",
+      "before": null,
+      "key": "新米女剣士",
+      "kind": "name"
+    },
+    {
+      "after": "남성 모험가 A",
+      "before": null,
+      "key": "男冒険者A",
+      "kind": "name"
+    },
+    {
+      "after": "남성 검사 A",
+      "before": null,
+      "key": "男剣士A",
+      "kind": "name"
+    },
+    {
+      "after": "남성 용사",
+      "before": null,
+      "key": "男勇者",
+      "kind": "name"
+    },
+    {
+      "after": "기사(로리)",
+      "before": null,
+      "key": "騎士(ロリ）",
+      "kind": "name"
+    }
+  ],
+  "review_id": "monmusu-pro-b002-20261105-same-model-pass2-r1",
+  "schema": "gc-current-knowledge-change-v1",
+  "translation_input": false
+}

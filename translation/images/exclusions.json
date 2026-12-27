@@ -1,0 +1,42 @@
+{
+  "decision": "user_excluded",
+  "excluded": [
+    {
+      "decoded_sha256": [],
+      "logical": "assets/resources/gachaenclosure/gachaenclosure_sdgacha03_r18/banner.prefab",
+      "name": "gacha_back2",
+      "number": "01",
+      "pixel_sha256": "bfacf38af64f37c6fa0ee036877b437bc469ea24735595c24cac464fb0ac91f6",
+      "source_batch": "phase3-20261226",
+      "source_id": "88b4fd8a650665bdcacf5bd80fb3d9c58393010976e0542daf3f7bb3b74dc442:-8878994243017454664"
+    },
+    {
+      "decoded_sha256": [
+        "4f463ab175714e4d060f551eba37033d1b7e707c60f738abad1ec761ced08d51",
+        "5a624c0d90be5d87252865bdddbd23e22945979fb3a3ca2e4d7ca17da5ac642d",
+        "6600956b623c3888797fe3e3f90e1c7be8cdef1f440a06d97ce510ab4432059a"
+      ],
+      "logical": "assets/resources/gachaenclosure/gachaenclosure_weekend241/banner.prefab",
+      "name": "gacha_back",
+      "number": "06",
+      "pixel_sha256": "accda9fff4052abffb83179109b2b6267a57ae01de666d53498d0f50bd26eff0",
+      "source_batch": "phase3-20261226",
+      "source_id": "32511b67b250d520fc0498bbee647a3789312e51d69aeb605740a31fbc559715:-8368477810687879942"
+    },
+    {
+      "decoded_sha256": [
+        "10442e2d40634fbdcc63485b1e6b0019b3682e62955801ee75fbfdccc7b873d3",
+        "249f195d1ac62f85d74d3d06e356c1b04b63295c4b003d4eddc27ea709c9c24b",
+        "b884c6a75c58e2e2cf20dd6a1d41cd91d1a848edee9f6a459f3218b3ab0a523a"
+      ],
+      "logical": "assets/resources/gachaenclosure/gachaenclosure_sdgacha03/banner.prefab",
+      "name": "gacha_back",
+      "number": "17",
+      "pixel_sha256": "607367baa03173b17bf6dee9d7405326e113d0cba66e574f4a97a82dd12a80ee",
+      "source_batch": "phase3-20261226",
+      "source_id": "fc6c955c06598d1b2c1fb48f5891cbebece3793dda0a6e5e7d18836d09783696:6813525748314365236"
+    }
+  ],
+  "scope": "exact_bitmap_only",
+  "use_as_precedent": false
+}

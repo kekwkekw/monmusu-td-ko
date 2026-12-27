@@ -13,6 +13,7 @@ import test_novel_workflow as fixtures
 
 
 class FakeTransport:
+    offline_fixture = True
     def __init__(self, mutate=None, fail=None, count=1000):
         self.calls = []
         self.mutate, self.fail, self.count = mutate, fail, count
@@ -55,7 +56,7 @@ class APITests(unittest.TestCase):
     def make_plan(self, **kw):
         self.run = self.root / 'work/novels/api-test'
         with patch.object(api, 'OpenAITransport', side_effect=AssertionError('Offline planning must not access network')):
-            result = api.plan(self.root, self.run, **({'batch': self.batch} | kw))
+            result = api.plan(self.root, self.run, **({'batch': self.batch, 'budget': '5'} | kw))
         self.sha = result['plan_sha256']
         self.jobs = api.load(self.run)[0]['jobs']
         return result
@@ -152,8 +153,106 @@ class APITests(unittest.TestCase):
         transport = FakeTransport(count=20001)
         result = self.execute(transport)
         self.assertEqual(result['generation_calls'], 0)
-        self.assertEqual(len(transport.calls), 1)
+        self.assertEqual(len(transport.calls), 5)  # binary split to three single-row failures
         self.assertEqual(result['reserved_or_spent_usd'], '0')
+        self.assertEqual(len(result['blocked_work']), 3)
+        self.assertEqual(result['attempts'][0]['error'], 'Input token cap exceeded')
+        self.assertEqual(result['outcome'], 'incomplete')
+
+    def test_per_scene_frozen_knowledge_scope(self):
+        (self.root / 'translation/knowledge.jsonl').write_bytes(flow.knowledge.dump_knowledge([self.record()]))
+        both = self.root / 'work/novels/both'
+        flow.prepare(self.root, both, self.names)
+        self.make_plan(batch=both)
+        self.assertEqual(self.jobs[0]['context']['knowledge']['required_term_ids'], ['term:flower'])
+        self.assertEqual(self.jobs[1]['context']['knowledge']['effective_authority']['term:flower'], 'reference')
+        self.assertEqual(self.jobs[1]['context']['knowledge']['required_term_ids'], [])
+        self.execute()
+
+    def test_conflicting_retry_candidates_reach_pro_without_losing_rows(self):
+        self.make_plan()
+        def first(value, response):
+            value['rows'][0]['ko'] = 'missing controls'
+            value['changes_json'] = json.dumps([{'kind': 'name', 'jp': '案内人', 'old_ko': None, 'ko': '안내인', 'approved': False}])
+        def second(value, response):
+            value['changes_json'] = json.dumps([{'kind': 'name', 'jp': '案内人', 'old_ko': None, 'ko': '안내자', 'approved': False}])
+        self.execute(FakeTransport(mutate=first))
+        result = self.execute(FakeTransport(mutate=second), retry=[self.jobs[0]['id']])
+        self.assertEqual(result['jobs'][0]['proposal_conflicts'][0]['candidate_indices'], [0, 1])
+        api.import_job(self.root, self.run, self.jobs[0]['id'], self.batch)
+        path = self.review()
+        doc = storage.read_json(path)
+        doc['changes'][1]['approved'] = True
+        self.save(path, doc)
+        flow.apply_review(self.root, self.batch, path)
+        self.assertEqual(storage.read_json(self.root / 'translations/ko/names.json')['案内人'], '안내자')
+
+    def test_chunks_keep_complete_scene_and_resume_without_recall(self):
+        self.make_plan(chunk_rows=1, max_calls=3)
+        self.assertEqual(self.jobs[0]['planned_requests'], 3)
+        self.assertEqual(self.jobs[0]['offline_utf8_bytes'], max(len(storage.encode(api.request(self.jobs[0], [rid])))
+                                                             for rid in self.jobs[0]['row_ids']))
+        fake = FakeTransport()
+        result = self.execute(fake)
+        self.assertEqual(result['generation_calls'], 3)
+        for path, request in fake.calls:
+            prompt = json.loads(request['input'])
+            self.assertEqual(len(prompt['scene_context']), 3)
+            self.assertEqual(len(prompt['source_rows']), 1)
+        self.execute(fake)
+        self.assertEqual(len(fake.calls), 6)
+
+    def test_technical_count_split_can_succeed_under_the_same_budget(self):
+        self.make_plan()
+        class Sized(FakeTransport):
+            def post(self, path, payload, request_id):
+                self.count = 21000 if len(json.loads(payload['input'])['target_row_ids']) > 1 else 1000
+                return super().post(path, payload, request_id)
+        result = self.execute(Sized())
+        self.assertEqual(result['generation_calls'], 3)
+        self.assertEqual(result['jobs'][0]['valid_rows'], 3)
+        self.assertEqual(result['outcome'], 'complete')
+
+    def test_output_limit_splits_but_refusal_does_not_autoretry(self):
+        self.make_plan()
+        def mutate(value, response):
+            if len(value['rows']) > 1:
+                response.update(status='incomplete', incomplete_details={'reason': 'max_output_tokens'})
+        result = self.execute(FakeTransport(mutate=mutate))
+        self.assertEqual(result['generation_calls'], 5)
+        self.assertEqual(result['jobs'][0]['valid_rows'], 3)
+
+    def test_offline_recovery_after_names_and_code_change(self):
+        self.make_plan()
+        self.execute()
+        original = (self.run / 'state.json').read_bytes()
+        self.save(self.root / 'translations/ko/names.json', {'案内人': '안내인'})
+        (self.root / 'tools').mkdir()
+        (self.root / 'tools/novel_api.py').write_text('# changed implementation')
+        fresh = self.root / 'work/novels/recovered'
+        with patch.object(api, 'OpenAITransport', side_effect=AssertionError('No network in recovery')):
+            result = api.recover_job(self.root, self.run, self.jobs[0]['id'], fresh)
+        self.assertEqual(result['rows'], 3)
+        self.assertEqual(original, (self.run / 'state.json').read_bytes())
+        self.assertEqual(storage.read_json(fresh / 'context.json')['names']['案内人'], '안내인')
+        path = self.review(fresh)
+        self.assertEqual(flow.apply_review(self.root, fresh, path)['rows'], 3)
+        self.assertEqual(api.recover_job(self.root, self.run, self.jobs[0]['id'], fresh)['status'], 'RECOVERY_PRESERVED')
+
+    def test_campaign_reserves_unknown_calls_across_runs(self):
+        import novel_campaign
+        campaign = self.root / 'work/novels/campaign'
+        novel_campaign.create(self.root, campaign, api.money('0.6'))
+        self.make_plan(campaign=campaign)
+        self.execute(FakeTransport(fail=api.TransportError()))
+        other = self.root / 'work/novels/second-run'
+        planned = api.plan(self.root, other, batch=self.batch, campaign=campaign, budget='5')
+        fake = FakeTransport()
+        self.run, self.sha = other, planned['plan_sha256']
+        result = self.execute(fake)
+        self.assertEqual(result['stop_reason'], 'CAMPAIGN_BUDGET_LIMIT')
+        self.assertEqual(fake.calls, [])
+        self.assertEqual(novel_campaign.status(self.root, campaign)['accounted_nano'], api.money('0.6'))
 
     def test_response_crash_recovery_uses_saved_response_without_new_call(self):
         self.make_plan()
@@ -245,6 +344,17 @@ class APITests(unittest.TestCase):
         self.assertEqual(result['jobs'][0]['valid_rows'], 3)
         self.assertEqual(result['jobs'][0]['proposals'], 0)
         self.assertEqual(result['attempts'][0]['status'], 'partial')
+
+    def test_one_invalid_proposal_preserves_other_candidates(self):
+        self.make_plan()
+        good = {'kind': 'name', 'jp': '案内人', 'old_ko': None, 'ko': '안내인', 'approved': False}
+        def mutate(value, response):
+            value['changes_json'] = json.dumps([dict(good, approved=True), good])
+        result = self.execute(FakeTransport(mutate=mutate))
+        self.assertEqual(result['jobs'][0]['valid_rows'], 3)
+        self.assertEqual(result['jobs'][0]['proposals'], 1)
+        api.import_job(self.root, self.run, self.jobs[0]['id'], self.batch)
+        self.assertEqual(storage.read_json(self.batch / 'draft.json')['changes'], [good])
 
     def test_unverified_usage_stops_further_requests(self):
         self.make_plan(efforts=['high', 'xhigh'])

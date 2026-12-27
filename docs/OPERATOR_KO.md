@@ -1,5 +1,7 @@
 # 몬타디 Novel 번역·검수 운영
 
+**현재 운영(2026-11-05):** API 작업은 보류한다. [Pro 전체 배치 운영](PRO_BATCH_KO.md)에 따라 Pro가 초벌과 별도 자체 재검수를 담당하고, `pro-batch plan/export/import`와 기존 `novel apply`로 연결한다. 아래의 Codex/API 초벌 설명은 기존 경로와 과거 작업을 재개할 때의 참고다. 같은 Pro의 자체 재검수를 독립 검수라고 표시하지 않는다.
+
 명령은 저장소 루트에서 Python 3.14 이상으로 실행한다. 초기 환경 구성은 루트 README를 따른다. 기존 workspace는 `D:\monmusu_workspace`를 계속 사용한다. gctrans의 현행 `prepare → 초벌 → PRO 의미검수 → check → apply` 흐름을 따른다. 초벌은 기존 Codex 파일 작성 또는 선택적인 [API 초벌 도구](NOVEL_API_KO.md)를 사용한다. `novel` 명령은 API를 호출하지 않으며 `novel-api run`만 확인된 계획에 따라 호출한다. 의미검수는 실제 PRO 검수자가 기록하며 코드가 대신 수행했다고 표시하지 않는다.
 
 ## 정본
@@ -21,11 +23,13 @@
 
 현재 JP와 장면 전체를 우선하고, exact Names와 명시된 scope 안의 current Knowledge를 참고한다. `source_ids`는 지식이 관찰된 출처이며 전역 적용 권한이 아니다. `scope`가 적용 범위를 정한다. 과거 캐시와 보관본에서 current Knowledge를 자동 재생성하지 않는다.
 
-루트 정책 SHA-256은 `702421dfdffe964ddfd69119c0a37d5c595dbc1c3afd4f3f5f179350782f3099`로 고정했다. 2026-11-01 사용자가 직접 수정한 파일을 새 정본으로 동결하도록 명시적으로 승인했다. 모든 명령에서 원본을 검사하고 배치에는 바이트가 동일한 사본만 둔다. 사용자가 승인한 정책 개정이 없다면 해시 상수를 바꿔 오류를 넘기지 않는다. 서비스 제한이 실제 적용되면 해당 행과 사유를 기록하고 처리 가능한 작업을 계속한다.
+루트 정책 SHA-256은 `b5e7fd3e9caca00c1d40cf24880559ba1b79d6fec6b53af3006698eb26c34f6b`로 고정했다. 2026-11-09 사용자가 직접 수정한 파일을 새 정본으로 동결하도록 명시적으로 승인했다. 이 개정에는 몬스터 걸 퀘스트 콜라보의 루카가 성인이라는 판정 근거가 포함된다. 모든 명령에서 원본을 검사하고 배치에는 바이트가 동일한 사본만 둔다. 사용자가 승인한 정책 개정이 없다면 해시 상수를 바꿔 오류를 넘기지 않는다. 서비스 제한이 실제 적용되면 해당 행과 사유를 기록하고 처리 가능한 작업을 계속한다.
 
 ## 시작과 초벌
 
 기존 workspace에는 전체 입력과 초기화 결과가 보존되어 있다. 새 clone에서는 원본 추출 스냅샷을 준비하고 intake를 생성한 뒤 init을 실행한다. 이후 같은 명령을 다시 실행해도 초벌과 검수 내용을 초기화하지 않는다. 새 추출의 기본 경로를 사용할 때는 intake generate와 novel init에 `--snapshot extractor/output-current`를 전달한다.
+
+이 `init` 절차는 최초 준비 또는 동일 입력의 재검증이다. **이미 번역 작업이 있는 상태에서 새 스냅샷으로 갱신할 때는 [원문 갱신·백업 절차](NOVEL_MAINTENANCE_KO.md)의 `update-plan → update-apply`를 사용한다.** 변경된 원문에 예전 승인을 그대로 연결하지 않으며 초벌·검수 이력을 보존한다.
 
 ```powershell
 python -X utf8 tools/update/cli.py novel init
@@ -65,7 +69,7 @@ python -X utf8 tools/update/cli.py novel checkpoint --batch work/novels/20261101
 
 태그·변수·보호 토큰·실제 개행·literal `\n`/`\r`은 철자와 순서를 유지한다. KO 안에서 문자 위치는 번역 길이에 따라 바뀔 수 있지만 원문 태그의 위치 기록은 변경하지 않는다. PageCtrl·Voice·source_cells는 원본 그대로 둔다. 구조 오류는 기술 오류로 보고하며 콘텐츠 HOLD로 바꾸지 않는다.
 
-API를 사용할 때도 `prepare`의 대상과 current context를 재사용한다. `novel-api plan --batch ...`는 빈 pending 행 중 기존 검수 round에 포함되지 않은 행만 선택한다. 저장된 계획의 모델·effort·원문·예산을 확인한 후 `run --approve-plan <SHA>`를 실행한다. 결과는 즉시 기존 초벌에 쓰지 않으며 `import`로 검증된 행과 미승인 지식 제안만 가져온다. 시험 비교는 별도 새 배치에 import한다. 모델이 `approved`를 부여하거나 current Knowledge를 직접 변경할 수 없다. 상세 명령과 비용·중단 동작은 [API 운영 안내](NOVEL_API_KO.md)를 따른다.
+API를 사용할 때도 `prepare`의 대상과 current context를 재사용한다. `novel-api plan --batch ...`는 빈 pending 행 중 기존 검수 round에 포함되지 않은 행만 선택한다. 기본은 예산 $0/live 비활성이다. 사용자 승인 후 양수 예산과 `--enable-live`로 만든 계획의 모델·effort·원문·예산을 확인하고 `run --live --approve-plan <SHA>`를 실행한다. 결과는 즉시 기존 초벌에 쓰지 않으며 `import`로 검증된 행과 미승인 지식 제안만 가져온다. 시험 비교는 별도 새 배치에 import한다. 모델이 `approved`를 부여하거나 current Knowledge를 직접 변경할 수 없다. 상세 명령과 비용·중단 동작은 [API 운영 안내](NOVEL_API_KO.md), 선택형 compact와 오프라인 Batch는 [효율 이식 R1](NOVEL_EFFICIENCY_R1_KO.md)을 따른다.
 
 ## PRO 검수와 부분 반영
 
@@ -152,6 +156,8 @@ python -X utf8 -m unittest discover -s tools -p test_novel_workflow.py -v
 ```
 
 전체 status의 pending은 아직 로컬 최종 반영되지 않은 행이다. 초벌·검수 진행은 배치별 status에서 따로 확인한다. 전체 verify는 원문 해시·제어 구문·적용 상태·로컬 결과·HOLD ledger·current 지식을 검사한다. 원본 book까지 다시 대조할 때는 intake verify를 실행한다.
+
+전체 API 운영 전에는 [작업 백업과 빈 폴더 복원 시험](NOVEL_MAINTENANCE_KO.md)을 수행하고, 여러 run을 [공통 campaign 예산](NOVEL_API_KO.md)에 연결한다. 모델 응답의 정상 행과 실패 행을 분리하여 재개하며, 코드/승인 지식 변경으로 막힌 저장 응답은 `novel-api recover-results`로 새 미검수 배치에 회수한다. 원래 계획·사용량·PRO 기록은 수정하지 않는다.
 
 ## gctrans에서 달라진 부분
 

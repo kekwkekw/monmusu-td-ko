@@ -29,6 +29,13 @@ public static class UiFontBuilder {
    Debug.Log("UI_FONT_BAKED "+a.name+" chars="+a.characterTable.Count+" point="+a.faceInfo.pointSize+" family="+a.faceInfo.familyName+" style="+a.faceInfo.styleName);
   }
   var output=Path.Combine(root,"../bundles");Directory.CreateDirectory(output);
+  const string novel="Assets/Fonts/Medium.ttf";
+  var importer=(TrueTypeFontImporter)AssetImporter.GetAtPath(novel);
+  importer.includeFontData=true;
+  importer.fontTextureCase=FontTextureCase.Dynamic;
+  importer.SaveAndReimport();
+  builds.Add(new AssetBundleBuild{assetBundleName="rhr-medium-novel.bundle",
+      assetNames=new[]{novel},addressableNames=new[]{"rhr-medium-novel"}});
   if(BuildPipeline.BuildAssetBundles(output,builds.ToArray(),BuildAssetBundleOptions.ChunkBasedCompression|BuildAssetBundleOptions.StrictMode,BuildTarget.StandaloneWindows64)==null)throw new Exception("BUILD_FAILED");
  }
 }

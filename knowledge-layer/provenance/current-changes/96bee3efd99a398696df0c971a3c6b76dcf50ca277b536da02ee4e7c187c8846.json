@@ -1,0 +1,1153 @@
+{
+  "changes": [
+    {
+      "approved": true,
+      "jp": "アスタメイド",
+      "kind": "name",
+      "ko": "아스타(메이드)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アニシラX",
+      "kind": "name",
+      "ko": "아니시라 X",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アリス",
+      "kind": "name",
+      "ko": "앨리스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アリスもんくえ(ロリ)",
+      "kind": "name",
+      "ko": "앨리스(몬무스 퀘스트·로리)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アーラ晴着",
+      "kind": "name",
+      "ko": "아라(명절옷)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "イグニ学生服",
+      "kind": "name",
+      "ko": "이그니(학생복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "イヅツ晴着",
+      "kind": "name",
+      "ko": "이즈츠(명절옷)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ウィウィゴスパンク",
+      "kind": "name",
+      "ko": "위위(고스 펑크)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ウサンク３世",
+      "kind": "name",
+      "ko": "우산쿠 3세",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ウスコ体操服",
+      "kind": "name",
+      "ko": "우스코(체육복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "エピル体操服",
+      "kind": "name",
+      "ko": "에피루(체육복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "オキシーベビードール",
+      "kind": "name",
+      "ko": "옥시(베이비돌)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "カヅネ花嫁",
+      "kind": "name",
+      "ko": "카즈네(신부)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "カリス晴着",
+      "kind": "name",
+      "ko": "카리스(명절옷)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ガウミィチア",
+      "kind": "name",
+      "ko": "가우미(치어리더)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ガードゴーレム",
+      "kind": "name",
+      "ko": "가드 골렘",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "クロミX",
+      "kind": "name",
+      "ko": "쿠로미 X",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ケィナミリタリー",
+      "kind": "name",
+      "ko": "케이나(밀리터리)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "シジメ裸エプロン",
+      "kind": "name",
+      "ko": "시지메(알몸 에이프런)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "シルバX",
+      "kind": "name",
+      "ko": "실바 X",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "シルフィーネ踊り子",
+      "kind": "name",
+      "ko": "실피네(무희)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "スゥノX",
+      "kind": "name",
+      "ko": "스우노 X",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "セーラ",
+      "kind": "name",
+      "ko": "세라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "タンタルSM",
+      "kind": "name",
+      "ko": "탄탈(SM)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ティア温泉",
+      "kind": "name",
+      "ko": "티아(온천)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ニィルスパイ",
+      "kind": "name",
+      "ko": "니르(스파이)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ニセハイヌウェレ",
+      "kind": "name",
+      "ko": "가짜 하이누웰레",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ネリーハロウィン",
+      "kind": "name",
+      "ko": "넬리(할로윈)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ネル制服",
+      "kind": "name",
+      "ko": "넬(교복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ノエミ",
+      "kind": "name",
+      "ko": "노에미",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ハイヌウェレ",
+      "kind": "name",
+      "ko": "하이누웰레",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "バーベルの塔",
+      "kind": "name",
+      "ko": "바벨탑",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "パニエちゃん",
+      "kind": "name",
+      "ko": "파니에 쨩",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "パンドロン",
+      "kind": "name",
+      "ko": "판드론",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ピューリハロウィン",
+      "kind": "name",
+      "ko": "퓨리(할로윈)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "フォンテインXmas",
+      "kind": "name",
+      "ko": "폰테인(크리스마스)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "フランシハートの女王",
+      "kind": "name",
+      "ko": "프란시(하트 여왕)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "プリン花嫁",
+      "kind": "name",
+      "ko": "푸린(신부)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "プロトアクト",
+      "kind": "name",
+      "ko": "프로토액트",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ペトラバレンタイン",
+      "kind": "name",
+      "ko": "페트라(밸런타인)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "マシュロア水着",
+      "kind": "name",
+      "ko": "마슈로아(수영복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "マシュロア花魁",
+      "kind": "name",
+      "ko": "마슈로아(오이란)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ミテラスX",
+      "kind": "name",
+      "ko": "미테라스 X",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ミテラスバレンタイン",
+      "kind": "name",
+      "ko": "미테라스(밸런타인)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "モンスター娘？",
+      "kind": "name",
+      "ko": "몬스터 소녀?",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ユーシィメイド",
+      "kind": "name",
+      "ko": "유시(메이드)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラプルムXmas",
+      "kind": "name",
+      "ko": "라플룸(크리스마스)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リデルバレンタイン",
+      "kind": "name",
+      "ko": "리델(밸런타인)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リフレックス",
+      "kind": "name",
+      "ko": "리플렉스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リンハーブティー",
+      "kind": "name",
+      "ko": "린(허브티)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リン＆クロミ",
+      "kind": "name",
+      "ko": "린&쿠로미",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リーファー",
+      "kind": "name",
+      "ko": "리퍼",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ルナミーラ逆バニー",
+      "kind": "name",
+      "ko": "루나미라(역바니)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ルルゥX",
+      "kind": "name",
+      "ko": "루루 X",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ロシェル",
+      "kind": "name",
+      "ko": "로셸",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ロシェルス",
+      "kind": "name",
+      "ko": "로셸스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ロシェル兵",
+      "kind": "name",
+      "ko": "로셸 병사",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ローレンロリ",
+      "kind": "name",
+      "ko": "로렌(로리)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ヴァリナSM",
+      "kind": "name",
+      "ko": "바리나(SM)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ヴァリナ保険医",
+      "kind": "name",
+      "ko": "바리나(보건의)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ヴィヴィヴァーチェ",
+      "kind": "name",
+      "ko": "비비바체",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "兵士",
+      "kind": "name",
+      "ko": "병사",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "創世派兵士Ａ",
+      "kind": "name",
+      "ko": "창세파 병사 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "土人形Ａ",
+      "kind": "name",
+      "ko": "흙 인형 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "土人形Ｂ",
+      "kind": "name",
+      "ko": "흙 인형 B",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "土人形Ｃ",
+      "kind": "name",
+      "ko": "흙 인형 C",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "天使兵",
+      "kind": "name",
+      "ko": "천사 병사",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "天使兵たち",
+      "kind": "name",
+      "ko": "천사 병사들",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "天使兵Ａ",
+      "kind": "name",
+      "ko": "천사 병사 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "天使兵Ｂ",
+      "kind": "name",
+      "ko": "천사 병사 B",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "天使兵Ｃ",
+      "kind": "name",
+      "ko": "천사 병사 C",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "天使憲兵",
+      "kind": "name",
+      "ko": "천사 헌병",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "巾着切り風男",
+      "kind": "name",
+      "ko": "소매치기풍 남자",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "手乗りアンティモー",
+      "kind": "name",
+      "ko": "손바닥 안티모",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "杖",
+      "kind": "name",
+      "ko": "지팡이",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "牛",
+      "kind": "name",
+      "ko": "소",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "猫",
+      "kind": "name",
+      "ko": "고양이",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "猫たち",
+      "kind": "name",
+      "ko": "고양이들",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "神官守護兵",
+      "kind": "name",
+      "ko": "신관 수비병",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "神官Ａ",
+      "kind": "name",
+      "ko": "신관 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "街の住人Ａ",
+      "kind": "name",
+      "ko": "도시 주민 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "街の住人Ｂ",
+      "kind": "name",
+      "ko": "도시 주민 B",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "街の住人Ｃ",
+      "kind": "name",
+      "ko": "도시 주민 C",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "謎の男たち",
+      "kind": "name",
+      "ko": "수수께끼의 남자들",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "警備兵",
+      "kind": "name",
+      "ko": "경비병",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "通りすがりの人",
+      "kind": "name",
+      "ko": "지나가던 사람",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "革新派兵",
+      "kind": "name",
+      "ko": "혁신파 병사",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "魚",
+      "kind": "name",
+      "ko": "물고기",
+      "old_ko": null
+    }
+  ],
+  "entries": [
+    {
+      "after": "아스타(메이드)",
+      "before": null,
+      "key": "アスタメイド",
+      "kind": "name"
+    },
+    {
+      "after": "아니시라 X",
+      "before": null,
+      "key": "アニシラX",
+      "kind": "name"
+    },
+    {
+      "after": "앨리스",
+      "before": null,
+      "key": "アリス",
+      "kind": "name"
+    },
+    {
+      "after": "앨리스(몬무스 퀘스트·로리)",
+      "before": null,
+      "key": "アリスもんくえ(ロリ)",
+      "kind": "name"
+    },
+    {
+      "after": "아라(명절옷)",
+      "before": null,
+      "key": "アーラ晴着",
+      "kind": "name"
+    },
+    {
+      "after": "이그니(학생복)",
+      "before": null,
+      "key": "イグニ学生服",
+      "kind": "name"
+    },
+    {
+      "after": "이즈츠(명절옷)",
+      "before": null,
+      "key": "イヅツ晴着",
+      "kind": "name"
+    },
+    {
+      "after": "위위(고스 펑크)",
+      "before": null,
+      "key": "ウィウィゴスパンク",
+      "kind": "name"
+    },
+    {
+      "after": "우산쿠 3세",
+      "before": null,
+      "key": "ウサンク３世",
+      "kind": "name"
+    },
+    {
+      "after": "우스코(체육복)",
+      "before": null,
+      "key": "ウスコ体操服",
+      "kind": "name"
+    },
+    {
+      "after": "에피루(체육복)",
+      "before": null,
+      "key": "エピル体操服",
+      "kind": "name"
+    },
+    {
+      "after": "옥시(베이비돌)",
+      "before": null,
+      "key": "オキシーベビードール",
+      "kind": "name"
+    },
+    {
+      "after": "카즈네(신부)",
+      "before": null,
+      "key": "カヅネ花嫁",
+      "kind": "name"
+    },
+    {
+      "after": "카리스(명절옷)",
+      "before": null,
+      "key": "カリス晴着",
+      "kind": "name"
+    },
+    {
+      "after": "가우미(치어리더)",
+      "before": null,
+      "key": "ガウミィチア",
+      "kind": "name"
+    },
+    {
+      "after": "가드 골렘",
+      "before": null,
+      "key": "ガードゴーレム",
+      "kind": "name"
+    },
+    {
+      "after": "쿠로미 X",
+      "before": null,
+      "key": "クロミX",
+      "kind": "name"
+    },
+    {
+      "after": "케이나(밀리터리)",
+      "before": null,
+      "key": "ケィナミリタリー",
+      "kind": "name"
+    },
+    {
+      "after": "시지메(알몸 에이프런)",
+      "before": null,
+      "key": "シジメ裸エプロン",
+      "kind": "name"
+    },
+    {
+      "after": "실바 X",
+      "before": null,
+      "key": "シルバX",
+      "kind": "name"
+    },
+    {
+      "after": "실피네(무희)",
+      "before": null,
+      "key": "シルフィーネ踊り子",
+      "kind": "name"
+    },
+    {
+      "after": "스우노 X",
+      "before": null,
+      "key": "スゥノX",
+      "kind": "name"
+    },
+    {
+      "after": "세라",
+      "before": null,
+      "key": "セーラ",
+      "kind": "name"
+    },
+    {
+      "after": "탄탈(SM)",
+      "before": null,
+      "key": "タンタルSM",
+      "kind": "name"
+    },
+    {
+      "after": "티아(온천)",
+      "before": null,
+      "key": "ティア温泉",
+      "kind": "name"
+    },
+    {
+      "after": "니르(스파이)",
+      "before": null,
+      "key": "ニィルスパイ",
+      "kind": "name"
+    },
+    {
+      "after": "가짜 하이누웰레",
+      "before": null,
+      "key": "ニセハイヌウェレ",
+      "kind": "name"
+    },
+    {
+      "after": "넬리(할로윈)",
+      "before": null,
+      "key": "ネリーハロウィン",
+      "kind": "name"
+    },
+    {
+      "after": "넬(교복)",
+      "before": null,
+      "key": "ネル制服",
+      "kind": "name"
+    },
+    {
+      "after": "노에미",
+      "before": null,
+      "key": "ノエミ",
+      "kind": "name"
+    },
+    {
+      "after": "하이누웰레",
+      "before": null,
+      "key": "ハイヌウェレ",
+      "kind": "name"
+    },
+    {
+      "after": "바벨탑",
+      "before": null,
+      "key": "バーベルの塔",
+      "kind": "name"
+    },
+    {
+      "after": "파니에 쨩",
+      "before": null,
+      "key": "パニエちゃん",
+      "kind": "name"
+    },
+    {
+      "after": "판드론",
+      "before": null,
+      "key": "パンドロン",
+      "kind": "name"
+    },
+    {
+      "after": "퓨리(할로윈)",
+      "before": null,
+      "key": "ピューリハロウィン",
+      "kind": "name"
+    },
+    {
+      "after": "폰테인(크리스마스)",
+      "before": null,
+      "key": "フォンテインXmas",
+      "kind": "name"
+    },
+    {
+      "after": "프란시(하트 여왕)",
+      "before": null,
+      "key": "フランシハートの女王",
+      "kind": "name"
+    },
+    {
+      "after": "푸린(신부)",
+      "before": null,
+      "key": "プリン花嫁",
+      "kind": "name"
+    },
+    {
+      "after": "프로토액트",
+      "before": null,
+      "key": "プロトアクト",
+      "kind": "name"
+    },
+    {
+      "after": "페트라(밸런타인)",
+      "before": null,
+      "key": "ペトラバレンタイン",
+      "kind": "name"
+    },
+    {
+      "after": "마슈로아(수영복)",
+      "before": null,
+      "key": "マシュロア水着",
+      "kind": "name"
+    },
+    {
+      "after": "마슈로아(오이란)",
+      "before": null,
+      "key": "マシュロア花魁",
+      "kind": "name"
+    },
+    {
+      "after": "미테라스 X",
+      "before": null,
+      "key": "ミテラスX",
+      "kind": "name"
+    },
+    {
+      "after": "미테라스(밸런타인)",
+      "before": null,
+      "key": "ミテラスバレンタイン",
+      "kind": "name"
+    },
+    {
+      "after": "몬스터 소녀?",
+      "before": null,
+      "key": "モンスター娘？",
+      "kind": "name"
+    },
+    {
+      "after": "유시(메이드)",
+      "before": null,
+      "key": "ユーシィメイド",
+      "kind": "name"
+    },
+    {
+      "after": "라플룸(크리스마스)",
+      "before": null,
+      "key": "ラプルムXmas",
+      "kind": "name"
+    },
+    {
+      "after": "리델(밸런타인)",
+      "before": null,
+      "key": "リデルバレンタイン",
+      "kind": "name"
+    },
+    {
+      "after": "리플렉스",
+      "before": null,
+      "key": "リフレックス",
+      "kind": "name"
+    },
+    {
+      "after": "린(허브티)",
+      "before": null,
+      "key": "リンハーブティー",
+      "kind": "name"
+    },
+    {
+      "after": "린&쿠로미",
+      "before": null,
+      "key": "リン＆クロミ",
+      "kind": "name"
+    },
+    {
+      "after": "리퍼",
+      "before": null,
+      "key": "リーファー",
+      "kind": "name"
+    },
+    {
+      "after": "루나미라(역바니)",
+      "before": null,
+      "key": "ルナミーラ逆バニー",
+      "kind": "name"
+    },
+    {
+      "after": "루루 X",
+      "before": null,
+      "key": "ルルゥX",
+      "kind": "name"
+    },
+    {
+      "after": "로셸",
+      "before": null,
+      "key": "ロシェル",
+      "kind": "name"
+    },
+    {
+      "after": "로셸스",
+      "before": null,
+      "key": "ロシェルス",
+      "kind": "name"
+    },
+    {
+      "after": "로셸 병사",
+      "before": null,
+      "key": "ロシェル兵",
+      "kind": "name"
+    },
+    {
+      "after": "로렌(로리)",
+      "before": null,
+      "key": "ローレンロリ",
+      "kind": "name"
+    },
+    {
+      "after": "바리나(SM)",
+      "before": null,
+      "key": "ヴァリナSM",
+      "kind": "name"
+    },
+    {
+      "after": "바리나(보건의)",
+      "before": null,
+      "key": "ヴァリナ保険医",
+      "kind": "name"
+    },
+    {
+      "after": "비비바체",
+      "before": null,
+      "key": "ヴィヴィヴァーチェ",
+      "kind": "name"
+    },
+    {
+      "after": "병사",
+      "before": null,
+      "key": "兵士",
+      "kind": "name"
+    },
+    {
+      "after": "창세파 병사 A",
+      "before": null,
+      "key": "創世派兵士Ａ",
+      "kind": "name"
+    },
+    {
+      "after": "흙 인형 A",
+      "before": null,
+      "key": "土人形Ａ",
+      "kind": "name"
+    },
+    {
+      "after": "흙 인형 B",
+      "before": null,
+      "key": "土人形Ｂ",
+      "kind": "name"
+    },
+    {
+      "after": "흙 인형 C",
+      "before": null,
+      "key": "土人形Ｃ",
+      "kind": "name"
+    },
+    {
+      "after": "천사 병사",
+      "before": null,
+      "key": "天使兵",
+      "kind": "name"
+    },
+    {
+      "after": "천사 병사들",
+      "before": null,
+      "key": "天使兵たち",
+      "kind": "name"
+    },
+    {
+      "after": "천사 병사 A",
+      "before": null,
+      "key": "天使兵Ａ",
+      "kind": "name"
+    },
+    {
+      "after": "천사 병사 B",
+      "before": null,
+      "key": "天使兵Ｂ",
+      "kind": "name"
+    },
+    {
+      "after": "천사 병사 C",
+      "before": null,
+      "key": "天使兵Ｃ",
+      "kind": "name"
+    },
+    {
+      "after": "천사 헌병",
+      "before": null,
+      "key": "天使憲兵",
+      "kind": "name"
+    },
+    {
+      "after": "소매치기풍 남자",
+      "before": null,
+      "key": "巾着切り風男",
+      "kind": "name"
+    },
+    {
+      "after": "손바닥 안티모",
+      "before": null,
+      "key": "手乗りアンティモー",
+      "kind": "name"
+    },
+    {
+      "after": "지팡이",
+      "before": null,
+      "key": "杖",
+      "kind": "name"
+    },
+    {
+      "after": "소",
+      "before": null,
+      "key": "牛",
+      "kind": "name"
+    },
+    {
+      "after": "고양이",
+      "before": null,
+      "key": "猫",
+      "kind": "name"
+    },
+    {
+      "after": "고양이들",
+      "before": null,
+      "key": "猫たち",
+      "kind": "name"
+    },
+    {
+      "after": "신관 수비병",
+      "before": null,
+      "key": "神官守護兵",
+      "kind": "name"
+    },
+    {
+      "after": "신관 A",
+      "before": null,
+      "key": "神官Ａ",
+      "kind": "name"
+    },
+    {
+      "after": "도시 주민 A",
+      "before": null,
+      "key": "街の住人Ａ",
+      "kind": "name"
+    },
+    {
+      "after": "도시 주민 B",
+      "before": null,
+      "key": "街の住人Ｂ",
+      "kind": "name"
+    },
+    {
+      "after": "도시 주민 C",
+      "before": null,
+      "key": "街の住人Ｃ",
+      "kind": "name"
+    },
+    {
+      "after": "수수께끼의 남자들",
+      "before": null,
+      "key": "謎の男たち",
+      "kind": "name"
+    },
+    {
+      "after": "경비병",
+      "before": null,
+      "key": "警備兵",
+      "kind": "name"
+    },
+    {
+      "after": "지나가던 사람",
+      "before": null,
+      "key": "通りすがりの人",
+      "kind": "name"
+    },
+    {
+      "after": "혁신파 병사",
+      "before": null,
+      "key": "革新派兵",
+      "kind": "name"
+    },
+    {
+      "after": "물고기",
+      "before": null,
+      "key": "魚",
+      "kind": "name"
+    }
+  ],
+  "review_id": "pro-b011-20261107-ff47d2c5b69e",
+  "schema": "gc-current-knowledge-change-v1",
+  "translation_input": false
+}

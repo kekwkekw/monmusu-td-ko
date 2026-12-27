@@ -1,0 +1,153 @@
+{
+  "changes": [
+    {
+      "approved": true,
+      "jp": "カティナ",
+      "kind": "name",
+      "ko": "카티나",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "クロミ",
+      "kind": "name",
+      "ko": "쿠로미",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "スズ",
+      "kind": "name",
+      "ko": "스즈",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "セレン",
+      "kind": "name",
+      "ko": "세렌",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リン",
+      "kind": "name",
+      "ko": "린",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リンデンハート",
+      "kind": "name",
+      "ko": "린덴하트",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "帝国士官Ａ",
+      "kind": "name",
+      "ko": "제국 장교 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラシオネル",
+      "kind": "name",
+      "ko": "라시오넬",
+      "old_ko": null
+    },
+    {
+      "approved": false,
+      "jp": "ラッシー",
+      "kind": "name",
+      "ko": "라시",
+      "old_ko": null
+    },
+    {
+      "approved": false,
+      "jp": "リンデンハート",
+      "kind": "name",
+      "ko": "린덴하르트",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラッシー",
+      "kind": "name",
+      "ko": "랏시",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ビビ神",
+      "kind": "name",
+      "ko": "비비 신",
+      "old_ko": null
+    }
+  ],
+  "entries": [
+    {
+      "after": "카티나",
+      "before": null,
+      "key": "カティナ",
+      "kind": "name"
+    },
+    {
+      "after": "쿠로미",
+      "before": null,
+      "key": "クロミ",
+      "kind": "name"
+    },
+    {
+      "after": "스즈",
+      "before": null,
+      "key": "スズ",
+      "kind": "name"
+    },
+    {
+      "after": "세렌",
+      "before": null,
+      "key": "セレン",
+      "kind": "name"
+    },
+    {
+      "after": "비비 신",
+      "before": null,
+      "key": "ビビ神",
+      "kind": "name"
+    },
+    {
+      "after": "라시오넬",
+      "before": null,
+      "key": "ラシオネル",
+      "kind": "name"
+    },
+    {
+      "after": "랏시",
+      "before": null,
+      "key": "ラッシー",
+      "kind": "name"
+    },
+    {
+      "after": "린",
+      "before": null,
+      "key": "リン",
+      "kind": "name"
+    },
+    {
+      "after": "린덴하트",
+      "before": null,
+      "key": "リンデンハート",
+      "kind": "name"
+    },
+    {
+      "after": "제국 장교 A",
+      "before": null,
+      "key": "帝国士官Ａ",
+      "kind": "name"
+    }
+  ],
+  "review_id": "pro-20261104-chunk226-long-r1-02fe5cea",
+  "schema": "gc-current-knowledge-change-v1",
+  "translation_input": false
+}

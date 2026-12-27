@@ -238,7 +238,26 @@ def prepare(root, batch, names=(), retry_holds=False, correction=False, max_char
     return checkpoint(root, batch)
 
 
+def guard_fixture(root, metadata):
+    """One boundary for import, recovery, and later consumers of fixture provenance."""
+    if metadata.get('offline_fixture'):
+        require(root.resolve() != ROOT.resolve() and (root / 'OFFLINE_FIXTURE_ONLY').is_file(),
+                'Offline fixtures cannot enter production drafts; use a marked isolated workspace')
+
+
+def batch_fixture(root, batch):
+    marked = False
+    for name in ('api-provenance.json', 'api-recovery.json'):
+        path = batch / name
+        if path.exists():
+            metadata = read_json(path)
+            guard_fixture(root, metadata)
+            marked = marked or bool(metadata.get('offline_fixture'))
+    return marked
+
+
 def load_batch(root, batch):
+    batch_fixture(root, batch)
     current = {item['scenario_name']: item for item in catalog(root)['scenarios']}
     batch_relative(root, batch)
     require((batch / 'HOLD_POLICY.md').read_bytes() == policy(root), 'Batch policy changed')
@@ -393,6 +412,9 @@ def validate_review(root, batch, review_path):
                             jp_texts=[r['jp'] for r in originals.values()], changes=review['changes'])
     next_records, next_names = knowledge.apply_reviewed_changes(records, names, review['changes'], review_id=review['review_id'])
     known_names = {s['scenario_name'] for s in catalog(root)['scenarios']}
+    history_path = root / 'translation/state/source-history.json'
+    if history_path.exists():
+        known_names.update(read_json(history_path)['scenario_names'])
     for record in next_records:
         require(set(record['source_ids']) <= known_names, 'Knowledge source_ids must be exact scenario names')
         if isinstance(record['scope'], dict):
@@ -477,9 +499,11 @@ def queue(root):
         summaries.append({'scenario_name': item['scenario_name'], 'rows': item['row_count'],
                           'reviewed': len(states) - held, 'hold': held, 'pending': item['row_count'] - len(states)})
     batches = []
+    current_sources = {s['scenario_name']: s for s in value['scenarios']}
     for path in sorted((root / 'work/novels').glob('*/batch.json')):
         doc = read_json(path)
         batches.append({'batch': str(path.parent), 'scenarios': [s['scenario_name'] for s in doc['sources']],
+                        'stale_source': any(current_sources.get(s['scenario_name']) != s for s in doc['sources']),
                         'progress': str(path.parent / 'progress.json')})
     return {'status': 'QUEUE', 'scenarios': len(summaries), 'rows': value['row_count'],
             'reviewed_rows': sum(s['reviewed'] for s in summaries), 'hold_rows': sum(s['hold'] for s in summaries),
@@ -567,7 +591,7 @@ def main(argv=None):
                     if args.next and not batch.exists():
                         require(not names, '--next and --scenario are exclusive')
                         q = queue(root)
-                        assigned = {n for b in q['batches'] for n in b['scenarios']}
+                        assigned = {n for b in q['batches'] if not b['stale_source'] for n in b['scenarios']}
                         names = [s['scenario_name'] for s in q['items'] if s['scenario_name'] not in assigned and
                                  (s['pending'] or (args.retry_holds and s['hold']))][:1]
                         require(names, 'No unassigned scenes; resume a listed batch or explicitly select remaining scenes')

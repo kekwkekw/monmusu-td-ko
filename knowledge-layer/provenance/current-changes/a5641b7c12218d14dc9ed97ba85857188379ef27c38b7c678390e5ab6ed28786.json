@@ -1,0 +1,776 @@
+{
+  "changes": [
+    {
+      "approved": true,
+      "jp": "ならず者",
+      "kind": "name",
+      "ko": "불량배",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アズレア",
+      "kind": "name",
+      "ko": "아즈레아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アラン",
+      "kind": "name",
+      "ko": "아란",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アルギュロアイギスコス",
+      "kind": "name",
+      "ko": "알규로(아이기스 코스튬)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ウィッチもんくえ",
+      "kind": "name",
+      "ko": "위치(몬퀘)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "エフトラ(TD)",
+      "kind": "name",
+      "ko": "에프트라(TD)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "エミリもんくえ",
+      "kind": "name",
+      "ko": "에밀리(몬퀘)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "オプスカリテハロウィン",
+      "kind": "name",
+      "ko": "옵스카리테(할로윈)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "オルメア",
+      "kind": "name",
+      "ko": "오르메아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "カリス花嫁",
+      "kind": "name",
+      "ko": "카리스(신부)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "クロムもんくえ",
+      "kind": "name",
+      "ko": "크롬(몬퀘)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "クローン",
+      "kind": "name",
+      "ko": "클론",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "シュエン",
+      "kind": "name",
+      "ko": "슈엔",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "スクラティ",
+      "kind": "name",
+      "ko": "스크라티",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "セラ",
+      "kind": "name",
+      "ko": "세라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ダムストー城娘コス",
+      "kind": "name",
+      "ko": "담스토(성 소녀 코스튬)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ダリナ",
+      "kind": "name",
+      "ko": "다리나",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ダリナ２",
+      "kind": "name",
+      "ko": "다리나 2",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ティレマ",
+      "kind": "name",
+      "ko": "티레마",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "テナハロウィン",
+      "kind": "name",
+      "ko": "테나(할로윈)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ドミルーナ",
+      "kind": "name",
+      "ko": "도미루나",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ドルセラ",
+      "kind": "name",
+      "ko": "돌세라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ナズナ",
+      "kind": "name",
+      "ko": "나즈나",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ナーダ",
+      "kind": "name",
+      "ko": "나다",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ニクス",
+      "kind": "name",
+      "ko": "닉스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ニッドラ学園",
+      "kind": "name",
+      "ko": "니드라(학원)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ニーサ城娘コス",
+      "kind": "name",
+      "ko": "니사(성 소녀 코스튬)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ノノア",
+      "kind": "name",
+      "ko": "노노아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ハイルィ水着",
+      "kind": "name",
+      "ko": "하이루이(수영복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "パリンダーヴァ",
+      "kind": "name",
+      "ko": "파린다바",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ピエンティア",
+      "kind": "name",
+      "ko": "피엔티아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ファロリエット水着",
+      "kind": "name",
+      "ko": "파로리에트(수영복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ファングリス",
+      "kind": "name",
+      "ko": "팡그리스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ファンＡ",
+      "kind": "name",
+      "ko": "팬 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ファンＢ",
+      "kind": "name",
+      "ko": "팬 B",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "フィリスアイギスコス",
+      "kind": "name",
+      "ko": "필리스(아이기스 코스튬)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ブルベリ",
+      "kind": "name",
+      "ko": "블루베리",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "プピペルザ",
+      "kind": "name",
+      "ko": "푸피페르자",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ヘディアデスワーム",
+      "kind": "name",
+      "ko": "헤디아(데스웜)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ペント水着",
+      "kind": "name",
+      "ko": "펜토(수영복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "マウロ俱利伽羅龍王",
+      "kind": "name",
+      "ko": "마우로(구리카라 용왕)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "マリア",
+      "kind": "name",
+      "ko": "마리아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "マルゼア",
+      "kind": "name",
+      "ko": "마르제아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ミストラーナ",
+      "kind": "name",
+      "ko": "미스트라나",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ミレリア",
+      "kind": "name",
+      "ko": "밀레리아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ミンユエ",
+      "kind": "name",
+      "ko": "민위에",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "メルーネ",
+      "kind": "name",
+      "ko": "메루네",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "モスラーニャ",
+      "kind": "name",
+      "ko": "모스라냐",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラキオンブリアレオース",
+      "kind": "name",
+      "ko": "라키온(브리아레오스)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラビィ",
+      "kind": "name",
+      "ko": "라비",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ランシャン",
+      "kind": "name",
+      "ko": "란샹",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リデル水着",
+      "kind": "name",
+      "ko": "리델(수영복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リュミヴェルハロウィン",
+      "kind": "name",
+      "ko": "류미베르(할로윈)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ルクレツィアもんくえ",
+      "kind": "name",
+      "ko": "루크레치아(몬퀘)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ルルゥカーバンクルドラゴン",
+      "kind": "name",
+      "ko": "루루(카벙클 드래곤)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "レイロン",
+      "kind": "name",
+      "ko": "레이론",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ヴェラートゥトゥルーバンパイア",
+      "kind": "name",
+      "ko": "베라투(트루 뱀파이어)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "女子生徒",
+      "kind": "name",
+      "ko": "여학생",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "老魔導師",
+      "kind": "name",
+      "ko": "늙은 마도사",
+      "old_ko": null
+    }
+  ],
+  "entries": [
+    {
+      "after": "불량배",
+      "before": null,
+      "key": "ならず者",
+      "kind": "name"
+    },
+    {
+      "after": "아즈레아",
+      "before": null,
+      "key": "アズレア",
+      "kind": "name"
+    },
+    {
+      "after": "아란",
+      "before": null,
+      "key": "アラン",
+      "kind": "name"
+    },
+    {
+      "after": "알규로(아이기스 코스튬)",
+      "before": null,
+      "key": "アルギュロアイギスコス",
+      "kind": "name"
+    },
+    {
+      "after": "위치(몬퀘)",
+      "before": null,
+      "key": "ウィッチもんくえ",
+      "kind": "name"
+    },
+    {
+      "after": "에프트라(TD)",
+      "before": null,
+      "key": "エフトラ(TD)",
+      "kind": "name"
+    },
+    {
+      "after": "에밀리(몬퀘)",
+      "before": null,
+      "key": "エミリもんくえ",
+      "kind": "name"
+    },
+    {
+      "after": "옵스카리테(할로윈)",
+      "before": null,
+      "key": "オプスカリテハロウィン",
+      "kind": "name"
+    },
+    {
+      "after": "오르메아",
+      "before": null,
+      "key": "オルメア",
+      "kind": "name"
+    },
+    {
+      "after": "카리스(신부)",
+      "before": null,
+      "key": "カリス花嫁",
+      "kind": "name"
+    },
+    {
+      "after": "크롬(몬퀘)",
+      "before": null,
+      "key": "クロムもんくえ",
+      "kind": "name"
+    },
+    {
+      "after": "클론",
+      "before": null,
+      "key": "クローン",
+      "kind": "name"
+    },
+    {
+      "after": "슈엔",
+      "before": null,
+      "key": "シュエン",
+      "kind": "name"
+    },
+    {
+      "after": "스크라티",
+      "before": null,
+      "key": "スクラティ",
+      "kind": "name"
+    },
+    {
+      "after": "세라",
+      "before": null,
+      "key": "セラ",
+      "kind": "name"
+    },
+    {
+      "after": "담스토(성 소녀 코스튬)",
+      "before": null,
+      "key": "ダムストー城娘コス",
+      "kind": "name"
+    },
+    {
+      "after": "다리나",
+      "before": null,
+      "key": "ダリナ",
+      "kind": "name"
+    },
+    {
+      "after": "다리나 2",
+      "before": null,
+      "key": "ダリナ２",
+      "kind": "name"
+    },
+    {
+      "after": "티레마",
+      "before": null,
+      "key": "ティレマ",
+      "kind": "name"
+    },
+    {
+      "after": "테나(할로윈)",
+      "before": null,
+      "key": "テナハロウィン",
+      "kind": "name"
+    },
+    {
+      "after": "도미루나",
+      "before": null,
+      "key": "ドミルーナ",
+      "kind": "name"
+    },
+    {
+      "after": "돌세라",
+      "before": null,
+      "key": "ドルセラ",
+      "kind": "name"
+    },
+    {
+      "after": "나즈나",
+      "before": null,
+      "key": "ナズナ",
+      "kind": "name"
+    },
+    {
+      "after": "나다",
+      "before": null,
+      "key": "ナーダ",
+      "kind": "name"
+    },
+    {
+      "after": "닉스",
+      "before": null,
+      "key": "ニクス",
+      "kind": "name"
+    },
+    {
+      "after": "니드라(학원)",
+      "before": null,
+      "key": "ニッドラ学園",
+      "kind": "name"
+    },
+    {
+      "after": "니사(성 소녀 코스튬)",
+      "before": null,
+      "key": "ニーサ城娘コス",
+      "kind": "name"
+    },
+    {
+      "after": "노노아",
+      "before": null,
+      "key": "ノノア",
+      "kind": "name"
+    },
+    {
+      "after": "하이루이(수영복)",
+      "before": null,
+      "key": "ハイルィ水着",
+      "kind": "name"
+    },
+    {
+      "after": "파린다바",
+      "before": null,
+      "key": "パリンダーヴァ",
+      "kind": "name"
+    },
+    {
+      "after": "피엔티아",
+      "before": null,
+      "key": "ピエンティア",
+      "kind": "name"
+    },
+    {
+      "after": "파로리에트(수영복)",
+      "before": null,
+      "key": "ファロリエット水着",
+      "kind": "name"
+    },
+    {
+      "after": "팡그리스",
+      "before": null,
+      "key": "ファングリス",
+      "kind": "name"
+    },
+    {
+      "after": "팬 A",
+      "before": null,
+      "key": "ファンＡ",
+      "kind": "name"
+    },
+    {
+      "after": "팬 B",
+      "before": null,
+      "key": "ファンＢ",
+      "kind": "name"
+    },
+    {
+      "after": "필리스(아이기스 코스튬)",
+      "before": null,
+      "key": "フィリスアイギスコス",
+      "kind": "name"
+    },
+    {
+      "after": "블루베리",
+      "before": null,
+      "key": "ブルベリ",
+      "kind": "name"
+    },
+    {
+      "after": "푸피페르자",
+      "before": null,
+      "key": "プピペルザ",
+      "kind": "name"
+    },
+    {
+      "after": "헤디아(데스웜)",
+      "before": null,
+      "key": "ヘディアデスワーム",
+      "kind": "name"
+    },
+    {
+      "after": "펜토(수영복)",
+      "before": null,
+      "key": "ペント水着",
+      "kind": "name"
+    },
+    {
+      "after": "마우로(구리카라 용왕)",
+      "before": null,
+      "key": "マウロ俱利伽羅龍王",
+      "kind": "name"
+    },
+    {
+      "after": "마리아",
+      "before": null,
+      "key": "マリア",
+      "kind": "name"
+    },
+    {
+      "after": "마르제아",
+      "before": null,
+      "key": "マルゼア",
+      "kind": "name"
+    },
+    {
+      "after": "미스트라나",
+      "before": null,
+      "key": "ミストラーナ",
+      "kind": "name"
+    },
+    {
+      "after": "밀레리아",
+      "before": null,
+      "key": "ミレリア",
+      "kind": "name"
+    },
+    {
+      "after": "민위에",
+      "before": null,
+      "key": "ミンユエ",
+      "kind": "name"
+    },
+    {
+      "after": "메루네",
+      "before": null,
+      "key": "メルーネ",
+      "kind": "name"
+    },
+    {
+      "after": "모스라냐",
+      "before": null,
+      "key": "モスラーニャ",
+      "kind": "name"
+    },
+    {
+      "after": "라키온(브리아레오스)",
+      "before": null,
+      "key": "ラキオンブリアレオース",
+      "kind": "name"
+    },
+    {
+      "after": "라비",
+      "before": null,
+      "key": "ラビィ",
+      "kind": "name"
+    },
+    {
+      "after": "란샹",
+      "before": null,
+      "key": "ランシャン",
+      "kind": "name"
+    },
+    {
+      "after": "리델(수영복)",
+      "before": null,
+      "key": "リデル水着",
+      "kind": "name"
+    },
+    {
+      "after": "류미베르(할로윈)",
+      "before": null,
+      "key": "リュミヴェルハロウィン",
+      "kind": "name"
+    },
+    {
+      "after": "루크레치아(몬퀘)",
+      "before": null,
+      "key": "ルクレツィアもんくえ",
+      "kind": "name"
+    },
+    {
+      "after": "루루(카벙클 드래곤)",
+      "before": null,
+      "key": "ルルゥカーバンクルドラゴン",
+      "kind": "name"
+    },
+    {
+      "after": "레이론",
+      "before": null,
+      "key": "レイロン",
+      "kind": "name"
+    },
+    {
+      "after": "베라투(트루 뱀파이어)",
+      "before": null,
+      "key": "ヴェラートゥトゥルーバンパイア",
+      "kind": "name"
+    },
+    {
+      "after": "여학생",
+      "before": null,
+      "key": "女子生徒",
+      "kind": "name"
+    },
+    {
+      "after": "늙은 마도사",
+      "before": null,
+      "key": "老魔導師",
+      "kind": "name"
+    }
+  ],
+  "review_id": "pro-b008-20261106-451bb6a2fb2c21c5",
+  "schema": "gc-current-knowledge-change-v1",
+  "translation_input": false
+}

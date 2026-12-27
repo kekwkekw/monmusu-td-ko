@@ -1,5 +1,7 @@
 # 폰트 선정 상태
 
+현행 0.9.8 배포 후보는 시나리오 본문·백로그 RHR Medium, 일반 UI·설정 RHR Bold, 장식 UI 메이플스토리 Bold를 사용한다. 정적 TMP 문자 집합은 2,949자다. [배포 절차](RELEASE_KO.md)와 [번들 구성](../plugin/Fonts/README_KO.md)을 따른다. 아래는 선정 과정과 이전 실험 기록이다.
+
 2026-11-02 사용자 결정으로 다음 세 역할의 한글 서체를 확정했다.
 
 | 역할 | 확정 서체 |
@@ -18,4 +20,8 @@
 
 [공식 배포 및 이용 안내](https://maplestory.nexon.com/Media/Font)의 저작권 안내를 최종 배포 구성에도 포함한다.
 
-2026-11-12 이후 사용자 비교 요청으로 현재 로컬 시나리오 본문·백로그는 RHR Bold 시험 설정을 사용한다. 최초 Medium 선정과 구분한다. 일반 UI RHR Bold / 장식 Maple Bold는 유지하며, [현행 UI 빌드](../plugin/Fonts/README_KO.md)와 [11월 19일 실기](../plugin/UI_DISPLAY_RUNTIME_20261119_KO.md)를 따른다.
+## 2026-11-16 로컬 적용 상태
+
+일반 TMP UI용 RHR Bold와 Kurokane 장식 UI용 메이플스토리 Bold 번들을 새로 생성해 로컬 설치했다. 현행 UI·Master·Names에 쓰인 한글 1,459자와 ASCII·호환 자모를 포함한다. 타이틀/점검 안내의 실제 glyph font에서도 역할 분리를 확인했다. 능력치 화면은 서버 점검으로 진입하지 못했으므로 그 화면의 대비·줄바꿈 실기 판정은 보류다. [빌드 방법](../plugin/Fonts/README_KO.md)을 참고한다.
+
+시나리오 본문·백로그는 2026-11-12 사용자가 요청한 RHR Bold 비교 설치를 유지한다. 이는 위의 2026-11-02 Medium 선정 기록을 소급 변경하거나 Bold 최종 채택으로 간주하는 것이 아니다.

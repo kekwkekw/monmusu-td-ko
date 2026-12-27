@@ -1,6 +1,10 @@
 # 몬스터娘TD 한국어화 파이프라인
 
-몬타디 IL2CPP 게임의 원본 수집·추출과 Novel 번역·검수 도구다. [gctrans](https://github.com/kekwkekw/gctrans)의 Novel 흐름을 따라 **시나리오 수집 → Codex 또는 API 초벌 → ChatGPT PRO 의미검수 → 로컬 반영·검증 → 승인된 Git 반영**으로 진행한다. [BepInEx 플러그인](plugin/README_KO.md)은 승인된 행 기반 결과를 게임의 Utage 시나리오에 연결한다. `10001A0_Nml` 26행의 실제 게임 표시와 백로그를 확인했으며, 검증 범위는 [실기 기록](plugin/RUNTIME_TEST_KO.md)에 남겼다. 전체 Novel의 기계 검증과 표본 장면의 실기 확인은 구별한다.
+크롤러 결과와 로컬 이미지 번역본을 연결하는 `image-rebind`, `image-stage` 사용법은 [이미지 카탈로그 갱신과 실기용 패키지 구성](docs/IMAGE_REBIND_KO.md)을 따른다.
+
+**2026-11-05 운영 전환:** API 작업은 보류하고 Pro가 초벌과 별도 자체 재검수를 담당한다. [Pro 배치 운영](docs/PRO_BATCH_KO.md)의 오프라인 `pro-batch plan → export → import → novel apply`를 사용한다. 기존 API 기능과 과거 작업은 보존한다.
+
+몬타디 IL2CPP 게임의 원본 수집·추출과 Novel 번역·검수 도구다. [gctrans](https://github.com/kekwkekw/gctrans)의 Novel 흐름을 따라 **시나리오 수집 → Codex 또는 API 초벌 → ChatGPT PRO 의미검수 → 로컬 반영·검증 → 승인된 Git 반영**으로 진행한다. [BepInEx 플러그인](plugin/README_KO.md)은 승인된 행 기반 결과를 게임의 Utage 시나리오에 연결한다. `10001A0_Nml` 26행의 실제 게임 표시와 백로그를 확인했으며, 검증 범위는 [실기 기록](plugin/RUNTIME_TEST_KO.md)에 남겼다. CDN 게시와 전체 시나리오 검증은 별도다.
 
 운영 정본은 **[docs/OPERATOR_KO.md](docs/OPERATOR_KO.md)**다. 원문·제어 태그·화자 원값·행 위치·중복 행을 보존하고, HOLD는 해당 행만 보류한다. 초벌·검수·반영 상태를 나누어 중단 후 이어갈 수 있다.
 
@@ -46,6 +50,8 @@ python -X utf8 tools/update/cli.py novel verify
 
 선택적인 [API 초벌](docs/NOVEL_API_KO.md)은 `novel-api plan → run → import`로 같은 초벌 형식에 연결한다. `run`만 네트워크를 사용하며 모델·행·비용·호출 상한이 고정된 계획 SHA의 명시적 확인이 필요하다. 기본 실행과 오프라인 검사는 API를 호출하지 않는다.
 
+기존 작업의 새 원문 갱신은 [유지보수 절차](docs/NOVEL_MAINTENANCE_KO.md)의 `novel-maintenance update-plan → update-apply`로 수행한다. 장면 전체가 동일한 승인만 승계하고 변경 장면의 이전 번역은 새 PRO 검수용 참고 초벌로 보존한다. 전체 실행 전에는 작업 백업·빈 폴더 복원과 공통 API campaign 예산을 준비한다.
+
 ## 저장소 구조
 
 | 경로 | 역할 |
@@ -68,14 +74,12 @@ CI는 Windows와 Linux에서 동결 정책과 합성 데이터 테스트를 검�
 
 ## 게임 적용 준비
 
-Novel 4,146장면·159,834행(한국어 159,817행, 승인 HOLD 17행)과 Names 776건이 main에 반영돼 있다. 게임을 실행하지 않고 다음 명령으로 패키지와 플러그인을 빌드한다.
+MonmusuMod 0.9.8 후보에는 시나리오 4,262장면·164,090행, UI 1,204건, Master 76,829키와 Names 825건, 검수된 이미지 1,945개 규칙 및 폰트 4종을 포함한다.
 
 ```powershell
-pwsh -File plugin/Build.ps1 -GameDir 'C:\Users\user\mnms_td_r18'
+python -X utf8 tools/build_manifests.py --check
+python -X utf8 tools/update/cli.py mod-package --published
+pwsh -File plugin/Build.ps1 -GameDir (Join-Path $HOME 'mnms_td_r18') -Published
 ```
 
-결과는 `dist/MonmusuMod/`에 생성된다. 빌드는 게임 폴더에 설치하지 않는다. 설정, 로컬/CDN 데이터 로딩, 한국어 폰트, 진단 로그 및 후속 실기 확인 절차는 [플러그인 운영 안내](plugin/README_KO.md)를 따른다.
-
-UI/Master 전체 원문 85,302항목과 등장 위치를 `translation/ui/source/`에 공개한다. Pro 번역과 자체 재검수를 거친 UI 1,183행과 Master 74,566행을 배포하며, 대상에서 제외한 UI 1,616행과 Master 7,936행은 원문으로 유지한다. MonmusuMod는 공개 GitHub CDN의 해시 manifest를 사용해 Novel·Master·UI 번역을 읽는다. 원문 입력, 검수 판정, 게임 배포 파일은 각각 분리되어 있다.
-
-실기 UI 표시 수정과 흰 글자·짙은 외곽선 조정, 기술 날짜 서식 1건의 원문 유지 정정은 [최신 UI 검증 기록](plugin/UI_DISPLAY_RUNTIME_20261119_KO.md)에 정리했다. 신규 원문 차분·후속 이미지 번역·직접 전투 QA·정식 배포가 남아 있다.
+배포용 파일만으로 빌드할 때 -Published를 지정한다. 게임 DLL은 로컬에서 참조한다. 위 명령은 게임 설치, Git 쓰기, CDN 게시를 수행하지 않는다. [플러그인 설치와 복원](plugin/README_KO.md) · [배포 절차](docs/RELEASE_KO.md)

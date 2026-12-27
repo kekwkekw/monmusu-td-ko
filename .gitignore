@@ -27,6 +27,10 @@
 # Original game payloads stay local, including live integration test fixtures.
 *.bytes
 *.bundle
+!/plugin/Fonts/Runtime/rhr-bold-ui.bundle
+!/plugin/Fonts/Runtime/maple-bold-ui.bundle
+!/plugin/Fonts/Runtime/rhr-medium-novel.bundle
+!/plugin/Fonts/Runtime/rhr-bold-novel.bundle
 *.assetbundle
 *.raw
 *.dll
@@ -45,6 +49,7 @@
 desktop.ini
 .test-novel-*/
 .test-ui-*/
+.test-images-*/
 /dist/
 **/bin/
 **/obj/

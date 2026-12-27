@@ -16,6 +16,7 @@ from pathlib import Path
 from core import (book_rows, classify, decode_text, decrypt, dump, iter_strings,
                   json_line, load_tree, metadata_literals, sha256, store_tree)
 from configuration import load_config
+from acquisition import acquisition_rows, asset_name
 
 VERSION = 1
 HERE = Path(__file__).resolve().parent
@@ -54,11 +55,10 @@ def enumerate_source(source):
                     yield {'label': source['label'], 'path': str(p), 'relative_path': p.name, 'kind': 'unity', 'generator': 'game'}
         return
     if mode == 'acquisition':
-        for entry in records(root):
-            if entry['status'] == 'failed':
-                continue
+        for entry in acquisition_rows(root):
             yield {'label': source['label'], 'path': entry['path'],
-                   'relative_path': entry['asset']['hash'] + entry['asset']['path'], 'kind': 'unity',
+                   'relative_path': asset_name(entry['asset']), 'kind': 'unity',
+                   'expected_sha256': entry.get('sha256'), 'expected_size': entry.get('bytes'),
                    'generator': 'game', 'remote_asset': entry['asset'], 'acquisition_status': entry['status']}
         return
     for p in root.rglob('*'):
@@ -89,16 +89,27 @@ def enumerate_source(source):
                     kind = 'binary'
             else:
                 continue
-        yield {'label': source['label'], 'path': str(p.resolve()), 'relative_path': rel.as_posix(),
+        # An installed cache can contain superseded packages. Identical live bytes
+        # independently receive current_remote through their SHA-256 provenance.
+        label = source['label']
+        if mode == 'game_data' and first == 'Caches' and label == 'game':
+            label = 'game_cache'
+        yield {'label': label, 'path': str(p.resolve()), 'relative_path': rel.as_posix(),
                'kind': kind, 'generator': source.get('generator'),
                'equivalent_copy': source.get('equivalent_copy')}
 
 
 def hash_input(item):
+    item = item.copy()
     p = Path(item['path'])
-    stat = p.stat()
     with p.open('rb') as f:
+        stat = os.fstat(f.fileno())
         digest = hashlib.file_digest(f, 'sha256').hexdigest()
+    now = p.stat()
+    if (not os.path.samestat(stat, now) or stat.st_mtime_ns != now.st_mtime_ns or
+            stat.st_size != now.st_size or item.pop('expected_sha256', None) not in (None, digest)
+            or item.pop('expected_size', None) not in (None, stat.st_size)):
+        raise ValueError(f'Input changed or receipt mismatch: {p}')
     return {**item, 'sha256': digest, 'size': stat.st_size, 'mtime_ns': stat.st_mtime_ns}
 
 
@@ -109,13 +120,18 @@ def inventory(config, out, workers):
     event('inventory_start', files=len(items))
     counts = Counter()
     total = 0
-    with (out / 'inputs.jsonl').open('w', encoding='utf-8') as f, futures.ThreadPoolExecutor(max_workers=workers) as pool:
+    if not items:
+        raise ValueError('No input files')
+    staging = out / 'inputs.jsonl.tmp'
+    with staging.open('w', encoding='utf-8') as f, futures.ThreadPoolExecutor(max_workers=workers) as pool:
         for index, item in enumerate(pool.map(hash_input, items, buffersize=workers * 4), 1):
             f.write(json_line(item))
             counts[item['label']] += 1
             total += item['size']
             if index % 5000 == 0:
                 event('inventory', completed=index, total=len(items))
+    (out / 'verification.json').unlink(missing_ok=True)
+    staging.replace(out / 'inputs.jsonl')
     summary = {'files': len(items), 'bytes': total, 'sources': dict(counts), 'config': cfg}
     dump(out / 'inventory-summary.json', summary)
     event('inventory_complete', **{k: v for k, v in summary.items() if k != 'config'})
@@ -176,6 +192,15 @@ def emit_plain(item, folder, raw=None, kind=None):
     return save_record(target, record)
 
 
+def resume_result(marker, item):
+    if marker.is_file() and marker.with_name('records.jsonl').is_file():
+        result = json.loads(marker.read_bytes())
+        if (result.get('version') == VERSION and result.get('sha256') == item['sha256']
+                and not result.get('errors') and not result.get('fatal_error')):
+            return {**result, 'resumed': True}
+    return None
+
+
 def _extract_one(item):
     import UnityPy
     from UnityPy.streams import EndianBinaryReader
@@ -183,9 +208,9 @@ def _extract_one(item):
 
     folder = source_folder(item['sha256'])
     complete = folder / 'complete.json'
-    if complete.exists():
-        result = json.loads(complete.read_text(encoding='utf-8'))
-        return {**result, 'resumed': True}
+    previous = resume_result(complete, item)
+    if previous:
+        return previous
     folder.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
     result = {'sha256': item['sha256'], 'path': item['path'], 'version': VERSION,
@@ -199,6 +224,8 @@ def _extract_one(item):
             entries.append(emit_plain(item, folder))
         else:
             raw = p.read_bytes()
+            if sha256(raw) != item['sha256']:
+                raise ValueError('Input content changed since inventory')
             decoded = raw
             strategy = 'plain'
             # Decrypt only when the resulting signature positively identifies a Unity bundle.
@@ -363,6 +390,7 @@ def unique_inputs(out):
 
 
 def extract(config, out, workers):
+    (out / 'verification.json').unlink(missing_ok=True)
     items = unique_inputs(out)
     event('extract_start', unique_files=len(items), workers=workers)
     counters = Counter()
@@ -376,9 +404,7 @@ def extract(config, out, workers):
             pending = []
             def existing_result(item):
                 marker = out / 'raw' / item['sha256'][:2] / item['sha256'] / 'complete.json'
-                if marker.exists():
-                    return item, {**json.loads(marker.read_text()), 'resumed': True}
-                return item, None
+                return item, resume_result(marker, item)
             with futures.ThreadPoolExecutor(max_workers=workers * 2) as readers:
                 for item, result in readers.map(existing_result, items, buffersize=workers * 8):
                     if result is not None:
@@ -419,6 +445,8 @@ def extract(config, out, workers):
                'elapsed_seconds': round(time.monotonic() - started)}
     dump(out / 'extraction-summary.json', summary)
     event('extract_complete', **counters)
+    if not items or counters['fatal_files'] or counters['errors']:
+        raise RuntimeError('Incomplete extraction; inspect extraction-results.jsonl before classification')
 
 
 def classify_all(out, workers=6):

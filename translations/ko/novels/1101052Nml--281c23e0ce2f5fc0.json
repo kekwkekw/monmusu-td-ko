@@ -1,5 +1,5 @@
 {
-  "document_sha256": "22c3aeedf23ca3b82471bfd450c6b4139048c373784a18a2573f2fbf6bc85732",
+  "document_sha256": "5d0bdad3f7ff80c36ff2b4356611afa9264fb5625eefc444026fdfb87deb4927",
   "headers": [
     {
       "columns": [
@@ -365,7 +365,7 @@
     },
     {
       "command": "",
-      "draft_row_sha256": "2072511972b98992473f7999312ac52074888a3e4d618eea0659efaff9862cfa",
+      "draft_row_sha256": "aa6e268ec2cc4f02b4543bd1827f76e96e6fa8e7288ceb8a8d2e458680910db3",
       "grid_index": 0,
       "grid_message_index_0based": 8,
       "header_row_index_0based": 0,
@@ -375,14 +375,14 @@
       "jp": "『じゅうしん』じゃないです、『しんじゅう』です！",
       "jp_sha256": "f3c3983d0416aeb51aaa48d3b011abe2805606a95683f1aecfe0957ace8d0494",
       "kind": "dialogue",
-      "ko": "『수신(獣神)』이 아니라 『신주(心中)』예요!",
+      "ko": "수신님! 『주신』이 아니라 『신주』, 동반 자살이라고요!",
       "message_index_0based": 8,
       "page_ctrl": "",
       "physical_line_1based": 35,
       "policy_sha256": "b5e7fd3e9caca00c1d40cf24880559ba1b79d6fec6b53af3006698eb26c34f6b",
       "reason": "",
-      "review_id": "monmusu-pro-b010-20261107-same-model-pass2-r1",
-      "review_note": "",
+      "review_id": "codex-phase10-wordplay-18-v1",
+      "review_note": "직전 동반 자살 얘기에 수신이 끼어드는 장면이다. 일본어 두 음절의 자리 교체를 나란히 두고 바로 뜻을 풀었다.",
       "review_status": "reviewed",
       "row_id": "6e1b4ed1a7224ce24ccd8ee1c6793b6b37baa3e65027268982fdf135101cad20:000002_1147317139454747807:g0:r34",
       "row_index_0based": 34,

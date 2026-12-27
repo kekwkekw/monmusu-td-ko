@@ -1,0 +1,776 @@
+{
+  "changes": [
+    {
+      "approved": true,
+      "jp": "アイレンバレンタイン",
+      "kind": "name",
+      "ko": "아이렌 발렌타인",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アスタシェイプシフター",
+      "kind": "name",
+      "ko": "아스타(셰이프시프터)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アテエルアイドル",
+      "kind": "name",
+      "ko": "아테엘 아이돌",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アリストロメリアもんくえ",
+      "kind": "name",
+      "ko": "아리스토로메리아(몬퀘)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アージェ",
+      "kind": "name",
+      "ko": "아제",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "イオ学園",
+      "kind": "name",
+      "ko": "이오(학원)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "イフィジャール花嫁",
+      "kind": "name",
+      "ko": "이피자르 신부",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "イリアスもんくえ(ロリ)",
+      "kind": "name",
+      "ko": "일리아스(몬퀘)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "エッシェル",
+      "kind": "name",
+      "ko": "에셸",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "オセヴィア",
+      "kind": "name",
+      "ko": "오세비아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "オプスカリテ",
+      "kind": "name",
+      "ko": "옵스카리테",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "クルクリ",
+      "kind": "name",
+      "ko": "쿠르쿠리",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "クロミリリス",
+      "kind": "name",
+      "ko": "쿠로미 릴리스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "シィール",
+      "kind": "name",
+      "ko": "시르",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "シルバ牛頭鬼",
+      "kind": "name",
+      "ko": "실바(우두귀)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "スズ花嫁",
+      "kind": "name",
+      "ko": "스즈 신부",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "セレンブラスドラゴン",
+      "kind": "name",
+      "ko": "세렌(브라스 드래곤)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "タンタルアイドル",
+      "kind": "name",
+      "ko": "탄탈 아이돌",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ダルシー花嫁",
+      "kind": "name",
+      "ko": "달시 신부",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "チュニーラ",
+      "kind": "name",
+      "ko": "츄니라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "チュニーラ（分身）",
+      "kind": "name",
+      "ko": "츄니라(분신)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "チュニーラ（右乳担当）",
+      "kind": "name",
+      "ko": "츄니라(오른쪽 가슴 담당)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "チュニーラ（左乳担当）",
+      "kind": "name",
+      "ko": "츄니라(왼쪽 가슴 담당)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "チュニーラ（股間担当）",
+      "kind": "name",
+      "ko": "츄니라(가랑이 담당)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ティッチェ",
+      "kind": "name",
+      "ko": "티체",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "テンミィ",
+      "kind": "name",
+      "ko": "텐미",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "デイン",
+      "kind": "name",
+      "ko": "데인",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "パナティス",
+      "kind": "name",
+      "ko": "파나티스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "パーク",
+      "kind": "name",
+      "ko": "파크",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "パープロープ",
+      "kind": "name",
+      "ko": "파프로프",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ヒミノ",
+      "kind": "name",
+      "ko": "히미노",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ピペリ",
+      "kind": "name",
+      "ko": "피페리",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ピンダ",
+      "kind": "name",
+      "ko": "핀다",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "フランシアトラク＝ナクア",
+      "kind": "name",
+      "ko": "프란시 아트라크=나쿠아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "フリス水着",
+      "kind": "name",
+      "ko": "프리스 수영복",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ブリュンヒルデもんくえ",
+      "kind": "name",
+      "ko": "브륀힐데(몬퀘)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ブンコ学園",
+      "kind": "name",
+      "ko": "분코(학원)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "プリプリダ",
+      "kind": "name",
+      "ko": "프리프리다",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "プロメスティンもんくえ",
+      "kind": "name",
+      "ko": "프로메스틴(몬퀘)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ペッシェ",
+      "kind": "name",
+      "ko": "페셰",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "マギー水着",
+      "kind": "name",
+      "ko": "매기 수영복",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "マコモ",
+      "kind": "name",
+      "ko": "마코모",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ヤーセファ花嫁",
+      "kind": "name",
+      "ko": "야세파 신부",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リコ学園",
+      "kind": "name",
+      "ko": "리코(학원)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リュミヴェル",
+      "kind": "name",
+      "ko": "류미베르",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リンバレンタイン",
+      "kind": "name",
+      "ko": "린 발렌타인",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ルガル",
+      "kind": "name",
+      "ko": "루갈",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ルシターニ",
+      "kind": "name",
+      "ko": "루시타니",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ルププ&タンタルアイドル",
+      "kind": "name",
+      "ko": "루푸푸&탄탈 아이돌",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ルププアイドル",
+      "kind": "name",
+      "ko": "루푸푸 아이돌",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ルルゥ学園",
+      "kind": "name",
+      "ko": "루루(학원)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ルルゥ魔法少女",
+      "kind": "name",
+      "ko": "루루(마법소녀)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ロヴィリス晴着",
+      "kind": "name",
+      "ko": "로빌리스 설빔",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ローレンゴルゴーン",
+      "kind": "name",
+      "ko": "로렌(고르곤)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ワエマワワキヤン・タンカ",
+      "kind": "name",
+      "ko": "와에마와 와키얀·탄카",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ヴァニラもんくえ",
+      "kind": "name",
+      "ko": "바닐라(몬퀘)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ヴェラートゥバレンタイン",
+      "kind": "name",
+      "ko": "베라투 발렌타인",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "密猟者Ａ",
+      "kind": "name",
+      "ko": "밀렵꾼 A",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "密猟者Ｂ",
+      "kind": "name",
+      "ko": "밀렵꾼 B",
+      "old_ko": null
+    }
+  ],
+  "entries": [
+    {
+      "after": "아이렌 발렌타인",
+      "before": null,
+      "key": "アイレンバレンタイン",
+      "kind": "name"
+    },
+    {
+      "after": "아스타(셰이프시프터)",
+      "before": null,
+      "key": "アスタシェイプシフター",
+      "kind": "name"
+    },
+    {
+      "after": "아테엘 아이돌",
+      "before": null,
+      "key": "アテエルアイドル",
+      "kind": "name"
+    },
+    {
+      "after": "아리스토로메리아(몬퀘)",
+      "before": null,
+      "key": "アリストロメリアもんくえ",
+      "kind": "name"
+    },
+    {
+      "after": "아제",
+      "before": null,
+      "key": "アージェ",
+      "kind": "name"
+    },
+    {
+      "after": "이오(학원)",
+      "before": null,
+      "key": "イオ学園",
+      "kind": "name"
+    },
+    {
+      "after": "이피자르 신부",
+      "before": null,
+      "key": "イフィジャール花嫁",
+      "kind": "name"
+    },
+    {
+      "after": "일리아스(몬퀘)",
+      "before": null,
+      "key": "イリアスもんくえ(ロリ)",
+      "kind": "name"
+    },
+    {
+      "after": "에셸",
+      "before": null,
+      "key": "エッシェル",
+      "kind": "name"
+    },
+    {
+      "after": "오세비아",
+      "before": null,
+      "key": "オセヴィア",
+      "kind": "name"
+    },
+    {
+      "after": "옵스카리테",
+      "before": null,
+      "key": "オプスカリテ",
+      "kind": "name"
+    },
+    {
+      "after": "쿠르쿠리",
+      "before": null,
+      "key": "クルクリ",
+      "kind": "name"
+    },
+    {
+      "after": "쿠로미 릴리스",
+      "before": null,
+      "key": "クロミリリス",
+      "kind": "name"
+    },
+    {
+      "after": "시르",
+      "before": null,
+      "key": "シィール",
+      "kind": "name"
+    },
+    {
+      "after": "실바(우두귀)",
+      "before": null,
+      "key": "シルバ牛頭鬼",
+      "kind": "name"
+    },
+    {
+      "after": "스즈 신부",
+      "before": null,
+      "key": "スズ花嫁",
+      "kind": "name"
+    },
+    {
+      "after": "세렌(브라스 드래곤)",
+      "before": null,
+      "key": "セレンブラスドラゴン",
+      "kind": "name"
+    },
+    {
+      "after": "탄탈 아이돌",
+      "before": null,
+      "key": "タンタルアイドル",
+      "kind": "name"
+    },
+    {
+      "after": "달시 신부",
+      "before": null,
+      "key": "ダルシー花嫁",
+      "kind": "name"
+    },
+    {
+      "after": "츄니라",
+      "before": null,
+      "key": "チュニーラ",
+      "kind": "name"
+    },
+    {
+      "after": "츄니라(분신)",
+      "before": null,
+      "key": "チュニーラ（分身）",
+      "kind": "name"
+    },
+    {
+      "after": "츄니라(오른쪽 가슴 담당)",
+      "before": null,
+      "key": "チュニーラ（右乳担当）",
+      "kind": "name"
+    },
+    {
+      "after": "츄니라(왼쪽 가슴 담당)",
+      "before": null,
+      "key": "チュニーラ（左乳担当）",
+      "kind": "name"
+    },
+    {
+      "after": "츄니라(가랑이 담당)",
+      "before": null,
+      "key": "チュニーラ（股間担当）",
+      "kind": "name"
+    },
+    {
+      "after": "티체",
+      "before": null,
+      "key": "ティッチェ",
+      "kind": "name"
+    },
+    {
+      "after": "텐미",
+      "before": null,
+      "key": "テンミィ",
+      "kind": "name"
+    },
+    {
+      "after": "데인",
+      "before": null,
+      "key": "デイン",
+      "kind": "name"
+    },
+    {
+      "after": "파나티스",
+      "before": null,
+      "key": "パナティス",
+      "kind": "name"
+    },
+    {
+      "after": "파크",
+      "before": null,
+      "key": "パーク",
+      "kind": "name"
+    },
+    {
+      "after": "파프로프",
+      "before": null,
+      "key": "パープロープ",
+      "kind": "name"
+    },
+    {
+      "after": "히미노",
+      "before": null,
+      "key": "ヒミノ",
+      "kind": "name"
+    },
+    {
+      "after": "피페리",
+      "before": null,
+      "key": "ピペリ",
+      "kind": "name"
+    },
+    {
+      "after": "핀다",
+      "before": null,
+      "key": "ピンダ",
+      "kind": "name"
+    },
+    {
+      "after": "프란시 아트라크=나쿠아",
+      "before": null,
+      "key": "フランシアトラク＝ナクア",
+      "kind": "name"
+    },
+    {
+      "after": "프리스 수영복",
+      "before": null,
+      "key": "フリス水着",
+      "kind": "name"
+    },
+    {
+      "after": "브륀힐데(몬퀘)",
+      "before": null,
+      "key": "ブリュンヒルデもんくえ",
+      "kind": "name"
+    },
+    {
+      "after": "분코(학원)",
+      "before": null,
+      "key": "ブンコ学園",
+      "kind": "name"
+    },
+    {
+      "after": "프리프리다",
+      "before": null,
+      "key": "プリプリダ",
+      "kind": "name"
+    },
+    {
+      "after": "프로메스틴(몬퀘)",
+      "before": null,
+      "key": "プロメスティンもんくえ",
+      "kind": "name"
+    },
+    {
+      "after": "페셰",
+      "before": null,
+      "key": "ペッシェ",
+      "kind": "name"
+    },
+    {
+      "after": "매기 수영복",
+      "before": null,
+      "key": "マギー水着",
+      "kind": "name"
+    },
+    {
+      "after": "마코모",
+      "before": null,
+      "key": "マコモ",
+      "kind": "name"
+    },
+    {
+      "after": "야세파 신부",
+      "before": null,
+      "key": "ヤーセファ花嫁",
+      "kind": "name"
+    },
+    {
+      "after": "리코(학원)",
+      "before": null,
+      "key": "リコ学園",
+      "kind": "name"
+    },
+    {
+      "after": "류미베르",
+      "before": null,
+      "key": "リュミヴェル",
+      "kind": "name"
+    },
+    {
+      "after": "린 발렌타인",
+      "before": null,
+      "key": "リンバレンタイン",
+      "kind": "name"
+    },
+    {
+      "after": "루갈",
+      "before": null,
+      "key": "ルガル",
+      "kind": "name"
+    },
+    {
+      "after": "루시타니",
+      "before": null,
+      "key": "ルシターニ",
+      "kind": "name"
+    },
+    {
+      "after": "루푸푸&탄탈 아이돌",
+      "before": null,
+      "key": "ルププ&タンタルアイドル",
+      "kind": "name"
+    },
+    {
+      "after": "루푸푸 아이돌",
+      "before": null,
+      "key": "ルププアイドル",
+      "kind": "name"
+    },
+    {
+      "after": "루루(학원)",
+      "before": null,
+      "key": "ルルゥ学園",
+      "kind": "name"
+    },
+    {
+      "after": "루루(마법소녀)",
+      "before": null,
+      "key": "ルルゥ魔法少女",
+      "kind": "name"
+    },
+    {
+      "after": "로빌리스 설빔",
+      "before": null,
+      "key": "ロヴィリス晴着",
+      "kind": "name"
+    },
+    {
+      "after": "로렌(고르곤)",
+      "before": null,
+      "key": "ローレンゴルゴーン",
+      "kind": "name"
+    },
+    {
+      "after": "와에마와 와키얀·탄카",
+      "before": null,
+      "key": "ワエマワワキヤン・タンカ",
+      "kind": "name"
+    },
+    {
+      "after": "바닐라(몬퀘)",
+      "before": null,
+      "key": "ヴァニラもんくえ",
+      "kind": "name"
+    },
+    {
+      "after": "베라투 발렌타인",
+      "before": null,
+      "key": "ヴェラートゥバレンタイン",
+      "kind": "name"
+    },
+    {
+      "after": "밀렵꾼 A",
+      "before": null,
+      "key": "密猟者Ａ",
+      "kind": "name"
+    },
+    {
+      "after": "밀렵꾼 B",
+      "before": null,
+      "key": "密猟者Ｂ",
+      "kind": "name"
+    }
+  ],
+  "review_id": "monmusu-pro-b006-20261106-same-model-pass2-r1",
+  "schema": "gc-current-knowledge-change-v1",
+  "translation_input": false
+}

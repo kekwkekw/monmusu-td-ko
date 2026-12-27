@@ -16,6 +16,9 @@ def strings(value):
 
 def build(root):
     chars = set(map(chr, range(32, 127))) | set(map(chr, range(0x3131, 0x3164)))
+    # The shared GCCanvas repertoire is a floor. Preserve new Monmusu syllables too.
+    base = (root / 'plugin/Fonts/hangul-2854.txt').read_text(encoding='utf-8-sig')
+    chars.update(c for c in base if '\uac00' <= c <= '\ud7a3')
     for name in ('ui.json', 'master.json', 'names.json'):
         document = json.loads((root / 'translations/ko' / name).read_text('utf-8'))
         for value in strings(document):

@@ -132,8 +132,9 @@ def main():
     parser.add_argument('--reclassify', action='store_true', help='Apply classification again to already classified artifacts')
     args = parser.parse_args()
     out = args.output.resolve()
+    (out / 'verification.json').unlink(missing_ok=True)
     extraction = json.loads((out / 'extraction-summary.json').read_text())
-    if extraction['fatal_files']:
+    if extraction['fatal_files'] or extraction['errors']:
         raise RuntimeError('Extraction failures must be resolved first')
     items = unique_inputs(out)
     if len(items) != extraction['total_files']:

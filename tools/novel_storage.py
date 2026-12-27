@@ -55,7 +55,7 @@ def owned(root, relative):
     require(path.is_relative_to(root), 'Output outside workspace')
     rel = path.relative_to(root).as_posix()
     require(rel in {'translation/knowledge.jsonl', 'translation/holds.jsonl'} or
-            any(rel.startswith(p) for p in ('translation/state/', 'work/novels/',
+            any(rel.startswith(p) for p in ('translation/state/', 'translation/novel/', 'work/novels/',
                                             'translations/ko/', 'knowledge-layer/provenance/')),
             'Output is not pipeline-owned: ' + rel)
     require(path.name != 'HOLD_POLICY.md' or rel.startswith('work/novels/'), 'Canonical policy is read-only')
@@ -70,14 +70,17 @@ def recover(root):
         entries = []
         for entry in transaction['files']:
             path = owned(root, entry['path'])
-            raw = base64.b64decode(entry['data'], validate=True)
-            require(digest(raw) == entry['after'], 'Transaction data is damaged')
+            raw = base64.b64decode(entry['data'], validate=True) if entry['data'] is not None else None
+            require((digest(raw) if raw is not None else None) == entry['after'], 'Transaction data is damaged')
             require(file_hash(path) in {entry['before'], entry['after']},
                     'Pending transaction conflicts with an external edit: ' + entry['path'])
             entries.append((path, raw, entry['after']))
         for path, raw, after in entries:
             if file_hash(path) != after:
-                atomic_write(path, raw)
+                if raw is None:
+                    path.unlink()  # Exact owned file, preimage checked above; never recursive.
+                else:
+                    atomic_write(path, raw)
         journal.unlink()
 
 
@@ -88,9 +91,10 @@ def publish(root, updates, previous=None):
         before = file_hash(path)
         if previous is not None:
             require(before == previous[relative], 'Concurrent edit: ' + relative)
-        if before != digest(raw):
-            files.append({'path': relative, 'before': before, 'after': digest(raw),
-                          'data': base64.b64encode(raw).decode('ascii')})
+        after = digest(raw) if raw is not None else None
+        if before != after:
+            files.append({'path': relative, 'before': before, 'after': after,
+                          'data': base64.b64encode(raw).decode('ascii') if raw is not None else None})
     if not files:
         return
     journal = root / 'translation/state/transactions' / (uuid.uuid4().hex + '.json')

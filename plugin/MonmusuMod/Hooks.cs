@@ -29,7 +29,31 @@ internal static class Hooks
     {
         entryStart = System.Diagnostics.Stopwatch.GetTimestamp();
         unavailableThisEntry.Clear();
+        NovelLanguage.BeginScene();
     });
+
+    // Utage reads the system file inside Init, before the scenario controls appear.
+    public static void BeforeSystemLoad(AdvEngine __0) => Guard(() =>
+    {
+        if (__0 == null || __0.gameObject.scene.name != "AdvScene") return;
+        var config = __0.Config;
+        if (config != null) config.dontUseSystemSaveData = false;
+    });
+
+    public static void ScenarioOpened(UtageScenarioMain __instance) => Guard(() =>
+    {
+        RuntimeControls.Bind(__instance);
+        if (__instance.gameObject.scene.name != "AdvScene" || __instance.m_config == null ||
+            __instance.m_engine == null || __instance.m_buttons == null) return;
+        var config = __instance.m_engine.Config;
+        var button = __instance.m_buttons.transform.Find("Config");
+        if (config == null || button == null) return;
+        // Leave the button bar and its visibility (including Hide UI) under game control.
+        if (!button.gameObject.activeSelf) button.gameObject.SetActive(true);
+        RuntimeControls.Run("ScenarioButton", () => ScenarioButton.Style(button));
+        P.Log.LogInfo($"MM_ADV_SETTINGS button={button.gameObject.activeSelf} nativeSave={!config.dontUseSystemSaveData} transparency={config.MessageWindowTransparency:F6} speed={config.MessageSpeed:F6}");
+    });
+
     public static void ChapterStarting(AdvChapterData __instance) => Guard(() =>
     {
         var books = __instance.dataList;
@@ -92,6 +116,8 @@ internal static class Hooks
             var cells = row.Strings;
             string[] source = Copy(cells);
             var match = package.Match(name, i, row.RowIndex, source);
+            if (package.OriginalFor(name, i, match) is { } jp)
+                NovelLanguage.BindRow(row, jp, match.Translation!);
             switch (match.Kind)
             {
                 case MatchKind.Apply:
@@ -122,22 +148,16 @@ internal static class Hooks
         return result;
     }
 
-    public static void MessageChanged(AdvUguiMessageWindow __instance) => Guard(() =>
+    public static void MessageChanged(AdvUguiMessageWindow __instance, AdvMessageWindow __0)
     {
-        TranslateLabel(__instance.nameText);
-        P.NovelBodyFonts.Apply(__instance.Text);
-    });
-    public static void BacklogReady(AdvUguiBacklog __instance) => Guard(() =>
-    {
-        TranslateLabel(__instance.characterName);
-        P.NovelBodyFonts.Apply(__instance.text);
-    });
-    public static void SelectionReady(AdvUguiSelection __instance) => Guard(() => P.Fonts.Apply(__instance.text));
-    static void TranslateLabel(UnityEngine.UI.Text? text)
-    {
-        if (text == null) return;
-        string? translated = P.Package?.TranslateName(text.text);
-        if (translated != null) text.text = translated;
-        P.Fonts.Apply(text);
+        Guard(() => NovelLanguage.Message(__instance, __0));
+        Guard(() => DialogueView.Bind(__instance));
     }
+
+    public static void BacklogReady(AdvUguiBacklog __instance, AdvBacklog __0) =>
+        Guard(() => NovelLanguage.Backlog(__instance, __0));
+    public static void SelectionReady(AdvUguiSelection __instance, AdvSelection __0) =>
+        Guard(() => NovelLanguage.Choice(__instance, __0));
+    public static void Reveal(UguiNovelText __instance, ref int __0) =>
+        __0 = NovelLanguage.Reveal(__instance, __0);
 }

@@ -4,6 +4,8 @@ import hashlib
 import json
 import re
 import struct
+import tempfile
+import time
 from pathlib import Path
 
 
@@ -14,9 +16,23 @@ def sha256(data):
 def dump(path, value):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + '.tmp')
-    temporary.write_bytes((json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode('utf-8', 'backslashreplace'))
-    temporary.replace(path)
+    data = (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode('utf-8', 'backslashreplace')
+    # Concurrent scans must not rename one another's temporary files.
+    with tempfile.NamedTemporaryFile(dir=path.parent, suffix='.tmp', delete=False) as stream:
+        temporary = Path(stream.name)
+        stream.write(data)
+    try:
+        # A Windows reader can briefly hold the previous progress report open.
+        for attempt in range(6):
+            try:
+                temporary.replace(path)
+                break
+            except PermissionError:
+                if attempt == 5:
+                    raise
+                time.sleep(0.05 * 2 ** attempt)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def json_line(value):

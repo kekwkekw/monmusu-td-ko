@@ -83,7 +83,7 @@ def export(root, destination, *, published=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--out', type=Path, default=ROOT / 'dist/MonmusuMod/BepInEx/plugins/MonmusuMod/data')
+    parser.add_argument('--out', type=Path, default=ROOT / 'dist/MonmusuMod/payload/data')
     parser.add_argument('--report', type=Path)
     parser.add_argument('--published', action='store_true', help='Use files matching the published runtime manifest')
     args = parser.parse_args()

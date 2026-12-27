@@ -1,0 +1,971 @@
+{
+  "changes": [
+    {
+      "approved": true,
+      "jp": "えっちな声",
+      "kind": "name",
+      "ko": "야한 목소리",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アシウラナメタイヘビ",
+      "kind": "name",
+      "ko": "발바닥을 핥고 싶은 뱀",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アスタ学園",
+      "kind": "name",
+      "ko": "아스타(학원)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アステリオム",
+      "kind": "name",
+      "ko": "아스테리옴",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アニシラクリスマス",
+      "kind": "name",
+      "ko": "아니시라(크리스마스)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アマササ",
+      "kind": "name",
+      "ko": "아마사사",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "インセクターショタ",
+      "kind": "name",
+      "ko": "인섹터 쇼타",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "エリュートアポカリプスドラゴン",
+      "kind": "name",
+      "ko": "에류트(아포칼립스 드래곤)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "エレノワール",
+      "kind": "name",
+      "ko": "엘레누아르",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "オオヒナ",
+      "kind": "name",
+      "ko": "오오히나",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "カガミヤ",
+      "kind": "name",
+      "ko": "카가미야",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "カガミヤ（鏡像）",
+      "kind": "name",
+      "ko": "카가미야(거울상)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "カリョウ",
+      "kind": "name",
+      "ko": "카료",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "キンラン",
+      "kind": "name",
+      "ko": "킨란",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "クレハ",
+      "kind": "name",
+      "ko": "쿠레하",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "サンタ雪女娘人形",
+      "kind": "name",
+      "ko": "산타 설녀 인형",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "シモアマヅ",
+      "kind": "name",
+      "ko": "시모아마즈",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ショタコンダ",
+      "kind": "name",
+      "ko": "쇼타콘다",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "シルバ学園",
+      "kind": "name",
+      "ko": "실바(학원)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ジャルナギー",
+      "kind": "name",
+      "ko": "자르나기",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "スズ(ガルクリ)",
+      "kind": "name",
+      "ko": "스즈(갈크리)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ステラリトラ",
+      "kind": "name",
+      "ko": "스텔라리트라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "スレイゼル",
+      "kind": "name",
+      "ko": "스레이젤",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ズィズィー",
+      "kind": "name",
+      "ko": "즈지",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ズカキナ",
+      "kind": "name",
+      "ko": "즈카키나",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "セキエン",
+      "kind": "name",
+      "ko": "세키엔",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "セラディア",
+      "kind": "name",
+      "ko": "세라디아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ダムストー花嫁",
+      "kind": "name",
+      "ko": "담스토(신부)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ティッカバレンタイン",
+      "kind": "name",
+      "ko": "티카(발렌타인)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ティヴェル",
+      "kind": "name",
+      "ko": "티벨",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "テルル(ミストレ)",
+      "kind": "name",
+      "ko": "테룰(미스트레)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "トライヴェラ",
+      "kind": "name",
+      "ko": "트라이벨라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "トンジャオ",
+      "kind": "name",
+      "ko": "톤자오",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ドルセラガイアドラゴン",
+      "kind": "name",
+      "ko": "돌세라(가이아 드래곤)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ニホクリスマス",
+      "kind": "name",
+      "ko": "니호(크리스마스)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ネイスお正月",
+      "kind": "name",
+      "ko": "네이스(설날)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "バウお正月",
+      "kind": "name",
+      "ko": "바우(설날)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "バロウワイトロード",
+      "kind": "name",
+      "ko": "바로우(와이트 로드)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "パドレラグネ",
+      "kind": "name",
+      "ko": "파드레라그네",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ヒガンバナ",
+      "kind": "name",
+      "ko": "히간바나",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "フーボァ",
+      "kind": "name",
+      "ko": "후보아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ブロラ",
+      "kind": "name",
+      "ko": "브로라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ペトラ学園",
+      "kind": "name",
+      "ko": "페트라(학원)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ペトラ？",
+      "kind": "name",
+      "ko": "페트라?",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ペロロスホーリースケルトン",
+      "kind": "name",
+      "ko": "페로로스(홀리 스켈레톤)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ペロロスホーリースケルトン肉",
+      "kind": "name",
+      "ko": "페로로스(홀리 스켈레톤·육체)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "マシラ花嫁",
+      "kind": "name",
+      "ko": "마시라(신부)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "マハムート",
+      "kind": "name",
+      "ko": "마하무트",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ママミ牛",
+      "kind": "name",
+      "ko": "마마미 소",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "マユリヤ",
+      "kind": "name",
+      "ko": "마유리야",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ミュザーム",
+      "kind": "name",
+      "ko": "뮤자무",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ムイ",
+      "kind": "name",
+      "ko": "무이",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ムルアザール",
+      "kind": "name",
+      "ko": "무르아자르",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "メアルスクリスマス",
+      "kind": "name",
+      "ko": "메알스(크리스마스)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ヤノお正月",
+      "kind": "name",
+      "ko": "야노(설날)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ユイルバレンタイン",
+      "kind": "name",
+      "ko": "유일(발렌타인)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ユフォラ",
+      "kind": "name",
+      "ko": "유포라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラピナスバレンタイン",
+      "kind": "name",
+      "ko": "라피나스(발렌타인)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラプルムムーンチャイルド",
+      "kind": "name",
+      "ko": "라플룸(문 차일드)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リュオライ",
+      "kind": "name",
+      "ko": "류오라이",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ルイシャお正月",
+      "kind": "name",
+      "ko": "루이샤(설날)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ルネルカ",
+      "kind": "name",
+      "ko": "루네르카",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ルミューダ",
+      "kind": "name",
+      "ko": "루뮤다",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ルルクア",
+      "kind": "name",
+      "ko": "루루쿠아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ヴァルディア",
+      "kind": "name",
+      "ko": "발디아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "主人公（魂）",
+      "kind": "name",
+      "ko": "주인공(영혼)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "主人子",
+      "kind": "name",
+      "ko": "주인공",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "密猟者たち",
+      "kind": "name",
+      "ko": "밀렵꾼들",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "密猟者の声",
+      "kind": "name",
+      "ko": "밀렵꾼의 목소리",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "男密猟者立ち絵Ｂ",
+      "kind": "name",
+      "ko": "남성 밀렵꾼(스탠딩 B)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "継承者",
+      "kind": "name",
+      "ko": "계승자",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "買い物中のモンスター娘",
+      "kind": "name",
+      "ko": "쇼핑 중인 몬스터 소녀",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "館長",
+      "kind": "name",
+      "ko": "관장",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "７号ちゃん",
+      "kind": "name",
+      "ko": "7호",
+      "old_ko": null
+    }
+  ],
+  "entries": [
+    {
+      "after": "야한 목소리",
+      "before": null,
+      "key": "えっちな声",
+      "kind": "name"
+    },
+    {
+      "after": "발바닥을 핥고 싶은 뱀",
+      "before": null,
+      "key": "アシウラナメタイヘビ",
+      "kind": "name"
+    },
+    {
+      "after": "아스타(학원)",
+      "before": null,
+      "key": "アスタ学園",
+      "kind": "name"
+    },
+    {
+      "after": "아스테리옴",
+      "before": null,
+      "key": "アステリオム",
+      "kind": "name"
+    },
+    {
+      "after": "아니시라(크리스마스)",
+      "before": null,
+      "key": "アニシラクリスマス",
+      "kind": "name"
+    },
+    {
+      "after": "아마사사",
+      "before": null,
+      "key": "アマササ",
+      "kind": "name"
+    },
+    {
+      "after": "인섹터 쇼타",
+      "before": null,
+      "key": "インセクターショタ",
+      "kind": "name"
+    },
+    {
+      "after": "에류트(아포칼립스 드래곤)",
+      "before": null,
+      "key": "エリュートアポカリプスドラゴン",
+      "kind": "name"
+    },
+    {
+      "after": "엘레누아르",
+      "before": null,
+      "key": "エレノワール",
+      "kind": "name"
+    },
+    {
+      "after": "오오히나",
+      "before": null,
+      "key": "オオヒナ",
+      "kind": "name"
+    },
+    {
+      "after": "카가미야",
+      "before": null,
+      "key": "カガミヤ",
+      "kind": "name"
+    },
+    {
+      "after": "카가미야(거울상)",
+      "before": null,
+      "key": "カガミヤ（鏡像）",
+      "kind": "name"
+    },
+    {
+      "after": "카료",
+      "before": null,
+      "key": "カリョウ",
+      "kind": "name"
+    },
+    {
+      "after": "킨란",
+      "before": null,
+      "key": "キンラン",
+      "kind": "name"
+    },
+    {
+      "after": "쿠레하",
+      "before": null,
+      "key": "クレハ",
+      "kind": "name"
+    },
+    {
+      "after": "산타 설녀 인형",
+      "before": null,
+      "key": "サンタ雪女娘人形",
+      "kind": "name"
+    },
+    {
+      "after": "시모아마즈",
+      "before": null,
+      "key": "シモアマヅ",
+      "kind": "name"
+    },
+    {
+      "after": "쇼타콘다",
+      "before": null,
+      "key": "ショタコンダ",
+      "kind": "name"
+    },
+    {
+      "after": "실바(학원)",
+      "before": null,
+      "key": "シルバ学園",
+      "kind": "name"
+    },
+    {
+      "after": "자르나기",
+      "before": null,
+      "key": "ジャルナギー",
+      "kind": "name"
+    },
+    {
+      "after": "스즈(갈크리)",
+      "before": null,
+      "key": "スズ(ガルクリ)",
+      "kind": "name"
+    },
+    {
+      "after": "스텔라리트라",
+      "before": null,
+      "key": "ステラリトラ",
+      "kind": "name"
+    },
+    {
+      "after": "스레이젤",
+      "before": null,
+      "key": "スレイゼル",
+      "kind": "name"
+    },
+    {
+      "after": "즈지",
+      "before": null,
+      "key": "ズィズィー",
+      "kind": "name"
+    },
+    {
+      "after": "즈카키나",
+      "before": null,
+      "key": "ズカキナ",
+      "kind": "name"
+    },
+    {
+      "after": "세키엔",
+      "before": null,
+      "key": "セキエン",
+      "kind": "name"
+    },
+    {
+      "after": "세라디아",
+      "before": null,
+      "key": "セラディア",
+      "kind": "name"
+    },
+    {
+      "after": "담스토(신부)",
+      "before": null,
+      "key": "ダムストー花嫁",
+      "kind": "name"
+    },
+    {
+      "after": "티카(발렌타인)",
+      "before": null,
+      "key": "ティッカバレンタイン",
+      "kind": "name"
+    },
+    {
+      "after": "티벨",
+      "before": null,
+      "key": "ティヴェル",
+      "kind": "name"
+    },
+    {
+      "after": "테룰(미스트레)",
+      "before": null,
+      "key": "テルル(ミストレ)",
+      "kind": "name"
+    },
+    {
+      "after": "트라이벨라",
+      "before": null,
+      "key": "トライヴェラ",
+      "kind": "name"
+    },
+    {
+      "after": "톤자오",
+      "before": null,
+      "key": "トンジャオ",
+      "kind": "name"
+    },
+    {
+      "after": "돌세라(가이아 드래곤)",
+      "before": null,
+      "key": "ドルセラガイアドラゴン",
+      "kind": "name"
+    },
+    {
+      "after": "니호(크리스마스)",
+      "before": null,
+      "key": "ニホクリスマス",
+      "kind": "name"
+    },
+    {
+      "after": "네이스(설날)",
+      "before": null,
+      "key": "ネイスお正月",
+      "kind": "name"
+    },
+    {
+      "after": "바우(설날)",
+      "before": null,
+      "key": "バウお正月",
+      "kind": "name"
+    },
+    {
+      "after": "바로우(와이트 로드)",
+      "before": null,
+      "key": "バロウワイトロード",
+      "kind": "name"
+    },
+    {
+      "after": "파드레라그네",
+      "before": null,
+      "key": "パドレラグネ",
+      "kind": "name"
+    },
+    {
+      "after": "히간바나",
+      "before": null,
+      "key": "ヒガンバナ",
+      "kind": "name"
+    },
+    {
+      "after": "후보아",
+      "before": null,
+      "key": "フーボァ",
+      "kind": "name"
+    },
+    {
+      "after": "브로라",
+      "before": null,
+      "key": "ブロラ",
+      "kind": "name"
+    },
+    {
+      "after": "페트라(학원)",
+      "before": null,
+      "key": "ペトラ学園",
+      "kind": "name"
+    },
+    {
+      "after": "페트라?",
+      "before": null,
+      "key": "ペトラ？",
+      "kind": "name"
+    },
+    {
+      "after": "페로로스(홀리 스켈레톤)",
+      "before": null,
+      "key": "ペロロスホーリースケルトン",
+      "kind": "name"
+    },
+    {
+      "after": "페로로스(홀리 스켈레톤·육체)",
+      "before": null,
+      "key": "ペロロスホーリースケルトン肉",
+      "kind": "name"
+    },
+    {
+      "after": "마시라(신부)",
+      "before": null,
+      "key": "マシラ花嫁",
+      "kind": "name"
+    },
+    {
+      "after": "마하무트",
+      "before": null,
+      "key": "マハムート",
+      "kind": "name"
+    },
+    {
+      "after": "마마미 소",
+      "before": null,
+      "key": "ママミ牛",
+      "kind": "name"
+    },
+    {
+      "after": "마유리야",
+      "before": null,
+      "key": "マユリヤ",
+      "kind": "name"
+    },
+    {
+      "after": "뮤자무",
+      "before": null,
+      "key": "ミュザーム",
+      "kind": "name"
+    },
+    {
+      "after": "무이",
+      "before": null,
+      "key": "ムイ",
+      "kind": "name"
+    },
+    {
+      "after": "무르아자르",
+      "before": null,
+      "key": "ムルアザール",
+      "kind": "name"
+    },
+    {
+      "after": "메알스(크리스마스)",
+      "before": null,
+      "key": "メアルスクリスマス",
+      "kind": "name"
+    },
+    {
+      "after": "야노(설날)",
+      "before": null,
+      "key": "ヤノお正月",
+      "kind": "name"
+    },
+    {
+      "after": "유일(발렌타인)",
+      "before": null,
+      "key": "ユイルバレンタイン",
+      "kind": "name"
+    },
+    {
+      "after": "유포라",
+      "before": null,
+      "key": "ユフォラ",
+      "kind": "name"
+    },
+    {
+      "after": "라피나스(발렌타인)",
+      "before": null,
+      "key": "ラピナスバレンタイン",
+      "kind": "name"
+    },
+    {
+      "after": "라플룸(문 차일드)",
+      "before": null,
+      "key": "ラプルムムーンチャイルド",
+      "kind": "name"
+    },
+    {
+      "after": "류오라이",
+      "before": null,
+      "key": "リュオライ",
+      "kind": "name"
+    },
+    {
+      "after": "루이샤(설날)",
+      "before": null,
+      "key": "ルイシャお正月",
+      "kind": "name"
+    },
+    {
+      "after": "루네르카",
+      "before": null,
+      "key": "ルネルカ",
+      "kind": "name"
+    },
+    {
+      "after": "루뮤다",
+      "before": null,
+      "key": "ルミューダ",
+      "kind": "name"
+    },
+    {
+      "after": "루루쿠아",
+      "before": null,
+      "key": "ルルクア",
+      "kind": "name"
+    },
+    {
+      "after": "발디아",
+      "before": null,
+      "key": "ヴァルディア",
+      "kind": "name"
+    },
+    {
+      "after": "주인공(영혼)",
+      "before": null,
+      "key": "主人公（魂）",
+      "kind": "name"
+    },
+    {
+      "after": "주인공",
+      "before": null,
+      "key": "主人子",
+      "kind": "name"
+    },
+    {
+      "after": "밀렵꾼들",
+      "before": null,
+      "key": "密猟者たち",
+      "kind": "name"
+    },
+    {
+      "after": "밀렵꾼의 목소리",
+      "before": null,
+      "key": "密猟者の声",
+      "kind": "name"
+    },
+    {
+      "after": "남성 밀렵꾼(스탠딩 B)",
+      "before": null,
+      "key": "男密猟者立ち絵Ｂ",
+      "kind": "name"
+    },
+    {
+      "after": "계승자",
+      "before": null,
+      "key": "継承者",
+      "kind": "name"
+    },
+    {
+      "after": "쇼핑 중인 몬스터 소녀",
+      "before": null,
+      "key": "買い物中のモンスター娘",
+      "kind": "name"
+    },
+    {
+      "after": "관장",
+      "before": null,
+      "key": "館長",
+      "kind": "name"
+    },
+    {
+      "after": "7호",
+      "before": null,
+      "key": "７号ちゃん",
+      "kind": "name"
+    }
+  ],
+  "review_id": "pro-b009-20261106-99345c75ed114c6d",
+  "schema": "gc-current-knowledge-change-v1",
+  "translation_input": false
+}

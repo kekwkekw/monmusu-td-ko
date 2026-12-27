@@ -2,20 +2,22 @@
 import argparse
 from collections import Counter
 import hashlib
-from io import BytesIO
 import json
-from pathlib import Path
 import re
-import unicodedata
-from zipfile import ZIP_DEFLATED, ZipFile
+from pathlib import Path
+from zipfile import ZipFile, BadZipFile
 
-from novel_storage import atomic_write, encode, read_json, require, publish, workspace_lock
-from novel_workflow import policy, POLICY_SHA256, structure
+from novel_storage import encode, pairs, read_json, require, publish, workspace_lock
+from novel_workflow import policy, POLICY_SHA256
+from ui_packet import numbers, structure
 
 ROOT = Path(__file__).resolve().parents[1]
 LOOKUP_FIELDS = {
     ('help_window_data', 'table[].helpId'),
     ('mission_data', 'table[].target'),
+    ('ability_data', 'table[].talentList[].activeData[].option[]'),
+    ('ability_data', 'table[].talentList[].triggerData[].option[]'),
+    ('charm_ability_meta_data', 'table[].searchName'),
 }
 
 
@@ -24,10 +26,6 @@ def structural(table, field):
     return ((table, field) in LOOKUP_FIELDS
             or leaf in {'id', 'key', 'code', 'kana', 'scenario_name', 'm_name', 'm_script'}
             or leaf.endswith(('_id', '_ids', '_rid')))
-
-
-def numbers(value):
-    return re.findall(r'\d+(?:[.,]\d+)*', unicodedata.normalize('NFKC', value))
 
 
 def date_format(value):
@@ -105,9 +103,16 @@ def verify(root):
     return {'status': 'VERIFIED', 'decisions': len(doc['rows']), **counts}
 
 
-def apply(root, review_path, check=False):
+def apply(root, review_path, check=False, *, return_zip=None):
     policy(root)
-    review = read_json(review_path)
+    if return_zip is None:
+        review = read_json(review_path)
+    else:
+        with ZipFile(return_zip) as archive:
+            if 'stageB/review.json' in archive.namelist():
+                from ui_pro_workflow import apply_return
+                return apply_return(root, return_zip, check)
+            review = json.loads(archive.read('review.json'), object_pairs_hook=pairs)
     require(review['schema'] == 'monmusu-ui-review-v1' and review['policy_sha256'] == POLICY_SHA256, 'Invalid review/policy')
     require(review.get('review_id') and review.get('reviewer'), 'Review identity required')
     with workspace_lock(root):
@@ -137,79 +142,39 @@ def apply(root, review_path, check=False):
         return {'status': 'CHECKED' if check else 'APPLIED_LOCAL', 'decisions': len(doc['rows']), **counts}
 
 
-def export_ui(root, batch):
-    require(re.fullmatch(r'UI[0-9]{3}', batch), 'Use a batch ID like UI001')
-    frozen_policy = policy(root)
-    decided = [row for row in current(root)['rows'] if row['lane'] == 'ui']
-    decided_jp = {row['jp'] for row in decided}
-    source = root / 'translation/ui/source/ui'
-    resources = read_json(source / 'resources.json')['resources']
-    targets = sorted((row for row in resources if row['jp'] not in decided_jp),
-                     key=lambda row: (row['kind'] != 'literal', row['id']))
-    require(targets, 'No undecided UI strings to export')
-    ids = {row['id'] for row in targets}
-    locations = []
-    appearances = Counter()
-    with (source / 'bindings.jsonl').open('rb') as stream:
-        for line in stream:
-            resource_id = json.loads(line)['resource_id']
-            if resource_id in ids:
-                locations.append(line)
-                appearances[resource_id] += 1
-    review_id = 'pro-' + batch.lower() + '-001'
-    target_rows = [{'id': row['id'], 'jp': row['jp'], 'kind': row['kind'], 'occurrences': appearances[row['id']]}
-                   for row in targets]
-    review = {'schema': 'monmusu-ui-review-v1', 'policy_sha256': POLICY_SHA256,
-              'review_id': review_id, 'reviewer': 'ChatGPT Pro',
-              'rows': [{'lane': 'ui', 'jp': row['jp'], 'ko': '', 'disposition': 'pending',
-                        'approved': False, 'evidence': ''} for row in targets]}
-    manifest = {'schema': 'monmusu-ui-pro-input-v1', 'batch': batch, 'review_id': review_id,
-                'policy_sha256': POLICY_SHA256, 'target_rows': len(targets),
-                'by_kind': dict(Counter(row['kind'] for row in targets)), 'locations': len(locations),
-                'existing_ui_decisions': len(decided), 'return_zip': f'RETURN_{batch}.zip'}
-    files = {'INPUT_MANIFEST.json': encode(manifest), 'HOLD_POLICY.md': frozen_policy,
-             'UI_SOURCE.json': encode(target_rows), 'UI_LOCATIONS.jsonl': b''.join(locations),
-             'review.template.json': encode(review), 'reference/approved_ui.json': encode(decided),
-             'reference/names.json': (root / 'translations/ko/names.json').read_bytes(),
-             'reference/knowledge.jsonl': (root / 'translation/knowledge.jsonl').read_bytes(),
-             'FONT_SELECTION_KO.md': (ROOT / 'docs/FONT_SELECTION_KO.md').read_bytes(),
-             'START_HERE_KO.txt': (ROOT / 'docs/PRO_START_UI_KO.txt').read_bytes()}
-    destination = root / 'work/ui' / batch / f'INPUT_{batch}.zip'
-    buffer = BytesIO()
-    with ZipFile(buffer, 'w', compression=ZIP_DEFLATED) as archive:
-        for name, raw in files.items():
-            archive.writestr(name, raw)
-    require(not destination.exists(), f'Batch input already exists: {destination}')
-    atomic_write(destination, buffer.getvalue())
-    return {'status': 'EXPORTED', **manifest, 'zip': str(destination),
-            'sha256': hashlib.sha256(buffer.getvalue()).hexdigest()}
+def export_ui(root, batch='UI_RESTART001'):
+    from ui_pro_workflow import export_ui as export_restart
+    return export_restart(root, batch)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['apply', 'check', 'verify', 'status', 'export'])
     parser.add_argument('--root', type=Path, default=ROOT)
-    parser.add_argument('--review', type=Path)
-    parser.add_argument('--batch', default='UI001')
+    review_input = parser.add_mutually_exclusive_group()
+    review_input.add_argument('--review', type=Path)
+    review_input.add_argument('--return-zip', type=Path)
+    parser.add_argument('--batch', default='UI_RESTART001')
     args = parser.parse_args()
     root = args.root.resolve()
     if args.action in {'apply', 'check'}:
-        require(args.review is not None, '--review required')
-        result = apply(root, args.review, args.action == 'check')
+        if args.review is None and args.return_zip is None:
+            parser.error('check/apply requires --review or --return-zip')
+        result = apply(root, args.review, args.action == 'check', return_zip=args.return_zip)
     elif args.action == 'export':
         result = export_ui(root, args.batch)
+    elif args.action == 'status':
+        from ui_pro_workflow import status
+        result = status(root)
     else:
         result = verify(root)
-        if args.action == 'status':
-            report = read_json(root / 'translation/ui/source/intake-report.json')
-            master, _, _ = sources(root)
-            source_only = sum(len(entries) for table, fields in master.items() for field, entries in fields.items()
-                              if structural(table, field))
-            result.update(master_source_pairs=report['master_pairs'], ui_source_pairs=report['ui_unique_strings'],
-                          master_source_only_pairs=source_only,
-                          pending=report['master_pairs'] + report['ui_unique_strings'] - result['decisions'])
     print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 1 if result['status'] in {'ERROR', 'PARTIAL'} else 0
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        raise SystemExit(main())
+    except (ValueError, OSError, KeyError, TypeError, BadZipFile) as error:
+        print(json.dumps({'status': 'ERROR', 'reason': str(error)}, ensure_ascii=False, indent=2))
+        raise SystemExit(1)

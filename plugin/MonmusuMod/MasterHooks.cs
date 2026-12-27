@@ -8,46 +8,78 @@ namespace MonmusuMod;
 
 internal static class MasterHooks
 {
+    internal static bool DisplayEnabled { get; set; }
     [ThreadStatic] static bool applying;
     static readonly HashSet<string> warned = new(StringComparer.Ordinal);
-    public static void PreloadReady(ntd.database.DataBaseManager._Preload_d__184 __instance, bool __result)
-    { if (!__result) DatabaseReady(__instance.__4__this); }
-    public static void BeforeTitleReady(ntd.database.DataBaseManager._PreloadBeforeTitle_d__183 __instance, bool __result)
-    { if (!__result) DatabaseReady(__instance.__4__this); }
+    // Interop regenerates the numeric state-machine suffix after client updates.
+    // Resolve the typed owner once, without embedding the iterator type in our DLL.
+    static readonly Dictionary<Type, System.Reflection.PropertyInfo> owners = new();
+
+    internal static Type ResolvePreload(string method)
+    {
+        var manager = typeof(ntd.database.DataBaseManager);
+        var iterator = PreloadResolver.Resolve(manager, method);
+        owners[iterator] = iterator.GetProperty("__4__this")!;
+        return iterator;
+    }
+
+    public static void PreloadReady(object __instance, bool __result)
+    {
+        if (__result) return;
+        try
+        {
+            if (owners[__instance.GetType()].GetValue(__instance) is ntd.database.DataBaseManager database)
+                DatabaseReady(database);
+        }
+        catch (Exception ex) { Plugin.Instance.Log.LogWarning("MM_MASTER_OWNER_FAILED: " + ex); }
+    }
     static void DatabaseReady(ntd.database.DataBaseManager database)
     {
         try
         {
-            int visited = 0;
+            int visited = 0, selected = 0, changed = 0;
+            UiLanguageMaster.Prune();
+            void Visit(UnityEngine.Object? asset)
+            {
+                visited++;
+                int fields = ApplyAsset(asset);
+                if (fields < 0) return;
+                selected++;
+                changed += fields;
+            }
             if (database.m_cache != null)
-                foreach (var entry in database.m_cache) { AssetReady(entry.Value); visited++; }
+                foreach (var entry in database.m_cache) Visit(entry.Value);
             if (database.m_cacheSet != null)
                 foreach (var entry in database.m_cacheSet)
-                    foreach (var item in entry.Value) { AssetReady(item.Item2); visited++; }
-            Plugin.Instance.Log.LogInfo($"MM_MASTER_SCAN cached_assets={visited}");
+                    foreach (var item in entry.Value) Visit(item.Item2);
+            var display = Plugin.Instance.Package?.MasterUi.Display;
+            Plugin.Instance.Log.LogInfo($"MM_MASTER_SCAN cached_assets={visited} selected={selected} applied_fields={changed} display_keys={display?.Count ?? 0} skill_templates={display?.TemplateCount ?? 0} korean={RuntimeLanguage.Korean}");
         }
         catch (Exception ex) { Plugin.Instance.Log.LogWarning("MM_MASTER_FAILED: " + ex); }
     }
-    public static void AssetReady(UnityEngine.Object? __result)
+    static int ApplyAsset(UnityEngine.Object? asset)
     {
-        if (applying || __result == null || Plugin.Instance.Package == null) return;
+        if (applying || asset == null || Plugin.Instance.Package == null) return -1;
         try
         {
             applying = true;
-            string name = __result.name;
+            string name = asset.name;
             var translations = Plugin.Instance.Package.MasterUi;
-            if (!translations.HasMasterAsset(name) || __result.TryCast<ScriptableObject>() == null) return;
-            var value = new Il2CppSystem.Object(__result.Pointer);
+            if (!translations.HasMasterAsset(name) || asset.TryCast<ScriptableObject>() == null) return -1;
+            var value = new Il2CppSystem.Object(asset.Pointer);
             string className = value.GetIl2CppType().FullName;
-            if (!translations.HasMaster(name, className)) return;
-            if (warned.Add("selected:" + name)) Plugin.Instance.Log.LogInfo($"MM_MASTER_SELECTED table={name} class={className}");
-            int count = translations.ApplyMaster(name, className, new NativeNode(value), field =>
+            if (!translations.HasMaster(name, className)) return -1;
+            var table = UiLanguageMaster.ForAsset(asset);
+            int writesBefore = table.Writes;
+            translations.ApplyMaster(name, className, new NativeNode(value, table), field =>
             {
                 if (warned.Add(name + ":" + field)) Plugin.Instance.Log.LogWarning($"MM_MASTER_FIELD_MISSING table={name} field={field}");
-            });
-            if (count > 0) Plugin.Instance.Log.LogInfo($"MM_MASTER_APPLIED table={name} class={className} fields={count}");
+            }, DisplayEnabled);
+            int count = table.Writes - writesBefore;
+            if (count > 0) Plugin.Instance.Log.LogDebug($"MM_MASTER_APPLIED table={name} class={className} fields={count}");
+            return count;
         }
-        catch (Exception ex) { Plugin.Instance.Log.LogWarning("MM_MASTER_FAILED: " + ex); }
+        catch (Exception ex) { Plugin.Instance.Log.LogWarning("MM_MASTER_FAILED: " + ex); return -1; }
         finally { applying = false; }
     }
 
@@ -56,9 +88,11 @@ internal static class MasterHooks
     sealed class NativeNode : IMasterNode
     {
         readonly Il2CppSystem.Object value;
-        readonly Action<Il2CppSystem.Object>? replace;
-        public NativeNode(Il2CppSystem.Object value, Action<Il2CppSystem.Object>? replace = null)
-            => (this.value, this.replace) = (value, replace);
+        readonly UiLanguageMaster.Table table;
+        readonly UiLanguageMaster.Slot? slot;
+        string? source;
+        public NativeNode(Il2CppSystem.Object value, UiLanguageMaster.Table table, UiLanguageMaster.Slot? slot = null)
+            => (this.value, this.table, this.slot) = (value, table, slot);
         public IMasterNode? Field(string name)
         {
             var type = value.GetIl2CppType();
@@ -66,11 +100,7 @@ internal static class MasterHooks
             if (field == null) return null;
             var child = field.GetValue(value);
             if (child == null) return null;
-            return new NativeNode(child, next =>
-            {
-                field.SetValue(value, next);
-                if (type.IsValueType) replace?.Invoke(value);
-            });
+            return new NativeNode(child, table, new UiLanguageMaster.Slot(value, field, name, type.IsValueType ? slot : null));
         }
         public IEnumerable<IMasterNode>? Elements()
         {
@@ -80,9 +110,8 @@ internal static class MasterHooks
                 var array = new Il2CppSystem.Array(value.Pointer);
                 for (int index = 0; index < array.Length; index++)
                 {
-                    int at = index;
                     var child = array.GetValue(index);
-                    if (child != null) nodes.Add(new NativeNode(child, next => array.SetValue(next, at)));
+                    if (child != null) nodes.Add(new NativeNode(child, table, new UiLanguageMaster.Slot(array, index)));
                 }
                 return nodes;
             }
@@ -93,19 +122,18 @@ internal static class MasterHooks
             if (list == null || collection == null) return null;
             for (int index = 0; index < collection.Count; index++)
             {
-                int at = index;
                 var child = list[index];
-                if (child != null) nodes.Add(new NativeNode(child, next => list[at] = next));
+                if (child != null) nodes.Add(new NativeNode(child, table, new UiLanguageMaster.Slot(list, index)));
             }
             return nodes;
         }
         public string? Text
         {
-            get => value.GetIl2CppType().FullName == "System.String" ? value.ToString() : null;
+            get => source = value.GetIl2CppType().FullName == "System.String" ? value.ToString() : null;
             set
             {
-                if (value == null || replace == null) throw new InvalidOperationException("Master string is not assignable");
-                replace(new Il2CppSystem.String(IL2CPP.ManagedStringToIl2Cpp(value)));
+                if (value == null || slot == null || source == null) throw new InvalidOperationException("Master string is not assignable");
+                table.Bind(slot, source, value);
             }
         }
     }

@@ -1,0 +1,841 @@
+{
+  "changes": [
+    {
+      "approved": true,
+      "jp": "アナ",
+      "kind": "name",
+      "ko": "아나",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アメリユウレイ",
+      "kind": "name",
+      "ko": "아메리(유령)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "アンデッドたち",
+      "kind": "name",
+      "ko": "언데드들",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "イェンファ",
+      "kind": "name",
+      "ko": "옌화",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "インジン",
+      "kind": "name",
+      "ko": "인진",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "エシュマナ",
+      "kind": "name",
+      "ko": "에슈마나",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "エプラ",
+      "kind": "name",
+      "ko": "에프라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "オシュネー(スターナイツ)",
+      "kind": "name",
+      "ko": "오슈네(스타 나이츠)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "オンシジューム",
+      "kind": "name",
+      "ko": "온시디움",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "キネア",
+      "kind": "name",
+      "ko": "키네아",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "クリプト",
+      "kind": "name",
+      "ko": "크립토",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "クロト",
+      "kind": "name",
+      "ko": "쿠로토",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "グーラン",
+      "kind": "name",
+      "ko": "구란",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ココノハ晴着",
+      "kind": "name",
+      "ko": "코코노하(새해 예복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ココノハ晴着(分身)",
+      "kind": "name",
+      "ko": "코코노하(새해 예복·분신)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ココノハ晴着(分身2)",
+      "kind": "name",
+      "ko": "코코노하(새해 예복·분신 2)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "シジメバレンタイン",
+      "kind": "name",
+      "ko": "시지메(밸런타인)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ジンリェ",
+      "kind": "name",
+      "ko": "진례",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ダムストー",
+      "kind": "name",
+      "ko": "담스토",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "チュニーラ学園",
+      "kind": "name",
+      "ko": "츄니라(학원)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "チュニーラ学園（分身Ａ）",
+      "kind": "name",
+      "ko": "츄니라(학원·분신 A)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "チュニーラ学園（分身Ｂ）",
+      "kind": "name",
+      "ko": "츄니라(학원·분신 B)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "チュニーラ学園（分身Ｃ）",
+      "kind": "name",
+      "ko": "츄니라(학원·분신 C)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "チュニーラ学園（分身Ｄ）",
+      "kind": "name",
+      "ko": "츄니라(학원·분신 D)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "チュピナ",
+      "kind": "name",
+      "ko": "추피나",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ティッカ",
+      "kind": "name",
+      "ko": "티카",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ティーレ晴着",
+      "kind": "name",
+      "ko": "티레(새해 예복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ディフォーラハロウィン",
+      "kind": "name",
+      "ko": "디포라(할로윈)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ドネ学園",
+      "kind": "name",
+      "ko": "도네(학원)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ナルケパフネ水着",
+      "kind": "name",
+      "ko": "나르케파프네(수영복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ニッドラ",
+      "kind": "name",
+      "ko": "니드라",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ニーサ",
+      "kind": "name",
+      "ko": "니사",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ネリー晴着",
+      "kind": "name",
+      "ko": "넬리(새해 예복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ネルXmas",
+      "kind": "name",
+      "ko": "넬(크리스마스)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ハイルィ",
+      "kind": "name",
+      "ko": "하이루이",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "バロウXmas",
+      "kind": "name",
+      "ko": "바로우(크리스마스)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "パイシュエ",
+      "kind": "name",
+      "ko": "파이쉐",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ファロリエット",
+      "kind": "name",
+      "ko": "파로리에트",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "フィリス",
+      "kind": "name",
+      "ko": "필리스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "フィーユェ",
+      "kind": "name",
+      "ko": "피위에",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "フォーシャン",
+      "kind": "name",
+      "ko": "포샹",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "フリスフロストドレイク",
+      "kind": "name",
+      "ko": "프리스(프로스트 드레이크)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ブライニー",
+      "kind": "name",
+      "ko": "브라이니",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "プラチナガンケン",
+      "kind": "name",
+      "ko": "플라티나(간켄)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "マージェル学園",
+      "kind": "name",
+      "ko": "마젤(학원)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ミーデン",
+      "kind": "name",
+      "ko": "미덴",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "メイユェン",
+      "kind": "name",
+      "ko": "메이위엔",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "メイユェン（分身）",
+      "kind": "name",
+      "ko": "메이위엔(분신)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "メロン(花騎士)",
+      "kind": "name",
+      "ko": "멜론(플라워 나이트)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラピナス",
+      "kind": "name",
+      "ko": "라피나스",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ラプルムバレンタイン",
+      "kind": "name",
+      "ko": "라플룸(밸런타인)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ランカ",
+      "kind": "name",
+      "ko": "란카",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リコXmas",
+      "kind": "name",
+      "ko": "리코(크리스마스)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リャオホァ",
+      "kind": "name",
+      "ko": "랴오화",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "リンフー",
+      "kind": "name",
+      "ko": "린후",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ルイシャ",
+      "kind": "name",
+      "ko": "루이샤",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ルキファ",
+      "kind": "name",
+      "ko": "루키파",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ログダンノバレンタイン",
+      "kind": "name",
+      "ko": "로그단노(밸런타인)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ロトーナ水着",
+      "kind": "name",
+      "ko": "로토나(수영복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "ヴァリナ晴着",
+      "kind": "name",
+      "ko": "바리나(새해 예복)",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "凄腕冒険家",
+      "kind": "name",
+      "ko": "실력파 모험가",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "凄腕女冒険者",
+      "kind": "name",
+      "ko": "실력파 여성 모험가",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "大きな犬",
+      "kind": "name",
+      "ko": "큰 개",
+      "old_ko": null
+    },
+    {
+      "approved": true,
+      "jp": "男密猟者立ち絵",
+      "kind": "name",
+      "ko": "남성 밀렵꾼(스탠딩)",
+      "old_ko": null
+    }
+  ],
+  "entries": [
+    {
+      "after": "아나",
+      "before": null,
+      "key": "アナ",
+      "kind": "name"
+    },
+    {
+      "after": "아메리(유령)",
+      "before": null,
+      "key": "アメリユウレイ",
+      "kind": "name"
+    },
+    {
+      "after": "언데드들",
+      "before": null,
+      "key": "アンデッドたち",
+      "kind": "name"
+    },
+    {
+      "after": "옌화",
+      "before": null,
+      "key": "イェンファ",
+      "kind": "name"
+    },
+    {
+      "after": "인진",
+      "before": null,
+      "key": "インジン",
+      "kind": "name"
+    },
+    {
+      "after": "에슈마나",
+      "before": null,
+      "key": "エシュマナ",
+      "kind": "name"
+    },
+    {
+      "after": "에프라",
+      "before": null,
+      "key": "エプラ",
+      "kind": "name"
+    },
+    {
+      "after": "오슈네(스타 나이츠)",
+      "before": null,
+      "key": "オシュネー(スターナイツ)",
+      "kind": "name"
+    },
+    {
+      "after": "온시디움",
+      "before": null,
+      "key": "オンシジューム",
+      "kind": "name"
+    },
+    {
+      "after": "키네아",
+      "before": null,
+      "key": "キネア",
+      "kind": "name"
+    },
+    {
+      "after": "크립토",
+      "before": null,
+      "key": "クリプト",
+      "kind": "name"
+    },
+    {
+      "after": "쿠로토",
+      "before": null,
+      "key": "クロト",
+      "kind": "name"
+    },
+    {
+      "after": "구란",
+      "before": null,
+      "key": "グーラン",
+      "kind": "name"
+    },
+    {
+      "after": "코코노하(새해 예복)",
+      "before": null,
+      "key": "ココノハ晴着",
+      "kind": "name"
+    },
+    {
+      "after": "코코노하(새해 예복·분신)",
+      "before": null,
+      "key": "ココノハ晴着(分身)",
+      "kind": "name"
+    },
+    {
+      "after": "코코노하(새해 예복·분신 2)",
+      "before": null,
+      "key": "ココノハ晴着(分身2)",
+      "kind": "name"
+    },
+    {
+      "after": "시지메(밸런타인)",
+      "before": null,
+      "key": "シジメバレンタイン",
+      "kind": "name"
+    },
+    {
+      "after": "진례",
+      "before": null,
+      "key": "ジンリェ",
+      "kind": "name"
+    },
+    {
+      "after": "담스토",
+      "before": null,
+      "key": "ダムストー",
+      "kind": "name"
+    },
+    {
+      "after": "츄니라(학원)",
+      "before": null,
+      "key": "チュニーラ学園",
+      "kind": "name"
+    },
+    {
+      "after": "츄니라(학원·분신 A)",
+      "before": null,
+      "key": "チュニーラ学園（分身Ａ）",
+      "kind": "name"
+    },
+    {
+      "after": "츄니라(학원·분신 B)",
+      "before": null,
+      "key": "チュニーラ学園（分身Ｂ）",
+      "kind": "name"
+    },
+    {
+      "after": "츄니라(학원·분신 C)",
+      "before": null,
+      "key": "チュニーラ学園（分身Ｃ）",
+      "kind": "name"
+    },
+    {
+      "after": "츄니라(학원·분신 D)",
+      "before": null,
+      "key": "チュニーラ学園（分身Ｄ）",
+      "kind": "name"
+    },
+    {
+      "after": "추피나",
+      "before": null,
+      "key": "チュピナ",
+      "kind": "name"
+    },
+    {
+      "after": "티카",
+      "before": null,
+      "key": "ティッカ",
+      "kind": "name"
+    },
+    {
+      "after": "티레(새해 예복)",
+      "before": null,
+      "key": "ティーレ晴着",
+      "kind": "name"
+    },
+    {
+      "after": "디포라(할로윈)",
+      "before": null,
+      "key": "ディフォーラハロウィン",
+      "kind": "name"
+    },
+    {
+      "after": "도네(학원)",
+      "before": null,
+      "key": "ドネ学園",
+      "kind": "name"
+    },
+    {
+      "after": "나르케파프네(수영복)",
+      "before": null,
+      "key": "ナルケパフネ水着",
+      "kind": "name"
+    },
+    {
+      "after": "니드라",
+      "before": null,
+      "key": "ニッドラ",
+      "kind": "name"
+    },
+    {
+      "after": "니사",
+      "before": null,
+      "key": "ニーサ",
+      "kind": "name"
+    },
+    {
+      "after": "넬리(새해 예복)",
+      "before": null,
+      "key": "ネリー晴着",
+      "kind": "name"
+    },
+    {
+      "after": "넬(크리스마스)",
+      "before": null,
+      "key": "ネルXmas",
+      "kind": "name"
+    },
+    {
+      "after": "하이루이",
+      "before": null,
+      "key": "ハイルィ",
+      "kind": "name"
+    },
+    {
+      "after": "바로우(크리스마스)",
+      "before": null,
+      "key": "バロウXmas",
+      "kind": "name"
+    },
+    {
+      "after": "파이쉐",
+      "before": null,
+      "key": "パイシュエ",
+      "kind": "name"
+    },
+    {
+      "after": "파로리에트",
+      "before": null,
+      "key": "ファロリエット",
+      "kind": "name"
+    },
+    {
+      "after": "필리스",
+      "before": null,
+      "key": "フィリス",
+      "kind": "name"
+    },
+    {
+      "after": "피위에",
+      "before": null,
+      "key": "フィーユェ",
+      "kind": "name"
+    },
+    {
+      "after": "포샹",
+      "before": null,
+      "key": "フォーシャン",
+      "kind": "name"
+    },
+    {
+      "after": "프리스(프로스트 드레이크)",
+      "before": null,
+      "key": "フリスフロストドレイク",
+      "kind": "name"
+    },
+    {
+      "after": "브라이니",
+      "before": null,
+      "key": "ブライニー",
+      "kind": "name"
+    },
+    {
+      "after": "플라티나(간켄)",
+      "before": null,
+      "key": "プラチナガンケン",
+      "kind": "name"
+    },
+    {
+      "after": "마젤(학원)",
+      "before": null,
+      "key": "マージェル学園",
+      "kind": "name"
+    },
+    {
+      "after": "미덴",
+      "before": null,
+      "key": "ミーデン",
+      "kind": "name"
+    },
+    {
+      "after": "메이위엔",
+      "before": null,
+      "key": "メイユェン",
+      "kind": "name"
+    },
+    {
+      "after": "메이위엔(분신)",
+      "before": null,
+      "key": "メイユェン（分身）",
+      "kind": "name"
+    },
+    {
+      "after": "멜론(플라워 나이트)",
+      "before": null,
+      "key": "メロン(花騎士)",
+      "kind": "name"
+    },
+    {
+      "after": "라피나스",
+      "before": null,
+      "key": "ラピナス",
+      "kind": "name"
+    },
+    {
+      "after": "라플룸(밸런타인)",
+      "before": null,
+      "key": "ラプルムバレンタイン",
+      "kind": "name"
+    },
+    {
+      "after": "란카",
+      "before": null,
+      "key": "ランカ",
+      "kind": "name"
+    },
+    {
+      "after": "리코(크리스마스)",
+      "before": null,
+      "key": "リコXmas",
+      "kind": "name"
+    },
+    {
+      "after": "랴오화",
+      "before": null,
+      "key": "リャオホァ",
+      "kind": "name"
+    },
+    {
+      "after": "린후",
+      "before": null,
+      "key": "リンフー",
+      "kind": "name"
+    },
+    {
+      "after": "루이샤",
+      "before": null,
+      "key": "ルイシャ",
+      "kind": "name"
+    },
+    {
+      "after": "루키파",
+      "before": null,
+      "key": "ルキファ",
+      "kind": "name"
+    },
+    {
+      "after": "로그단노(밸런타인)",
+      "before": null,
+      "key": "ログダンノバレンタイン",
+      "kind": "name"
+    },
+    {
+      "after": "로토나(수영복)",
+      "before": null,
+      "key": "ロトーナ水着",
+      "kind": "name"
+    },
+    {
+      "after": "바리나(새해 예복)",
+      "before": null,
+      "key": "ヴァリナ晴着",
+      "kind": "name"
+    },
+    {
+      "after": "실력파 모험가",
+      "before": null,
+      "key": "凄腕冒険家",
+      "kind": "name"
+    },
+    {
+      "after": "실력파 여성 모험가",
+      "before": null,
+      "key": "凄腕女冒険者",
+      "kind": "name"
+    },
+    {
+      "after": "큰 개",
+      "before": null,
+      "key": "大きな犬",
+      "kind": "name"
+    },
+    {
+      "after": "남성 밀렵꾼(스탠딩)",
+      "before": null,
+      "key": "男密猟者立ち絵",
+      "kind": "name"
+    }
+  ],
+  "review_id": "pro-b007-20261106-398afd64-pass2-r1",
+  "schema": "gc-current-knowledge-change-v1",
+  "translation_input": false
+}
