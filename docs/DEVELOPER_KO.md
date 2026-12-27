@@ -6,9 +6,11 @@
 
 크롤러 결과와 로컬 이미지 번역본을 연결하는 `image-rebind`, `image-stage` 사용법은 [이미지 카탈로그 갱신과 실기용 패키지 구성](IMAGE_REBIND_KO.md)을 따른다.
 
-**2026-11-05 운영 전환:** API 작업은 보류하고 Pro가 초벌과 별도 자체 재검수를 담당한다. [Pro 배치 운영](PRO_BATCH_KO.md)의 오프라인 `pro-batch plan → export → import → novel apply`를 사용한다. 기존 API 기능과 과거 작업은 보존한다.
+## 작업 경로
 
-몬타디 IL2CPP 게임의 원본 수집·추출과 Novel 번역·검수 도구다. [gctrans](https://github.com/kekwkekw/gctrans)의 Novel 흐름을 따라 **시나리오 수집 → 초벌 → 별도 의미검수 → 로컬 반영·검증 → 승인된 Git 반영**으로 진행한다. [BepInEx 플러그인](../plugin/README_KO.md)은 승인된 행 기반 결과를 게임의 Utage 시나리오에 연결한다. 초기 실기 시험에서 `10001A0_Nml` 26행의 실제 게임 표시와 백로그를 확인했으며, 검증 범위는 [실기 기록](../plugin/RUNTIME_TEST_KO.md)에 남겼다. CDN 게시와 전체 시나리오 검증은 별도다.
+- 빌드와 배포는 [통합 설치기 절차](RELEASE_KO.md), 게임 점검 뒤에는 [변경분 조사](UPDATE_IMPACT_KO.md)를 참고한다.
+- 시나리오는 [Pro 배치 운영](PRO_BATCH_KO.md)을 기본으로 하며 API 작업은 보류 중이다. 초벌과 별도 의미검수, 승인 후 적용 단계를 유지하고 실제 담당자를 기록한다.
+- [기여 안내](../CONTRIBUTING.md) · [과거 실기 기록](HISTORY_INDEX_KO.md) · [공개 데이터의 용도](PUBLIC_DATA_KO.md)
 
 운영 정본은 **[docs/OPERATOR_KO.md](OPERATOR_KO.md)**다. 원문·제어 태그·화자 원값·행 위치·중복 행을 보존하고, HOLD는 해당 행만 보류한다. 초벌·검수·반영 상태를 나누어 중단 후 이어갈 수 있다.
 
@@ -71,7 +73,7 @@ python -X utf8 tools/update/cli.py novel verify
 | `tools/mod_package.py` | 검수된 행과 Names를 해시 manifest가 있는 로컬 runtime 패키지로 export |
 | [translation/ui/README_KO.md](../translation/ui/README_KO.md) | UI 원문 선정, 검수와 배포 운영 |
 | [Master 배치 운영](MASTER_BATCH_KO.md) | Master 분류, 배치와 반영 절차 |
-| 	ranslations/ko/master.json, `translations/ko/ui.json` | gctrans 형식의 승인된 master/UI exact 치환 |
+| `translations/ko/master.json`, `translations/ko/ui.json` | gctrans 형식의 승인된 master/UI exact 치환 |
 
 원본 번들, 추출 스냅샷, `translation/novel/`, `translation/state/`, `work/novels/`, 로컬 설정과 보관 자료는 Git에서 제외한다. 새 clone에는 이 데이터가 없으며, 기존 workspace의 원본과 작업 파일은 그대로 유지한다. [기존 추출 결과](EXTRACTION_SNAPSHOT_KO.md) · [gctrans 참조와 몬타디 차이](UPSTREAM_KO.md)
 

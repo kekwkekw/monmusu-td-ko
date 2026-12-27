@@ -189,3 +189,9 @@ fonts 폴더에 UI용 RHR Bold와 MapleStory Bold TMP 번들 및 각각의 메�
 번들과 게임에서 `m_PointSize`의 직렬화 형식이 달라 크기가 0으로 읽힐 수 있다. `tools/font_bundle_metadata.py`가 원래 point size와 번들 SHA-256을 `.bundle.metrics.json`에 보존한다. 런타임은 필요한 경우 번들 해시와 에셋 이름을 대조한 뒤 크기를 복원한다. 실기용 두 UI 번들의 원래 크기는 60이다. 초기화가 실패하면 `MM_TMP_FONT_FAILED`를 기록하고 다른 한글 TMP 번들을 시도한다. 누락 문자는 `MM_TMP_GLYPH_MISSING`으로 확인한다.
 
 폰트 출처와 고지는 플러그인의 THIRD_PARTY 폴더에 포함한다. 폰트와 DLL 변경 시에는 새 버전의 ZIP을 설치한다.
+
+## 소스와 이용 조건
+
+자체 코드와 권리를 보유한 독자 번역 기여분은 AGPL-3.0-only로 제공합니다. 게임 원작, 이미지의 원작 부분, 폰트와 외부 구성요소에는 각 권리자의 조건이 적용됩니다.
+
+새 배포 ZIP의 `notices/SOURCE_KO.md`에서 해당 판의 자체 코드와 빌드 방법을 확인할 수 있습니다. 설치 후에는 플러그인 폴더의 `THIRD_PARTY`에서도 라이선스를 확인할 수 있습니다. 0.9.9까지의 기존 ZIP은 당시 고지와 구성을 유지합니다.

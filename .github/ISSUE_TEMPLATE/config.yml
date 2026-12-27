@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "보안 문제 비공개 제보"
+    url: https://github.com/kekwkekw/monmusu-td-ko/security/advisories/new
+    about: "설치·복구나 데이터 갱신에서 발견한 보안 문제를 비공개로 알려 주세요."

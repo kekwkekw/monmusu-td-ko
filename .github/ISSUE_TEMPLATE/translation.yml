@@ -1,0 +1,29 @@
+name: "번역·표시 오류"
+description: "오역, 미번역, 문장 잘림이나 잘못된 이름을 알려 주세요."
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: "계정 ID, 인증 정보, 개인 경로와 민감한 화면은 올리지 마세요. [보안 문제는 비공개로 제보해 주세요.](https://github.com/kekwkekw/monmusu-td-ko/security/advisories/new)"
+  - type: textarea
+    id: details
+    attributes:
+      label: "어디에 어떤 문구가 나오나요?"
+      description: "메뉴 경로나 시나리오와 현재 번역을 적어 주세요."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "일본어 원문과 수정 의견"
+      placeholder: "가능하다면 F2로 확인한 원문과 자연스러운 표현을 알려 주세요."
+  - type: input
+    id: version
+    attributes:
+      label: "패치 버전과 게임 버전"
+      placeholder: "알고 있는 것만 적어 주세요."
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "참고 자료"
+      description: "필요하면 개인 정보를 가린 화면이나 관련 로그 몇 줄만 첨부해 주세요."
