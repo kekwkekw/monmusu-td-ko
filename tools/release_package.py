@@ -11,6 +11,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 from ui_font_corpus import build
+from setup_package import compile_setup, loader_files
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / 'plugin'
@@ -55,6 +56,11 @@ def release_version():
             f'const string PluginVersion = "{version}"' not in (PLUGIN / 'MonmusuMod/Plugin.cs').read_text('utf8') or
             not re.search(rf'(?m)\bMonmusuMod {re.escape(version)}\.', readme) or f'MonmusuMod-{version}.zip' not in readme):
         raise ValueError('Version mismatch in plugin, Core or README_KO.md')
+    notice = (PLUGIN / 'Setup/NOTICE.txt').read_text('utf8')
+    pin = json.loads((PLUGIN / 'Setup/loader.json').read_bytes())['BepInEx.zip']['sha256']
+    common = (PLUGIN / 'Install.Common.ps1').read_text('utf-8-sig')
+    if not notice.startswith(f'MonmusuMod {version} ') or f"(Get-ModDigest $Archive) -ne '{pin}'" not in common:
+        raise ValueError('Setup NOTICE version or loader SHA-256 mismatch')
     return version
 
 
@@ -98,7 +104,10 @@ def finish(stage, published):
     doc = json.loads(manifest.read_bytes())
     images = doc['artwork_v2']['image_files']
     covered = doc['scenarios'] + images + [doc['artwork_v2']['images']] + [doc[k] for k in ('names','ui','master','master_bindings')]
-    files = {f.relative_to(stage).as_posix(): sha(f) for f in sorted(stage.rglob('*')) if f.is_file()}
+    for src, rel in loader_files():
+        (stage / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, stage / rel)
+    files = {f.relative_to(stage).as_posix(): sha(f) for f in sorted(stage.rglob('*')) if f.is_file() and f.relative_to(stage).parts[0] != 'notices'}
     for item in covered:
         if files['payload/data/' + item['path']] != item['sha256']:
             raise ValueError(item['path'])
@@ -106,6 +115,9 @@ def finish(stage, published):
                   core_tests='PASSED', image_tests='PASSED', game_execution='NOT_RUN',
                   scenarios=len(doc['scenarios']), pngs=len(images), manifest_sha256=sha(manifest), sha256=files)
     (stage / 'BUILD.json').write_text(json.dumps(report, indent=2) + '\n', 'utf8', newline='\n')
+    compile_setup(stage, version)
+    files = {**files, 'Setup.exe': sha(stage / 'Setup.exe')}
+    files.update({p.relative_to(stage).as_posix(): sha(p) for p in (stage / 'notices').rglob('*') if p.is_file()})
     package = DIST / f'MonmusuMod-{version}.zip'
     tmp = stage.with_name(stage.name + '.zip')
     sums = stage.with_name(stage.name + '.sha256')

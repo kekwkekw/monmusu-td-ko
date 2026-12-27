@@ -1,0 +1,18 @@
+{
+  "BepInEx.zip": {
+    "url": "https://builds.bepinex.dev/projects/bepinex_be/752/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.752%2Bdd0655f.zip",
+    "sha256": "f9d128e162269579b67e91a4923764f3d54fa8c8162a238ce6657d704084334c"
+  },
+  "BepInEx-source.zip": {
+    "url": "https://codeload.github.com/BepInEx/BepInEx/zip/dd0655fe9d7473b18b0af759448adaf272878fcf",
+    "sha256": "eb82316fbc3ce4a9bfb60f1f4d95e3fd06ce056a89de148364e7309d3f0b501b"
+  },
+  "Il2CppInterop-source.zip": {
+    "url": "https://codeload.github.com/BepInEx/Il2CppInterop/zip/763f4279f456feac12c44cd2679e56f12d193610",
+    "sha256": "a0ec48d98b82fbca6e354bfbf2c2fb1831c7f1fc002fc0a8c71b76d95d131a74"
+  },
+  "UnityDoorstop-source.zip": {
+    "url": "https://codeload.github.com/NeighTools/UnityDoorstop/zip/d061d7eabe9fc36140e7239955515801e2b9db12",
+    "sha256": "c7b03c5843c9b7557fae87efdb648c9bb2643d93e10742415dc7499b439bbfbd"
+  }
+}

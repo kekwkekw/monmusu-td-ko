@@ -1,10 +1,30 @@
 # MonmusuMod 배포 후보 만들기
 
+## 0.9.9 통합 설치기
+
+일반 사용자는 설치용 ZIP 전체를 게임 폴더 밖에 풀고 `Setup.exe`를 실행한다. [설치 및 복원 안내](../plugin/README_KO.md)를 참고한다.
+
+빌드 PC는 Windows x64, .NET Framework 4.8과 Windows PowerShell 5.1이 필요하다. 빌드 전 `tools/setup_package.py --fetch`가 `plugin/Setup/loader.json`에 고정된 공식 배포본과 구성요소 소스 ZIP을 `work/099/deps/`에 준비한다. 이미 같은 파일이 있으면 다시 받지 않는다. 오프라인 빌드는 해당 폴더에 네 파일을 직접 준비하고 첫 명령을 생략한다. 게임 설치본의 로더나 생성된 interop은 패키지로 복사하지 않는다.
+
+`tools/setup_package.py`는 설치·복원 스크립트를 공통 함수와 함께 Setup.exe 리소스로 컴파일한다. GUI와 명령행이 같은 코드를 실행한다. 사용자 셸이나 프로필, 정책 변경은 필요 없다. BepInEx 최초 실행 시 게임용 interop 생성과 Unity 라이브러리 다운로드에 시간이 걸릴 수 있다.
+
+BUILD.json에는 설치 대상과 로더, PS1 세 파일 및 안내문 해시가 있다. Setup.exe는 내장 스크립트를 사용하고 직접 실행하는 Install.ps1은 외부 스크립트 세 파일을 대조한다. Setup.exe가 BUILD.json의 해시를 포함하므로 자기 자신은 목록에서 제외한다. 공지와 대응 소스는 notices에 둔다. 패키징 시 Setup.exe와 notices를 포함해 최종 ZIP의 모든 파일을 대조하고 SHA256SUMS를 생성한다.
+
+### 로더 복구와 회귀 시험
+
+- 설치본의 `installation.id`에서 시작해 활성 설치 기록의 `loader_origin`을 찾는다. 구형 업데이트는 백업 내부 `previous/installation.id`로 추적한다. 최초 설치의 `loader`만 순정 복원의 제거 근거가 된다.
+- `Setup.exe plan|apply|repair|restore <게임 폴더>`가 각각 상태 조회, 설치, 로더 단독 복구, 직전 설치 복원을 수행한다. 복구는 최초 설치본과 같은 로더 해시 목록이 필요하며 복구 이력을 최초 백업에 별도로 보존한다.
+- 변경한 정상 INI는 복구 직전 해시로 재검증하며 최초 설치 기록은 수정하지 않는다. 사용자 로더는 실행하지 않고 핵심 파일의 PE 구조를 확인한다. 구조 확인만으로 손상 전체나 실행 호환성을 판정할 수 없다.
+- 백업 보관은 현재 단계를 유지하며 과거 단계의 previous를 분리할 때 archived.json에 경로·파일 목록 해시·이전 ID를 남긴다. 복원 전에 전체를 재검증한다. 복원 완료된 기록은 통째로 보관할 수 있다.
+- Windows에서 `python -X utf8 -m unittest discover -s tools -p test_setup.py -v`로 검사한다. 의존성이 준비되면 실제 로더를 사용한다. 오프라인 CI는 모의 로더와 임시 패키지로 Setup.exe를 컴파일해 검사한다.
+- 정식 배포 시 루트 README의 직접 다운로드 링크와 SHA256SUMS 링크는 해당 릴리스 파일이 공개된 뒤 교체한다.
+
 ## 저장소 기준
 
 빌드 입력은 저장소의 translations/ko, translation/images, plugin/Fonts와 plugin/THIRD_PARTY다. 작업자의 translation/state나 원본 게임 자료는 텍스트·이미지 내보내기에 필요하지 않다. 실제 DLL을 컴파일할 때만 게임과 BepInEx IL2CPP interop이 필요하다. 원본 게임 DLL은 묶지 않는다.
 
 ```powershell
+python -X utf8 tools/setup_package.py --fetch
 python -X utf8 tools/update/cli.py preflight --report reports/preflight.json
 python -X utf8 tools/build_manifests.py --check
 python -X utf8 tools/release_package.py
@@ -13,7 +33,7 @@ python -X utf8 tools/update/cli.py mod-package --published --out dist/check/data
 pwsh -File plugin/Build.ps1 -Published -GameDir (Join-Path $HOME 'mnms_td_r18')
 ```
 
---published는 로컬에 체크아웃한 배포 파일과 manifest의 일치 여부를 확인한다. 생략하면 원본과 작업 상태가 있는 작업자용 경로로 간다. Build.ps1은 새 폴더에서 빌드하고 ZIP 내부 파일을 다시 읽어 대조한 뒤 dist/MonmusuMod, 버전별 ZIP과 SHA256SUMS를 함께 교체한다. 이전 결과는 dist/.previous-*에 남긴다. BUILD.json은 압축 내부 파일의 SHA-256을 담고, SHA256SUMS에는 최종 ZIP의 해시와 파일명을 기록한다. 두 파일 모두 무결성을 비교하는 용도다. 전자서명을 제공하지 않는다.
+--published는 로컬에 체크아웃한 배포 파일과 manifest의 일치 여부를 확인한다. 생략하면 원본과 작업 상태가 있는 작업자용 경로로 간다. Build.ps1은 새 폴더에서 빌드하고 ZIP 내부 파일을 다시 읽어 대조한 뒤 dist/MonmusuMod, 버전별 ZIP과 SHA256SUMS를 함께 교체한다. 이전 결과는 dist/.previous-*에 남긴다. BUILD.json은 설치용 파일과 스크립트의 SHA-256을 담고, SHA256SUMS에는 최종 ZIP의 해시와 파일명을 기록한다. 두 파일 모두 무결성을 비교하는 용도다. 전자서명을 제공하지 않는다.
 
 공개 전에는 버전별 ZIP과 SHA256SUMS를 한 쌍으로 보관한다. Release 빌드에서는 두 DLL에 디버그 심볼 경로를 내장하지 않는다. 플러그인 선언, 두 프로젝트 버전, 배포 안내의 버전이 일치해야 한다. 배포 경로 교체 실패 시 완료한 이동을 역순으로 취소한다. 잠금이 계속되면 오류에 표시된 이전 경로를 보존하고 확인한다.
 
@@ -42,7 +62,7 @@ python -X utf8 tools/build_manifests.py
 
 plugin/Fonts/Runtime의 네 번들 및 두 메트릭과 THIRD_PARTY의 고지를 ZIP에 포함한다. 문자 집합이 달라지면 [빌드 안내](../plugin/Fonts/README_KO.md)에 따라 두 TMP 아틀라스를 확인한 뒤 bundles.json, corpus.sha256, 메트릭을 함께 갱신한다. 번들과 DLL은 ZIP으로 교체하고 텍스트와 이미지는 실행 중 선택한 manifest를 따른다.
 
-ZIP의 `payload/`에는 설치할 모드 파일만 둔다. 루트에는 `Install.ps1`, `Restore.ps1`, `Install.Common.ps1`, `README_KO.md`, `BUILD.json`을 둔다. 세 PowerShell 스크립트는 Windows PowerShell 5.1의 한글 호환을 위해 UTF-8 BOM을 포함한다. 새로 생성하는 JSON, 설치 ID, 설정은 BOM 없는 UTF-8로 쓰고 복원할 기존 파일은 원본 바이트를 보존한다.
+ZIP의 `payload/`에는 설치할 모드 파일만 둔다. 루트에는 `Setup.exe`, `loader/`, `notices/`, `Install.ps1`, `Restore.ps1`, `Install.Common.ps1`, `README_KO.md`, `BUILD.json`을 둔다. 세 PowerShell 스크립트는 Windows PowerShell 5.1의 한글 호환을 위해 UTF-8 BOM을 포함한다. 새로 생성하는 JSON, 설치 ID, 설정은 BOM 없는 UTF-8로 쓰고 복원할 기존 파일은 원본 바이트를 보존한다.
 
 `install.json`의 `manifest_sha256`은 동봉한 `payload/data/manifest.json` 원본 바이트의 SHA-256이다. 런타임의 `TranslationPackage.Identity`와 같은 기준이며 DLL·폰트 변경이나 버전의 선후 관계를 나타내지 않는다.
 

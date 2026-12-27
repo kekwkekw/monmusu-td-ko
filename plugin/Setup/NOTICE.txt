@@ -1,0 +1,13 @@
+MonmusuMod 0.9.9 - Windows x64 loader distribution
+
+The original BepInEx Unity IL2CPP x64 archive 6.0.0-be.752+dd0655f is included unmodified.
+The installer leaves its generic changelog in the archive. It does not replace existing loaders.
+See loader.json for the original distribution URL, source revisions and SHA-256 digests.
+
+Corresponding upstream sources included here:
+BepInEx-source.zip (LGPL-2.1), Il2CppInterop-source.zip (LGPL-3.0, 1.5.0-ci.620),
+UnityDoorstop-source.zip (LGPL-2.1, v4.3.0).
+The shared libraries may be replaced or modified under their respective terms. No further
+restrictions on modification or reverse engineering for debugging such changes are imposed.
+See licenses/ for library notices, including the .NET runtime and third-party components.
+The remaining plugin and font notices are in payload/THIRD_PARTY.

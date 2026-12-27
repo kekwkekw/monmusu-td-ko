@@ -79,7 +79,7 @@ CI는 Windows와 Linux에서 동결 정책과 합성 데이터 테스트를 검�
 
 ## 게임 적용 준비
 
-MonmusuMod 0.9.8 정식 배포판에는 시나리오 4,262장면·164,090행, UI 1,204건, Master 76,829키와 Names 825건, 검수된 이미지 1,945개 규칙 및 폰트 4종을 포함한다.
+0.9.9 [통합 설치기 빌드와 검증](RELEASE_KO.md)은 0.9.8 번역 데이터를 그대로 사용한다. 패키지에는 시나리오 4,262장면·164,090행, UI 1,204건, Master 76,829키와 Names 825건, 검수된 이미지 1,945개 규칙 및 폰트 4종을 포함한다.
 
 ```powershell
 python -X utf8 tools/build_manifests.py --check
