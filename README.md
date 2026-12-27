@@ -1,85 +1,94 @@
-# 몬스터娘TD 한국어화 파이프라인
+# 몬스터 소녀 TD X 한국어 패치 · MonmusuMod
 
-크롤러 결과와 로컬 이미지 번역본을 연결하는 `image-rebind`, `image-stage` 사용법은 [이미지 카탈로그 갱신과 실기용 패키지 구성](docs/IMAGE_REBIND_KO.md)을 따른다.
+Windows PC판의 시나리오, 메뉴, 캐릭터·장비·스킬 설명과 게임 내 이미지에 한국어를 적용합니다. 플레이 중 **F2**를 누르면 같은 화면에서 일본어 원문과 비교할 수 있습니다.
 
-**2026-11-05 운영 전환:** API 작업은 보류하고 Pro가 초벌과 별도 자체 재검수를 담당한다. [Pro 배치 운영](docs/PRO_BATCH_KO.md)의 오프라인 `pro-batch plan → export → import → novel apply`를 사용한다. 기존 API 기능과 과거 작업은 보존한다.
+**[최신 릴리스 받기](https://github.com/kekwkekw/monmusu-td-ko/releases/latest)** · [0.9.8 설치용 ZIP 바로 받기](https://github.com/kekwkekw/monmusu-td-ko/releases/download/v0.9.8/MonmusuMod-0.9.8.zip) · [0.9.8 파일 확인용 SHA256SUMS](https://github.com/kekwkekw/monmusu-td-ko/releases/download/v0.9.8/SHA256SUMS)
 
-몬타디 IL2CPP 게임의 원본 수집·추출과 Novel 번역·검수 도구다. [gctrans](https://github.com/kekwkekw/gctrans)의 Novel 흐름을 따라 **시나리오 수집 → Codex 또는 API 초벌 → ChatGPT PRO 의미검수 → 로컬 반영·검증 → 승인된 Git 반영**으로 진행한다. [BepInEx 플러그인](plugin/README_KO.md)은 승인된 행 기반 결과를 게임의 Utage 시나리오에 연결한다. `10001A0_Nml` 26행의 실제 게임 표시와 백로그를 확인했으며, 검증 범위는 [실기 기록](plugin/RUNTIME_TEST_KO.md)에 남겼다. CDN 게시와 전체 시나리오 검증은 별도다.
+릴리스의 **Assets**에서 `MonmusuMod-버전.zip`을 받으세요. `Source code`와 저장소의 `Code → Download ZIP`에는 설치용 DLL이 없습니다.
 
-운영 정본은 **[docs/OPERATOR_KO.md](docs/OPERATOR_KO.md)**다. 원문·제어 태그·화자 원값·행 위치·중복 행을 보존하고, HOLD는 해당 행만 보류한다. 초벌·검수·반영 상태를 나누어 중단 후 이어갈 수 있다.
+[설치 방법](#설치-방법) · [주요 기능](#주요-기능) · [단축키](#단축키) · [업데이트와 복원](#업데이트와-복원) · [문제 해결](#문제-해결)
 
-## 새 환경 구성
+## 설치 방법
 
-Python **3.14 이상**을 사용한다. 번역 입력·Novel 작업·오프라인 테스트에는 표준 라이브러리만 필요하다. Unity 추출을 실행할 때 추가 의존성을 설치한다.
+Windows PowerShell 5.1 또는 PowerShell 7을 사용하세요. Python과 .NET SDK는 필요 없습니다.
 
-```powershell
-git clone https://github.com/kekwkekw/monmusu-td-ko.git
-cd monmusu-td-ko
-py -3.14 -m venv extractor/.venv
-& 'extractor/.venv/Scripts/Activate.ps1'
-python -X utf8 tools/update/cli.py preflight
-```
+### 1. BepInEx 준비
 
-Unity 추출을 사용할 때는 다음을 추가 실행하고 `extractor/sources.json`의 `game_root`를 실제 게임 폴더로 수정한다.
+게임을 완전히 종료하세요. 아래에서 **게임 폴더**는 `monster_musume_tdx.exe`가 있는 폴더입니다.
 
-```powershell
-python -m pip install -r extractor/requirements.lock.txt
-Copy-Item extractor/sources.example.json extractor/sources.json
-```
+- 이미 게임 폴더에 BepInEx 6 IL2CPP가 설치되어 있다면 2단계로 넘어가세요.
+- 처음이라면 [BepInEx 공식 설치 안내](https://docs.bepinex.dev/master/articles/user_guide/installation/unity_il2cpp.html)를 따라 **Unity.IL2CPP-win-x64** 빌드를 게임 폴더에 풀어 주세요. 게임을 한 번 실행한 뒤 완전히 종료하세요. BepInEx는 한국어 패치에 포함되어 있지 않습니다.
 
-기존 workspace에는 로컬 설정이 있으므로 덮어쓰지 않는다. 설정의 상대 경로는 설정 파일이 있는 폴더 기준이며 `${game_root}`는 게임 경로로 치환된다. 공개 참고 자료의 clone 위치와 전체 추출 명령은 [추출기 안내](extractor/README.md)를 따른다.
+### 2. 한국어 패치 압축 풀기
 
-## 정상 Novel 흐름
+**한국어 패치 ZIP은 게임 폴더와 BepInEx 밖의 별도 폴더에** 전부 풀어 주세요. `Install.ps1`, `Install.Common.ps1`, `Restore.ps1`, `BUILD.json`과 `payload` 폴더가 함께 있어야 합니다.
 
-검증된 추출 스냅샷이 `extractor/output/`에 있을 때의 예시다. 새 추출의 기본 출력인 `extractor/output-current/`를 사용할 때는 intake와 init에 `--snapshot extractor/output-current`를 추가한다.
+<details>
+<summary>압축을 풀기 전에 다운로드한 파일 확인하기</summary>
+
+같은 릴리스의 ZIP과 `SHA256SUMS`를 한 폴더에 받고, 그 폴더에서 PowerShell을 여세요. 0.9.8 기준 명령입니다.
 
 ```powershell
-python -X utf8 tools/update/cli.py intake generate
-python -X utf8 tools/update/cli.py novel init
-python -X utf8 tools/update/cli.py novel prepare --batch work/novels/first --scenario 10001A0_Nml
-# TASK.md, source/, context.json, HOLD_POLICY.md를 읽고 draft.json에 초벌 작성
-python -X utf8 tools/update/cli.py novel checkpoint --batch work/novels/first
-python -X utf8 tools/update/cli.py novel review --batch work/novels/first --round 001
-# PRO가 실제 의미검수 후 reviews/001/review.json의 행별 판정과 지식 변경안을 확정
-python -X utf8 tools/update/cli.py novel check --batch work/novels/first --round 001
-python -X utf8 tools/update/cli.py novel apply --batch work/novels/first --round 001
-python -X utf8 tools/update/cli.py novel verify
+Get-FileHash .\MonmusuMod-0.9.8.zip -Algorithm SHA256 | Select-Object -ExpandProperty Hash
+Get-Content .\SHA256SUMS
 ```
 
-기계 검사는 의미검수를 대신하지 않는다. `apply`는 승인된 행과 Names/Knowledge 변경만 로컬에 반영한다. Git 쓰기, 번역 API 호출, CDN 게시, 게임 설치를 자동으로 수행하지 않는다.
+두 해시가 대소문자를 제외하고 일치하는지 확인하세요. 출처와 해시를 확인한 ZIP의 속성에 **차단 해제**가 보이면 압축을 풀기 전에 적용하세요.
 
-선택적인 [API 초벌](docs/NOVEL_API_KO.md)은 `novel-api plan → run → import`로 같은 초벌 형식에 연결한다. `run`만 네트워크를 사용하며 모델·행·비용·호출 상한이 고정된 계획 SHA의 명시적 확인이 필요하다. 기본 실행과 오프라인 검사는 API를 호출하지 않는다.
+</details>
 
-기존 작업의 새 원문 갱신은 [유지보수 절차](docs/NOVEL_MAINTENANCE_KO.md)의 `novel-maintenance update-plan → update-apply`로 수행한다. 장면 전체가 동일한 승인만 승계하고 변경 장면의 이전 번역은 새 PRO 검수용 참고 초벌로 보존한다. 전체 실행 전에는 작업 백업·빈 폴더 복원과 공통 API campaign 예산을 준비한다.
+### 3. 설치하고 확인하기
 
-## 저장소 구조
-
-| 경로 | 역할 |
-| --- | --- |
-| [docs/OPERATOR_KO.md](docs/OPERATOR_KO.md) | 정상 운영과 중단·재개 방법 |
-| [HOLD_POLICY.md](HOLD_POLICY.md) | 사용자 승인으로 동결한 프로젝트 HOLD 정본 |
-| `tools/update/cli.py`, `tools/novel_workflow.py` | gctrans 방식의 작업·검수·반영 진입점 |
-| `translation/knowledge.jsonl`, `translation/holds.jsonl` | 현재 승인 지식과 확정된 행별 HOLD |
-| `translations/ko/names.json`, `translations/ko/novels/` | 검수 승인된 로컬 결과 |
-| `knowledge-layer/provenance/current-changes/` | 지식 변경 전후 근거 |
-| `extractor/` | 전체 수집·추출 후 분류와 검증, Novel 입력 생성 |
-| `plugin/` | IL2CPP/BepInEx 플러그인, 독립적인 행 치환 core, 오프라인 검사 및 빌드 |
-| `tools/mod_package.py` | 검수된 행과 Names를 해시 manifest가 있는 로컬 runtime 패키지로 export |
-| [translation/ui/README_KO.md](translation/ui/README_KO.md) | 전체 master/UI 원문, 위치, 부분 검수와 배포 운영 |
-| `translations/ko/master.json`, `translations/ko/ui.json` | gctrans 형식의 승인된 master/UI exact 치환 |
-
-원본 번들, 추출 스냅샷, `translation/novel/`, `translation/state/`, `work/novels/`, 로컬 설정과 보관 자료는 Git에서 제외한다. 새 clone에는 이 데이터가 없으며, 기존 workspace의 원본과 작업 파일은 그대로 유지한다. [기존 추출 결과](docs/EXTRACTION_SNAPSHOT_KO.md) · [gctrans 참조와 몬타디 차이](docs/UPSTREAM_KO.md)
-
-CI는 Windows와 Linux에서 동결 정책과 합성 데이터 테스트를 검사한다. 실제 게임 검사는 원본 설치와 로컬 표본이 있는 환경에서 별도로 실행한다.
-
-## 게임 적용 준비
-
-MonmusuMod 0.9.8 후보에는 시나리오 4,262장면·164,090행, UI 1,204건, Master 76,829키와 Names 825건, 검수된 이미지 1,945개 규칙 및 폰트 4종을 포함한다.
+`Install.ps1`이 보이는 폴더에서 PowerShell을 열고 아래 두 줄을 실행하세요. 게임을 다른 위치에 설치했다면 첫 줄을 `$game = 'D:\Games\mnms_td_r18'`처럼 실제 경로로 바꾸세요.
 
 ```powershell
-python -X utf8 tools/build_manifests.py --check
-python -X utf8 tools/update/cli.py mod-package --published
-pwsh -File plugin/Build.ps1 -GameDir (Join-Path $HOME 'mnms_td_r18') -Published
+$game = Join-Path $HOME 'mnms_td_r18'
+.\Install.ps1 -GameDir $game
 ```
 
-배포용 파일만으로 빌드할 때 -Published를 지정한다. 게임 DLL은 로컬에서 참조한다. 위 명령은 게임 설치, Git 쓰기, CDN 게시를 수행하지 않는다. [플러그인 설치와 복원](plugin/README_KO.md) · [배포 절차](docs/RELEASE_KO.md)
+**`INSTALLED`**가 표시되면 평소처럼 게임을 실행하세요. **F1**으로 설정창을 열고 **F2**로 한국어와 일본어가 전환되는지 확인하세요.
+
+## 주요 기능
+
+- **한국어 번역** — 0.9.8에는 시나리오 4,262장면, UI 문구 1,204건, 게임 데이터 번역 76,829건과 이미지 1,253장이 들어 있습니다. F1에서 **이미지 번역**만 끄면 텍스트는 한글로, 그림은 원본으로 볼 수 있습니다.
+- **가독성 조절** — 일반 UI와 장식 UI의 글자·테두리 굵기를 조절하고, 대화창 투명도에 맞춰 대사와 이름을 더 선명하게 표시할 수 있습니다.
+- **시나리오 감상** — CG를 최대 3.5배로 확대하고, 대화창과 버튼을 숨긴 상태로 스크린샷을 찍을 수 있습니다.
+- **프레임 설정** — 창 제목에 현재 FPS를 표시합니다. 비전투 화면은 FPS 제한을 선택할 수 있고, 전투와 리플레이는 게임 기본 설정을 따릅니다.
+
+## 단축키
+
+| 조작 | 기능 |
+|---|---|
+| **F1** | 모드 설정 열기. 마이페이지의 **메뉴 → 모드 설정**에서도 열 수 있습니다. |
+| **F2** | 한국어 ↔ 일본어 전환. 다음 실행의 시작 언어는 F1에서 저장하세요. |
+| **F3** | 비전투 FPS 제한을 게임 기본 → 30 → 60 → 120 → 240 순으로 변경 |
+| **F12** | 게임 폴더의 `Screenshots`에 PNG 저장 |
+| 휠 또는 숫자패드 **+ / −** | 시나리오 CG 확대·축소 |
+| 왼쪽 드래그 또는 **I / J / K / L** | 확대된 그림 이동 |
+| **R** 또는 휠 클릭 | 배율과 위치 초기화 |
+| **Space** / **A** | 대화창 숨김·표시 / 자동 진행 전환 |
+| **↑** / **↓** | 대사 로그 열기 / 닫기 |
+
+## 업데이트와 복원
+
+**번역 데이터**는 기본적으로 게임을 시작할 때 자동으로 확인하고, 새 번역을 받으면 다음 실행부터 적용합니다. **모드 DLL이나 폰트**가 바뀌면 [최신 릴리스](https://github.com/kekwkekw/monmusu-td-ko/releases/latest)의 ZIP을 새 폴더에 풀고 설치 절차를 반복하세요. 기존 FPS, 글자 굵기, 자동 갱신 주소 설정은 유지됩니다.
+
+**이전 상태로 복원**하려면 게임을 종료하고 설치에 사용한 폴더에서 아래 명령을 실행하세요. 설치할 때와 같은 게임 경로를 지정하세요.
+
+```powershell
+$game = Join-Path $HOME 'mnms_td_r18'
+.\Restore.ps1 -GameDir $game
+```
+
+처음 설치한 경우에는 모드가 백업 폴더로 이동합니다. 백업은 게임 폴더의 `BepInEx\MonmusuMod-backups`에 보관됩니다. 설치 중 비활성화한 XUnity 모듈은 복원 후에도 비활성 상태로 남습니다.
+
+## 문제 해결
+
+- **F1이 열리지 않아요.** 게임 폴더의 `BepInEx\LogOutput.log`에서 `MM_READY`를 찾아보세요. 기록이 없다면 BepInEx 종류와 설치 경로를 확인하세요.
+- **일부 이미지가 일본어로 보여요.** 처음 연 화면에서는 다운로드가 끝날 때까지 잠시 원본이 보일 수 있습니다. 계속 보인다면 F1의 **이미지 번역** 설정을 확인하세요. 게임 업데이트로 원본이 바뀌었거나 번역이 없는 이미지는 일본어로 남을 수 있습니다.
+
+[상세 설정과 설치 오류 안내](plugin/README_KO.md) · [문제 제보](https://github.com/kekwkekw/monmusu-td-ko/issues)
+
+---
+
+번역 작업에 참여하거나 직접 빌드하려면 [개발자 안내](docs/DEVELOPER_KO.md)를 참고하세요.
