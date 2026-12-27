@@ -1,0 +1,193 @@
+﻿#requires -Version 5.1
+# Isolated Windows fixtures only. No real game, loader, CDN or changes to the registry.
+param([string]$PackageDir)
+$ErrorActionPreference = 'Stop'
+$base = [IO.Path]::GetFullPath("$PSScriptRoot/../work/phase14")
+$root = Join-Path $base ([guid]::NewGuid().ToString('N'))
+$game = Join-Path $root '게임 폴더 [모의]'
+$bep = "$game\BepInEx"
+$plugins = "$bep\plugins"
+$target = "$plugins\MonmusuMod"
+$config = "$bep\config\kekwkekw.monmusu.ko.cfg"
+$utf = [Text.UTF8Encoding]::new($false)
+function Put-Fixture([string]$Path,[string]$Value) {
+    [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($Path))
+    [IO.File]::WriteAllText($Path,$Value,$utf)
+}
+function Check-Fixture($Result,[string]$Message) {
+    if (!$Result) { throw "FAIL $Message" }
+    Write-Host "PASS $Message"
+}
+function Fail-Fixture([scriptblock]$Action,[string]$Match) {
+    try { & $Action | Out-Null }
+    catch {
+        if ($_.Exception.Message -notmatch $Match) { throw }
+        Write-Host "PASS expected failure ($Match)"
+        return
+    }
+    throw "Expected failure ($Match)"
+}
+function Get-FixtureHash([string]$Path) {
+    return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
+}
+function Test-DataEncoding([string]$Path) {
+    $bytes = [IO.File]::ReadAllBytes($Path)
+    return [BitConverter]::ToString($bytes,0,3) -ne 'EF-BB-BF'
+}
+function Install-Fixture {
+    & $install -GameDir $game -PackageDir $pkg -CdnBaseUrl '' | ConvertFrom-Json
+}
+function Restore-Fixture {
+    & $restore -GameDir $game @args | ConvertFrom-Json
+}
+Write-Host "PowerShell $($PSVersionTable.PSVersion) $root"
+Put-Fixture "$game\monster_musume_tdx.exe" ''
+Put-Fixture "$bep\core\BepInEx.Core.dll" ''
+$full = !!$PackageDir
+if ($full) {
+    $pkg = (Get-Item -LiteralPath $PackageDir).FullName
+} else {
+    $pkg = Join-Path $game '_mod_setup'
+    [void][IO.Directory]::CreateDirectory($pkg)
+    foreach ($script in 'Install.ps1','Restore.ps1','Install.Common.ps1') {
+        [IO.File]::Copy("$PSScriptRoot\$script","$pkg\$script")
+    }
+    $files = @{}
+    foreach ($script in 'Install.ps1','Restore.ps1','Install.Common.ps1') { $files[$script] = Get-FixtureHash "$pkg/$script" }
+    $png = 'data/images/' + ('a'*64) + '.png'
+    foreach ($name in @('MonmusuMod.dll','MonmusuMod.Core.dll','data/manifest.json','data/images.json',
+        'fonts/rhr-medium-novel.bundle','fonts/rhr-bold-ui.bundle','fonts/rhr-bold-novel.bundle','fonts/maple-bold-ui.bundle',
+        'fonts/rhr-bold-ui.bundle.metrics.json','fonts/maple-bold-ui.bundle.metrics.json',$png)) {
+        $file = "payload/$name"
+        Put-Fixture "$pkg/$file" $name
+        $files[$file] = Get-FixtureHash "$pkg/$file"
+    }
+    Put-Fixture "$pkg/BUILD.json" (@{sha256=$files; manifest_sha256=$files['payload/data/manifest.json']; version='test'} | ConvertTo-Json)
+}
+$install = "$pkg\Install.ps1"
+$restore = "$pkg\Restore.ps1"
+foreach ($script in $install,$restore,"$pkg\Install.Common.ps1") {
+    Check-Fixture (!(Test-DataEncoding $script)) "BOM $([IO.Path]::GetFileName($script))"
+}
+Check-Fixture (Test-DataEncoding "$pkg/BUILD.json") 'no BOM on BUILD.json'
+Put-Fixture "$target\old.txt" '기존 모드'
+Put-Fixture "$plugins\XUnity.AutoTranslator\old" 'A'
+Put-Fixture "$plugins\XUnity.ResourceRedirector\old" 'R'
+Put-Fixture "$plugins\XUnity.AutoTranslator.Legacy.dll" 'standalone'
+Put-Fixture "$plugins\ThirdParty.dll" 'keep'
+$original = "[Translation]" + [Environment]::NewLine + "CdnBaseUrl = https://example.org/" + [Environment]::NewLine + "[General]" + [Environment]::NewLine + "FrameRate = 120" + [Environment]::NewLine + "# 사용자 설정"
+[void][IO.Directory]::CreateDirectory("$bep\config")
+[IO.File]::WriteAllText($config,$original,[Text.UTF8Encoding]::new($true))
+$oldHash = Get-FixtureHash $config
+if (!$full) {
+    Fail-Fixture { & $install -GameDir $game -PackageDir $game } '별도 폴더'
+    Fail-Fixture { & $install -GameDir $game -PackageDir $plugins } '별도 폴더'
+    Put-Fixture "$pkg/payload/$png" 'damaged'
+    Fail-Fixture { Install-Fixture } '해시 불일치'
+    Put-Fixture "$pkg/payload/$png" $png
+    Check-Fixture (!(Get-ChildItem -LiteralPath $bep -Filter '.mm-*' -Force)) 'failed stage removed'
+    $lock = [IO.File]::Open($config,'Open','Read','Read')
+    try { Fail-Fixture { Install-Fixture } '.+' } finally { $lock.Dispose() }
+    Check-Fixture ((Get-FixtureHash $config) -eq $oldHash -and [IO.File]::Exists("$target/old.txt") -and
+        [IO.File]::Exists("$plugins/XUnity.AutoTranslator/old") -and [IO.File]::Exists("$plugins/XUnity.ResourceRedirector/old")) 'locked config rolls back plugin and both XUnity moves'
+}
+$first = Install-Fixture
+Check-Fixture ($first.status -eq 'INSTALLED' -and $first.manifest_sha256 -eq (Get-FixtureHash "$target/data/manifest.json")) 'bundled identity'
+Check-Fixture ((Test-DataEncoding "$target/installation.id") -and (Test-DataEncoding "$($first.backup)/install.json") -and (Test-DataEncoding $config)) 'BOM-free new files'
+$cfg = [IO.File]::ReadAllText($config,$utf)
+Check-Fixture ($cfg.Contains('# 사용자 설정') -and $cfg.Contains('FrameRate = 120') -and !$cfg.Contains('example.org') -and ([regex]::Matches($cfg,'\[Translation\]')).Count -eq 1) 'configuration retained, CDN off'
+Check-Fixture ([IO.File]::Exists("$plugins/ThirdParty.dll") -and [IO.File]::Exists("$plugins/XUnity.AutoTranslator.Legacy.dll") -and
+    [IO.File]::Exists("$bep/disabled-plugins/$($first.id)/XUnity.ResourceRedirector/old")) 'only named directories moved'
+if (!$full) {
+    $second = Install-Fixture
+    Check-Fixture ($second.id -ne $first.id -and $second.manifest_sha256 -eq $first.manifest_sha256) 'same data reinstall'
+    $lock = [IO.File]::Open($config,'Open','Read','Read')
+    try { Fail-Fixture { Restore-Fixture } '.+' } finally { $lock.Dispose() }
+    Check-Fixture ([IO.File]::ReadAllText("$target/installation.id") -eq $second.id) 'restore rollback'
+    Check-Fixture ((Restore-Fixture).status -eq 'RESTORED' -and [IO.File]::ReadAllText("$target/installation.id") -eq $first.id) 'restore previous installation ID'
+    $store = Join-Path $root '보관'
+    [void][IO.Directory]::CreateDirectory($store)
+    $listed = @(& $restore -GameDir $game -ListBackups | Where-Object Id -eq $second.id)
+    Check-Fixture ($listed.Count -eq 1 -and $listed[0].Restored) 'backup inventory'
+    Fail-Fixture { & $restore -GameDir $game -BackupId $first.id -ArchiveTo $store } '복원 완료'
+    $moved = & $restore -GameDir $game -BackupId $second.id -ArchiveTo $store | ConvertFrom-Json
+    Check-Fixture ($moved.status -eq 'ARCHIVED' -and [IO.File]::Exists("$store/$($second.id)/restored.json")) 'opt-in restored archive'
+    Put-Fixture "$pkg/payload/data/manifest.json" 'new data'
+    $files['payload/data/manifest.json'] = Get-FixtureHash "$pkg/payload/data/manifest.json"
+    Put-Fixture "$pkg/BUILD.json" (@{sha256=$files; manifest_sha256=$files['payload/data/manifest.json']; version='test'} | ConvertTo-Json)
+    $third = Install-Fixture
+    $details = [IO.File]::ReadAllText("$($third.backup)/install.json",$utf) | ConvertFrom-Json
+    Check-Fixture ($third.version -eq $first.version -and $third.manifest_sha256 -ne $first.manifest_sha256 -and
+        $details.manifest_sha256 -eq (Get-FixtureHash "$target/data/manifest.json")) 'different data at same version'
+    Check-Fixture ((Restore-Fixture).status -eq 'RESTORED' -and (Get-FixtureHash "$target/data/manifest.json") -eq $first.manifest_sha256) 'previous data restored'
+    [IO.File]::Move("$target/installation.id","$root/lost.id")
+    Fail-Fixture { Restore-Fixture } 'BackupId'
+    Put-Fixture "$($first.backup)/installed/leftover" 'retain'
+    Check-Fixture ((Restore-Fixture -BackupId $first.id).status -eq 'RESTORED' -and [IO.File]::Exists("$($first.backup)/installed/leftover")) 'explicit recovery with occupied destination'
+    Check-Fixture ((Restore-Fixture -BackupId $first.id).status -eq 'ALREADY_RESTORED') 'repeated explicit restore'
+} else {
+    Check-Fixture ((Restore-Fixture).status -eq 'RESTORED') 'restore from release'
+}
+Check-Fixture ((Get-FixtureHash $config) -eq $oldHash -and [IO.File]::Exists("$target/old.txt") -and ![IO.Directory]::Exists("$plugins/XUnity.AutoTranslator")) 'byte exact previous configuration and XUnity remains disabled'
+
+if ($full) { return }
+
+# Existing backups carry no newer metadata. Do not require an active target or a receipt.
+$oldId = 'b'*32
+$old = "$bep\MonmusuMod-backups\$oldId"
+Put-Fixture "$old\install.json" '{"version":"0.9.8","previous":true,"config":true}'
+Put-Fixture "$old\previous\old-version" '13'
+Put-Fixture "$old\previous.cfg" 'old'
+[IO.Directory]::Move($target,"$root/removed")
+Check-Fixture ((Restore-Fixture -BackupId $oldId).status -eq 'RESTORED' -and [IO.File]::Exists("$target/old-version") -and
+    [IO.File]::ReadAllText($config) -eq 'old') 'legacy backup without active installation'
+
+$outside = "$root\unrelated"
+$linked = "$root\linked"
+Put-Fixture "$outside\sentinel" 'test'
+Put-Fixture "$linked\monster_musume_tdx.exe" ''
+Put-Fixture "$linked\BepInEx\core\BepInEx.Core.dll" ''
+$link = "$linked\BepInEx\plugins"
+[void](New-Item -ItemType Junction -Path $link -Target $outside)
+try {
+    Fail-Fixture { & $install -GameDir $linked -PackageDir $pkg } '연결된'
+    Check-Fixture (![IO.Directory]::Exists("$outside\MonmusuMod")) 'junction target untouched'
+} finally {
+    if ((Get-Item -LiteralPath $link).LinkType -eq 'Junction') { [IO.Directory]::Delete($link) }
+}
+
+$deep = Join-Path $root ('d' * [Math]::Max(1,154 - $root.Length))
+Put-Fixture "$deep\monster_musume_tdx.exe" ''
+Put-Fixture "$deep\BepInEx\core\BepInEx.Core.dll" ''
+$long = & $install -GameDir $deep -PackageDir $pkg | ConvertFrom-Json
+$actual = "$deep\BepInEx\plugins\MonmusuMod\$png".Replace('/','\')
+Check-Fixture ($actual.Length -ge 260 -and [IO.File]::ReadAllText("\\?\$actual") -eq $png) "deep path ($($actual.Length) characters)"
+$result = & $restore -GameDir $deep | ConvertFrom-Json
+Check-Fixture ($result.status -eq 'RESTORED' -and ![IO.Directory]::Exists("$deep/BepInEx/plugins/MonmusuMod") -and
+    ![IO.File]::Exists("$deep/BepInEx/config/kekwkekw.monmusu.ko.cfg")) 'first install restored with no previous config'
+
+$real = Join-Path $root '실제 위치'
+$aliasGame = Join-Path $root 'DMM Link'
+Put-Fixture "$real\monster_musume_tdx.exe" ''
+Put-Fixture "$real\BepInEx\core\BepInEx.Core.dll" ''
+$cfgPath = "$real\BepInEx\config\kekwkekw.monmusu.ko.cfg"
+Put-Fixture $cfgPath ''
+[void](New-Item -ItemType Junction -Path $aliasGame -Target $real)
+try {
+    foreach ($enc in [Text.Encoding]::Unicode,[Text.Encoding]::BigEndianUnicode,$utf) {
+        [IO.File]::WriteAllText($cfgPath,$original,$enc)
+        $hashBefore = Get-FixtureHash $cfgPath
+        $r = & $install -GameDir $aliasGame -PackageDir $pkg | ConvertFrom-Json
+        Check-Fixture ($r.status -eq 'INSTALLED' -and [IO.File]::ReadAllText($cfgPath,$utf).Contains('사용자 설정')) "game junction install $($enc.WebName)"
+        $r = & $restore -GameDir $aliasGame | ConvertFrom-Json
+        Check-Fixture ($r.status -eq 'RESTORED' -and (Get-FixtureHash $cfgPath) -eq $hashBefore) 'junction restore preserved bytes'
+    }
+    [IO.File]::WriteAllBytes($cfgPath,[byte[]]@(35,32,176,161))
+    $hashBefore = Get-FixtureHash $cfgPath
+    Fail-Fixture { & $install -GameDir $aliasGame -PackageDir $pkg } 'UTF-8'
+    Check-Fixture ((Get-FixtureHash $cfgPath) -eq $hashBefore) 'undecodable config unchanged'
+} finally {
+    if ((Get-Item -LiteralPath $aliasGame).LinkType -eq 'Junction') { [IO.Directory]::Delete($aliasGame) }
+}
+Put-Fixture "$pkg/Restore.ps1" 'changed'
+Fail-Fixture { Install-Fixture } '스크립트 해시 불일치'

@@ -26,7 +26,7 @@ static class CacheTests
         var common = Refresh();
         string scene = common.Manifest.Scenarios.Single().ScenarioName!;
         string grid = "exact-grid ";
-        string pointer = File.ReadAllText(Path.Combine(cache,"active.txt"));
+        string pointer = File.ReadAllText(Path.Combine(PackageCache.StateRoot(cache, uri), "active.txt"));
         Test("Cold startup requests common files only; 0 Novel rows loaded", () =>
             Check(handler.Requests.SequenceEqual(new[]{"manifest.json","names.json"}) && common.RowCount == 0, "startup eagerly loaded novels"));
         var session = Session(common);
@@ -44,7 +44,7 @@ static class CacheTests
             var next = Refresh();
             Check(next.Identity == common.Identity && handler.Requests.SequenceEqual(new[]{"manifest.json"}), "unchanged data downloaded");
             Check(Directory.GetDirectories(Path.Combine(cache,"versions")).Length == 1 &&
-                File.ReadAllText(Path.Combine(cache,"active.txt")) == pointer, "duplicate generation directory");
+                File.ReadAllText(Path.Combine(PackageCache.StateRoot(cache, uri), "active.txt")) == pointer, "duplicate generation directory");
             Check(Session(next).PrepareAsync(scene).GetAwaiter().GetResult()?.RowCount == 3 && handler.Requests.Count==1, "disk novel not reused");
         });
         var novel = JsonNode.Parse(originalNovel)!;
@@ -76,7 +76,7 @@ static class CacheTests
         });
         Test("Late transport cancellation preserves pointer and leaves no temporary files", () =>
         {
-            string prior = File.ReadAllText(Path.Combine(cache,"active.txt"));
+            string prior = File.ReadAllText(Path.Combine(PackageCache.StateRoot(cache, uri), "active.txt"));
             handler.DelayMs=250;
             handler.Requests.Clear();
             using var cts = new CancellationTokenSource(30);
@@ -86,18 +86,18 @@ static class CacheTests
             Check(canceled && timer.ElapsedMilliseconds<200, "startup cancellation not bounded");
             Thread.Sleep(280);
             handler.DelayMs=0;
-            Check(File.ReadAllText(Path.Combine(cache,"active.txt"))==prior &&
+            Check(File.ReadAllText(Path.Combine(PackageCache.StateRoot(cache, uri), "active.txt"))==prior &&
                 !Directory.EnumerateFiles(cache,"*.tmp",SearchOption.AllDirectories).Any(), "late publication / temporary leak");
         });
         Test("Changed Names with invalid hash cannot publish a mixed generation", () =>
         {
-            string prior=File.ReadAllText(Path.Combine(cache,"active.txt"));
+            string prior=File.ReadAllText(Path.Combine(PackageCache.StateRoot(cache, uri), "active.txt"));
             var broken=JsonNode.Parse(payload["manifest.json"])!;
             broken["names"]!["sha256"]=new string('b',64);
             payload["manifest.json"]=System.Text.Encoding.UTF8.GetBytes(broken.ToJsonString());
             bool rejected=false;
             try {Refresh();} catch(InvalidDataException){rejected=true;}
-            Check(rejected && File.ReadAllText(Path.Combine(cache,"active.txt"))==prior, "invalid names published");
+            Check(rejected && File.ReadAllText(Path.Combine(PackageCache.StateRoot(cache, uri), "active.txt"))==prior, "invalid names published");
             payload["manifest.json"]=System.Text.Encoding.UTF8.GetBytes(manifest.ToJsonString());
         });
         Test("New policy with previous row policy fails closed without old-scene fallback", () =>
@@ -143,8 +143,8 @@ static class CacheTests
         });
         Test("Offline old manifest reads no Novel until requested, invalid pointer falls back", () =>
         {
-            File.WriteAllText(Path.Combine(cache,"active.txt"),"../invalid");
-            var offline=PackageCache.LoadPreferred(fixture,cache,_=>{},false);
+            File.WriteAllText(Path.Combine(PackageCache.StateRoot(cache, uri), "active.txt"),"../invalid");
+            var offline=PackageCache.LoadPreferred(fixture,cache,uri,_=>{},false);
             Check(offline.RowCount==0,"offline eager parsing");
             var s=new NovelSession(offline,(e,t)=>PackageCache.ReadFileAsync(e,fixture,cache,null,null,t),_=>{});
             Check(s.PrepareAsync(scene).GetAwaiter().GetResult()?.RowCount==3,"legacy manifest unsupported");

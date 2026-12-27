@@ -82,6 +82,14 @@ python -B -X utf8 tools/update/cli.py image-refresh --base $base --version $vers
   --gpu "$dir/texture/gpu_evidence.json" --out "$dir/catalog"
 ```
 
+### 전투 판별 갱신
+
+현재 원본 목록에서 btl_rangetarget.prefab을 담은 번들을 찾아 $pointers에 지정한다. 새 버전에 대한 전투 근거를 생성할 때에는 아래 결과를 다음 단계의 --fixed로 전달한다. 현재 기준 아틀라스 29건과 독립형 아군·적 사거리 2건이 대상이다. 사거리 번들 SHA-256과 기존 스프라이트 경로 ID를 대조하고 동일한 경우에만 기존 영역과 GPU 판별값을 승계한다. 다르면 변경된 원본을 재검토한다.
+
+~~~powershell
+python -B -X utf8 tools/image_fixed_atlas.py --catalog "$base/images.json" --battle $battle --battle-result $result --event $event --builtin $builtin --pointers $pointers --out "$dir/fixed"
+~~~
+
 ### 다음 Common 교체
 
 1. `$base`를 직전 v2 폴더로 설정한다. `$old`와 `$new`는 이전 및 최신 Common 번들이고 `$builtin`은 내장 Common이 있는 assets 파일이다.

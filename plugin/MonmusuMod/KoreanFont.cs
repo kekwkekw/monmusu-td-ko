@@ -38,6 +38,7 @@ internal sealed class KoreanFont
     AssetBundle? fontBundle;
     AssetBundle? legacyFontBundle;
     bool tmpAttempted;
+    internal bool TmpUnavailable => tmpAttempted && tmpFont == null;
     bool registeredFallback;
     readonly HashSet<char> tmpCharacters = new();
     readonly Dictionary<int, (Font Font, FontStyle Style)> originalFonts = new();
@@ -128,68 +129,77 @@ internal sealed class KoreanFont
             }
         }
     }
-    public void Apply(TMP_Text? text)
+    // Publish only a fully initialized asset. Dynamic OS fonts cannot supply
+    // readable TMP data in this player.
+    TMP_FontAsset LoadTmp(TMP_Text text)
     {
-        if (!enabled || text == null || !ContainsHangul(text.text)) return;
+        TMP_FontAsset? candidate = null;
+        if (File.Exists(bundlePath))
+        {
+            fontBundle = AssetBundle.LoadFromFile(bundlePath);
+            if (fontBundle != null)
+                foreach (string asset in fontBundle.GetAllAssetNames())
+                {
+                    candidate = fontBundle.LoadAsset_Internal(asset, Il2CppType.Of<TMP_FontAsset>())?.TryCast<TMP_FontAsset>();
+                    if (candidate != null) break;
+                }
+        }
+        if (candidate == null) throw new InvalidDataException("Missing prebuilt TMP font");
+        if (candidate.material == null && fontBundle != null)
+        {
+            // TMP serialization versions differ between the two games;
+            // the bundled material still exists even when the inherited
+            // material reference is not deserialized by this player.
+            var materials = fontBundle.LoadAssetWithSubAssets_Internal("", Il2CppType.Of<Material>());
+            if (materials.Length == 1) candidate.material = materials[0].TryCast<Material>();
+        }
+        if (candidate.material == null) throw new InvalidDataException("Missing TMP material");
+        // Newer bundles serialize pointSize as float, but this player uses
+        // int and silently leaves it zero. Restore the source metric bound
+        // to the exact bundle bytes, rather than guessing a layout scale.
+        if (candidate.faceInfo.pointSize <= 0 && fontBundle != null)
+        {
+            using var metrics = JsonDocument.Parse(File.ReadAllBytes(bundlePath + ".metrics.json"));
+            var meta = metrics.RootElement;
+            string hash = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(bundlePath))).ToLowerInvariant();
+            int point = meta.GetProperty("point_size").GetInt32();
+            if (meta.GetProperty("bundle_sha256").GetString() != hash || meta.GetProperty("asset").GetString() != candidate.name || point <= 0 || point > 4096)
+                throw new InvalidDataException("TMP source metrics do not match bundle");
+            var face = candidate.faceInfo;
+            face.pointSize = point;
+            candidate.faceInfo = face;
+        }
+        var gameMaterial = text.fontSharedMaterial;
+        if (gameMaterial != null && gameMaterial.shader != null) candidate.material.shader = gameMaterial.shader;
+        if (candidate.material.shader == null || candidate.atlasTexture == null)
+            throw new InvalidDataException("Missing TMP shader or atlas");
+        // Unloading AdvScene can collect unused native assets even when
+        // their managed wrappers survive. Keep only our own assets alive.
+        candidate.hideFlags |= HideFlags.DontUnloadUnusedAsset;
+        candidate.material.hideFlags |= HideFlags.DontUnloadUnusedAsset;
+        candidate.atlasTexture.hideFlags |= HideFlags.DontUnloadUnusedAsset;
+        candidate.material.mainTexture = candidate.atlasTexture;
+        UnityEngine.Object.DontDestroyOnLoad(candidate);
+        candidate.ReadFontAssetDefinition();
+        info("MM_TMP_FONT_READY asset=" + candidate.name + " route=bundle");
+        info($"MM_TMP_FONT_INFO glyphs={candidate.characterTable.Count} atlas={candidate.atlasWidth}x{candidate.atlasHeight} point={candidate.faceInfo.pointSize} scale={candidate.faceInfo.scale} texture={candidate.material.mainTexture?.name} shader={candidate.material.shader?.name}");
+        return candidate;
+    }
+
+    internal bool TryApplyTmp(TMP_Text text)
+    {
+        if (!enabled || text == null || !ContainsHangul(text.text)) return true;
         if (!tmpAttempted)
         {
             tmpAttempted = true;
-            // OS dynamic Font data is not readable by TMP's FontEngine in this
-            // player. Prefer an independently supplied, prebuilt TMP bundle.
-            if (File.Exists(bundlePath))
+            try { tmpFont = LoadTmp(text); }
+            catch (Exception ex)
             {
-                fontBundle = AssetBundle.LoadFromFile(bundlePath);
-                if (fontBundle != null)
-                    foreach (string asset in fontBundle.GetAllAssetNames())
-                    {
-                        tmpFont = fontBundle.LoadAsset_Internal(asset, Il2CppType.Of<TMP_FontAsset>())?.TryCast<TMP_FontAsset>();
-                        if (tmpFont != null) break;
-                    }
+                tmpFont = null;
+                warning($"MM_TMP_FONT_FAILED asset={Path.GetFileName(bundlePath)}: {ex.Message}");
             }
-            // A prebuilt TMP fallback has no dependency on the legacy Font.
-            if (tmpFont == null && EnsureFont() != null) tmpFont = TMP_FontAsset.CreateFontAsset(font!);
-            if (tmpFont == null) { warning("MM_TMP_FONT_MISSING family=" + family); return; }
-            if (tmpFont.material == null && fontBundle != null)
-            {
-                // TMP serialization versions differ between the two games;
-                // the bundled material still exists even when the inherited
-                // material reference is not deserialized by this player.
-                var materials = fontBundle.LoadAssetWithSubAssets_Internal("", Il2CppType.Of<Material>());
-                if (materials.Length == 1) tmpFont.material = materials[0].TryCast<Material>();
-            }
-            if (tmpFont.material == null) { warning("MM_TMP_MATERIAL_MISSING"); tmpFont = null; return; }
-            // Newer bundles serialize pointSize as float, but this player uses
-            // int and silently leaves it zero. Restore the source metric bound
-            // to the exact bundle bytes, rather than guessing a layout scale.
-            if (tmpFont.faceInfo.pointSize <= 0 && fontBundle != null)
-            {
-                using var metrics = JsonDocument.Parse(File.ReadAllBytes(bundlePath + ".metrics.json"));
-                var meta = metrics.RootElement;
-                string hash = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(bundlePath))).ToLowerInvariant();
-                int point = meta.GetProperty("point_size").GetInt32();
-                if (meta.GetProperty("bundle_sha256").GetString() != hash || meta.GetProperty("asset").GetString() != tmpFont.name || point <= 0 || point > 4096)
-                    throw new InvalidDataException("TMP source metrics do not match bundle");
-                var face = tmpFont.faceInfo;
-                face.pointSize = point;
-                tmpFont.faceInfo = face;
-            }
-            var gameMaterial = text.fontSharedMaterial;
-            if (gameMaterial != null && gameMaterial.shader != null) tmpFont.material.shader = gameMaterial.shader;
-            // Unloading AdvScene can collect unused native assets even when
-            // their managed wrappers survive. Keep only our own assets alive.
-            tmpFont.hideFlags |= HideFlags.DontUnloadUnusedAsset;
-            tmpFont.material.hideFlags |= HideFlags.DontUnloadUnusedAsset;
-            if (tmpFont.atlasTexture != null)
-            {
-                tmpFont.atlasTexture.hideFlags |= HideFlags.DontUnloadUnusedAsset;
-                tmpFont.material.mainTexture = tmpFont.atlasTexture;
-            }
-            UnityEngine.Object.DontDestroyOnLoad(tmpFont);
-            tmpFont.ReadFontAssetDefinition();
-            info("MM_TMP_FONT_READY asset=" + tmpFont.name + " route=" + (fontBundle != null ? "bundle" : "dynamic"));
-            info($"MM_TMP_FONT_INFO glyphs={tmpFont.characterTable.Count} atlas={tmpFont.atlasWidth}x{tmpFont.atlasHeight} point={tmpFont.faceInfo.pointSize} scale={tmpFont.faceInfo.scale} texture={tmpFont.material.mainTexture?.name} shader={tmpFont.material.shader?.name}");
         }
-        if (tmpFont == null) return;
+        if (tmpFont == null) return false;
         // The game can reload TMP_Settings independently of the font bundles.
         // Keep RHR global and Maple confined to Kurokane's own fallback list.
         var settings = TMP_Settings.instance;
@@ -215,8 +225,8 @@ internal sealed class KoreanFont
                 if (!tmpFont.HasCharacter(ch)) warning($"MM_TMP_GLYPH_MISSING U+{(int)ch:X4}");
         }
         var primary = text.font;
-        if (primary == null) { text.font = tmpFont; return; }
-        if (primary == tmpFont) return;
+        if (primary == null) { text.font = tmpFont; return true; }
+        if (primary == tmpFont) return true;
         // Retain each UI's primary font/material and use Korean only as a fallback.
         // Japanese/numeric labels therefore keep their original appearance.
         primary.fallbackFontAssetTable ??= new Il2CppSystem.Collections.Generic.List<TMP_FontAsset>();
@@ -226,5 +236,6 @@ internal sealed class KoreanFont
             text.havePropertiesChanged = true;
             text.SetVerticesDirty();
         }
+        return true;
     }
 }

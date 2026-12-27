@@ -38,7 +38,7 @@ internal static class DecorativeLayout
         if (caption == null) return;
         if (state == null)
         {
-            var fonts = Plugin.Instance.DecorativeFonts;
+            var fonts = Plugin.Instance.DecorativeFonts.TmpUnavailable ? Plugin.Instance.Fonts : Plugin.Instance.DecorativeFonts;
             var primary = text.font;
             var metrics = caption.Measure(ch => fonts.GlyphFor(ch, primary));
             bool auto = text.enableAutoSizing;

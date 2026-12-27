@@ -140,6 +140,23 @@ try
         Check(Resolve(cool, "準備時間 <color=#78F9D3>?</color>秒") == null &&
               Resolve("/Other", "이름: 에테지아") == null && Resolve(name, "이름: ") == null, "not matching");
     });
+    Test("Monthly pass modal retains its formatted clock and color when F2 changes language", () =>
+    {
+        const string jp = "現在開催中の<color=#ffff1e>マンスリーパス</color>が残り{1}で終了します。\r\nミッションからMoPの入手をお忘れないようご注意ください。";
+        const string ko = "현재 개최 중인 <color=#ffff1e>월간 패스</color>가 앞으로 {1} 후 종료됩니다.\r\n미션에서 MoP를 잊지 말고 획득해 주세요.";
+        foreach (var newline in new[] { "\n", "\r\n" })
+        {
+            string Format(string template) => template.Replace("{1}", "33:03").Replace("\r\n", newline);
+            var pair = (Format(jp), Format(ko));
+            foreach (string value in new[] { pair.Item1, pair.Item2 })
+            {
+                (string,string)? Resolve(string body) => UiDisplayText.FormattedLabel("Dialog/Text", body,
+                    key => key == jp ? ko : null, _ => null);
+                Check(Resolve(value) == pair && Resolve(value + "!") == null &&
+                    Resolve(value.Replace("33:03", "33:90")) == null, "monthly pass clock");
+            }
+        }
+    });
     Test("Deck tabs use the approved default label without rewriting custom names or inputs", () =>
     {
         const string tab = "DeckView_Main/RightZone/DeckObject/Tab/TeamName(Clone)/";
@@ -379,7 +396,7 @@ try
             string cache = Path.Combine(root, "image-cache");
             using (var client = new HttpClient(new LocalHandler(root)))
                 PackageCache.RefreshAsync(client, new Uri("https://example.invalid/"), cache, CancellationToken.None).GetAwaiter().GetResult();
-            string active = File.ReadAllText(Path.Combine(cache, "active.txt"));
+            string active = File.ReadAllText(Path.Combine(PackageCache.StateRoot(cache, new Uri("https://example.invalid/")), "active.txt"));
             // The catalog must be available before activation. Individual PNGs are lazy.
             image.ReviewId = "changed-catalog";
             var changedCatalog = CatalogBytes();
@@ -392,9 +409,9 @@ try
                 bool failed = false;
                 try { PackageCache.RefreshAsync(client, new Uri("https://example.invalid/"), cache, CancellationToken.None).GetAwaiter().GetResult(); }
                 catch (HttpRequestException) { failed = true; }
-                Check(failed && File.ReadAllText(Path.Combine(cache, "active.txt")) == active, "interrupted image set became active");
+                Check(failed && File.ReadAllText(Path.Combine(PackageCache.StateRoot(cache, new Uri("https://example.invalid/")), "active.txt")) == active, "interrupted image set became active");
             }
-            Check(PackageCache.LoadPreferred(root, cache, _ => { }, false).Images!.Catalog.Entries.Count == 1, "complete image cache unavailable");
+            Check(PackageCache.LoadPreferred(root, cache, new Uri("https://example.invalid/"), _ => { }, false).Images!.Catalog.Entries.Count == 1, "complete image cache unavailable");
         });
         WritePackage(root);
     }
@@ -507,7 +524,7 @@ try
                 File.WriteAllText(Path.Combine(root, "legacy/manifest.json"), old.ToJsonString());
                 using var legacy = new HttpClient(new LocalHandler(Path.Combine(root, "legacy")));
                 Throws(() => PackageCache.RefreshAsync(legacy, uri, cache, token, current: staged).GetAwaiter().GetResult());
-                Check(File.ReadAllText(Path.Combine(cache, "active.txt")).Trim() == staged.Identity, "lost v2 pointer");
+                Check(File.ReadAllText(Path.Combine(PackageCache.StateRoot(cache, uri), "active.txt")).Trim() == staged.Identity, "lost v2 pointer");
             });
         Test("All exported scenes load lazily with exact source and per-row HOLD", () =>
         {

@@ -110,9 +110,12 @@ internal static class UiHooks
     });
     internal static void Style(TMP_Text __instance, string path)
     {
-        var fonts = __instance.font?.name.Contains("Kurokane", StringComparison.OrdinalIgnoreCase) == true
-            ? Plugin.Instance.DecorativeFonts : Plugin.Instance.Fonts;
-        fonts.Apply(__instance);
+        bool decorative = __instance.font?.name.Contains("Kurokane", StringComparison.OrdinalIgnoreCase) == true;
+        var regular = Plugin.Instance.Fonts;
+        var maple = Plugin.Instance.DecorativeFonts;
+        var fonts = decorative ? maple : regular;
+        if (!fonts.TryApplyTmp(__instance) && !ReferenceEquals(regular, maple))
+            (decorative ? regular : maple).TryApplyTmp(__instance);
         UiPresentation.Apply(__instance, path);
     }
     public static void StatusStarting(cUnitStatusDialog __instance) => Guard(() =>

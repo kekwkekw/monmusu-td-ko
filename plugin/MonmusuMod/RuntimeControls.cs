@@ -15,8 +15,11 @@ internal static class RuntimeLanguage
     internal static void Initialize(bool korean)
     {
         Korean = korean;
-        ImageHooks.SetLanguage(korean);
+        SyncImages();
     }
+
+    internal static void SyncImages() =>
+        RuntimeControls.Run("Images", () => ImageHooks.SetLanguage(Korean && RuntimeControls.Current.Images));
 
     internal static void Switch(bool korean)
     {
@@ -25,18 +28,18 @@ internal static class RuntimeLanguage
         var start = System.Diagnostics.Stopwatch.StartNew();
         RuntimeControls.Run("UI", UiLanguage.Refresh);
         RuntimeControls.Run("Novel", NovelLanguage.Refresh);
-        RuntimeControls.Run("Images", () => ImageHooks.SetLanguage(korean));
+        SyncImages();
         Plugin.Instance.Log.LogInfo($"MM_LANGUAGE korean={korean} refresh_ms={start.ElapsedMilliseconds}");
         RuntimeControls.Notify(korean ? "한국어  ·  F2" : "일본어 원문  ·  F2");
     }
 }
 
-internal readonly record struct Preferences(bool Korean, bool Toggle, bool Zoom, bool Capture, int Rate,
+internal readonly record struct Preferences(bool Korean, bool Toggle, bool Zoom, bool Capture, bool Images, int Rate,
     int Contrast, int Cg, UiWeightSettings Weight);
 
 internal static class RuntimeControls
 {
-    static ConfigEntry<bool> korean = null!, toggle = null!, zoom = null!, capture = null!;
+    static ConfigEntry<bool> korean = null!, toggle = null!, zoom = null!, capture = null!, images = null!;
     static ConfigEntry<int> rate = null!, contrast = null!, cg = null!;
     static ConfigEntry<int> mode = null!, face = null!, outline = null!, decorativeFace = null!,
         decorativeOutline = null!, plainFace = null!;
@@ -44,9 +47,12 @@ internal static class RuntimeControls
     static readonly HashSet<string> errors = new();
     internal static UtageScenarioMain? Scene { get; private set; }
     internal static bool Blocked { get; private set; }
-    internal static Preferences Saved => new(korean.Value, toggle.Value, zoom.Value, capture.Value, rate.Value, contrast.Value, cg.Value,
+    internal static bool Configured { get; private set; }
+    internal static bool SessionOnly { get; private set; }
+    internal static Preferences Saved { get; private set; } = new(true, true, true, true, true, 60, 1, -1, UiWeightSettings.Default);
+    static Preferences ReadValues() => new(korean.Value, toggle.Value, zoom.Value, capture.Value, images.Value, rate.Value, contrast.Value, cg.Value,
         new UiWeightSettings(mode.Value, face.Value, outline.Value, decorativeFace.Value, decorativeOutline.Value, plainFace.Value));
-    internal static Preferences Current { get; private set; }
+    internal static Preferences Current { get; private set; } = Saved;
     internal static UiWeightSettings Weight => Current.Weight;
     internal static bool ZoomEnabled => Current.Zoom;
     internal static int Readability => Current.Contrast;
@@ -60,6 +66,7 @@ internal static class RuntimeControls
         korean = file.Bind("Translation", "KoreanAtStartup", true, "Start with Korean. F2 switches only the current session.");
         toggle = file.Bind("Translation", "ToggleHotkeyEnabled", true, "Enable F2 language switching.");
         zoom = file.Bind("Controls", "CgZoomEnabled", true, "Use wheel for scenario zoom instead of Utage wheel navigation.");
+        images = file.Bind("Images", "Enabled", true, "Display translated artwork in Korean mode.");
         capture = file.Bind("Controls", "ScreenshotHotkeyEnabled", true, "Save a clean PNG with F12.");
         rate = file.Bind("General", "FrameRate", 60, new ConfigDescription("Frame limit outside battles and replays. 0 follows the game.",
             new AcceptableValueList<int>(Rates)));
@@ -76,7 +83,8 @@ internal static class RuntimeControls
         decorativeFace = WeightEntry("DecorativeFace", defaults.DecorativeFace, 45, "Custom decorative UI face dilate in hundredths.");
         decorativeOutline = WeightEntry("DecorativeOutline", defaults.DecorativeOutline, 40, "Custom decorative UI outline width in hundredths.");
         plainFace = WeightEntry("PlainFace", defaults.PlainFace, 20, "Custom unoutlined UI face dilate in hundredths.");
-        Current = Saved;
+        Current = Saved = ReadValues();
+        Configured = true;
         RuntimeLanguage.Initialize(Current.Korean);
     }
 
@@ -91,12 +99,17 @@ internal static class RuntimeControls
     {
         bool refresh = Weight != value.Weight;
         Current = value;
+        RuntimeLanguage.SyncImages();
         if (refresh) Run("UiWeight", UiPresentation.RefreshWeight);
         FrameLimit.Update();
     }
 
-    internal static void Save(Preferences value)
+    internal static bool Save(Preferences value)
     {
+        SessionOnly = true;
+        Saved = value;
+        Preview(value);
+        if (!Configured) return false;
         bool auto = file.SaveOnConfigSet;
         try
         {
@@ -105,6 +118,7 @@ internal static class RuntimeControls
             toggle.Value = value.Toggle;
             zoom.Value = value.Zoom;
             capture.Value = value.Capture;
+            images.Value = value.Images;
             rate.Value = value.Rate;
             contrast.Value = value.Contrast;
             cg.Value = value.Cg;
@@ -115,9 +129,15 @@ internal static class RuntimeControls
             decorativeOutline.Value = value.Weight.DecorativeOutline;
             plainFace.Value = value.Weight.PlainFace;
             file.Save();
+            SessionOnly = false;
+            return true;
+        }
+        catch (Exception ex)
+        {
+            if (errors.Add("Save" + ex.Message)) Plugin.Instance.Log.LogWarning("MM_CONFIG_SESSION_ONLY " + ex.Message);
+            return false;
         }
         finally { file.SaveOnConfigSet = auto; }
-        Preview(Saved);
     }
 
     internal static void Run(string name, Action work)
@@ -167,8 +187,8 @@ internal static class RuntimeControls
         if (Input.GetKeyDown(KeyCode.F3))
         {
             int next = Rates[(Array.IndexOf(Rates, Current.Rate) + 1) % Rates.Length];
-            Save(Current with { Rate = next });
-            Notify(next == 0 ? "프레임 제한  ·  게임 기본" : $"비전투  ·  {next} FPS");
+            bool saved = Save(Current with { Rate = next });
+            Notify((next == 0 ? "프레임 제한  ·  게임 기본" : $"비전투  ·  {next} FPS") + (saved ? "" : "  ·  이번 실행만"));
         }
         if (Current.Capture && Input.GetKeyDown(KeyCode.F12)) CleanCapture.Start(host);
         if (Scene == null || !Scene.isActiveAndEnabled || Scene.m_engine == null) return;
@@ -223,9 +243,9 @@ public sealed class ModControls : MonoBehaviour
     public void OnDisable()
     {
         RuntimeControls.Run("FrameRateRestore", FrameLimit.Restore);
-        CleanCapture.Restore();
-        ScenarioZoom.Reset();
-        DialogueView.Restore();
+        RuntimeControls.Run("CaptureRestore", CleanCapture.Restore);
+        RuntimeControls.Run("ZoomRestore", ScenarioZoom.Reset);
+        RuntimeControls.Run("DialogueRestore", DialogueView.Restore);
         RuntimeControls.Run("TitleRestore", WindowTitle.Restore);
     }
 }
@@ -239,6 +259,7 @@ internal static class FrameLimit
     static int nextProbe;
     static bool inTransition;
     internal static bool Ready { get; set; }
+    internal static bool SkillDisplayReady { get; set; }
     internal static bool CanReadImages { get; private set; }
     static int? applied;
     static int native, vsync;
@@ -249,10 +270,11 @@ internal static class FrameLimit
 
     // Inspect the game's own pause page only on the shortcut edge. The mod
     // never changes the game's time, speed buttons, or pause state.
+    internal static bool BattleActive => battle != null && battle.isActiveAndEnabled;
     internal static bool BattleNeedsPause()
     {
-        if (battle == null || !battle.isActiveAndEnabled) return false;
-        var pageType = battle.IsReplay ? Il2CppType.Of<cReplayPausePage>() : Il2CppType.Of<cPausePage>();
+        if (!BattleActive) return false;
+        var pageType = battle!.IsReplay ? Il2CppType.Of<cReplayPausePage>() : Il2CppType.Of<cPausePage>();
         foreach (var obj in Resources.FindObjectsOfTypeAll(pageType))
         {
             var page = obj?.TryCast<WindowPage>();
@@ -367,7 +389,7 @@ internal static class FrameLimit
                 primeActions = false;
                 RuntimeControls.Run("BattleButtons", () => BattleVisuals.Prime(actions));
             }
-            requested = CanReadImages ? RuntimeControls.Current.Rate : 0;
+            requested = CanReadImages && SkillDisplayReady ? RuntimeControls.Current.Rate : 0;
         }
         catch
         {

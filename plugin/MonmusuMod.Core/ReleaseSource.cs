@@ -28,11 +28,13 @@ internal sealed class ReleaseSource
 
     static bool IsCommit(string? value) => value?.Length == 40 && value.All(Uri.IsHexDigit);
     Uri Pinned(string commit) => new(origin, $"/{repository}/{commit}/{directory}".TrimEnd('/') + "/");
-    string PinPath(string cache, string version)
+    public string StateRoot(string cache)
     {
         string key = TranslationPackage.Hash(Encoding.UTF8.GetBytes(origin.AbsoluteUri));
-        return Path.Combine(cache, "pins", key, version + ".txt");
+        return Path.Combine(cache, "pins", key);
     }
+
+    string PinPath(string cache, string version) => Path.Combine(StateRoot(cache), version + ".txt");
 
     public Uri? Local(string cache, string version)
     {
@@ -48,14 +50,13 @@ internal sealed class ReleaseSource
         catch (UnauthorizedAccessException) { return null; }
     }
 
-    public async Task<Uri> ResolveAsync(HttpClient client, CancellationToken token, Action<string>? log)
+    public async Task<Uri> ResolveAsync(HttpClient client, string cache, CancellationToken token, Action<string>? log)
     {
         if (!Mutable) return origin;
         using var request = new HttpRequestMessage(HttpMethod.Get,
             $"https://api.github.com/repos/{repository}/commits/{revision}");
         request.Headers.UserAgent.ParseAdd("MonmusuMod");
-        using var result = await client.SendAsync(request, token).WaitAsync(token).ConfigureAwait(false);
-        result.EnsureSuccessStatusCode();
+        using var result = await CdnRequest.SendAsync(client, request, StateRoot(cache), token).ConfigureAwait(false);
         using var doc = JsonDocument.Parse(await result.Content.ReadAsByteArrayAsync(token).ConfigureAwait(false));
         string? pin = doc.RootElement.GetProperty("sha").GetString();
         if (!IsCommit(pin)) throw new InvalidDataException("Invalid GitHub commit");

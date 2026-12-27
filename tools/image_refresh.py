@@ -96,6 +96,16 @@ def refresh(base, atlas, out, version, texture=None, gpu=None, fixed=None):
     for e in entries:
         ident = e['id']
         e.pop('source_rgba', None)
+        if (other and e['kind'] == 'sprite' and e['name'] in ('Btl_RangeTarget', 'Btl_EnemyRangeTarget')
+                and e['source_textures'][0].get('evidence', '').startswith('battle:')):
+            item = other.get('pointers', {}).get(ident)
+            source, = e['source_textures']
+            _, _, original, path_id = source['evidence'].split(':')
+            if not item or item['source_sha256'] != original or item['path_id'] != path_id:
+                raise ValueError('Missing or changed range pointer. Regenerate --fixed with --pointers: ' + ident)
+            source['evidence'] = f'battle:{version}:{original}:{path_id}'
+            counts['battle'] += 1
+            continue
         if other and ident in other['entries']:
             item = other['entries'][ident]
             if (not matches([e], item) or len(e['source_textures']) != 1 or

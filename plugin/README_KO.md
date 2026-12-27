@@ -2,6 +2,8 @@
 
 BepInEx 6 / IL2CPP용 MonmusuMod 0.9.8. 동봉 데이터는 4,262장면·164,090행(HOLD 0행), Names 825건, UI 1,204건, Master 번역 키 76,829건, 이미지 규칙 1,945개(PNG 1,253개)다. 갱신 후 수량은 기동 로그와 해당 판의 manifest를 따른다.
 
+F1 모드 설정의 **이미지 번역**을 끄면 한국어 텍스트를 유지하면서 그림은 원본으로 표시한다. F2 왕복 후에도 유지되며 저장하면 다음 실행에도 적용된다. 설정 파일에서는 [Images] 아래 Enabled = false로 지정한다. 표시만 제어하며 패키지 검증은 유지한다.
+
 창 제목의 FPS는 최근 측정값이다. 전투와 리플레이 진입·복귀 시 새 표본이 모이면 다시 표시한다. 최초 다운로드 본문과 진행 문구는 게임이 계산한 용량·건수를 유지한다. 수신·전용 무기 설명은 표시 위치와 실제 수치가 일치하는 원문·번역 쌍으로 전환한다.
 
 ## 이미지 적용
@@ -53,7 +55,9 @@ F2는 시나리오의 승인행과 화면 표시를 연결하며 분기와 음�
 
 ## 실행 환경
 
-0.4.1부터 게임 업데이트로 달라지는 Master 코루틴을 소유 타입과 메서드 구조로 찾는다. Novel, ScenarioSettings, Master, UI, UiWeight, Images, ScenarioZoom, ModMenu, FrameLimit을 별도로 설치한다. 0.9.3 실기 환경에서 시작 로그 `MM_READY`는 `groups=9/9`와 `hooks=32`를 기록했다. `MM_HOOK_GROUP_FAILED`는 표시된 그룹이 설치되지 않았다는 뜻이다. `MM_UI_WEIGHT`는 처음 보정된 재질의 원래 값과 적용값을 모드와 용도별로 기록한다.
+Master의 `Preload`와 `PreloadBeforeTitle`은 개별 설치한다. 한쪽이 바뀌어도 다른 경로로 번역을 시도한다. 0.9.8의 전체 설치 시 `MM_READY`의 예상값은 `groups=14/14`이다. `MM_HOOK_GROUP_FAILED`는 표시된 그룹이 설치되지 않았다는 뜻이다. `MM_UI_WEIGHT`는 처음 보정된 재질의 원래 값과 적용값을 모드와 용도별로 기록한다.
+
+스킬 표시 훅이 바뀐 경우 비전투 FPS 조절을 중지한다. 이미지 판별은 독립적인 전투 경계 감지를 따른다. UI·TMP·상태창 접두사는 개별 그룹이다.
 
 0.9.3부터 `FrameLimit`은 장면 전환과 전투 시작 시 모드가 변경한 FPS와 수직동기화 설정을 해제한다. 전투 인스턴스가 살아 있거나 장면을 확인하지 못하면 게임의 설정을 따른다. 로그에서 `MM_FPS_SCENE`은 화면 전환을, `MM_FPS`의 `requested=0`은 모드 제한 해제를 뜻한다. `MM_FPS_SAMPLE`은 전환 직후 약 1초간의 평균이므로 로딩 지연이 포함될 수 있다.
 
@@ -67,7 +71,7 @@ F2는 시나리오의 승인행과 화면 표시를 연결하며 분기와 음�
 
 `ScenarioSettings`는 `AdvScene`에서 원래 설정을 읽기 직전에 `AdvConfig.dontUseSystemSaveData=false`를 적용한다. 대사 속도와 대화창 투명도는 게임의 Utage 시스템 파일에 저장된다. `MM_ADV_SETTINGS`에서 설정 버튼과 저장 사용 여부, 투명도와 출력 속도를 확인할 수 있다. 음량과 전체 화면의 별도 저장 정책, 시나리오 진행 저장·불러오기 버튼은 그대로 둔다.
 
-0.5.0에서는 로컬 패키지로 먼저 기동하고, 일반 이미지 파일과 장면은 필요할 때 불러온다. 이미지 6개 후크는 기본 Sprite, override, RawImage와 UV 변경을 감시한다. PNG 읽기와 검증은 별도 작업자 최대 4개에서 처리하고, Unity 메인 스레드에서 프레임당 최대 2개를 디코딩한다. 바이트 캐시 목표는 16 MiB, 디코딩된 텍스처 목표는 64 MiB다. 표시 중이거나 읽는 중인 항목은 한도를 초과할 수 있다. 별도로 `Images.LocalDirectory`를 지정한 경우에만 로컬 시각 검토본을 사용할 수 있다. 미리보기 데이터와 게시용 데이터는 같은 검수 상태로 간주하지 않는다. [크롤러 연결과 이미지 구성](../docs/IMAGE_REBIND_KO.md)을 참고한다.
+0.5.0에서는 로컬 패키지로 먼저 기동하고, 일반 이미지 파일과 장면은 필요할 때 불러온다. 이미지 6개 후크는 기본 Sprite, override, RawImage와 UV 변경을 감시한다. PNG 읽기와 검증은 별도 작업자 최대 4개에서 처리하고, Unity 메인 스레드에서 프레임당 최대 2개를 디코딩한다. 바이트 캐시 목표는 16 MiB, 디코딩된 텍스처 목표는 64 MiB다. 표시 중이거나 읽는 중인 항목은 한도를 초과할 수 있다. 별도로 `Images.LocalDirectory`를 지정한 경우에만 로컬 시각 검토본을 사용할 수 있다. 미리보기 데이터와 게시용 데이터는 같은 검수 상태로 간주하지 않는다. [크롤러 연결과 이미지 구성](https://github.com/kekwkekw/monmusu-td-ko/blob/main/docs/IMAGE_REBIND_KO.md)을 참고한다.
 
 원본과 화면을 다시 대조하는 로컬 회귀 테스트는 `dotnet run --project plugin/ImagePresentation.Tests -c Release`로 실행한다. 가상 Unity 객체를 사용하므로 실제 디코딩과 화면 표시는 별도 확인한다.
 
@@ -94,14 +98,20 @@ $game은 게임 설치 폴더다. -Published는 저장소의 배포 파일을 �
 
 ## 설치와 복원
 
-게임을 종료하고 ZIP을 게임 폴더 밖에 압축 해제한다. 압축 해제한 디렉터리에서 다음을 실행한다.
+Windows PowerShell 5.1 또는 PowerShell 7에서 설치와 복원을 지원한다. 빌드용 Python과 .NET SDK는 설치할 때 필요 없다. 게임에는 BepInEx 6 IL2CPP가 필요하다. 로더는 이 ZIP에 포함되지 않는다.
+
+1. 게임을 완전히 종료한다. 다운로드한 ZIP의 출처를 확인하고 PowerShell에서 `Get-FileHash .\MonmusuMod-0.9.8.zip -Algorithm SHA256`의 결과를 같은 배포판의 `SHA256SUMS`와 대조한다. 신뢰한 ZIP의 속성에 **차단 해제**가 보이면 압축을 풀기 전에 적용한다.
+2. ZIP을 다운로드 폴더 아래의 **별도 폴더**에 전부 푼다. 게임 폴더 바로 아래나 BepInEx 안에 풀지 않는다. `payload`만 복사하지 않는다. `Install.Common.ps1`도 두 스크립트와 같은 폴더에 둔다.
+3. 압축을 푼 폴더에서 PowerShell을 연다. 다른 경로에 게임을 설치했다면 `$game`을 실제 게임 폴더로 바꾼다.
 
 ```powershell
 $game = Join-Path $HOME 'mnms_td_r18'
 ./Install.ps1 -GameDir $game
 ```
 
-동봉본만 사용할 때는 설치 명령 끝에 -CdnBaseUrl '' 를 붙인다. 생략하면 기존 CDN 설정을 유지하고 새 설정은 기본 GitHub 주소를 쓴다. 설치 시 data와 fonts를 동봉 경로로 지정하고 Images.LocalDirectory를 비운다. 이전의 개인 설정 중 FPS와 UI 굵기 등은 유지한다.
+실행 정책 오류가 나면 `Get-ExecutionPolicy -List`로 적용 중인 정책을 확인한다. 인터넷에서 받은 파일에 대한 차단이면 신뢰하는 ZIP의 차단을 해제한 뒤 새 폴더에 다시 푼다. 조직에서 제한한 PC는 관리자에게 문의한다. 설치기는 실행 정책과 레지스트리를 바꾸지 않는다.
+
+동봉본만 사용할 때는 설치 명령 끝에 `-CdnBaseUrl ''`를 붙인다. 생략하면 기존 CDN 설정을 유지하고 새 설정은 기본 GitHub 주소를 쓴다. 설치 시 data와 fonts를 동봉 경로로 지정하고 Images.LocalDirectory를 비운다. 이전의 개인 설정 중 FPS와 UI 굵기 등은 유지한다. 로더 경고가 나오면 게임 실행 후 아래 로그에서 실제 로드 여부를 확인한다.
 
 기존 플러그인과 설정은 BepInEx/MonmusuMod-backups/ 아래 설치 ID별로 보관한다. 복원하려면 게임을 닫고 같은 디렉터리에서 다음을 실행한다.
 
@@ -109,7 +119,11 @@ $game = Join-Path $HOME 'mnms_td_r18'
 ./Restore.ps1 -GameDir $game
 ```
 
-기존 설치가 없었다면 새 모드를 백업 폴더로 옮긴다. 설치 중 비활성화한 XUnity 두 모듈은 복원 후에도 비활성 상태를 유지한다.
+기존 설치가 없었다면 새 모드를 백업 폴더로 옮긴다. 설치 중 비활성화한 XUnity 두 모듈은 복원 후에도 비활성 상태를 유지한다. 별도로 설치된 DLL은 경고만 하고 이동하지 않는다.
+
+게임 종료 후 `./Restore.ps1 -GameDir $game -ListBackups`로 백업별 날짜와 용량을 확인한다. 링크 등 재분석 지점은 집계에서 제외한다. 자동 삭제는 없다. 복원을 이미 마친 과거 기록만 `./Restore.ps1 -GameDir $game -BackupId '해당ID' -ArchiveTo 'D:\모드보관'`으로 게임 밖 같은 드라이브의 기존 폴더에 옮길 수 있다. 같은 이름이 있으면 덮어쓰지 않는다. 이동은 용량을 줄이지 않으므로 공간이 필요하면 별도 저장 장치에 보관하고 확인 후 직접 정리한다.
+
+설치 ID가 유실되었을 때는 설치 결과의 `id` 또는 백업 폴더에 있는 32자리 ID로 `./Restore.ps1 -GameDir $game -BackupId '복원할ID'`를 실행한다. 해당 설치 **직전**의 플러그인과 설정으로 돌아간다. 현재 파일은 그 백업 안에 별도로 보존한다. 일반 복원은 한 단계씩 진행되며, 이미 복원한 ID를 명시해 다시 실행하면 `ALREADY_RESTORED`를 반환한다. 실패 후 자동 복구 경고가 남았다면 백업을 보존하고 경고의 경로를 확인한다.
 
 `BepInEx/LogOutput.log`에서 확인할 항목:
 
@@ -119,7 +133,7 @@ $game = Join-Path $HOME 'mnms_td_r18'
 - `MM_NOVEL_READY` / `MM_NOVEL_FAILED` / `MM_NOVEL_DEADLINE`: 개별 장면 준비, 실패 또는 진입 대기 만료. 만료된 진입에서는 해당 grid를 원문으로 컴파일한다.
 - `MM_MASTER_SCAN`에서 탐색한 객체 수, 테이블 선택 수, 변경 필드 수를 확인한다. 개별 `MM_MASTER_APPLIED`는 디버그 로그에 남긴다. `MM_MASTER_FIELD_MISSING`과 `MM_MASTER_FAILED`는 필드 누락이나 적용 실패를 표시한다.
 - `MM_UI_APPLIED`: UI renderer와 exact JP 해시. `MM_TMP_FONT_READY`는 TMP 한글 fallback 준비.
-- `MM_GRID`: 첫 로드에서 `applied=26`, `mismatch=0`; 다음 준비 경로에서는 `already=26`이 정상이다.
+- `MM_GRID`: 장면별로 처음 치환한 행은 `applied`, 이미 치환된 행은 `already`에 집계된다. `mismatch`가 0보다 크면 원문과 위치를 확인한다.
 - `MM_FONT_READY`: 한국어 폰트 준비. `MM_FONT_GLYPH_MISSING`은 누락 글리프를 표시한다.
 - `MM_FONT_FAILED`/`MM_FONT_MISSING`: 폰트를 준비하지 못해 게임의 기존 폰트를 유지함.
 - `MM_SOURCE_MISMATCH`: 게임 버전/위치/셀이 달라 치환하지 않은 행. `LogUnmatchedGrids=true`이면 발견한 다른 grid 이름도 기록한다.
@@ -137,11 +151,15 @@ python -X utf8 tools/update/cli.py mod-package --published
 
 승인된 로컬 결과만 runtime manifest와 함께 export한다. 행 기반 JSON을 그대로 사용하며 JP dictionary로 다시 합치지 않는다. 각 파일의 SHA-256과 행별 원문/제어 토큰을 검증한다.
 
-`Translation.CdnBaseUrl` 기본값은 `https://raw.githubusercontent.com/kekwkekw/monmusu-td-ko/main/translations/ko/`다. CDN을 켜면 캐시의 현재 판, 이전 판, 동봉 데이터 순으로 유효한 공통 패키지를 선택하고 즉시 후크를 설치한다. manifest와 Names/UI/Master/이미지 목록을 먼저 검증하며 Novel 본문과 PNG는 사용할 때 읽는다. 모든 로컬 패키지를 열 수 없을 때만 시작 중 최대 15초간 CDN 복구를 시도한다. 이 경우 `MM_LOCAL_FAILED`와 복구 성공 시 `MM_CDN_RECOVERED`가 남는다.
+`Translation.CdnBaseUrl` 기본값은 `https://raw.githubusercontent.com/kekwkekw/monmusu-td-ko/main/translations/ko/`다. CDN 주소마다 동봉한 `data/manifest.json`의 SHA-256을 비교한다. 첫 실행 또는 동봉 해시 변경 시 검증한 동봉본을 먼저 쓴다. 검증된 원격 판을 준비한 뒤에만 새 동봉 해시를 기록한다. 원격 갱신이 실패하면 다음 실행에서도 새 동봉본이 우선이다. 해시가 같으면 해당 주소의 현재 판, 이전 판, 동봉본 순으로 선택한다. 동일 버전 재빌드나 설치 ID 변경만으로는 캐시를 초기화하지 않는다. manifest와 Names/UI/Master/이미지 목록을 먼저 검증하며 Novel 본문과 PNG는 사용할 때 읽는다. 모든 로컬 패키지를 열 수 없을 때만 시작 중 최대 30초간 CDN 복구를 시도한다. 이 경우 `MM_LOCAL_FAILED`와 복구 성공 시 `MM_CDN_RECOVERED`가 남는다.
 
-일반 갱신은 백그라운드에서 수행하고 검증된 결과를 다음 실행에 적용한다. 갱신 전체 상한은 30초, 각 HTTP 요청은 10초다. GitHub raw 브랜치 주소를 쓰면 `api.github.com`에서 공개 커밋을 조회하고 해당 커밋 주소로 manifest와 파일을 받는다. 토큰은 사용하지 않는다. 40자리 커밋을 직접 지정하면 브랜치 조회를 생략한다. 별도 HTTPS 서버는 운영자가 지정한 디렉터리를 사용하고 모든 파일은 선택한 manifest의 SHA-256과 대조한다.
+일반 갱신은 백그라운드에서 수행하고 검증된 결과를 다음 실행에 적용한다. 갱신 전체 상한은 60초, 각 HTTP 요청은 45초다. 지연 로딩은 시나리오 10초, 이미지 20초를 유지한다. 서버가 제공하면 gzip·Brotli·Deflate를 풀고 원래 바이트를 검증한다. API와 파일 요청의 403·429 대기 시간은 분리한다. 동봉본과 원격 manifest가 같으면 동봉 파일을 재사용한다. GitHub raw 브랜치 주소를 쓰면 `api.github.com`에서 공개 커밋을 조회하고 해당 커밋 주소로 manifest와 파일을 받는다. 토큰은 사용하지 않는다. 40자리 커밋을 직접 지정하면 브랜치 조회를 생략한다. 별도 HTTPS 서버는 운영자가 지정한 디렉터리를 사용하고 모든 파일은 선택한 manifest의 SHA-256과 대조한다.
 
-`BepInEx/cache/MonmusuMod/artwork-v2/`에 manifest 해시별로 판을 보관하고 GitHub 커밋을 함께 기록한다. 실행 중 새 판이 준비돼도 현재 장면과 이미지 요청은 원래 판의 커밋을 쓴다. 커밋 기록이 없는 구형 캐시도 로컬 파일을 사용할 수 있다. 이 경우 누락 파일은 같은 manifest의 커밋을 확인한 뒤 받는다. 갱신 실패나 GitHub 요청 제한은 `MM_CDN_FAILED`로 기록하고 실행 중인 로컬 패키지를 유지한다.
+`BepInEx/cache/MonmusuMod/artwork-v2/`의 `pins/<CDN 주소 SHA-256>/`에 `active.txt`, `previous.txt`, `bundled.txt`와 GitHub 커밋 기록을 분리한다. 파일은 해시가 일치할 때만 주소 간 공유한다. 구형 공용 포인터는 해당 주소의 커밋 기록으로 출처를 확인할 수 있을 때만 사용한다. 실행 중에는 선택한 판을 유지한다. 이미지 v2가 빠진 원격 판으로 자동 강등하지 않는다.
+
+HTTP 403·429가 오면 해당 주소의 재시도를 늦춘다. 서버가 지정한 대기 시간은 최대 1시간으로 제한하며 별도 지시가 없으면 5분을 사용한다. `MM_UPDATE_REQUIRED`는 지원하지 않는 원격 형식을 뜻한다. 이때 기존 번역은 유지하고 모드 설정 UI가 동작하면 패치 업데이트 안내를 잠시 표시한다. 설정을 저장하지 못하면 이번 실행에만 적용한다.
+
+원격 갱신 성공 후 최대 주 1회 캐시를 정리한다. 실행 중인 판과 각 주소의 현재·이전 판을 보호하고 30일 이상 지난 미사용 캐시만 정리한다. `BepInEx/MonmusuMod-backups`는 자동 정리 대상에서 제외한다.
 
 선택한 manifest·Names·정책은 게임 실행 동안 고정한다. Novel은 필요한 장면만 선택한 해시로 읽고, 없거나 손상된 파일만 받는다. 같은 장면의 동시 요청은 하나로 합치고 실패 후 30초 동안 반복 요청을 억제한다. 재생 진입마다 모든 grid가 최대 10초의 대기 예산을 공유한다. 시간 내 준비하지 못한 grid는 원문을 유지하며, 늦게 완료된 결과로 이미 생성한 명령을 덮어쓰지 않는다. 다시 진입하면 준비된 메모리/디스크 캐시를 사용한다. 같은 세션의 저장 복원은 이미 컴파일된 명령을 사용하므로 초기화 후크 재호출에 의존하지 않는다. 차가운 프로세스에서 저장 파일만으로 장면을 준비하는 기능은 추가하지 않았다.
 
@@ -153,6 +171,6 @@ CDN 설정을 비우면 기존 다운로드 캐시보다 `DataDirectory`의 로�
 
 fonts 폴더에 UI용 RHR Bold와 MapleStory Bold TMP 번들 및 각각의 메트릭, 본문용 RHR Medium과 설정용 RHR Bold Unity Font를 동봉한다. 정적 TMP 2,949자는 한글 음절 2,803자, 호환 자모 51자, ASCII 95자다.
 
-번들과 게임에서 `m_PointSize`의 직렬화 형식이 달라 크기가 0으로 읽힐 수 있다. `tools/font_bundle_metadata.py`가 원래 point size와 번들 SHA-256을 `.bundle.metrics.json`에 보존한다. 런타임은 필요한 경우 번들 해시와 에셋 이름을 대조한 뒤 크기를 복원한다. 실기용 두 UI 번들의 원래 크기는 60이다. 누락 문자는 `MM_TMP_GLYPH_MISSING`으로 확인한다.
+번들과 게임에서 `m_PointSize`의 직렬화 형식이 달라 크기가 0으로 읽힐 수 있다. `tools/font_bundle_metadata.py`가 원래 point size와 번들 SHA-256을 `.bundle.metrics.json`에 보존한다. 런타임은 필요한 경우 번들 해시와 에셋 이름을 대조한 뒤 크기를 복원한다. 실기용 두 UI 번들의 원래 크기는 60이다. 초기화가 실패하면 `MM_TMP_FONT_FAILED`를 기록하고 다른 한글 TMP 번들을 시도한다. 누락 문자는 `MM_TMP_GLYPH_MISSING`으로 확인한다.
 
 폰트 출처와 고지는 플러그인의 THIRD_PARTY 폴더에 포함한다. 폰트와 DLL 변경 시에는 새 버전의 ZIP을 설치한다.

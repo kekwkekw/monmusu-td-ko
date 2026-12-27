@@ -8,11 +8,24 @@
 python -X utf8 tools/update/cli.py preflight --report reports/preflight.json
 python -X utf8 tools/build_manifests.py --check
 python -X utf8 tools/release_package.py
+python -X utf8 -m unittest discover -s tools -p test_release_package.py -v
 python -X utf8 tools/update/cli.py mod-package --published --out dist/check/data
 pwsh -File plugin/Build.ps1 -Published -GameDir (Join-Path $HOME 'mnms_td_r18')
 ```
 
---published는 로컬에 체크아웃한 배포 파일과 manifest의 일치 여부를 확인한다. 생략하면 원본과 작업 상태가 있는 작업자용 경로로 간다. Build.ps1은 새 폴더에서 빌드하고 ZIP 내부 파일을 다시 읽어 대조한 뒤 dist/MonmusuMod 및 버전별 ZIP으로 교체한다. 이전 결과는 dist/.previous-*에 남긴다. BUILD.json의 SHA-256은 파일 일치 확인용이다.
+--published는 로컬에 체크아웃한 배포 파일과 manifest의 일치 여부를 확인한다. 생략하면 원본과 작업 상태가 있는 작업자용 경로로 간다. Build.ps1은 새 폴더에서 빌드하고 ZIP 내부 파일을 다시 읽어 대조한 뒤 dist/MonmusuMod, 버전별 ZIP과 SHA256SUMS를 함께 교체한다. 이전 결과는 dist/.previous-*에 남긴다. BUILD.json은 압축 내부 파일의 SHA-256을 담고, SHA256SUMS에는 최종 ZIP의 해시와 파일명을 기록한다. 두 파일 모두 무결성을 비교하는 용도다. 전자서명을 제공하지 않는다.
+
+공개 전에는 버전별 ZIP과 SHA256SUMS를 한 쌍으로 보관한다. Release 빌드에서는 두 DLL에 디버그 심볼 경로를 내장하지 않는다. 플러그인 선언, 두 프로젝트 버전, 배포 안내의 버전이 일치해야 한다. 배포 경로 교체 실패 시 완료한 이동을 역순으로 취소한다. 잠금이 계속되면 오류에 표시된 이전 경로를 보존하고 확인한다.
+
+빌드 백업은 자동 삭제하지 않는다. 공간이 부족하면 다음 명령으로 이전 결과를 확인한다. 새 ZIP의 설치·복원과 해시 확인을 마친 뒤 불필요한 세대만 폴더 단위로 별도 보관하거나 정리한다. 설치 백업은 배포본의 Restore.ps1 -ListBackups로 따로 조회한다.
+
+~~~powershell
+Get-ChildItem -LiteralPath dist -Force -Directory -Filter '.previous-*' |
+    Where-Object { !$_.LinkType -and $_.Name -match '^\.previous-[a-f0-9]{32}$' } |
+    Select-Object Name, LastWriteTime, @{Name='MiB'; Expression={
+        [math]::Ceiling((Get-ChildItem -LiteralPath $_.FullName -File -Recurse | Measure-Object Length -Sum).Sum / 1MB)
+    }}
+~~~
 
 ## 이미지 갱신
 
@@ -28,5 +41,18 @@ python -X utf8 tools/build_manifests.py
 ## 폰트와 설치
 
 plugin/Fonts/Runtime의 네 번들 및 두 메트릭과 THIRD_PARTY의 고지를 ZIP에 포함한다. 문자 집합이 달라지면 [빌드 안내](../plugin/Fonts/README_KO.md)에 따라 두 TMP 아틀라스를 확인한 뒤 bundles.json, corpus.sha256, 메트릭을 함께 갱신한다. 번들과 DLL은 ZIP으로 교체하고 텍스트와 이미지는 실행 중 선택한 manifest를 따른다.
+
+ZIP의 `payload/`에는 설치할 모드 파일만 둔다. 루트에는 `Install.ps1`, `Restore.ps1`, `Install.Common.ps1`, `README_KO.md`, `BUILD.json`을 둔다. 세 PowerShell 스크립트는 Windows PowerShell 5.1의 한글 호환을 위해 UTF-8 BOM을 포함한다. 새로 생성하는 JSON, 설치 ID, 설정은 BOM 없는 UTF-8로 쓰고 복원할 기존 파일은 원본 바이트를 보존한다.
+
+`install.json`의 `manifest_sha256`은 동봉한 `payload/data/manifest.json` 원본 바이트의 SHA-256이다. 런타임의 `TranslationPackage.Identity`와 같은 기준이며 DLL·폰트 변경이나 버전의 선후 관계를 나타내지 않는다.
+
+모의 설치·실패·복원은 저장소 루트에서 다음과 같이 시험한다. 두 번째 쌍은 ZIP을 별도 폴더에 푼 뒤 실제 동봉 파일로 설치와 복원을 시험한다. 각 시험은 `work/phase14/` 아래에 별도 게임 폴더를 만든다. 실제 게임은 종료해 둔다.
+
+```powershell
+powershell.exe -NoProfile -File plugin/Test-Install.ps1
+pwsh -NoProfile -File plugin/Test-Install.ps1
+powershell.exe -NoProfile -File plugin/Test-Install.ps1 -PackageDir work/phase14/unpacked
+pwsh -NoProfile -File plugin/Test-Install.ps1 -PackageDir work/phase14/unpacked
+```
 
 [설치와 복원](../plugin/README_KO.md)을 따른다. 게시 전에는 동봉본으로 기동해 F2 전환을 확인한다. 공개 후에는 커밋 고정, 다음 실행에서 새 판 선택, 변경된 PNG만 지연 취득하는 동작을 따로 확인한다. 빌드와 CI는 PR, 태그, 릴리스 또는 CDN 갱신을 실행하지 않는다.

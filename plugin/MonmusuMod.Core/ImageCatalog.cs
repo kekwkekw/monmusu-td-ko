@@ -30,7 +30,9 @@ public sealed partial class ImageCatalog
     {
         var catalog = TranslationPackage.Parse<ImageCatalog>(json);
         bool release = catalog.IsV2 && catalog.ReleaseId != null && IsHash(catalog.ReleaseId);
-        if (catalog.Schema != "monmusu-images-v1" && !((localPreview || release) && catalog.IsV2))
+        if (catalog.Schema != "monmusu-images-v1" && !catalog.IsV2)
+            throw new UnsupportedSchemaException("image", catalog.Schema);
+        if (catalog.IsV2 && !localPreview && !release)
             throw new InvalidDataException("Unknown or local-only image catalog");
         if (catalog.IsV2 && string.IsNullOrWhiteSpace(catalog.AssetVersion))
             throw new InvalidDataException("Missing image source version");

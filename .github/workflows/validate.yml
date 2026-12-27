@@ -32,10 +32,32 @@ jobs:
         run: python -X utf8 -m unittest discover -s tools -p test_runtime_grid_index.py -v
       - name: Check public descriptors
         run: python -X utf8 tools/build_manifests.py --check
+      - name: Test release packaging and rollback
+        run: python -X utf8 -m unittest discover -s tools -p test_release_package.py -v
       - name: Verify embedded font resources
         run: python -X utf8 tools/release_package.py
       - name: Export the verified runtime snapshot from a clean checkout
         run: python -X utf8 tools/update/cli.py mod-package --published
+
+  windows-installer:
+    name: Installer (${{ matrix.shell }})
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse scripts and test staged installation, rollback and restore
+        shell: ${{ matrix.shell }}
+        run: |
+          foreach ($name in 'Install.Common.ps1','Install.ps1','Restore.ps1','Test-Install.ps1') {
+            $tokens = $errors = $null
+            $path = (Get-Item -LiteralPath "plugin/$name").FullName
+            [void][System.Management.Automation.Language.Parser]::ParseFile($path,[ref]$tokens,[ref]$errors)
+            if ($errors) { throw ($errors -join [Environment]::NewLine) }
+          }
+          & ./plugin/Test-Install.ps1
 
   runtime-core-tests:
     name: Runtime core (${{ matrix.os }})

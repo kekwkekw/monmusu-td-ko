@@ -15,8 +15,14 @@ public sealed class PackageEdition
     public bool RemoteEnabled => source != null;
     public Task<string?> Next { get; }
 
+    public static HttpClient CreateClient() => new(new HttpClientHandler
+    {
+        AutomaticDecompression = System.Net.DecompressionMethods.GZip | System.Net.DecompressionMethods.Deflate |
+            System.Net.DecompressionMethods.Brotli
+    }) { Timeout = TimeSpan.FromSeconds(45) };
+
     public PackageEdition(string bundled, string cache, HttpClient? client, Uri? remote,
-        Action<string> log, Action<string> warning)
+        Action<string> log, Action<string> warning, Action? updateNeeded = null)
     {
         this.bundled = bundled;
         this.cache = cache;
@@ -29,13 +35,13 @@ public sealed class PackageEdition
         if (remote != null && source != null)
         {
             this.client = client ?? throw new ArgumentNullException(nameof(client));
-            try { Package = PackageCache.LoadPreferred(bundled, cache, warning, false); }
+            try { Package = PackageCache.LoadPreferred(bundled, cache, remote, warning, false, log); }
             catch (Exception ex)
             {
                 // With no local copy to run there is no usable generation for any hook.
                 // Only this recovery path can block on the network.
                 warning("MM_LOCAL_FAILED; attempting CDN recovery: " + ex.Message);
-                using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+                using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(30));
                 var token = deadline.Token;
                 Package = Task.Run(() => PackageCache.RefreshAsync(client, remote, cache, token, log, bundled), token)
                     .WaitAsync(token).GetAwaiter().GetResult();
@@ -47,7 +53,7 @@ public sealed class PackageEdition
             {
                 try
                 {
-                    using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+                    using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(60));
                     var next = await PackageCache.RefreshAsync(client, remote, cache, deadline.Token, log, bundled, Package)
                         .ConfigureAwait(false);
                     log($"MM_CDN_STAGED package={next.Identity} for_next_launch={next.Identity != Package.Identity}");
@@ -55,6 +61,11 @@ public sealed class PackageEdition
                 }
                 catch (Exception ex)
                 {
+                    if (ex is UnsupportedSchemaException)
+                    {
+                        warning("MM_UPDATE_REQUIRED " + ex.Message);
+                        updateNeeded?.Invoke();
+                    }
                     warning("MM_CDN_FAILED; keeping validated local package: " + ex.Message);
                     return null;
                 }
@@ -79,6 +90,6 @@ public sealed class PackageEdition
         if (!payloads.TryGetValue(entry.Path, out var hash) || entry.Sha256 != hash)
             throw new InvalidDataException("Payload outside selected generation");
         return PackageCache.ReadFileAsync(entry, Package.RootDirectory, cache, client, pinned, token, log, bundled,
-            DiscoverAsync, materialize: false);
+            DiscoverAsync, materialize: false, originState: source?.StateRoot(cache));
     }
 }

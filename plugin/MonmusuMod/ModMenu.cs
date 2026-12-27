@@ -20,7 +20,8 @@ internal static class ModMenu
     static Text? notice, fps;
     static Image? noticePlate;
     static float noticeUntil, noticeFrom;
-    const float Travel = .2f, Hold = 1.2f;
+    const float Travel = .2f;
+    static float noticeHold;
     static bool originalLanguage, nativeHandled;
     static int width, height, lastFps;
     static ScenarioOptions? native;
@@ -328,6 +329,7 @@ internal static class ModMenu
             if (language) RuntimeLanguage.Switch(value.Korean);
         });
         Setting("시작 언어", new[] { "일본어", "한국어" }, p => p.Korean ? 1 : 0, (p,i) => p with { Korean = i == 1 }, true);
+        Setting("이미지 번역", toggle, p => p.Images ? 1 : 0, (p,i) => p with { Images = i == 1 });
         Setting("F2  언어 전환", toggle, p => p.Toggle ? 1 : 0, (p,i) => p with { Toggle = i == 1 });
         Setting("F3  비전투 FPS", new[] { "기본", "30", "60", "120", "240" },
             p => Array.IndexOf(RuntimeControls.Rates, p.Rate), (p,i) => p with { Rate = RuntimeControls.Rates[i] });
@@ -424,9 +426,11 @@ internal static class ModMenu
     internal static void Close(bool save, bool title = false)
     {
         if (!Opened) return;
+        bool persisted = true;
         if (save)
         {
-            if (RuntimeControls.Current != RuntimeControls.Saved) RuntimeControls.Save(RuntimeControls.Current);
+            if (RuntimeControls.SessionOnly || RuntimeControls.Current != RuntimeControls.Saved)
+                persisted = RuntimeControls.Save(RuntimeControls.Current);
         }
         else
         {
@@ -435,7 +439,7 @@ internal static class ModMenu
         }
         try { native?.Close(save, title); }
         finally { Discard(); }
-        if (save && !title) Notify("설정을 저장했습니다");
+        if (save && !title) Notify(persisted ? "설정을 저장했습니다" : "저장 실패  ·  이번 실행에만 적용했습니다");
     }
 
     internal static void HideNotice()
@@ -444,7 +448,7 @@ internal static class ModMenu
         if (noticePlate != null) noticePlate.gameObject.SetActive(false);
     }
 
-    internal static void Notify(string message)
+    internal static void Notify(string message, float hold = 1.2f)
     {
         if (Opened) return;
         EnsureCanvas();
@@ -458,9 +462,11 @@ internal static class ModMenu
         if (noticePlate.sprite == null || !noticePlate.sprite.name.StartsWith("Common_ImageDialogWindowTitleBase2", StringComparison.Ordinal))
             OptionArt.Apply(noticePlate, "notice");
         noticePlate.rectTransform.sizeDelta = new Vector2(Math.Max(405, message.Length * 20 + 152), 42);
+        notice.rectTransform.sizeDelta = new Vector2(noticePlate.rectTransform.sizeDelta.x - 138, 38);
+        noticeHold = hold;
         notice.text = message;
         noticeFrom = noticeUntil > 0 ? noticePlate.rectTransform.anchoredPosition.y : 24;
-        noticeUntil = Time.unscaledTime + Travel * 2 + Hold;
+        noticeUntil = Time.unscaledTime + Travel * 2 + noticeHold;
         noticePlate.gameObject.SetActive(true);
         MoveNotice();
     }
@@ -470,15 +476,25 @@ internal static class ModMenu
         if (noticePlate == null || noticeUntil <= 0) return;
         float remaining = noticeUntil - Time.unscaledTime;
         if (remaining <= 0) { HideNotice(); return; }
-        float t = Math.Clamp((remaining < Travel ? remaining : Travel * 2 + Hold - remaining) / Travel, 0, 1);
+        float t = Math.Clamp((remaining < Travel ? remaining : Travel * 2 + noticeHold - remaining) / Travel, 0, 1);
         float start = remaining < Travel ? 24 : noticeFrom;
         float y = start + (-37 - start) * t * t * (3 - 2 * t);
         noticePlate.rectTransform.anchoredPosition = new Vector2(0, y);
     }
 
+    // Called by the CDN task. Only the main thread may touch Unity objects.
+    static int updatePending;
+    internal static void RequestUpdateNotice() => Interlocked.Exchange(ref updatePending, 1);
+
     internal static void Tick()
     {
         if (!Ready) return;
+        if (Volatile.Read(ref updatePending) != 0 && !Opened && noticeUntil <= 0 &&
+            Application.isFocused && Time.unscaledTime > 5 && !CleanCapture.Busy && !FrameLimit.BattleActive)
+        {
+            Interlocked.Exchange(ref updatePending, 0);
+            Notify("새 번역을 받으려면 한글 패치를 업데이트하세요", 4f);
+        }
         var scene = RuntimeControls.Scene;
         var config = scene != null ? scene.m_config : null;
         if (observed != config || !ScenarioOptions.Visible(config))

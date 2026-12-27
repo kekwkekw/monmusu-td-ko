@@ -8,7 +8,7 @@ public sealed class NovelSession
     readonly Dictionary<string, string> gridOwners = new(StringComparer.Ordinal);
     readonly HashSet<string> ambiguous = new(StringComparer.Ordinal);
     readonly Dictionary<string, Task<TranslationPackage?>> pending = new(StringComparer.Ordinal);
-    readonly Dictionary<string, DateTimeOffset> retryAfter = new(StringComparer.Ordinal);
+    readonly Dictionary<string, long> retryAfter = new(StringComparer.Ordinal);
     readonly Dictionary<string, TranslationPackage> loaded = new(StringComparer.Ordinal);
     readonly Func<FileEntry, CancellationToken, Task<byte[]>> read;
     readonly Action<string> log;
@@ -40,7 +40,7 @@ public sealed class NovelSession
             if (loaded.TryGetValue(scenario, out var package)) return Task.FromResult<TranslationPackage?>(package);
             if (!entries.TryGetValue(scenario, out var entry)) return Task.FromResult<TranslationPackage?>(null);
             if (pending.TryGetValue(scenario, out var task) && !task.IsCompleted) return task;
-            if (retryAfter.TryGetValue(scenario, out var until) && DateTimeOffset.UtcNow < until) return Task.FromResult<TranslationPackage?>(null);
+            if (retryAfter.TryGetValue(scenario, out var until) && Environment.TickCount64 < until) return Task.FromResult<TranslationPackage?>(null);
             return pending[scenario] = Task.Run(() => LoadAsync(entry));
         }
     }
@@ -69,7 +69,7 @@ public sealed class NovelSession
         }
         catch (Exception ex)
         {
-            lock (gate) retryAfter[name] = DateTimeOffset.UtcNow.AddSeconds(30);
+            lock (gate) retryAfter[name] = Environment.TickCount64 + 30_000;
             log($"MM_NOVEL_FAILED scenario={name} generation={Common.Identity} reason={ex.Message}");
             return null;
         }

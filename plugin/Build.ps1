@@ -30,11 +30,14 @@ if ($Offline) {
     $restoreArguments += @('--source', $feed)
 }
 function Check-Exit([string]$Step) { if ($LASTEXITCODE -ne 0) { throw "$Step failed (exit $LASTEXITCODE)" } }
+$stage = $null
 Push-Location $root
 try {
+    & $Python -B -X utf8 tools/release_package.py
+    Check-Exit 'Release metadata'
     & (Join-Path $PSScriptRoot 'Inspect-Game.ps1') -GameDir $game
     $stage = Join-Path $root ("dist/.build-" + [guid]::NewGuid().ToString('N'))
-    $package = Join-Path $stage 'BepInEx/plugins/MonmusuMod'
+    $package = Join-Path $stage 'payload'
     $mode = @()
     if ($Published) { $mode += '--published' }
     & $Python -X utf8 tools/update/cli.py mod-package @mode --out "$package/data" --report work/plugin-analysis/package-export.json
@@ -63,4 +66,15 @@ try {
     }
     & $Python -B -X utf8 tools/release_package.py --stage $stage @mode
     Check-Exit 'Package assembly'
-} finally { Pop-Location }
+} finally {
+    Pop-Location
+    # Only this invocation's transient stage. Never touch previous releases.
+    if ($stage -and (Test-Path -LiteralPath $stage)) {
+        try {
+            $item = Get-Item -LiteralPath $stage -Force
+            if ($item.Parent.FullName -eq (Join-Path $root 'dist') -and $item.Name -cmatch '^\.build-[0-9a-f]{32}$' -and !$item.LinkType) {
+                Remove-Item -LiteralPath $item.FullName -Recurse -Force -ErrorAction Stop
+            }
+        } catch { Write-Warning "Temporary build stage retained at $stage. $_" }
+    }
+}

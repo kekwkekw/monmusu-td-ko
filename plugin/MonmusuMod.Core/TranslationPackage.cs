@@ -45,7 +45,8 @@ public sealed class TranslationPackage
     public static RuntimeManifest ReadManifest(byte[] data)
     {
         var value = Parse<RuntimeManifest>(data);
-        Require(value.Schema == "monmusu-runtime-manifest-v1", "Unknown runtime schema");
+        if (value.Schema != "monmusu-runtime-manifest-v1")
+            throw new UnsupportedSchemaException("runtime", value.Schema);
         Require(IsHash(value.PolicySha256), "Invalid policy hash");
         var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         Require(value.Names.Path == "names.json", "Invalid Names path");
@@ -76,7 +77,7 @@ public sealed class TranslationPackage
                     Require(!string.IsNullOrEmpty(grid) && aliases.Add(grid), "Ambiguous/empty grid alias");
         return value;
     }
-    static bool IsHash(string text) => text.Length == 64 && text.All(ch => ch is >= '0' and <= '9' or >= 'a' and <= 'f');
+    internal static bool IsHash(string text) => text.Length == 64 && text.All(ch => ch is >= '0' and <= '9' or >= 'a' and <= 'f');
     public static TranslationPackage Load(string root, bool includeNovels = true)
     {
         byte[] manifestBytes = File.ReadAllBytes(Path.Combine(root, "manifest.json"));

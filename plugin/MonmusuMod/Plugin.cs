@@ -29,24 +29,46 @@ public sealed class Plugin : BasePlugin
     internal bool LogUnmatched { get; private set; }
     readonly List<Harmony> installed = new();
     Harmony? harmony;
-    int hookCount;
+    int hookCount, attemptedGroups;
+
+    T Setting<T>(string section, string key, T fallback, string description)
+    {
+        try { return Config.Bind(section, key, fallback, description).Value; }
+        catch (Exception ex)
+        {
+            Log.LogWarning($"MM_CONFIG_DEFAULT {section}.{key}: {ex.Message}");
+            return fallback;
+        }
+    }
 
     public override void Load()
     {
         Instance = this;
-        if (!Config.Bind("General", "Enabled", true, "Enable reviewed scenario translations at game startup.").Value) return;
+        bool auto = Config.SaveOnConfigSet;
+        try
+        {
+            // Bind reads the existing entries without attempting a write per key.
+            Config.SaveOnConfigSet = false;
+            LoadConfigured(auto);
+        }
+        finally { Config.SaveOnConfigSet = auto; }
+    }
+
+    void LoadConfigured(bool auto)
+    {
+        if (!Setting("General", "Enabled", true, "Enable reviewed scenario translations at game startup.")) return;
         string pluginRoot = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)!;
-        string data = Config.Bind("Translation", "DataDirectory", "data", "Reviewed runtime package directory, relative to this plugin folder.").Value;
+        string data = Setting("Translation", "DataDirectory", "data", "Reviewed runtime package directory, relative to this plugin folder.");
         string cache = Path.Combine(Paths.CachePath, "MonmusuMod", "artwork-v2");
-        string cdn = Config.Bind("Translation", "CdnBaseUrl", "https://raw.githubusercontent.com/kekwkekw/monmusu-td-ko/main/translations/ko/", "Public HTTPS directory containing manifest.json; empty uses bundled/local data.").Value;
-        string fontName = Config.Bind("Font", "Family", "Malgun Gothic", "Installed Unity dynamic font family used for Korean scenario text.").Value;
-        string fontBundle = Config.Bind("Font", "TmpBundle", "fonts/rhr-bold-ui.bundle", "Bundled TMP font bundle, relative to this plugin folder.").Value;
-        string novelBodyBundle = Config.Bind("Font", "NovelBodyBundle", "fonts/rhr-medium-novel.bundle", "Optional embedded Unity Font bundle for Korean Novel body and backlog.").Value;
-        string menuBundle = Config.Bind("Font", "MenuBundle", "fonts/rhr-bold-novel.bundle", "Optional embedded bold Unity font for the mod menu and Config button.").Value;
-        string decorativeBundle = Config.Bind("Font", "DecorativeTmpBundle", "fonts/maple-bold-ui.bundle", "Optional Korean TMP fallback for original Kurokane decorative labels.").Value;
-        bool useFont = Config.Bind("Font", "Enabled", true, "Apply Korean fonts to translated Text/TMP labels containing Hangul.").Value;
-        string localImages = Config.Bind("Images", "LocalDirectory", "", "Optional explicitly installed local image preview catalog; empty uses the verified CDN package images.").Value;
-        LogUnmatched = Config.Bind("Diagnostics", "LogUnmatchedGrids", false, "Log encountered grid names without translations for runtime diagnosis.").Value;
+        string cdn = Setting("Translation", "CdnBaseUrl", "https://raw.githubusercontent.com/kekwkekw/monmusu-td-ko/main/translations/ko/", "Public HTTPS directory containing manifest.json; empty uses bundled/local data.");
+        string fontName = Setting("Font", "Family", "Malgun Gothic", "Installed Unity dynamic font family used for Korean scenario text.");
+        string fontBundle = Setting("Font", "TmpBundle", "fonts/rhr-bold-ui.bundle", "Bundled TMP font bundle, relative to this plugin folder.");
+        string novelBodyBundle = Setting("Font", "NovelBodyBundle", "fonts/rhr-medium-novel.bundle", "Optional embedded Unity Font bundle for Korean Novel body and backlog.");
+        string menuBundle = Setting("Font", "MenuBundle", "fonts/rhr-bold-novel.bundle", "Optional embedded bold Unity font for the mod menu and Config button.");
+        string decorativeBundle = Setting("Font", "DecorativeTmpBundle", "fonts/maple-bold-ui.bundle", "Optional Korean TMP fallback for original Kurokane decorative labels.");
+        bool useFont = Setting("Font", "Enabled", true, "Apply Korean fonts to translated Text/TMP labels containing Hangul.");
+        string localImages = Setting("Images", "LocalDirectory", "", "Optional explicitly installed local image preview catalog; empty uses the verified CDN package images.");
+        LogUnmatched = Setting("Diagnostics", "LogUnmatchedGrids", false, "Log encountered grid names without translations for runtime diagnosis.");
         try
         {
             string bundled = Path.IsPathRooted(data) ? data : Path.Combine(pluginRoot, data);
@@ -56,10 +78,20 @@ public sealed class Plugin : BasePlugin
                 try { cdnUri = PackageCache.ValidateBase(new Uri(cdn)); }
                 catch (Exception ex) { Log.LogWarning("MM_CDN_DISABLED; invalid URL: " + ex.Message); }
             }
-            var cdnClient = cdnUri == null ? null : new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
+            var cdnClient = cdnUri == null ? null : PackageEdition.CreateClient();
             var edition = new PackageEdition(bundled, cache, cdnClient, cdnUri,
-                msg => Log.LogInfo(msg), msg => Log.LogWarning(msg));
+                msg => Log.LogInfo(msg), msg => Log.LogWarning(msg), ModMenu.RequestUpdateNotice);
             package = edition.Package;
+            if (edition.RemoteEnabled)
+                _ = Task.Run(async () =>
+                {
+                    try
+                    {
+                        if (await edition.Next.ConfigureAwait(false) != null)
+                            CacheMaintenance.Trim(cache, edition.Package, msg => Log.LogInfo(msg));
+                    }
+                    catch (Exception ex) { Log.LogWarning("MM_CACHE_TRIM_SKIPPED " + ex.Message); }
+                });
             Log.LogInfo($"MM_EDITION package={package.Identity} cdn_enabled={edition.RemoteEnabled}");
             Novels = new NovelSession(package, edition.ReadAsync, msg => Log.LogInfo(msg));
             Fonts = new KoreanFont(fontName, Path.IsPathRooted(fontBundle) ? fontBundle : Path.Combine(pluginRoot, fontBundle), useFont, msg => Log.LogInfo(msg), msg => Log.LogWarning(msg));
@@ -83,27 +115,45 @@ public sealed class Plugin : BasePlugin
                 }
                 catch (Exception ex) { Log.LogWarning("MM_IMAGES_LOCAL_FAILED; keeping package images: " + ex.Message); }
             }
-            RuntimeControls.Configure(Config);
+            RuntimeControls.Run("Config", () => RuntimeControls.Configure(Config));
+            if (auto && RuntimeControls.Configured) RuntimeControls.Run("ConfigSave", Config.Save);
             Install("Novel", InstallNovel);
             Install("ScenarioSettings", InstallScenarioSettings);
-            Install("Master", InstallMaster);
-            Install("UI", InstallUI);
+            foreach (string method in new[] { "Preload", "PreloadBeforeTitle" })
+                Install("Master." + method, () => PatchTo(MasterHooks.ResolvePreload(method), "MoveNext",
+                    typeof(MasterHooks), null, nameof(MasterHooks.PreloadReady)));
+            Install("LegacyUI", InstallLegacyUI);
+            Install("TmpUI", InstallTmpUI);
+            MasterHooks.DisplayEnabled = legacyReady && tmpReady;
+            Install("StatusPrefix", InstallStatusPrefix);
             Install("UiWeight", InstallWeight);
             Install("Images", InstallImages);
             Install("BattleVisuals", InstallBattleVisuals);
             Install("ScenarioZoom", InstallZoom);
             Install("ModMenu", InstallMenu);
-            Install("FrameLimit", InstallFrameLimit);
+            Install("BattleBoundary", InstallBoundary);
+            Install("SkillDisplay", InstallSkillDisplay);
             if (installed.Count == 0) throw new InvalidOperationException("No hook groups could be installed");
-            AddComponent<ModControls>();
-            Log.LogInfo($"MM_READY version={PluginVersion} package={package.Identity} scenarios={package.Manifest.Scenarios.Count} loaded_scenarios={Novels.LoadedCount} rows={package.RowCount} names={package.NameCount} ui={package.MasterUi.UiCount} master={package.MasterUi.MasterCount} hooks={hookCount} groups={installed.Count}/10");
+            try { AddComponent<ModControls>(); }
+            catch (Exception ex)
+            {
+                ModMenu.Ready = ScenarioZoom.Ready = FrameLimit.Ready = false;
+                Log.LogWarning("MM_CONTROLS_DISABLED " + ex.Message);
+            }
+            Log.LogInfo($"MM_READY version={PluginVersion} package={package.Identity} scenarios={package.Manifest.Scenarios.Count} loaded_scenarios={Novels.LoadedCount} rows={package.RowCount} names={package.NameCount} ui={package.MasterUi.UiCount} master={package.MasterUi.MasterCount} hooks={hookCount} groups={installed.Count}/{attemptedGroups}");
             Log.LogInfo("MM_DIAGNOSTICS: MM_GRID records source matching; MM_FONT_READY records Korean font initialization. Visual/voice checks are recorded separately.");
-            if (Directory.EnumerateFiles(Paths.PluginPath, "XUnity.AutoTranslator*.dll", SearchOption.AllDirectories).Any())
-                Log.LogWarning("MM_OTHER_TRANSLATOR: XUnity AutoTranslator is installed. Its text/font hooks can affect the later visual test; its configuration was not modified.");
+            RuntimeControls.Run("OtherTranslators", () =>
+            {
+                var options = new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true,
+                    AttributesToSkip = FileAttributes.ReparsePoint };
+                if (Directory.EnumerateFiles(Paths.PluginPath, "XUnity.AutoTranslator*.dll", options).Any())
+                    Log.LogWarning("MM_OTHER_TRANSLATOR: XUnity AutoTranslator is installed. Its configuration was not modified.");
+            });
         }
         catch (Exception ex)
         {
-            foreach (var owner in installed) owner.UnpatchSelf();
+            foreach (var owner in installed) RuntimeControls.Run("StartupRollback", owner.UnpatchSelf);
+            if (ex is UnsupportedSchemaException) Log.LogWarning("MM_UPDATE_REQUIRED " + ex.Message);
             Log.LogError("MM_STARTUP_FAILED: " + ex);
         }
     }
@@ -111,6 +161,7 @@ public sealed class Plugin : BasePlugin
     // A game update can invalidate one group while the other adapters still work.
     void Install(string group, Action install)
     {
+        attemptedGroups++;
         int before = hookCount;
         harmony = new Harmony(Guid + "." + group);
         try
@@ -120,7 +171,7 @@ public sealed class Plugin : BasePlugin
         }
         catch (Exception ex)
         {
-            harmony.UnpatchSelf();
+            RuntimeControls.Run("Unpatch." + group, harmony.UnpatchSelf);
             hookCount = before;
             Log.LogError($"MM_HOOK_GROUP_FAILED group={group}: {ex}");
         }
@@ -142,9 +193,14 @@ public sealed class Plugin : BasePlugin
         Patch(typeof(UguiNovelText), "set_LengthOfView", nameof(Hooks.Reveal), null, typeof(int));
     }
 
-    void InstallFrameLimit()
+    void InstallBoundary()
     {
         PatchTo(typeof(GameScene), "ActBootAction", typeof(FrameLimit), nameof(FrameLimit.BattleBoot), null, typeof(string));
+        FrameLimit.Ready = true;
+    }
+
+    void InstallSkillDisplay()
+    {
         // These synchronous presenters convert skill frames to whole seconds
         // using the current target FPS. Do not intercept Skill or battle logic.
         SkillDisplay(typeof(cUnitSkillDialog), "SetupSkill", typeof(PlayerData));
@@ -154,7 +210,7 @@ public sealed class Plugin : BasePlugin
         SkillDisplay(typeof(ExSkillDialog), "SetupSkillChangeView", typeof(PlayerData), typeof(bool));
         SkillDisplay(typeof(ExSkillDialog), "SetupEnhanceView", typeof(PlayerData), typeof(int));
         SkillDisplay(typeof(BomStatusView), "Setup", typeof(PlayerData));
-        FrameLimit.Ready = true;
+        FrameLimit.SkillDisplayReady = true;
     }
 
     void SkillDisplay(Type type, string method, params Type[] arguments)
@@ -187,24 +243,27 @@ public sealed class Plugin : BasePlugin
         Patch(typeof(UtageScenarioMain), "OnOpen", null, nameof(Hooks.ScenarioOpened));
     }
 
-    void InstallMaster()
-    {
-        foreach (string method in new[] { "Preload", "PreloadBeforeTitle" })
-            PatchTo(MasterHooks.ResolvePreload(method), "MoveNext", typeof(MasterHooks), null, nameof(MasterHooks.PreloadReady));
-    }
-
-    void InstallUI()
+    bool legacyReady, tmpReady;
+    void InstallLegacyUI()
     {
         PatchTo(typeof(Text), "set_text", typeof(UiHooks), nameof(UiHooks.LegacySet), nameof(UiHooks.LegacyReady), typeof(string));
         PatchTo(typeof(Text), "OnEnable", typeof(UiHooks), null, nameof(UiHooks.LegacyReady));
         PatchTo(typeof(Text), "OnPopulateMesh", typeof(UiHooks), nameof(UiHooks.LegacyReady), null, typeof(VertexHelper));
+        legacyReady = true;
+    }
+
+    void InstallTmpUI()
+    {
         PatchTo(typeof(TMP_Text), "set_text", typeof(UiHooks), nameof(UiHooks.TmpSet), nameof(UiHooks.TmpReady), typeof(string));
         PatchTo(typeof(TextMeshProUGUI), "OnEnable", typeof(UiHooks), null, nameof(UiHooks.TmpReady));
         PatchTo(typeof(TextMeshProUGUI), "OnPreRenderCanvas", typeof(UiHooks), nameof(UiHooks.TmpReady), null);
+        tmpReady = true;
+    }
+
+    void InstallStatusPrefix()
+    {
         PatchTo(typeof(cUnitStatusDialog), "Setup", typeof(UiHooks), nameof(UiHooks.StatusStarting), null, typeof(int));
         PatchTo(typeof(cUnitStatusDialog), "Setup", typeof(UiHooks), nameof(UiHooks.StatusStarting), null, typeof(PlayerData));
-        // Only defer writes after all display hooks are in place.
-        MasterHooks.DisplayEnabled = true;
     }
 
     void InstallWeight()

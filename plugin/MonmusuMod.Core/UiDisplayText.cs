@@ -156,6 +156,23 @@ public static class UiDisplayText
         Func<string, string?> toKorean, Func<string, string?> toJapanese)
     {
         bool Ends(string suffix) => path.EndsWith(suffix, StringComparison.Ordinal);
+        // This modal is reparented during opening. Require the complete
+        // reviewed body on either side and preserve only its live clock.
+        if (value.Contains("MoP", StringComparison.Ordinal))
+        {
+            const string pass = "現在開催中の<color=#ffff1e>マンスリーパス</color>が残り{1}で終了します。\r\nミッションからMoPの入手をお忘れないようご注意ください。";
+            if (toKorean(pass) is { } passKo && passKo.Contains("{1}", StringComparison.Ordinal))
+            {
+                var clock = Regex.Match(value, @"[0-9]{1,4}:[0-5][0-9](?::[0-5][0-9])?");
+                if (clock.Success)
+                {
+                    string Expand(string template) => template.Replace("{1}", clock.Value)
+                        .Replace("\r\n", value.Contains("\r\n", StringComparison.Ordinal) ? "\r\n" : "\n");
+                    var pair = (Jp: Expand(pass), Ko: Expand(passKo));
+                    if (value == pair.Jp || value == pair.Ko) return pair;
+                }
+            }
+        }
         if (path.Contains("News_", StringComparison.Ordinal))
             foreach (var title in NewsTitles)
                 if (value == title.Jp || value == title.Ko) return title;
