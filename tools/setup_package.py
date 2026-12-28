@@ -17,11 +17,14 @@ def digest(path):
 
 
 def loader_files():
-    for name, item in json.loads((SETUP / 'loader.json').read_bytes()).items():
-        source = DEPS / name
-        if not source.is_file() or digest(source) != item['sha256']:
-            raise ValueError(f'Place the matching {name} in {DEPS}. Source: {item["url"]}')
-        yield source, 'loader/BepInEx.zip' if name == 'BepInEx.zip' else 'notices/' + name
+    pins = json.loads((SETUP / 'loader.json').read_bytes())
+    invalid = [name for name, item in pins.items()
+               if not (DEPS / name).is_file() or digest(DEPS / name) != item['sha256']]
+    if invalid:
+        raise ValueError(f'Missing or mismatched loader files in {DEPS}: {", ".join(invalid)}. '
+                         'Prepare them offline or run python -X utf8 tools/setup_package.py --fetch')
+    for name in pins:
+        yield DEPS / name, 'loader/BepInEx.zip' if name == 'BepInEx.zip' else 'notices/' + name
     for path in [SETUP / 'loader.json', SETUP / 'NOTICE.txt', *sorted((SETUP / 'licenses').glob('*.txt'))]:
         yield path, 'notices/' + path.relative_to(SETUP).as_posix()
 

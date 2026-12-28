@@ -31,19 +31,33 @@ function Get-ModArchiveKind($Folder) {
 
 # A private staging directory, an exact tree comparison and a final rename.
 # The same inventory authenticates a later read from removable storage.
-function Get-ModTree([string]$Root) {
+function Get-ModTree([string]$Root,[switch]$MetadataOnly,[int]$Start=0,[int]$Span=25) {
     $map = @{}
     $dirs = [Collections.Generic.Stack[string]]::new()
     $dirs.Push('')
     while ($dirs.Count) {
         $rel = $dirs.Pop()
         $folder = [IO.DirectoryInfo]::new((Get-ModIoPath "$Root\$rel"))
-        if ($folder.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "연결된 폴더는 보관할 수 없습니다. $folder" }
+        if ($folder.Attributes -band [IO.FileAttributes]::ReparsePoint) { Assert-ModReparse $folder.FullName }
         foreach ($child in $folder.EnumerateFileSystemInfos()) {
-            if ($child.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "연결된 파일은 보관할 수 없습니다. $child" }
+            if ($child.Attributes -band [IO.FileAttributes]::ReparsePoint) { Assert-ModReparse $child.FullName }
             $name = [IO.Path]::Combine($rel,$child.Name)
-            if ($child -is [IO.DirectoryInfo]) { $dirs.Push($name); $map.Add($name,'dir') }
-            else { $map.Add($name,(Get-ModDigest $child.FullName)) }
+            if ($child -is [IO.DirectoryInfo]) { $dirs.Push($name) }
+            if ($MetadataOnly) { continue }
+            $map.Add($name,$child)
+        }
+    }
+    if ($MetadataOnly) { return }
+    $i = 0
+    foreach ($name in @($map.Keys)) {
+        if (($i++ % 100) -eq 0) {
+            Write-Progress -Activity '백업' -Status '파일 확인' -PercentComplete ($Start + $Span * $i / $map.Count)
+        }
+        $item = $map[$name]
+        if ($item -is [IO.DirectoryInfo]) { $map[$name] = 'dir' }
+        else {
+            try { $map[$name] = Get-ModDigest $item.FullName }
+            catch { throw "백업 파일을 읽지 못했습니다. 드라이브 연결, 동기화 및 파일 잠금을 확인하세요. $($item.FullName) / $_" }
         }
     }
     return $map
@@ -56,18 +70,46 @@ function Get-ModTreeHash($Map) {
     return [BitConverter]::ToString($hasher.ComputeHash($utf8.GetBytes(($rows -join [char]10))))
 }
 
-function Copy-ModArchive($Source,$Destination,$Map,$Digest) {
+# Only remove known entries in this invocation's private copy or detached tree.
+function Clear-ModTransfer($Folder,$Map) {
+    if (!$Folder -or ![IO.Directory]::Exists((Get-ModIoPath $Folder))) { return }
+    try {
+        if ($Folder -notmatch '\.(partial|offload)-[a-f0-9]{32}$') { throw '알 수 없는 임시 경로' }
+        Get-ModTree $Folder -MetadataOnly
+        foreach ($name in ($Map.Keys | Sort-Object Length -Descending)) {
+            $path = Get-ModIoPath "$Folder\$name"
+            if ($Map[$name] -eq 'dir') {
+                if ([IO.Directory]::Exists($path)) { Invoke-ModIo { [IO.Directory]::Delete($path) } }
+            } elseif ([IO.File]::Exists($path)) { Invoke-ModIo { [IO.File]::Delete($path) } }
+        }
+        Invoke-ModIo { [IO.Directory]::Delete((Get-ModIoPath $Folder)) }
+    } catch { Write-Warning "임시 사본을 모두 정리하지 못했습니다. $Folder / $_" }
+}
+
+function New-ModArchiveCopy($Source,$Destination,$Map,$Digest) {
     if (Test-Path -LiteralPath $Destination) { throw "같은 이름이 이미 있습니다. $Destination" }
     $tmp = "$Destination.partial-$([guid]::NewGuid().ToString('N'))"
-    [void][IO.Directory]::CreateDirectory((Get-ModIoPath $tmp))
-    foreach ($name in $Map.Keys) {
-        $path = Get-ModIoPath "$tmp\$name"
-        if ($Map[$name] -eq 'dir') { [void][IO.Directory]::CreateDirectory($path); continue }
-        [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($path))
-        [IO.File]::Copy((Get-ModIoPath "$Source\$name"),$path)
+    try {
+        [void](Invoke-ModIo { [IO.Directory]::CreateDirectory((Get-ModIoPath $tmp)) })
+        $i = 0
+        foreach ($name in $Map.Keys) {
+            if (($i++ % 100) -eq 0) {
+                Write-Progress -Activity '백업' -Status '파일 복사' -PercentComplete (25 + 25 * $i / $Map.Count)
+            }
+            $path = Get-ModIoPath "$tmp\$name"
+            if ($Map[$name] -eq 'dir') {
+                [void](Invoke-ModIo { [IO.Directory]::CreateDirectory($path) })
+                continue
+            }
+            [void](Invoke-ModIo { [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($path)) })
+            Invoke-ModIo { [IO.File]::Copy((Get-ModIoPath "$Source\$name"),$path) }
+        }
+        if ((Get-ModTreeHash (Get-ModTree $tmp -Start 50)) -ne $Digest) { throw '보관본 비교 실패' }
+        return $tmp
+    } catch {
+        Clear-ModTransfer $tmp $Map
+        throw "백업 복사에 실패했습니다. 원본을 유지했습니다. 드라이브 연결, 동기화와 여유 공간을 확인하세요. $Destination / $_"
     }
-    if ((Get-ModTreeHash (Get-ModTree $tmp)) -ne $Digest) { throw "보관본 비교 실패. 원본을 유지했습니다. $tmp" }
-    Move-ModItem $tmp $Destination -Directory
 }
 
 $currentId = if ([IO.File]::Exists($receipt)) { [IO.File]::ReadAllText($receipt,$utf8).Trim() }
@@ -101,50 +143,60 @@ if ($PSBoundParameters.ContainsKey('ArchiveTo')) {
     $dest = Get-ModDirectory $ArchiveTo
     for ($node = [IO.DirectoryInfo]::new($dest); $node; $node = $node.Parent) { Assert-ModLocation $node.FullName }
     $dst = [IO.Path]::GetFullPath((Join-Path $dest $BackupId))
-    if ([IO.Path]::GetDirectoryName($src) -ne $backups -or [IO.Path]::GetDirectoryName($dst) -ne $dest -or
-        $dst.StartsWith("$game\",[StringComparison]::OrdinalIgnoreCase) -or (Test-Path -LiteralPath $dst)) {
-        throw '게임 폴더 밖에 같은 ID가 없는 보관 폴더를 지정하세요.'
+    if ([IO.Path]::GetDirectoryName($src) -ne $backups -or [IO.Path]::GetDirectoryName($dst) -ne $dest) { throw "보관 경로를 확인하세요. $dst" }
+    if ($dst.StartsWith("$game\",[StringComparison]::OrdinalIgnoreCase)) { throw "게임 폴더 밖의 보관 위치를 선택하세요. $dest" }
+    if (Test-Path -LiteralPath $dst) { throw "같은 ID의 백업이 있습니다. 다른 폴더를 선택하세요. $dst" }
+    $cross = [IO.Path]::GetPathRoot($src) -ne [IO.Path]::GetPathRoot($dst)
+    if (!$cross -and $kind -eq 'Restored') {
+        Get-ModTree $src -MetadataOnly
+        Move-ModItem $src $dst -Directory
+        @{status='ARCHIVED'; backup=$dst} | ConvertTo-Json
+        return
     }
     $from = $src
+    $container = $null
+    $copy = $null
+    $tmp = $null
     $hasher = [Security.Cryptography.SHA256]::Create()
     try {
         if ($kind -eq 'Previous') {
             $from = "$src\previous"
             Assert-ModLocation "$from\installation.id"
             $prior = if ([IO.File]::Exists("$from\installation.id")) { [IO.File]::ReadAllText("$from\installation.id",$utf8).Trim() }
-            [void][IO.Directory]::CreateDirectory($dst)
-            $dst = "$dst\previous"
         }
         $map = Get-ModTree $from
         $digest = Get-ModTreeHash $map
-        $cross = [IO.Path]::GetPathRoot($from) -ne [IO.Path]::GetPathRoot($dst)
-        if ($cross) { Copy-ModArchive $from $dst $map $digest }
+        if ($kind -eq 'Previous') {
+            [void](Invoke-ModIo { [IO.Directory]::CreateDirectory((Get-ModIoPath $dst)) })
+            $container = $dst
+            $dst = "$dst\previous"
+        }
+        if ($cross) {
+            $copy = New-ModArchiveCopy $from $dst $map $digest
+            # Publish the verified copy before detaching the local original.
+            Move-ModItem $copy $dst -Directory
+        }
         if ($kind -eq 'Previous') {
             $info = @{path=$dst; digest=$digest; previous_id=$prior}
             $tmp = "$src\$([guid]::NewGuid().ToString('N')).json"
             [IO.File]::WriteAllText((Get-ModIoPath $tmp),($info | ConvertTo-Json),$utf8)
             Move-ModItem $tmp "$src\archived.json"
         }
-        try {
-            if (!$cross) { Move-ModItem $from $dst -Directory }
-            else {
-                # Detach only the selected tree. Never recurse through a link
-                # or remove anything that wasn't verified on the other drive.
-                $local = "$src.offload-$([guid]::NewGuid().ToString('N'))"
-                Move-ModItem $from $local -Directory
-                if ((Get-ModTreeHash (Get-ModTree $local)) -ne $digest) { throw '이동 중 백업 파일이 변경되었습니다.' }
-            }
-        } catch { Undo-ModMoves; throw }
         if ($cross) {
-            try {
-                foreach ($name in ($map.Keys | Sort-Object Length -Descending)) {
-                    $path = Get-ModIoPath "$local\$name"
-                    if ($map[$name] -eq 'dir') { [IO.Directory]::Delete($path) } else { [IO.File]::Delete($path) }
-                }
-                [IO.Directory]::Delete((Get-ModIoPath $local))
-            } catch { Write-Warning "보관은 완료됐지만 로컬 사본 일부가 남았습니다. $local" }
+            $local = "$src.offload-$([guid]::NewGuid().ToString('N'))"
+            Move-ModItem $from $local -Directory
+            if ((Get-ModTreeHash (Get-ModTree $local -Start 75)) -ne $digest) { throw '이동 중 백업 파일이 변경되었습니다.' }
+        } else { Move-ModItem $from $dst -Directory }
+    } catch {
+        Undo-ModMoves
+        if ($copy -and [IO.Directory]::Exists((Get-ModIoPath $from))) { Clear-ModTransfer $copy $map }
+        if ($tmp) { try { [IO.File]::Delete((Get-ModIoPath $tmp)) } catch { Write-Warning "임시 기록을 확인하세요. $tmp" } }
+        if ($container) {
+            try { [IO.Directory]::Delete((Get-ModIoPath $container)) } catch { Write-Warning "남은 보관 폴더를 확인하세요. $container" }
         }
+        throw
     } finally { $hasher.Dispose() }
+    if ($cross) { Clear-ModTransfer $local $map }
     @{status='ARCHIVED'; backup=$dst} | ConvertTo-Json
     return
 }
@@ -178,7 +230,11 @@ if ($state.previous -and [IO.File]::Exists($index)) {
             for ($node = [IO.DirectoryInfo]::new($source); $node; $node = $node.Parent) { Assert-ModLocation $node.FullName }
             $map = Get-ModTree $source
             if ((Get-ModTreeHash $map) -ne $info.digest) { throw "보관본이 변경되었습니다. $source" }
-            Copy-ModArchive $source $local $map $info.digest
+            $copy = New-ModArchiveCopy $source $local $map $info.digest
+            # A verified cache survives a later plugin/config rollback. Recheck
+            # it against archived.json on retry, even if the drive is offline.
+            try { Move-ModItem $copy $local -Directory -Rollback }
+            catch { Clear-ModTransfer $copy $map; throw }
         } elseif ((Get-ModTreeHash (Get-ModTree $local)) -ne $info.digest) { throw '이전 플러그인이 보관 기록과 다릅니다.' }
     } finally { $hasher.Dispose() }
 }
@@ -198,8 +254,8 @@ $saved = "$backup/installed"
 if ((Test-Path -LiteralPath $saved) -or (Test-Path -LiteralPath "$saved.cfg")) { $saved += "-$attempt" }
 $restoreCfg = Get-ModIoPath "$backup/$attempt.cfg"
 $marker = Get-ModIoPath "$backup/$attempt.json"
-[IO.File]::WriteAllText($marker,(@{saved=[IO.Path]::GetFileName($saved)} | ConvertTo-Json),$utf8)
 try {
+    [IO.File]::WriteAllText($marker,(@{saved=[IO.Path]::GetFileName($saved)} | ConvertTo-Json),$utf8)
     if (Get-Process -Name monster_musume_tdx -ErrorAction SilentlyContinue) { throw '게임을 완전히 종료하세요.' }
     if ($state.config) {
         [void](Invoke-ModIo { [IO.Directory]::CreateDirectory("$bep/config") })
@@ -221,6 +277,9 @@ try {
     Move-ModItem $marker "$backup/restored.json"
 } catch {
     Undo-ModMoves
+    foreach ($file in $marker,$restoreCfg) {
+        try { [IO.File]::Delete($file) } catch { Write-Warning "임시 복원 기록을 확인하세요. $file" }
+    }
     throw
 }
 @{status='RESTORED'; loader_removed=$removeLoader; previous_plugin=$state.previous; backup=$backup} | ConvertTo-Json

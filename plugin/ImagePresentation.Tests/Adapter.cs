@@ -6,6 +6,7 @@ using MonmusuMod.Core;
 
 namespace UnityEngine
 {
+    public static class Application { public static string dataPath => throw new Exception("unexpected bundle read"); }
     public enum HideFlags { DontUnloadUnusedAsset }
     public class Object
     {
@@ -115,13 +116,33 @@ namespace MonmusuMod
 {
     internal static class BattleVisuals { public static bool IsSwap(UnityEngine.UI.Image image) => true; }
     internal static class FrameLimit { public static bool CanReadImages = true; }
-    internal static class cConstData { public static string AbVer => "test"; }
+    internal static class cConstData
+    {
+        public static string? Version = "test";
+        public static string AbVer => Version ?? throw new IOException("version");
+    }
+    internal sealed class GeneralResourceLoader
+    {
+        public static int Queries;
+        public static bool Fail;
+        public static GeneralResourceLoader instance { get { Queries++; return Fail ? throw new IOException("loader") : new(); } }
+        public UnityEngine.Object? m_loadExecuter => null;
+    }
+    internal sealed class AssetBundleLoadExecuter : UnityEngine.Object
+    {
+        internal record Info(string path, string hash, long size);
+        public Dictionary<string, Info> m_fileInfo { get; } = new();
+    }
     internal sealed class Plugin
     {
         public static Plugin Instance { get; } = new();
         public ImagePackage? Images;
         public Plugin Log => this;
         public void LogInfo(string msg) { }
-        public void LogWarning(string msg) => throw new Exception(msg);
+        public void LogWarning(string msg)
+        {
+            if (msg is "MM_IMAGE_VERSION unavailable version" or "MM_BATTLE_LOADER unavailable loader") return;
+            throw new Exception(msg);
+        }
     }
 }

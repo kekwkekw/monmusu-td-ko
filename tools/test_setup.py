@@ -39,6 +39,7 @@ class SetupTests(unittest.TestCase):
                 z.writestr('doorstop_config.ini', '[General]\nenabled = true\ntarget_assembly=BepInEx/core/BepInEx.Unity.IL2CPP.dll\n'
                            '[Il2Cpp]\ncoreclr_path=dotnet/coreclr.dll\ncorlib_dir=dotnet\n')
                 for name in ['winhttp.dll','.doorstop_version','BepInEx/core/BepInEx.Core.dll',
+                             'BepInEx/core/BepInEx.Core.xml',
                              'BepInEx/core/BepInEx.Unity.IL2CPP.dll','dotnet/System.Private.CoreLib.dll',
                              'dotnet/coreclr.dll','dotnet/Microsoft.Extensions.DependencyInjection.Abstractions.dll']:
                     z.writestr(name, self.pe)
@@ -140,6 +141,31 @@ class SetupTests(unittest.TestCase):
         self.invoke('restore')
         self.assertFalse(self.invoke('restore')['loader_removed'])
         self.assertEqual(ini.read_bytes(), custom)
+
+    def test_optional_docs_and_shared_loader(self):
+        self.invoke('apply')
+        doc = self.bep/'core/BepInEx.Core.xml'
+        doc.rename(self.game.parent/doc.name)
+        self.assertEqual(self.invoke('plan')['loader'], 'existing')
+        note = self.bep/'plugins/README (AutoTranslator).md'
+        note.write_bytes(b'guide')
+        self.assertEqual(self.invoke('apply')['loader'], 'existing')
+        (self.game/'dotnet/coreclr.dll').write_bytes(b'')
+        self.assertEqual(self.invoke('plan')['loader'], 'repair')
+        for entry in ['plugins/README.md', 'plugins/Other.dll', 'patchers/README.md', 'plugins/Other.exe']:
+            path = self.bep/entry
+            path.parent.mkdir(exist_ok=True)
+            if entry == 'plugins/README.md':
+                path.mkdir()
+            else:
+                path.touch()
+            self.assertIn('덮어쓰지', self.invoke('plan', fail=True))
+            path.rename(self.game.parent/entry.replace('/', '-'))
+        self.invoke('repair')
+        self.assertEqual(self.invoke('plan')['loader'], 'existing')
+        self.invoke('restore')
+        self.assertTrue(self.invoke('restore')['loader_removed'])
+        self.assertEqual(note.read_bytes(), b'guide')
 
     def test_changed_loader(self):
         self.invoke('apply')

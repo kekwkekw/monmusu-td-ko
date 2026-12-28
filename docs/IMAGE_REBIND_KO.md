@@ -84,6 +84,35 @@ python -B -X utf8 tools/update/cli.py image-refresh --base $base --version $vers
 
 ### 전투 판별 갱신
 
+#### 0.9.10 개발판의 실행 중 판별
+
+게임의 자산 버전과 번역 카탈로그 버전이 같으면 기존 판별을 사용한다. 버전이 달라지면 전투 밖에서 게임 로더의 현재 파일 목록을 조회한다. Battle·BattleResult·사거리 번들은 현재 키가 지정한 캐시 파일의 길이와 SHA-256을 확인한다. 내장 Battle은 `sharedassets1.assets`와 연결된 `.resS`를 함께 대조한다. 파일 읽기는 백그라운드에서 처리한다.
+
+승인된 원본 해시와 스프라이트 경로 ID가 카탈로그 근거와 일치하는 항목만 현재 버전에서 허용한다. 화면에 적용할 때 텍스처 이름·크기, 스프라이트 영역·여백·회전도 확인한다. 다른 버전의 캐시를 검색하지 않는다. 근거가 부족한 항목은 일본어로 남으며 전투 중에는 새 GPU 원본 판독이나 번들 검사를 시작하지 않는다.
+
+`MM_BATTLE_PROOF`의 `keys`는 확인한 원격 번들 키 수이고 `rules`는 카탈로그 중 원본 대조를 통과한 항목 수다. 화면 적용은 `MM_IMAGE_APPLIED`로 별도 확인한다. 결과는 현재 실행에만 사용하므로 정식 갱신에는 아래 재연결 절차가 필요하다.
+
+#### 0.9.10 개발 도구로 자동 재연결
+
+[갱신 영향 분석](UPDATE_IMPACT_KO.md)의 수집과 `--emit-index`를 마친 뒤 다음 명령을 사용한다. 출력에는 비어 있거나 아직 만들지 않은 폴더를 지정한다.
+
+```powershell
+$py = 'extractor/.venv/Scripts/python.exe'
+$next = 'work/update-next'
+$builtin = "$HOME/mnms_td_r18/monster_musume_tdx_Data/sharedassets1.assets"
+& $py -B -X utf8 tools/update/cli.py image-battle --base translations/ko `
+  --manifest "$next/remote" --index "$next/impact/containers.jsonl" `
+  --builtin $builtin --out "$next/battle"
+```
+
+- `--previous <이전 remote 폴더>`를 추가하면 원격 번들 키의 전후 값을 함께 기록한다. 저장한 목록만 있을 때는 `--bundles <수집된 bundles 폴더>`로 원본 위치를 더 지정할 수 있다. 현행 목록의 키·크기와 색인의 SHA-256이 모두 맞아야 한다.
+- 현행 기준 원격 Battle 14건, 내장 Battle 14건, BattleResult 1건, 사거리 2건을 검사한다. 내장은 `.assets`와 연결된 `.resS`를 함께 식별한다. 원본 해시, 스프라이트 경로 ID와 크기를 대조하고 아틀라스는 영역·회전·픽셀까지 비교한다. 독립 사거리 표시는 기존 GPU별 해시를 유지한다.
+- `report.json`에서 항목별 `exact`와 `review`를 확인한다. 재검토가 필요하면 종료 코드 2를 반환하고 새 카탈로그를 만들지 않는다. 원본이 바뀌었으면 도안을 재검토한다. 아틀라스 이름이나 좌표만으로 승인하지 않는다.
+- 전부 일치하면 `regions.json`과 `catalog/`가 생성된다. Common 비교 결과까지 적용하려면 같은 기준본에서 만든 `--atlas "$next/common/decisions.json"`을 추가한다. 생략하면 전투 외 항목은 유지한다. 결과는 로컬 후보이며 검수 장부·공개 데이터·게임 설치본은 변경하지 않는다.
+- 별도로 `image-refresh`를 사용하면 `summary.json`의 `stale_battle_ids`에서 버전이 맞지 않는 전투 항목을 확인한다. 자동 생성한 `regions.json`은 같은 기준 카탈로그와 대상 버전에만 사용할 수 있다.
+
+#### 수동 경로와 Event 동시 수집
+
 현재 원본 목록에서 btl_rangetarget.prefab을 담은 번들을 찾아 $pointers에 지정한다. 새 버전에 대한 전투 근거를 생성할 때에는 아래 결과를 다음 단계의 --fixed로 전달한다. 현재 기준 아틀라스 29건과 독립형 아군·적 사거리 2건이 대상이다. 사거리 번들 SHA-256과 기존 스프라이트 경로 ID를 대조하고 동일한 경우에만 기존 영역과 GPU 판별값을 승계한다. 다르면 변경된 원본을 재검토한다.
 
 ~~~powershell
@@ -103,9 +132,13 @@ python -B -X utf8 tools/update/cli.py image-refresh --base $base --version $vers
   --atlas "$dir/common/decisions.json" --fixed "$dir/fixed/regions.json" --out "$dir/catalog"
 ```
 
-v2 간 갱신은 기존 독립 텍스처의 증거를 그대로 유지하고 승인된 아틀라스 변형만 추가한다. 같은 입력을 반복하면 중복을 만들지 않는다. `--fixed`에는 실제 사용 중인 v2 카탈로그와 현행 원본에서 다시 생성한 자료를 준다. 해당 옵션을 생략하면 이전 전투 근거의 버전은 갱신되지 않아 새 버전에서 전투 이미지가 원문으로 남는다. 전투 중에는 GPU 픽셀을 새로 읽지 않는다. 전투 외에 정보 변경 위험이 있는 개별 배너·이름표는 원본 전체 해시가 다르면 예전 한글을 표시하지 않는다.
+v2 간 갱신은 기존 독립 텍스처의 증거를 그대로 유지하고 승인된 아틀라스 변형만 추가한다. 같은 입력을 반복하면 중복을 만들지 않는다. `--fixed`에는 실제 사용 중인 v2 카탈로그와 현행 원본에서 다시 생성한 자료를 준다. 이 옵션을 생략하면 전투 근거의 버전이 갱신되지 않는다. 새 버전에서는 0.9.9가 원문을 표시하며 0.9.10 개발판은 실행 중 원본 대조를 통과한 항목만 사용한다. 전투 외에 정보 변경 위험이 있는 개별 배너·이름표는 원본 전체 해시가 다르면 예전 한글을 표시하지 않는다.
 
 조립한 `summary.json`, `bindings.json`, `changes.json`을 확인한다. 설치 시에는 게임 종료 후 `images.json`과 `images/`만 새 로컬 폴더에 두고 `Images.LocalDirectory`를 지정한다. 이전 DLL과 설정, 이미지 폴더는 함께 보관한다.
 
 
 배포용 v2 선별 절차는 [배포 안내](RELEASE_KO.md)를 따른다.
+
+### 0.9.10 개발판의 런타임 예외 처리
+
+버전 조회와 로더 조회를 분리한다. 조회가 실패하면 해당 전투 근거를 해제하고 전투 밖에서 450프레임 이후 다시 확인한다. 키 변경은 새 판정을 시작한다. 같은 키에서 일시적인 파일 접근 오류가 발생하면 `MM_BATTLE_PROOF`에 `retry=True`가 기록되고 1,800프레임 이후 재시도한다. 해시 불일치만으로 같은 파일을 반복해서 읽지 않는다. 원본 근거가 바뀌면 화면에 남은 전투 이미지도 다시 확인하므로 F2 조작 없이 원문 복귀와 재적용이 가능하다.

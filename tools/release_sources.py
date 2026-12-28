@@ -7,6 +7,9 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 NOTICES = ('LICENSE', 'THIRD_PARTY.md', 'docs/LICENSING_KO.md')
+CODE = {'.cs', '.csproj', '.cpp', '.py', '.ps1', '.psm1', '.props', '.targets'}
+# Private migration scripts explicitly excluded from the public project.
+PRIVATE_TOOLS = {'tools/audit_project_data.py', 'tools/audit_transfer.py', 'tools/finalize_transfer.py'}
 
 
 def source_paths():
@@ -17,27 +20,55 @@ def source_paths():
                                    'CHANGELOG.md', 'SECURITY.md', 'CONTRIBUTING.md'], cwd=ROOT)
     names = raw.decode('utf-8').split('\0')
     return [name for name in names if name and not name.startswith(('plugin/Fonts/Runtime/', 'docs/screenshots/'))
-            and Path(name).suffix.lower() in {'', '.cs', '.csproj', '.cpp', '.py', '.ps1', '.json',
-                                              '.md', '.txt', '.sha256', '.gitignore'}]
+            and Path(name).suffix.lower() in CODE | {'', '.json', '.md', '.txt', '.sha256', '.gitignore'}]
 
 
-def write_sources(folder, version):
-    folder.mkdir(parents=True, exist_ok=True)
-    for name in NOTICES:
-        shutil.copyfile(ROOT / name, folder / Path(name).name)
+def check_coverage(root, names):
+    # SDK source globs see working files even before git add. Never silently
+    # publish untracked sources. Reject an incomplete inventory instead.
+    missing = set()
+    for base in ('plugin', 'tools'):
+        for directory, children, files in os.walk(root / base):
+            children[:] = [d for d in children if d.lower() not in {'bin', 'obj', '__pycache__', '.venv'}]
+            for filename in files:
+                if Path(filename).suffix.lower() in CODE:
+                    rel = (Path(directory) / filename).relative_to(root).as_posix()
+                    if rel not in names and rel not in PRIVATE_TOOLS:
+                        missing.add(rel)
+    if missing:
+        raise ValueError(f'Missing release sources. Check Git tracking: {sorted(missing)}')
+
+
+def verified_sources():
     names = source_paths()
+    check_coverage(ROOT, set(names))
     required = {*NOTICES, 'plugin/Setup/Setup.cs', 'plugin/Build.ps1', 'tools/setup_package.py',
                 'tools/release_package.py', 'tools/release_sources.py', 'plugin/Install.Common.ps1',
                 'plugin/Install.ps1', 'plugin/Restore.ps1', 'plugin/MonmusuMod/Plugin.cs',
                 'plugin/Fonts/Editor/NovelFontBuilder.cs', 'plugin/MonmusuMod.Core/TranslationPackage.cs'}
     if missing := required.difference(names):
         raise ValueError(f'Missing release sources: {sorted(missing)}')
+    for name in names:
+        src = ROOT / name
+        if src.resolve() != src or not src.is_file():
+            raise ValueError(f'Expected regular source file: {name}')
+    return names
+
+
+def write_sources(folder, version):
+    names = verified_sources()
+    folder.mkdir(parents=True, exist_ok=True)
+    for name in NOTICES:
+        shutil.copyfile(ROOT / name, folder / Path(name).name)
     with ZipFile(folder / 'MonmusuMod-source.zip', 'w', ZIP_DEFLATED) as archive:
         for name in names:
-            src = ROOT / name
-            if src.resolve() != src or not src.is_file():
-                raise ValueError(f'Expected regular source file: {name}')
-            archive.write(src, name)
+            archive.write(ROOT / name, name)
+    with ZipFile(folder / 'MonmusuMod-source.zip') as archive:
+        if archive.namelist() != names:
+            raise ValueError('Release source inventory mismatch')
+        for name in names:
+            if archive.read(name) != (ROOT / name).read_bytes():
+                raise ValueError(f'Release source changed during packaging: {name}')
     (folder / 'SOURCE_KO.md').write_text(f"""# MonmusuMod {version} 소스
 
 자체 코드와 설치기·빌드 스크립트는 이 폴더의 `MonmusuMod-source.zip`에 있습니다.

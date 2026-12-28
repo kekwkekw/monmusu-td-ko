@@ -1,4 +1,4 @@
-MonmusuMod 0.9.9 - Windows x64 loader distribution
+MonmusuMod 0.9.10 - Windows x64 loader distribution
 
 The original BepInEx Unity IL2CPP x64 archive 6.0.0-be.752+dd0655f is included unmodified.
 The installer leaves its generic changelog in the archive. It does not replace existing loaders.

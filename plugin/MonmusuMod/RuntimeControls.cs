@@ -27,9 +27,13 @@ internal static class RuntimeLanguage
         Korean = korean;
         var start = System.Diagnostics.Stopwatch.StartNew();
         RuntimeControls.Run("UI", UiLanguage.Refresh);
+        long ui = start.ElapsedTicks;
         RuntimeControls.Run("Novel", NovelLanguage.Refresh);
+        long novel = start.ElapsedTicks;
         SyncImages();
-        Plugin.Instance.Log.LogInfo($"MM_LANGUAGE korean={korean} refresh_ms={start.ElapsedMilliseconds}");
+        start.Stop();
+        static long Us(long ticks) => ticks * 1000000L / System.Diagnostics.Stopwatch.Frequency;
+        Plugin.Instance.Log.LogInfo($"MM_LANGUAGE korean={korean} refresh_ms={start.ElapsedMilliseconds} ui_us={Us(ui)} novel_us={Us(novel-ui)} images_us={Us(start.ElapsedTicks-novel)}");
         RuntimeControls.Notify(korean ? "한국어  ·  F2" : "일본어 원문  ·  F2");
     }
 }

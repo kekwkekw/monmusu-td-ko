@@ -9,6 +9,8 @@ import unittest
 
 from image_catalog import validate
 from image_atlas_compare import matches
+from image_battle import bind, resolve
+from image_refresh import refresh
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -128,6 +130,59 @@ class ImageCatalogTests(unittest.TestCase):
         self.assertEqual(matches([entry], probe), [entry])
         for change in [dict(x=21), dict(texture='other'), dict(rgba_sha256='d'*64), dict(rotation=2)]:
             self.assertEqual(matches([entry], dict(probe, **change)), [])
+
+    def test_battle_discovery_rejects_stale_index_ambiguous_or_modified_bundle(self):
+        logical = 'a'*32 + '.bytes'
+        name = 'b'*32 + logical
+        row = dict(name=name, sha256=hashlib.sha256(self.png).hexdigest())
+        assets = {logical: dict(hash='b'*32, size=len(self.png))}
+        path = self.root/name
+        path.write_bytes(self.png)
+        self.assertEqual(resolve([row], assets, [self.root], {})[0], path)
+        for entries, manifest in (([], assets), ([row, row], assets), ([row], {logical: dict(hash='c'*32)})):
+            with self.assertRaises(ValueError):
+                resolve(entries, manifest, [self.root], {})
+        path.write_bytes(self.png[:-1] + b'!')
+        with self.assertRaisesRegex(ValueError, 'mismatch'):
+            resolve([row], assets, [self.root], {})
+
+    def test_battle_rebind_preserves_approvals_and_binds_target_version(self):
+        entry = self.entry
+        sha = 'a'*64
+        entry['source_ids'] = [sha + ':000001_-42']
+        source = entry['source_textures'][0]
+        source.update(name='sactx-0-4096x4096-DXT5-Battle-abcd1234', region=[0,0,1,1,0,0,0],
+                      rgba_sha256=['c'*64, 'd'*64], evidence=f'battle:old:{sha}:-42')
+        probe = dict(name='label', path_id='-42', width=1, height=1, texture=source['name'], tw=4096, th=4096,
+                     x=0, y=0, w=1, h=1, offsetX=0, offsetY=0, rotation=0, rgba_sha256='c'*64)
+        for digest, change in [(sha, dict(path_id='43')), (sha, dict(x=4)), (sha, dict(rgba_sha256='e'*64)),
+                               ('b'*64, {})]:
+            with self.assertRaises(ValueError):
+                bind(entry, digest, {'label': dict(probe, **change)})
+        evidence = bind(entry, sha, {'label': probe})
+        raw = json.dumps(dict(schema='monmusu-images-v2', asset_version='old', entries=[entry])).encode()
+        (self.root/'images.json').write_bytes(raw)
+        baseline = hashlib.sha256(raw).hexdigest()
+        decisions, fixed, out = self.root/'common.json', self.root/'regions.json', self.root/'out'
+        decisions.write_text(json.dumps(dict(summary=dict(catalog_sha256=baseline, decisions={}), entries=[])))
+        fixed.write_text(json.dumps(dict(catalog_sha256=baseline, asset_version='new',
+                                         entries={'label': evidence}, pointers={})))
+        with self.assertRaisesRegex(ValueError, 'different asset version'):
+            refresh(self.root, decisions, out, 'wrong', fixed=fixed)
+        refresh(self.root, decisions, out, 'new', fixed=fixed)
+        source['evidence'] = f'battle:new:{sha}:-42'
+        self.assertEqual(json.loads((out/'images.json').read_bytes())['entries'], [entry])
+
+    def test_both_standalone_range_sprites_need_their_own_id_and_exact_bundle(self):
+        for name in ('Btl_RangeTarget', 'Btl_EnemyRangeTarget'):
+            digest = 'f'*64
+            entry = dict(self.entry, name=name, width=80, height=36, source_ids=[digest+':000006_22'],
+                         source_textures=[dict(evidence=f'battle:old:{digest}:22')])
+            sprite = dict(path_id='22', width=80, height=36)
+            self.assertEqual(bind(entry, digest, {name: sprite})['path_id'], '22')
+            for key, sprites in [('e'*64, {name: sprite}), (digest, {name: dict(sprite, path_id='23')}), (digest, {})]:
+                with self.assertRaises(ValueError):
+                    bind(entry, key, sprites)
 
 
 if __name__ == '__main__':

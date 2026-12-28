@@ -198,6 +198,6 @@ try {
 }
 try {
     $count = @([IO.Directory]::EnumerateDirectories($backups) | Where-Object { [IO.Path]::GetFileName($_) -match '^[0-9a-f]{32}$' }).Count
-    if ($count -ge 3) { Write-Warning "설치 백업 ${count}개 보존 중. 현재 설치 용량 $([Math]::Ceiling($required/1MB)) MiB. 백업별 용량과 정리 방법은 README_KO.md를 참고하세요." }
+    if ($count -ge 3) { Write-Warning "설치 백업 ${count}개 보존 중. 현재 설치 용량 $([Math]::Ceiling($required/1MB)) MiB. Setup.exe의 백업 관리에서 용량을 확인하세요. 같은 드라이브로 옮기면 여유 공간은 늘지 않습니다." }
 } catch { Write-Warning '설치는 완료됐지만 백업 수를 확인하지 못했습니다.' }
 @{status='INSTALLED'; loader=$loaderMode; version=$build.version; backup=$backup; id=$id; manifest_sha256=$build.manifest_sha256} | ConvertTo-Json

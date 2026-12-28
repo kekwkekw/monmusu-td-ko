@@ -268,6 +268,88 @@ static class EditionTests
             Check(!Directory.Exists(Path.Combine(dir,"versions",expired)) && !File.Exists(Path.Combine(branch,expired+".txt")) &&
                 Directory.GetFiles(Path.Combine(dir,"objects")).Length == 5, "incorrect cache collection");
         });
+        test("Retired origin cannot resurrect an unscoped pointer, shared generation remains usable", () =>
+        {
+            string dir = Path.Combine(root, "shared-retirement");
+            network.Revision = CommitB;
+            var remote = Start(empty, dir, Branch);
+            string id = Staged(remote)!;
+            string state = PackageCache.StateRoot(dir, Branch);
+            var other = new Uri("https://active.invalid/");
+            var activeState = PackageCache.StateRoot(dir, other);
+            Directory.CreateDirectory(activeState);
+            File.WriteAllText(Path.Combine(activeState, "active.txt"), id);
+            File.WriteAllText(Path.Combine(dir, "active.txt"), id);
+            var live = TranslationPackage.Load(root, false);
+            void Trim() => CacheMaintenance.Trim(dir, live, _ => {}, other);
+            Trim();
+            var aged = DateTime.UtcNow.AddDays(-100);
+            File.SetLastWriteTimeUtc(Path.Combine(state, "active.txt"), aged);
+            File.SetLastWriteTimeUtc(Path.Combine(state, "inactive-since.txt"), aged);
+            File.SetLastWriteTimeUtc(Path.Combine(dir, "maintenance.txt"), aged);
+            foreach (string path in Directory.GetFiles(Path.Combine(dir, "versions", id)))
+                File.SetLastWriteTimeUtc(path, aged);
+            Trim();
+            Check(File.Exists(Path.Combine(state, "retired-active.txt")) && File.Exists(Path.Combine(dir, "active.txt"))
+                && File.Exists(Path.Combine(state, id + ".txt")), "shared pins or legacy grace lost");
+            Check(PackageCache.LoadPreferred(empty, dir, other, _ => {}, false).Identity == id, "shared generation lost");
+            bool rejected = false;
+            try { PackageCache.LoadPreferred(empty, dir, Branch, _ => {}, false); }
+            catch (Exception ex) when (ex is IOException or InvalidDataException) { rejected = true; }
+            Check(rejected, "retired origin consumed legacy pointer");
+        });
+        test("Retired and legacy pointers age across successful refreshes, offline selection resets grace", () =>
+        {
+            string dir = Path.Combine(root, "retirement");
+            var live = TranslationPackage.Load(root, false);
+            var alternate = new Uri("https://other.invalid/");
+            var active = PackageCache.StateRoot(dir, Branch);
+            var idle = PackageCache.StateRoot(dir, alternate);
+            string blob = Path.Combine(dir, "objects", new string('b',64));
+            string index = Path.Combine(dir, "versions", new string('d',64), "manifest.json");
+            void Put(string path, string value, int days = 180)
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+                File.WriteAllText(path, value);
+                File.SetLastWriteTimeUtc(path, DateTime.UtcNow.AddDays(-days));
+            }
+            var messages = new List<string>();
+            void Collect()
+            {
+                Put(Path.Combine(dir, "maintenance.txt"), "");
+                CacheMaintenance.Trim(dir, live, messages.Add, Branch);
+            }
+            Put(blob, "unused");
+            Put(index, "broken");
+            Put(Path.Combine(dir, "previous.txt"), "bad id");
+            Put(Path.Combine(active, "active.txt"), live.Identity);
+            Put(Path.Combine(idle, "active.txt"), new string('c',64));
+            Put(Path.Combine(idle, "previous.txt"), new string('d',64));
+            Collect();
+            string marker = Path.Combine(idle, "inactive-since.txt");
+            Check(File.Exists(marker) && File.Exists(blob) && messages.Any(m => m.Contains("KEEP_OBJECTS")), "first observation lost offline state");
+            Put(marker, "", 91);
+            PackageCache.LoadPreferred(root, dir, alternate, _ => {}, false);
+            Check(!File.Exists(marker), "offline selection did not reset inactivity");
+            Collect();
+            Put(marker, "", 89);
+            Put(Path.Combine(dir, "inactive-since.txt"), "", 91);
+            Collect();
+            Check(File.Exists(Path.Combine(dir, "retired-previous.txt")) && File.Exists(blob), "legacy isolation or grace");
+            Put(marker, "", 91);
+            Collect();
+            Check(!File.Exists(blob) && File.Exists(index) && File.Exists(Path.Combine(active, "active.txt")) &&
+                File.Exists(Path.Combine(idle, "retired-active.txt")) && File.Exists(Path.Combine(idle, "retired-previous.txt")),
+                "retired origins still block collection or current data lost");
+            Put(blob, "unused");
+            Put(Path.Combine(active, "previous.txt"), new string('c',64));
+            Collect();
+            Check(File.Exists(blob), "active missing generation must protect objects");
+            Put(Path.Combine(active, "previous.txt"), live.Identity);
+            Put(Path.Combine(idle, "active.txt"), "malformed");
+            Collect();
+            Check(!File.Exists(blob) && messages.Any(m => m.Contains("INVALID_POINTER")), "malformed pointer stalled unrelated cleanup");
+        });
     }
 
     sealed class FakeGitHub : HttpMessageHandler

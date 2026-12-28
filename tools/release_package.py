@@ -12,7 +12,7 @@ from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 from ui_font_corpus import build
 from setup_package import compile_setup, loader_files
-from release_sources import write_sources
+from release_sources import verified_sources, write_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / 'plugin'
@@ -163,8 +163,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--stage', type=Path)
     parser.add_argument('--published', action='store_true')
+    parser.add_argument('--check-loader', action='store_true', help='Verify local loader dependencies without downloads')
     args = parser.parse_args()
+    if args.check_loader:
+        list(loader_files())
     if args.stage:
         finish(args.stage, args.published)
     else:
         print('Verified version, font and attribution files:', release_version(), len(list(assets())))
+        print('Verified release sources:', len(verified_sources()))

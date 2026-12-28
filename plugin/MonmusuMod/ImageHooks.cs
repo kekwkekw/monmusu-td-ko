@@ -32,7 +32,7 @@ internal static class ImageHooks
         public Task<byte[]>? Bytes;
         public string Path = "";
         public int RetryAt;
-        public bool PooledButton;
+        public bool PooledButton, Battle;
         public Binding(Component owner, Slot slot, Object original)
             => (Owner, Slot, Original) = (owner, slot, original);
         public Object? Current => Owner switch
@@ -97,7 +97,8 @@ internal static class ImageHooks
     static readonly List<Binding> activeSwaps = new();
     static ImageReads? reads;
     static bool korean = true;
-    static int frame, pending, evictions, sweepCursor;
+    static int frame, pending, evictions, sweepCursor, waiting;
+    static bool measureNextPump;
     static long resident;
     static ImagePackage? Package => Plugin.Instance.Images;
     static int Id(Object? obj) => obj == null ? 0 : obj.GetInstanceID();
@@ -231,7 +232,7 @@ internal static class ImageHooks
         {
             var copy = new Binding(owner, slot, source) {
                 Assigned = normal.Assigned, Entry = normal.Entry, Key = normal.Key,
-                Source = normal.Source, Path = normal.Path
+                Source = normal.Source, Path = normal.Path, Battle = normal.Battle
             };
             bindings.Add(slot, copy);
             copy.Set(copy.Assigned!);
@@ -307,9 +308,10 @@ internal static class ImageHooks
         }
         b.Key = key;
         b.Source = src;
+        b.Battle = useSprite && (ImageCatalog.Battle(src.name) || ImageCatalog.RangePointer(name));
         string? digest = null;
         ImageDecision Decide() => catalog.Choose(kind, lookup, w, h, b.Path, src.name, src.width, src.height,
-            evidence, digest, out b.Entry, ImageProbe.ActiveVersion);
+            evidence, digest, out b.Entry, ImageProbe.ActiveVersion, ImageProbe.BattleProof);
         var decision = Decide();
         if (decision == ImageDecision.Pending)
         {
@@ -360,7 +362,9 @@ internal static class ImageHooks
     {
         if (korean == enabled) return;
         korean = enabled;
-        if (enabled) { Tick(); return; }
+        // LateUpdate runs after F2. Keep just one pump and one decode budget per frame.
+        measureNextPump = enabled;
+        if (enabled) return;
         ImageProbe.CancelScans();
         int restored = 0;
         foreach (var b in bindings.Values.ToArray())
@@ -371,6 +375,7 @@ internal static class ImageHooks
                 if (b.Owner == null || b.Original == null) { Drop(b, false); continue; }
                 b.Bytes = null;
                 b.Entry = null;
+                if (b.RetryAt == int.MaxValue) waiting--;
                 b.RetryAt = 0;
                 if (ReferenceEquals(b.Assigned, null)) continue;
                 if (b.Assigned == null || Id(b.Current) != Id(b.Assigned)) { Drop(b, false); continue; }
@@ -388,6 +393,7 @@ internal static class ImageHooks
         if (!Live(b)) return;
         bindings.Remove(b.Slot);
         swaps.Remove(b);
+        if (b.RetryAt == int.MaxValue) waiting--;
         if (ReferenceEquals(b.Assigned, null)) pending--;
         if (restore && b.Assigned != null && b.Owner != null && Id(b.Current) == Id(b.Assigned))
             b.Set(b.Original);
@@ -418,6 +424,13 @@ internal static class ImageHooks
         {
             var decision = Resolve(b);
             if (decision == ImageDecision.Pending) return;
+            if (decision == ImageDecision.Mismatch && b.Battle && ImageProbe.ActiveVersion != Package!.Catalog.AssetVersion)
+            {
+                // Keep the original until evidence arrives. Do not poll every frame.
+                b.RetryAt = int.MaxValue;
+                waiting++;
+                return;
+            }
             if (decision == ImageDecision.Context && b.ContextRetries++ < 4)
             {
                 b.RetryAt = frame + 10;
@@ -484,16 +497,41 @@ internal static class ImageHooks
             Retire(pair.Key, pair.Value);
         }
     }
+    static void RecheckBattle()
+    {
+        foreach (var b in bindings.Values.Where(b => b.Battle).ToArray())
+        {
+            if (!Live(b)) continue;
+            try
+            {
+                if (b.RetryAt == int.MaxValue) waiting--;
+                b.RetryAt = 0;
+                if (b.Entry == null) continue;
+                var prior = b.Entry;
+                if (b.Owner != null && b.Original != null &&
+                    Resolve(b, cachedOnly: true) == ImageDecision.Accepted && prior == b.Entry) continue;
+                Drop(b, true);
+                if (b.Owner != null) Observe(b.Owner, b.Slot.Property, b.Current, b.PooledButton);
+            }
+            catch (Exception ex) { Drop(b, true); Warn(ex); }
+        }
+    }
     internal static void Tick()
     {
         if (Package == null) return;
         try
         {
             frame++;
-            if (Package.Catalog.IsV2) ImageProbe.BeginFrame(frame);
+            if (Package.Catalog.IsV2)
+            {
+                var version = ImageProbe.ActiveVersion;
+                var proof = ImageProbe.BattleProof;
+                ImageProbe.BeginFrame(frame);
+                if (version != ImageProbe.ActiveVersion || proof != ImageProbe.BattleProof) RecheckBattle();
+            }
             if (korean) ReconcileSwaps();
             bool sweep = frame % 45 == 0;
-            if ((!korean || pending == 0) && !sweep) return;
+            if ((!korean || pending == waiting) && !sweep && !measureNextPump) return;
             reads ??= new ImageReads(Package);
             scratch.Clear();
             foreach (var b in bindings.Values)
@@ -522,6 +560,12 @@ internal static class ImageHooks
                 }
             }
             scratch.Clear();
+            if (measureNextPump)
+            {
+                measureNextPump = false;
+                long us = (System.Diagnostics.Stopwatch.GetTimestamp() - start) * 1000000L / System.Diagnostics.Stopwatch.Frequency;
+                Plugin.Instance.Log.LogInfo($"MM_IMAGE_F2 first_pump_us={us} pending={pending-waiting} waiting={waiting}");
+            }
             if (sweep || resident > Budget && decodes != 2) Trim();
             if (frame % 1800 == 0)
                 Plugin.Instance.Log.LogInfo($"MM_IMAGE_CACHE ready={cache.Count} rgba_bytes={resident} slots={bindings.Count} pending={pending} evictions={evictions}");

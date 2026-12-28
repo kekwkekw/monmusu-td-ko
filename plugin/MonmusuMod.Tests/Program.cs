@@ -390,6 +390,46 @@ try
         manifest.ImageFiles.Add(new() { Path = image.File, Sha256 = digest });
         File.WriteAllBytes(Path.Combine(root, "manifest.json"), JsonSerializer.SerializeToUtf8Bytes(manifest, jsonOptions));
         EditionTests.Run(Test, root);
+        Test("Battle proof is scoped to active keys, exact bytes, revision, catalog and packed region", () =>
+        {
+            string data = Path.Combine(root, "battle-proof");
+            string hash = new('b', 32);
+            string path = BattleBundleProof.Battle;
+            string folder = Path.Combine(data, "Caches", hash + path[..32], hash);
+            Directory.CreateDirectory(folder);
+            byte[] bytes = { 1, 2, 3 };
+            string sha = TranslationPackage.Hash(bytes);
+            File.WriteAllBytes(Path.Combine(folder, "__data"), bytes);
+            var bundle = new BattleBundleProof.Bundle(path, hash, bytes.Length);
+            var source = new ImageTextureIdentity { Name = "sactx-0-Battle-deadbeef", Width = 32, Height = 32,
+                Evidence = "battle:old:" + sha + ":-42", Region = new[] { 1, 2, 8, 8, 0, 0, 0 } };
+            var entry = new ImageEntry { Name = "button", Kind = "sprite", Width = 8, Height = 8,
+                SourceIds = new[] { sha + ":000010_-42" }, SourceTextures = new[] { source } };
+            var catalog = new ImageCatalog { Schema = "monmusu-images-v2", AssetVersion = "old", Entries = new() { entry } };
+            BattleBundleProof Verify(params BattleBundleProof.Bundle[] list) =>
+                BattleBundleProof.Verify(data, "new", catalog, list, _ => {});
+            bool Match(BattleBundleProof? proof, string active = "new", int x = 1) =>
+                catalog.Choose("sprite", "button", 8, 8, "", source.Name, 32, 32, new(x, 2, 8, 8, 0, 0, 0),
+                    null, out _, active, proof) == ImageDecision.Accepted;
+            var valid = Verify(bundle);
+            Check(Match(null, "old") && !Match(null) && Match(valid), "version/verified fallback");
+            Check(!Match(valid, "newer") && !Match(valid, x: 2), "revision/region");
+            Check(!Match(Verify()) && !Match(Verify(bundle, bundle)) &&
+                !Match(Verify(bundle with { Hash = new string('e', 32) })) &&
+                !Match(Verify(bundle with { Size = 2 })), "missing, stale or ambiguous file key");
+            entry.SourceIds = new[] { sha + ":000010_42" };
+            Check(!Match(Verify(bundle)), "sprite id changed");
+            entry.SourceIds = new[] { sha + ":000010_-42" };
+            File.WriteAllBytes(Path.Combine(folder, "__data"), new byte[] { 1, 2, 4 });
+            Check(!Match(Verify(bundle)), "same-size content drift");
+            File.WriteAllBytes(Path.Combine(data, "sharedassets1.assets"), bytes);
+            entry.SourceIds = new[] { sha + ":-42" };
+            Check(Match(Verify()), "builtin source");
+            Check(!Verify(bundle).Retryable, "permanent hash mismatch should wait for a key change");
+            Check(Verify(bundle with { Hash = new string('c', 32) }).Retryable, "missing file must retry");
+            File.WriteAllBytes(Path.Combine(data, "sharedassets1.assets.resS"), bytes);
+            Check(!Match(Verify()), "stream ignored");
+        });
         Test("Image publication joins the verified package and an interrupted catalog download keeps active version", () =>
         {
             Check(TranslationPackage.Load(root).Images!.Catalog.Entries.Count == 1, "images not loaded");

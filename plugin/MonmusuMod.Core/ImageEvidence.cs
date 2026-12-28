@@ -67,7 +67,7 @@ public sealed partial class ImageCatalog
 
     public ImageDecision Choose(string kind, string name, int w, int h, string context,
         string textureName, int tw, int th, ImageRegion region, string? digest, out ImageEntry? selected,
-        string? activeVersion = null)
+        string? activeVersion = null, BattleBundleProof? proof = null)
     {
         selected = null;
         if (!IsV2) return ImageDecision.Unsupported;
@@ -94,8 +94,12 @@ public sealed partial class ImageCatalog
                 {
                     if (source.Evidence!.StartsWith("battle:", StringComparison.Ordinal))
                     {
-                        if (string.IsNullOrEmpty(activeVersion) || activeVersion != AssetVersion ||
-                            !source.Evidence.StartsWith("battle:" + activeVersion + ":", StringComparison.Ordinal)) continue;
+                        if (string.IsNullOrEmpty(activeVersion)) continue;
+                        if (activeVersion == AssetVersion)
+                        {
+                            if (!source.Evidence.StartsWith("battle:" + activeVersion + ":", StringComparison.Ordinal)) continue;
+                        }
+                        else if (proof?.Allows(activeVersion, source) != true) continue;
                     }
                     else { pending = true; continue; }
                 }

@@ -26,29 +26,97 @@ internal static class ImageProbe
     const int PixelsPerRead = 256 * 1024;
     static readonly Dictionary<Key, Scan> scans = new();
     static int lastRead = -1;
-    static bool versionUnavailable;
+    static int versionRetryAt, loaderRetryAt;
     static int reads, reused;
     static double peak;
     static string version = "";
     public static string ActiveVersion => version;
+    internal static BattleBundleProof? BattleProof { get; private set; }
+    static Task<BattleBundleProof>? checking;
+    static int retryAt;
+    static string snapshot = "";
+
+    // Capture just three current keys on the Unity thread. No cache enumeration,
+    // Unity API access from the worker, or file reads in combat hooks.
+    static void CheckBattleSources(int frame, ImageCatalog catalog)
+    {
+        if (version == catalog.AssetVersion || frame < loaderRetryAt) return;
+        var loader = GeneralResourceLoader.instance;
+        var files = loader == null ? null : loader.m_loadExecuter?.TryCast<AssetBundleLoadExecuter>()?.m_fileInfo;
+        if (files == null || files.Count == 0)
+        {
+            BattleProof = null;
+            checking = null;
+            snapshot = "";
+            return;
+        }
+        var inputs = new List<BattleBundleProof.Bundle>();
+        foreach (var key in new[] { BattleBundleProof.Battle, BattleBundleProof.Result, BattleBundleProof.Range })
+            if (files.TryGetValue(key, out var info) && info != null && info.path == key)
+                inputs.Add(new(key, info.hash, info.size));
+        string identity = version + "/" + string.Join("/", inputs);
+        if (snapshot != identity)
+        {
+            snapshot = identity;
+            BattleProof = null;
+            checking = null;
+            retryAt = 0;
+        }
+        if (checking != null)
+        {
+            if (!checking.IsCompleted) return;
+            var completed = checking;
+            checking = null;
+            BattleProof = completed.GetAwaiter().GetResult();
+            Plugin.Instance.Log.LogInfo($"MM_BATTLE_PROOF active={version} catalog={catalog.AssetVersion} keys={inputs.Count} rules={BattleProof.Count}/{BattleProof.Expected} retry={BattleProof.Retryable}");
+            retryAt = frame + 1800;
+            return;
+        }
+        if (BattleProof != null && (!BattleProof.Retryable || frame < retryAt)) return;
+        string data = Application.dataPath, active = version;
+        checking = Task.Run(() => BattleBundleProof.Verify(data, active, catalog, inputs,
+            msg => Plugin.Instance.Log.LogInfo(msg)));
+    }
+
+    static void ResetProof()
+    {
+        snapshot = "";
+        checking = null;
+        BattleProof = null;
+        retryAt = loaderRetryAt = 0;
+    }
 
     public static void BeginFrame(int frame)
     {
-        if (!versionUnavailable && frame % 90 == 1 && version.Length == 0 && FrameLimit.CanReadImages)
+        if (frame >= versionRetryAt && frame % 90 == 1 && FrameLimit.CanReadImages)
         {
             try
             {
-                var value = cConstData.AbVer;
-                if (!string.IsNullOrWhiteSpace(value))
+                var value = cConstData.AbVer ?? "";
+                versionRetryAt = 0;
+                if (version != value)
                 {
                     version = value;
+                    ResetProof();
                     Plugin.Instance.Log.LogInfo($"MM_IMAGE_VERSION active={value} catalog={Plugin.Instance.Images?.Catalog.AssetVersion}");
                 }
             }
             catch (Exception e)
             {
-                versionUnavailable = true;
+                version = "";
+                ResetProof();
+                versionRetryAt = frame + 450;
                 Plugin.Instance.Log.LogWarning("MM_IMAGE_VERSION unavailable " + e.Message);
+            }
+            if (version.Length > 0 && Plugin.Instance.Images?.Catalog is { } catalog)
+            {
+                try { CheckBattleSources(frame, catalog); }
+                catch (Exception e)
+                {
+                    ResetProof();
+                    loaderRetryAt = frame + 450;
+                    Plugin.Instance.Log.LogWarning("MM_BATTLE_LOADER unavailable " + e.Message);
+                }
             }
         }
         if (scans.Count > 0 && frame % 45 == 0)
