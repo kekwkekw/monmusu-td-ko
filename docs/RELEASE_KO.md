@@ -2,7 +2,7 @@
 
 ## 다음 정식 배포의 소스와 고지
 
-이미 공개된 0.9.9 ZIP과 체크섬은 교체하지 않는다. 아래 고지는 이후 빌드에 적용한다. 실제 릴리스 시에는 새 버전을 지정하고 [변경 이력](../CHANGELOG.md)에 배포 범위를 적는다.
+0.9.10까지 공개된 ZIP과 체크섬은 그대로 보관한다. 실제 릴리스 시에는 새 버전을 지정하고 [변경 이력](../CHANGELOG.md)에 배포 범위를 적는다.
 
 1. Git이 설치된 깨끗한 체크아웃에서 빌드한다. 자체 코드 및 빌드 입력은 커밋된 파일을 기준으로 한다. 새 소스는 먼저 Git 추적 대상에 추가한다. 빌드 후 배포 태그가 그 소스와 같은 커밋을 가리키는지 확인한다.
 2. [소스 수집기](../tools/release_sources.py)가 추적 파일 중 플러그인·설치기·빌더·도구·문서와 고지를 `notices/MonmusuMod-source.zip`에 담는다. 게임 참조 DLL, 로컬 설정, 작업 폴더와 번역 데이터는 이 소스 모음에 넣지 않는다. 전체 빌드에는 같은 태그의 공개 데이터와 폰트가 필요하다.
@@ -11,7 +11,7 @@
 
 루트 README는 **공개된 최신 버전**을, 플러그인 안내는 **빌드 대상 버전**을 가리킨다. 배포 전 두 값이 다를 수 있다. 릴리스가 공개된 뒤 README의 설치 ZIP과 체크섬 링크를 동시에 변경한다.
 
-## 0.9.9 통합 설치기
+## 0.9.10 통합 설치기
 
 일반 사용자는 설치용 ZIP 전체를 게임 폴더 밖에 풀고 `Setup.exe`를 실행한다. [설치 및 복원 안내](../plugin/README_KO.md)를 참고한다.
 
@@ -48,15 +48,19 @@ pwsh -File plugin/Build.ps1 -Published -GameDir (Join-Path $HOME 'mnms_td_r18')
 
 공개 전에는 버전별 ZIP과 SHA256SUMS를 한 쌍으로 보관한다. Release 빌드에서는 두 DLL에 디버그 심볼 경로를 내장하지 않는다. 플러그인 선언, 두 프로젝트 버전, 배포 안내의 버전이 일치해야 한다. 배포 경로 교체 실패 시 완료한 이동을 역순으로 취소한다. 잠금이 계속되면 오류에 표시된 이전 경로를 보존하고 확인한다.
 
-빌드 백업은 자동 삭제하지 않는다. 공간이 부족하면 다음 명령으로 이전 결과를 확인한다. 새 ZIP의 설치·복원과 해시 확인을 마친 뒤 불필요한 세대만 폴더 단위로 별도 보관하거나 정리한다. 설치 백업은 배포본의 Restore.ps1 -ListBackups로 따로 조회한다.
+## 작업 폴더 정리
+
+빌드 과정에서는 이전 산출물을 자동 삭제하지 않는다. 빌드가 끝나면 저장소 루트에서 아래 첫 명령으로 후보를 확인한다. 두 번째 명령은 새 ZIP의 설치·복원과 해시 확인을 마친 뒤 별도로 실행한다. 검사와 정리 중에는 빌드나 대상 폴더 편집을 멈춘다.
 
 ~~~powershell
-Get-ChildItem -LiteralPath dist -Force -Directory -Filter '.previous-*' |
-    Where-Object { !$_.LinkType -and $_.Name -match '^\.previous-[a-f0-9]{32}$' } |
-    Select-Object Name, LastWriteTime, @{Name='MiB'; Expression={
-        [math]::Ceiling((Get-ChildItem -LiteralPath $_.FullName -File -Recurse | Measure-Object Length -Sum).Sum / 1MB)
-    }}
+python -B -X utf8 tools/release_package.py --list-previous --keep 2
+python -B -X utf8 tools/release_package.py --prune-previous --keep 2
 ~~~
+
+- `--keep`은 풀어 둔 이전 빌드 중 보관할 개수다. 기본은 상위 폴더 수정 시각이 최신인 두 개다. 0이면 모두 검사한다.
+- 대상은 `dist/.previous-<32자리 소문자 16진수>/MonmusuMod/`에 한정한다. 같은 폴더의 버전별 ZIP을 우선하고, 없으면 `dist/`의 해당 버전 ZIP을 대조한다. 모든 파일의 경로·크기·SHA-256이 같아야 정리한다. 링크, 추가 파일, 누락, 손상 등으로 검증하지 못한 폴더는 `SKIP` 사유를 확인하고 보존한다.
+- ZIP, 체크섬과 현재 빌드는 유지한다. 설치 백업은 게임 폴더에 별도로 보관한다. [설치기 백업 관리](../plugin/README_KO.md)에서 확인한다.
+- 작업 폴더에서는 승인 장부, 원문과 검수 이력, HOLD와 사용자 제외 기록, 원본·제작 근거, 진행 중인 작업, 최신 검증 회차와 그 보고서가 참조하는 원격 목록을 유지한다. 검증용 복제본은 미커밋·무시 파일을 점검하고 고유 기록과 Git 이력을 보관한 뒤 정리한다.
 
 ## 이미지 갱신
 
@@ -77,7 +81,7 @@ ZIP의 `payload/`에는 설치할 모드 파일만 둔다. 루트에는 `Setup.e
 
 `install.json`의 `manifest_sha256`은 동봉한 `payload/data/manifest.json` 원본 바이트의 SHA-256이다. 런타임의 `TranslationPackage.Identity`와 같은 기준이며 DLL·폰트 변경이나 버전의 선후 관계를 나타내지 않는다.
 
-모의 설치·실패·복원은 저장소 루트에서 다음과 같이 시험한다. 두 번째 쌍은 ZIP을 별도 폴더에 푼 뒤 실제 동봉 파일로 설치와 복원을 시험한다. 각 시험은 `work/phase14/` 아래에 별도 게임 폴더를 만든다. 실제 게임은 종료해 둔다.
+모의 설치·실패·복원은 저장소 루트에서 다음과 같이 시험한다. 두 번째 쌍은 ZIP을 별도 폴더에 푼 뒤 실제 동봉 파일로 설치와 복원을 시험한다. 실제 게임은 종료해 둔다. 각 시험이 성공하면 해당 실행에서 만든 `work/phase14/<실행 ID>`와 임시 보관 폴더만 정리한다. 실패 시 또는 `-KeepArtifacts`를 지정한 경우 조사용으로 보존한다.
 
 ```powershell
 powershell.exe -NoProfile -File plugin/Test-Install.ps1

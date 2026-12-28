@@ -1,6 +1,7 @@
 """Exercise local release handoff without game files, credentials or any network."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import os
 import re
 from urllib.parse import unquote
 import unittest
@@ -13,6 +14,87 @@ import setup_package
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_prune_only_identical_unpacked_builds(self):
+        with TemporaryDirectory() as tmp, patch.object(release, 'DIST', Path(tmp).resolve()):
+            dist = release.DIST
+            previous = dist / ('.previous-' + '1' * 32)
+            root = previous / 'MonmusuMod'
+            (root / 'payload').mkdir(parents=True)
+            build = root / 'BUILD.json'
+            build.write_bytes(b'{"version":"0.9.10"}')
+            dll = root / 'payload' / 'test.dll'
+            dll.write_bytes(b'old')
+            package = dist / 'MonmusuMod-0.9.10.zip'
+            with ZipFile(package, 'w') as archive:
+                for path in (build, dll):
+                    archive.write(path, path.relative_to(root))
+            sums = previous / 'SHA256SUMS'
+            sums.touch()
+            for name in ('MonmusuMod', '.previous-before-0.9.8/MonmusuMod'):
+                (dist / name).mkdir(parents=True)
+            with self.assertRaises(ValueError):
+                release.previous_builds(-1, True)
+            release.previous_builds(0)
+            release.previous_builds(prune=True)
+            self.assertTrue(build.exists())
+            dll.write_bytes(b'new')
+            release.previous_builds(0, True)
+            self.assertEqual(dll.read_bytes(), b'new')
+            dll.write_bytes(b'old')
+            extra = root / 'local'
+            extra.touch()
+            release.previous_builds(0, True)
+            extra.unlink()
+            local = previous / package.name
+            local.write_bytes(b'broken')
+            release.previous_builds(0, True)
+            self.assertTrue(dll.exists())
+            local.unlink()
+            # A concurrent build may write a new file during the digest pass.
+            original = release.sha
+            def insert_file(path):
+                extra.touch()
+                return original(path)
+            with patch.object(release, 'sha', insert_file):
+                release.previous_builds(0, True)
+            self.assertTrue(extra.exists())
+            extra.unlink()
+            release.previous_builds(0, True)
+            self.assertFalse(root.exists())
+            self.assertTrue(all(p.exists() for p in (sums, package, dist / 'MonmusuMod',
+                dist / '.previous-before-0.9.8/MonmusuMod')))
+
+    def test_nested_link_preserves_previous_build(self):
+        with TemporaryDirectory() as tmp, patch.object(release, 'DIST', Path(tmp).resolve()):
+            previous = release.DIST / ('.previous-' + 'a' * 32)
+            root = previous / 'MonmusuMod'
+            root.mkdir(parents=True)
+            build = root / 'BUILD.json'
+            build.write_bytes(b'{"version":"1.0.0"}')
+            outside = release.DIST / 'external'
+            outside.mkdir()
+            (outside / 'file').write_bytes(b'test')
+            link = root / 'data'
+            try:
+                link.symlink_to(outside, target_is_directory=True)
+            except OSError:
+                if os.name != 'nt':
+                    raise
+                # Standard Windows accounts can create a junction without developer mode.
+                from _winapi import CreateJunction
+                CreateJunction(str(outside), str(link))
+            try:
+                with ZipFile(previous / 'MonmusuMod-1.0.0.zip', 'w') as archive:
+                    archive.write(build, build.name)
+                    archive.write(outside / 'file', 'data/file')
+                release.previous_builds(0, True)
+                self.assertTrue(build.exists() and (outside / 'file').exists())
+            finally:
+                if link.is_symlink():
+                    link.unlink()
+                elif link.is_junction():
+                    link.rmdir()
+
     def test_future_release_inputs_require_tracking(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

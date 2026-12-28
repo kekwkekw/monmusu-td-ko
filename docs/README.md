@@ -9,6 +9,6 @@
 | 시나리오 번역·검수 | [운영 정본](OPERATOR_KO.md) · [배치](PRO_BATCH_KO.md) · [반환 형식](PRO_RETURN_KO.md) · [동결 정책](../HOLD_POLICY.md) |
 | UI와 Master 번역 | [UI 작업](../translation/ui/README_KO.md) · [Master 작업](MASTER_BATCH_KO.md) |
 | 폰트와 이미지 | [서체 선정](FONT_SELECTION_KO.md) · [폰트 생성](../plugin/Fonts/README_KO.md) · [이미지 작업](IMAGE_PIPELINE_KO.md) |
-| 빌드와 배포 | [배포 절차](RELEASE_KO.md) · [공개 데이터 의존성](PUBLIC_DATA_KO.md) |
+| 빌드와 배포 | [배포 절차](RELEASE_KO.md) · [작업 폴더 정리](RELEASE_KO.md#작업-폴더-정리) · [공개 데이터 의존성](PUBLIC_DATA_KO.md) |
 | 출처·이용 조건 확인 | [라이선스 범위](LICENSING_KO.md) · [외부 구성요소](../THIRD_PARTY.md) · [참조 기록](UPSTREAM_KO.md) |
 | 이전 버전 조사 | [변경 이력](../CHANGELOG.md) · [과거 검증 기록](HISTORY_INDEX_KO.md) |

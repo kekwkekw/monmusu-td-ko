@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 # Isolated Windows fixtures only. No real game, loader, CDN or changes to the registry.
-param([string]$PackageDir)
+param([string]$PackageDir, [switch]$KeepArtifacts)
 $ErrorActionPreference = 'Stop'
 foreach ($name in 'Install.Common.ps1','Install.ps1','Restore.ps1','Test-Install.ps1') {
   $tokens = $errors = $null
@@ -10,7 +10,42 @@ foreach ($name in 'Install.Common.ps1','Install.ps1','Restore.ps1','Test-Install
 }
 
 $base = [IO.Path]::GetFullPath("$PSScriptRoot/../work/phase14")
-$root = Join-Path $base ([guid]::NewGuid().ToString('N'))
+$runId = [guid]::NewGuid().ToString('N')
+$root = Join-Path $base $runId
+$tempBase = [IO.Path]::GetFullPath([IO.Path]::GetTempPath())
+$offsite = Join-Path $tempBase "mm-archive-$runId"
+function Assert-FixturePath([string]$Path) {
+    $dir = [IO.DirectoryInfo]::new($Path)
+    while ($dir) {
+        if ($dir.Exists -and ($dir.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+            throw "Linked test folder: $dir"
+        }
+        $dir = $dir.Parent
+    }
+}
+function Remove-FixtureTree([string]$Path) {
+    $absolute = [IO.Path]::GetFullPath($Path)
+    if ($runId -notmatch '^[a-f0-9]{32}$' -or $absolute -notin @(
+        (Join-Path $base $runId), (Join-Path $tempBase "mm-archive-$runId")
+    )) { throw "Unexpected test folder: $absolute" }
+    Assert-FixturePath $absolute
+    if (![IO.Directory]::Exists($absolute)) { return }
+    $safe = if ($absolute.StartsWith('\\')) { '\\?\UNC\' + $absolute.Substring(2) } else { '\\?\' + $absolute }
+    $stack = [Collections.Generic.Stack[IO.DirectoryInfo]]::new()
+    $stack.Push([IO.DirectoryInfo]::new($safe))
+    while ($stack.Count) {
+        foreach ($item in $stack.Pop().GetFileSystemInfos()) {
+            if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Linked test entry: $item" }
+            if ($item -is [IO.DirectoryInfo]) { $stack.Push($item) }
+        }
+    }
+    [IO.Directory]::Delete($safe, $true)
+    Write-Host "CLEANED $absolute"
+}
+foreach ($dir in $root,$offsite) {
+    Assert-FixturePath $dir
+    if (Test-Path -LiteralPath $dir) { throw "Test folder already exists: $dir" }
+}
 $game = Join-Path $root '게임 폴더 [모의]'
 $bep = "$game\BepInEx"
 $plugins = "$bep\plugins"
@@ -47,6 +82,7 @@ function Install-Fixture {
 function Restore-Fixture {
     & $restore -GameDir $game @args | ConvertFrom-Json
 }
+function Invoke-FixtureTests {
 Write-Host "PowerShell $($PSVersionTable.PSVersion) $root"
 Put-Fixture "$game\monster_musume_tdx.exe" ''
 function New-LoaderFixture($Base) {
@@ -115,7 +151,6 @@ Check-Fixture ([IO.File]::Exists("$plugins/ThirdParty.dll") -and [IO.File]::Exis
 if (!$full) {
     $second = Install-Fixture
     $outer = Install-Fixture
-    $offsite = Join-Path ([IO.Path]::GetTempPath()) ('mm-archive-'+[guid]::NewGuid().ToString('N'))
     [void][IO.Directory]::CreateDirectory($offsite)
     & {
         . $restore -GameDir $game -ListBackups | Out-Null
@@ -248,3 +283,15 @@ try {
 }
 Put-Fixture "$pkg/Restore.ps1" 'changed'
 Fail-Fixture { Install-Fixture } '스크립트 해시 불일치'
+}
+
+try {
+    Invoke-FixtureTests
+} catch {
+    Write-Warning "Test failed. Retained fixtures: $root $offsite"
+    throw
+}
+if (!$KeepArtifacts) {
+    if (!$PackageDir) { Remove-FixtureTree $offsite }
+    Remove-FixtureTree $root
+}
