@@ -2,13 +2,15 @@
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
+import stat
 import sys
 import uuid
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
+from zipfile import BadZipFile, ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 from ui_font_corpus import build
 from setup_package import compile_setup, loader_files
@@ -22,6 +24,103 @@ DIST = ROOT / 'dist'
 def sha(path):
     with path.open('rb') as stream:
         return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def plain_path(path, info=None):
+    if info is None:
+        info = path.lstat()
+    if stat.S_ISLNK(info.st_mode) or getattr(info, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+        raise ValueError(f'Linked or reparse path: {path}')
+    return info
+
+
+def previous_inventory(root):
+    plain_path(root)
+    inventory = {}
+    pending = [root]
+    while pending:
+        with os.scandir(pending.pop()) as entries:
+            for entry in entries:
+                path = Path(entry.path)
+                info = plain_path(path, entry.stat(follow_symlinks=False))
+                key = path.relative_to(root).as_posix()
+                if stat.S_ISDIR(info.st_mode):
+                    pending.append(path)
+                    key += '/'
+                elif not stat.S_ISREG(info.st_mode):
+                    raise ValueError(f'Unexpected entry: {key}')
+                inventory[key] = (info.st_size, info.st_mtime_ns)
+    return inventory
+
+
+def previous_copy(folder):
+    """Require a byte-identical ZIP outside the tree, including all extra files."""
+    root = folder / 'MonmusuMod'
+    for path in (folder, root, root / 'BUILD.json'):
+        plain_path(path)
+    metadata = json.loads((root / 'BUILD.json').read_bytes())
+    version = metadata.get('version') if isinstance(metadata, dict) else None
+    if not isinstance(version, str) or not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', version):
+        raise ValueError('Missing release version')
+    package = folder / f'MonmusuMod-{version}.zip'
+    if not package.exists():
+        package = DIST / package.name
+    original = plain_path(package)
+    inventory = previous_inventory(root)
+    with ZipFile(package) as archive:
+        names = set(archive.namelist())
+        if len(names) != len(archive.infolist()):
+            raise ValueError('Duplicate ZIP member')
+        dirs = {part.as_posix() + '/' for name in names for part in Path(name).parents if part != Path('.')}
+        if inventory.keys() != names | dirs:
+            raise ValueError('Extra or missing files or directories')
+        size = 0
+        for entry in archive.infolist():
+            key = entry.filename
+            if entry.is_dir() or inventory[key][0] != entry.file_size:
+                raise ValueError(f'Invalid file: {key}')
+            with archive.open(entry) as stream:
+                if hashlib.file_digest(stream, 'sha256').hexdigest() != sha(root / key):
+                    raise ValueError(f'Content mismatch: {key}')
+            size += entry.file_size
+    latest = plain_path(package)
+    if (original.st_size, original.st_mtime_ns) != (latest.st_size, latest.st_mtime_ns) or previous_inventory(root) != inventory:
+        raise ValueError('Build changed during verification')
+    return package, size
+
+
+def previous_builds(keep=2, prune=False):
+    """Keep ZIPs, checksums and unknown directories even on explicit cleanup."""
+    if keep < 0:
+        raise ValueError('keep must be nonnegative')
+    if DIST.resolve() != DIST.absolute():
+        raise ValueError('Redirected dist')
+    plain_path(DIST)
+    folders = []
+    for folder in DIST.iterdir():
+        if not re.fullmatch(r'\.previous-[0-9a-f]{32}', folder.name):
+            continue
+        try:
+            stamp = plain_path(folder).st_mtime_ns
+            if (folder / 'MonmusuMod').is_dir():
+                folders.append((stamp, folder))
+        except (ValueError, OSError) as error:
+            print('SKIP', folder, error)
+    for i, (_, folder) in enumerate(sorted(folders, reverse=True)):
+        root = folder / 'MonmusuMod'
+        if i < keep:
+            print('KEEP', root)
+            continue
+        try:
+            package, size = previous_copy(folder)
+            if root.resolve(strict=True) != DIST / folder.name / 'MonmusuMod':
+                raise ValueError('Redirected build')
+        except (OSError, ValueError, BadZipFile, RuntimeError) as error:
+            print('SKIP', root, error)
+            continue
+        if prune:
+            shutil.rmtree(root)
+        print('PRUNED' if prune else 'CANDIDATE', size, root, 'ZIP', package, flush=True)
 
 
 def assets():
@@ -164,7 +263,18 @@ if __name__ == '__main__':
     parser.add_argument('--stage', type=Path)
     parser.add_argument('--published', action='store_true')
     parser.add_argument('--check-loader', action='store_true', help='Verify local loader dependencies without downloads')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--list-previous', action='store_true', help='List verified redundant unpacked builds')
+    mode.add_argument('--prune-previous', action='store_true', help='Remove only verified redundant unpacked builds')
+    parser.add_argument('--keep', type=int, help='Newest unpacked previous builds to keep (default 2)')
     args = parser.parse_args()
+    if args.list_previous or args.prune_previous:
+        if args.stage or args.published or args.check_loader:
+            parser.error('Use previous build maintenance separately')
+        previous_builds(2 if args.keep is None else args.keep, args.prune_previous)
+        sys.exit(0)
+    if args.keep is not None:
+        parser.error('--keep requires --list-previous or --prune-previous')
     if args.check_loader:
         list(loader_files())
     if args.stage:

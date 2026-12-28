@@ -11,5 +11,6 @@
 | 2026-11-19 | [UI 표시와 외곽선](../plugin/UI_DISPLAY_RUNTIME_20261119_KO.md) |
 | 0.9.8 | [텍스트·이미지·폰트 통합 배포](https://github.com/kekwkekw/monmusu-td-ko/releases/tag/v0.9.8) |
 | 0.9.9 | [통합 설치기와 로더 복구](https://github.com/kekwkekw/monmusu-td-ko/releases/tag/v0.9.9) |
+| 0.9.10 | [전투 이미지 판별·F2 전환·설치 백업 관리](https://github.com/kekwkekw/monmusu-td-ko/releases/tag/v0.9.10) |
 
 [API 작업 기록](NOVEL_API_KO.md)과 [효율화 검토](NOVEL_EFFICIENCY_R1_KO.md)는 보류된 경로를 설명한다. 새 번역 배치는 [운영 안내](OPERATOR_KO.md)를 따른다.

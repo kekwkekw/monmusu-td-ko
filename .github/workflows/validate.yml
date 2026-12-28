@@ -9,8 +9,13 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}-${{ (github.ref == 'refs/heads/main' || github.ref_type == 'tag' || github.event_name == 'workflow_dispatch') && github.run_id || 'latest' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref_type == 'branch' && github.ref != 'refs/heads/main') }}
+
 jobs:
   offline-tests:
+    timeout-minutes: 45
     name: Offline tests (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
@@ -18,7 +23,9 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out repository
+        uses: actions/checkout@v4
+        timeout-minutes: 15
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
@@ -42,6 +49,7 @@ jobs:
         run: python -X utf8 tools/update/cli.py mod-package --published
 
   windows-installer:
+    timeout-minutes: 45
     name: Installer (${{ matrix.shell }})
     runs-on: windows-latest
     strategy:
@@ -49,7 +57,9 @@ jobs:
       matrix:
         shell: [powershell, pwsh]
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out repository
+        uses: actions/checkout@v4
+        timeout-minutes: 15
       - name: Parse scripts and test staged installation, rollback and restore
         shell: pwsh
         run: ${{ matrix.shell }} -NoProfile -NonInteractive -File ./plugin/Test-Install.ps1
@@ -65,6 +75,7 @@ jobs:
         run: python -X utf8 -m unittest discover -s tools -p test_setup.py -v
 
   runtime-core-tests:
+    timeout-minutes: 35
     name: Runtime core (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
@@ -72,7 +83,9 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out repository
+        uses: actions/checkout@v4
+        timeout-minutes: 15
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: |

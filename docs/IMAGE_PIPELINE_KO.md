@@ -1,10 +1,10 @@
 # 이미지 선별과 치환
 
-> 아래에는 초기 10종의 시험 기록이 포함되어 있습니다. 현재 [원본 재연결](IMAGE_REBIND_KO.md) 및 [배포 절차](RELEASE_KO.md)를 함께 참고하세요.
+## 0.9.10 운영 기준
 
-이미지는 Novel 행과 별도로 관리한다. 원본 텍스트·이미지·출처를 보존하고, 문자 후보 선별, 문구 검수, 그래픽 제작, 실기 확인을 서로 다른 상태로 기록한다. 현재 원본 범위는 2026-10-28 보존 스냅샷이다. OCR 결과는 의미 검수나 글자 유무의 확정 판정이 아니다.
+0.9.10은 `monmusu-images-v2`의 승인 규칙 1,945개를 사용한다. [배포 절차](RELEASE_KO.md)에 따라 검수 근거와 PNG를 대조하고 런타임 매니페스트의 `artwork_v2`에 목록과 파일 해시를 포함한다. 기동 시 목록을 읽고 PNG는 필요할 때 검증한다. 게임 업데이트에 따른 원본 판별과 전투 이미지 검증은 [원본 재연결](IMAGE_REBIND_KO.md)을 따른다.
 
-현재 첫 10개 선택본은 **2026-11-03 정본 비율 보존 후보**다. `work/images/first10/canonical-handoff-20261103/candidate/png/`를 로컬 `images-canonical-20261103`으로 설치했고, 두 창 크기에서 홈·도감·정렬 팝업·상점 왕복과 10개 교체를 확인했다. 아래 v1 및 chat-option1 제작 설명은 역사 기록이다. 새 제작 기준과 최신 실기는 `handover/IMAGES_CANONICAL_20261103.md`, 개별 해시와 상태는 `work/images/first10/canonical-runtime-20261103/result.json`을 따른다. 정본 전체 도안의 동일 X/Y 배율을 유지하며, 구 일본어 알파 동일성 조건이나 강제 글자 폭 맞춤을 다시 적용하지 않는다.
+이미지는 Novel 행과 별도로 관리한다. 원본 텍스트·이미지·출처를 보존하고, 문자 후보 선별, 문구 검수, 그래픽 제작, 실기 확인을 서로 다른 상태로 기록한다. 최초 선별 근거는 2026-10-28 보존 스냅샷이다. OCR 결과는 의미 검수나 글자 유무의 확정 판정이 아니다.
 
 ## 전체 이미지 선별
 
@@ -53,7 +53,7 @@ python tools/image_report.py --out work/images/20261028
 
 Sprite의 선별용 이미지는 atlas에서 잘라 회전·별도 알파를 적용한 경계 영역이다. 복잡한 폴리곤 마스크는 적용하지 않아 인접 그림까지 후보에 포함될 수 있다. 제작용 이미지는 원래 canvas, trim offset, pivot, border, pixels-per-unit을 확인해야 한다. 첫 14개 표본은 UnityPy의 원본 Sprite/Texture export와 크기 및 RGBA가 모두 일치했다.
 
-## 첫 제작 묶음
+## 2026-11-02~03 초기 10종 제작 기록
 
 하단 메뉴 7개와 `Common_FontImageReceived`, `Shop_ImageSpeechbubble1`, `Unitlist_BtnSortOff`가 대상이다. 로컬 초벌과 출처 연결은 `work/images/first10/draft.json`에 있다. 글자 전용 하단 메뉴에는 메이플스토리 Bold, 공통 안내 이미지에는 RHR Bold 역할을 적용한다. 최종 그래픽과 실기 확인 상태는 해당 작업 폴더의 기록으로 확인한다.
 
@@ -65,19 +65,21 @@ work/image-tools-venv/Scripts/python.exe tools/render_ui_images.py
 
 `receipt.json`은 생성 당시의 출처·폰트·출력 해시와 편집 범위, `review.json`은 출력 해시에 연결된 별도 로컬 그래픽 확인이다. 재생성 후에는 review의 receipt/output 해시를 대조해야 하며 이전 판정을 자동 승계하지 않는다. 원본 대비표는 `comparison.png`, 축소본은 `comparison-preview.png`다. 사용자 요청에 따라 새 PNG의 설치·실기 확인은 이후로 미뤘다.
 
-이후 같은 날 사용자가 ChatGPT에서 검수한 새 디자인 ZIP을 제공하고 적용·실기를 요청했다. 현재 선택본은 `work/images/first10/chat-option1/adapted/png/`의 10개다. `tools/adapt_ui_design_refs.py`는 시안의 글자 형태/효과를 분리·정리하여 원래 canvas에 조판하고, 안내 이미지의 배경과 테두리는 원본을 기준으로 복원한다. 생성형 시안의 폰트가 Maple/RHR 원본 파일과 동일하다고 주장하지 않는다. 기존 게임 텍스트 서체 설정은 변경하지 않았다.
+이후 같은 날 사용자가 ChatGPT에서 검수한 새 디자인 ZIP을 제공하고 적용·실기를 요청했다. 이 단계의 선택본은 `work/images/first10/chat-option1/adapted/png/`의 10개다. `tools/adapt_ui_design_refs.py`는 시안의 글자 형태/효과를 분리·정리하여 원래 canvas에 조판하고, 안내 이미지의 배경과 테두리는 원본을 기준으로 복원한다. 생성형 시안의 폰트가 Maple/RHR 원본 파일과 동일하다고 주장하지 않는다. 기존 게임 텍스트 서체 설정은 변경하지 않았다.
 
 10개 모두 MonmusuMod 0.3.0에서 `MM_IMAGE_APPLIED`와 실제 화면을 확인했다. 홈·도감·정렬 팝업 개폐·상점 왕복을 점검했고 최종 로그의 이미지 실패/미매칭은 0건이다. 게임 1.0.62 업데이트로 바뀐 내장 `Common-f2faa126`을 직접 추출해 대조했고, 도감에 사용된 다운로드 `Common-81391c17`은 실기 식별값과 화면 경로를 연결했다. 다운로드 atlas의 독립 픽셀 추출과 전 게임 화면 검증은 이번 결과에 포함하지 않는다. 근거: `work/images/first10/chat-option1/runtime/result.json`. 공개 catalog 편입·GitHub 게시는 아직 하지 않았다.
 
-현재 배포 후보는 `monmusu-images-v2`를 사용한다. [배포 절차](RELEASE_KO.md)에 따라 검수 근거와 PNG를 확인하고 runtime manifest의 artwork_v2에 목록과 파일 해시를 포함한다. 초기 10개 작업 기록은 당시 시안과 실기 표본에 해당한다.
+이후 채택된 첫 10개 선택본은 **2026-11-03 정본 비율 보존 후보**다. `work/images/first10/canonical-handoff-20261103/candidate/png/`를 로컬 `images-canonical-20261103`으로 설치했고, 두 창 크기에서 홈·도감·정렬 팝업·상점 왕복과 10개 교체를 확인했다. 당시 제작 기준과 실기는 `handover/IMAGES_CANONICAL_20261103.md`, 개별 해시와 상태는 `work/images/first10/canonical-runtime-20261103/result.json`을 따른다. 정본 전체 도안의 동일 X/Y 배율을 유지하며, 구 일본어 알파 동일성 조건이나 강제 글자 폭 맞춤을 다시 적용하지 않는다.
 
-## GCMod에서 적용한 부분과 차이
+## 초기 구현과 GCMod 비교
 
 사용자의 `D:/GC_WORK/gctrans-crawler/source/GCMod.Candidate/`에 있는 ImagePatch, ImageCatalog, ImageCache를 참고했다. 원본 AssetBundle/공유 Texture를 수정하지 않고 Image의 sprite/overrideSprite 또는 RawImage의 texture 참조를 바꾸는 방식, PNG 검증, 재사용 cache, override가 없을 때 새 override를 만들지 않는 처리를 적용했다. 관련 MIT 고지는 `plugin/THIRD_PARTY/`에 보존했다.
 
 몬타디에서는 이름·크기 외에 실제 UI 경로와 원본 texture 이름/크기를 함께 비교한다. 중복되는 selector가 둘 이상이면 임의로 하나를 선택하지 않는다. catalog 수량에 GCMod의 256개 제한을 가져오지 않았다. 원본 객체 ID는 제작 출처이며 런타임에서 직접 얻는 ID로 오인하지 않는다. 향후 같은 화면·같은 텍스처 식별값을 공유하는 동적 배너는 로드 경로/픽셀 식별을 추가해야 한다.
 
-기존 PackageCache가 descriptor와 PNG를 모두 받은 뒤 완성된 버전만 선택한다. Unity Texture/Sprite 생성은 Unity UI callback에서 필요한 항목에 한해 수행한다. RawImage의 부분 UV와 SpriteRenderer/Spine/커스텀 material은 이 첫 UI 교체 구현의 적용 범위 밖이다. 해당 사용처는 별도 구현·검증한다. XUnity는 계속 비활성으로 유지한다.
+초기 PackageCache는 descriptor와 PNG를 모두 받은 뒤 완성된 버전만 선택했다. Unity Texture/Sprite 생성은 Unity UI callback에서 필요한 항목에 한해 수행한다. RawImage의 부분 UV와 SpriteRenderer/Spine/커스텀 material은 이 첫 UI 교체 구현의 적용 범위 밖이다. 해당 사용처는 별도 구현·검증한다. XUnity는 계속 비활성으로 유지한다.
+
+## 현재 로컬 검증
 
 이미지 목록은 기동 시 읽고 개별 PNG는 필요한 시점에 검증한다. 수정한 원본과 한글 PNG의 구분 및 장면별 원본 판별은 [이미지 갱신 안내](IMAGE_REBIND_KO.md)를 따른다.
 
