@@ -117,6 +117,22 @@ if (!$full) {
     $outer = Install-Fixture
     $offsite = Join-Path ([IO.Path]::GetTempPath()) ('mm-archive-'+[guid]::NewGuid().ToString('N'))
     [void][IO.Directory]::CreateDirectory($offsite)
+    & {
+        . $restore -GameDir $game -ListBackups | Out-Null
+        $hasher = [Security.Cryptography.SHA256]::Create()
+        $folder = "$($second.backup)\previous"
+        $inventory = Get-ModTree $folder
+        $block = [IO.File]::Open("$folder\MonmusuMod.dll",'Open','Read','None')
+        try { Fail-Fixture { New-ModArchiveCopy $folder "$offsite\retry" $inventory 'unused' } '백업 복사' }
+        finally { $block.Dispose() }
+        Fail-Fixture { New-ModArchiveCopy $folder "$offsite\retry" $inventory 'invalid' } '보관본 비교 실패'
+        $hasher.Dispose()
+        Check-Fixture (![IO.Directory]::GetFileSystemEntries($offsite).Length) 'incomplete copies cleaned after lock and digest mismatch'
+    }
+    $lock = [IO.File]::Open("$($second.backup)/previous/MonmusuMod.dll",'Open','Read','None')
+    try { Fail-Fixture { & $restore -GameDir $game -BackupId $second.id -ArchiveTo $offsite } '백업 파일' }
+    finally { $lock.Dispose() }
+    Check-Fixture (![IO.Directory]::Exists("$offsite/$($second.id)") -and ![IO.File]::Exists("$($second.backup)/archived.json")) 'failed inventory can retry to the same folder'
     $arch = & $restore -GameDir $game -BackupId $second.id -ArchiveTo $offsite | ConvertFrom-Json
     Check-Fixture ($arch.status -eq 'ARCHIVED' -and [IO.File]::Exists("$($second.backup)/archived.json") -and
         ![IO.Directory]::Exists("$($second.backup)/previous")) "offload older plugin to $offsite"
@@ -131,12 +147,17 @@ if (!$full) {
     $lock = [IO.File]::Open($config,'Open','Read','Read')
     try { Fail-Fixture { Restore-Fixture } '.+' } finally { $lock.Dispose() }
     Check-Fixture ([IO.File]::ReadAllText("$target/installation.id") -eq $second.id) 'restore rollback'
+    Check-Fixture ([IO.File]::Exists("$($second.backup)/previous/installation.id") -and
+        ![IO.Directory]::GetDirectories($second.backup,'previous.partial-*').Length -and
+        !([IO.Directory]::GetFiles($second.backup) -match '\\[0-9a-f]{32}\.(json|cfg)$')) 'verified local copy survives, no transfer or marker debris'
+    [IO.Directory]::Move($arch.backup,"$($arch.backup)-offline")
     Check-Fixture ((Restore-Fixture).status -eq 'RESTORED' -and [IO.File]::ReadAllText("$target/installation.id") -eq $first.id) 'restore previous installation ID'
     $store = Join-Path $root '보관'
     [void][IO.Directory]::CreateDirectory($store)
     $listed = @(& $restore -GameDir $game -ListBackups | Where-Object Id -eq $second.id)
     Check-Fixture ($listed.Count -eq 1 -and $listed[0].Restored) 'backup inventory'
     Fail-Fixture { & $restore -GameDir $game -BackupId $first.id -ArchiveTo $store } '복원 완료'
+    # The same-volume path has no hasher. An accidental content read would fail here.
     $moved = & $restore -GameDir $game -BackupId $second.id -ArchiveTo $store | ConvertFrom-Json
     Check-Fixture ($moved.status -eq 'ARCHIVED' -and [IO.File]::Exists("$store/$($second.id)/restored.json")) 'opt-in restored archive'
     Put-Fixture "$pkg/payload/data/manifest.json" 'new data'
@@ -192,6 +213,15 @@ Check-Fixture ($actual.Length -ge 260 -and [IO.File]::ReadAllText("\\?\$actual")
 $result = & $restore -GameDir $deep | ConvertFrom-Json
 Check-Fixture ($result.status -eq 'RESTORED' -and ![IO.Directory]::Exists("$deep/BepInEx/plugins/MonmusuMod") -and
     ![IO.File]::Exists("$deep/BepInEx/config/kekwkekw.monmusu.ko.cfg")) 'first install restored with no previous config'
+$nested = "$($long.backup)\installed\linked"
+[void](New-Item -ItemType Junction -Path $nested -Target $outside)
+try {
+    Fail-Fixture { & $restore -GameDir $deep -BackupId $long.id -ArchiveTo $store } '연결된'
+    Check-Fixture (![IO.Directory]::Exists("$store/$($long.id)") -and
+        [IO.File]::ReadAllText("$outside/sentinel") -eq 'test') 'metadata-only move rejects nested junction'
+} finally {
+    if ((Get-Item -LiteralPath $nested).LinkType -eq 'Junction') { [IO.Directory]::Delete($nested) }
+}
 
 $real = Join-Path $root '실제 위치'
 $aliasGame = Join-Path $root 'DMM Link'

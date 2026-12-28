@@ -8,9 +8,36 @@ from zipfile import ZipFile
 from unittest.mock import patch
 
 import release_package as release
+import release_sources
+import setup_package
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_future_release_inputs_require_tracking(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            required = {'plugin/Setup/Future.cs', 'plugin/NewProject/Sub/New.cs',
+                        'plugin/Other.ps1', 'tools/update/next.py', 'tools/test_future.py'}
+            for name in required | {'plugin/NewProject/obj/Auto.cs', 'plugin/NewProject/bin/Output.cs'}:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.touch()
+            for name in required:
+                with self.subTest(name=name), self.assertRaisesRegex(ValueError, re.escape(name)):
+                    release_sources.check_coverage(root, required - {name})
+            release_sources.check_coverage(root, required)
+
+    def test_loader_preflight_is_local(self):
+        with TemporaryDirectory() as tmp, patch.object(setup_package, 'DEPS', Path(tmp)), \
+                patch.object(setup_package.subprocess, 'run') as run:
+            (Path(tmp) / 'BepInEx.zip').write_bytes(b'wrong')
+            with self.assertRaises(ValueError) as caught:
+                list(setup_package.loader_files())
+            for expected in ('BepInEx.zip', 'BepInEx-source.zip', 'Il2CppInterop-source.zip',
+                             'UnityDoorstop-source.zip', 'setup_package.py --fetch'):
+                self.assertIn(expected, str(caught.exception))
+            run.assert_not_called()
+
     def test_public_links(self):
         root = release.ROOT
         readme = (root / 'README.md').read_text('utf8')

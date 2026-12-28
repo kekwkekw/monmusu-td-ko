@@ -40,6 +40,13 @@ def refresh(base, atlas, out, version, texture=None, gpu=None, fixed=None):
     refs = [decisions['summary']]
     other = read(fixed) if fixed else None
     if other:
+        if other.get('asset_version', version) != version:
+            raise ValueError('Battle evidence belongs to a different asset version')
+        if 'asset_version' in other:
+            expected = {e['id'] for e in entries if any(
+                s['evidence'].startswith('battle:') for s in e['source_textures'])}
+            if (set(other['entries']) | set(other['pointers'])) != expected:
+                raise ValueError('Incomplete battle evidence')
         refs.append(other)
     if cumulative:
         if gpu or texture:
@@ -113,7 +120,13 @@ def refresh(base, atlas, out, version, texture=None, gpu=None, fixed=None):
                 raise ValueError('Fixed atlas origin mismatch ' + ident)
             battle = any(k in item['texture'] for k in ('-Battle-', '-BattleResult-'))
             origin = ('battle:' + version + ':' if battle else 'event:') + item['source_sha256'] + ':' + str(item['path_id'])
-            e['source_textures'][0].update(region=rect(item), rgba_sha256=[item['rgba_sha256']], evidence=origin)
+            source = e['source_textures'][0]
+            if cumulative and battle:
+                if source['evidence'].split(':')[2:] != [item['source_sha256'], str(item['path_id'])]:
+                    raise ValueError('Changed battle evidence ' + ident)
+                source['evidence'] = origin
+            else:
+                source.update(region=rect(item), rgba_sha256=[item['rgba_sha256']], evidence=origin)
             counts['battle' if battle else 'event'] += 1
             continue
         if cumulative:
@@ -161,6 +174,9 @@ def refresh(base, atlas, out, version, texture=None, gpu=None, fixed=None):
                    catalog=hashlib.sha256((out/'images.json').read_bytes()).hexdigest(),
                    rules=len(entries), pngs=len({e['file'] for e in entries}), rules_by_kind=counts,
                    decisions=decisions['summary']['decisions'], withheld=len(changes), gpu_sources=len(extras))
+    summary['stale_battle_ids'] = [
+        e['id'] for e in entries if any(s['evidence'].startswith('battle:') and
+        not s['evidence'].startswith(f'battle:{version}:') for s in e['source_textures'])]
     emit(out/'summary.json', summary)
     return summary
 

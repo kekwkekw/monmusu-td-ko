@@ -97,7 +97,9 @@ def inventory(path, atlas_name, out, tag, *, save_canvases=True):
         if o.type.name == "AssetBundle":
             bundle = o.read()
             logical = bundle.m_Name
-            for key, info in bundle.m_Container.items():
+            # UnityPy 1.25 preserves duplicate keys as pairs, 1.10 returns a dict.
+            pairs = bundle.m_Container
+            for key, info in (pairs.items() if isinstance(pairs, dict) else pairs):
                 containers[info.asset.path_id] = key
     tex_by_id = {o.path_id: o for o in objs if o.type.name == "Texture2D"}
     decoded = {}

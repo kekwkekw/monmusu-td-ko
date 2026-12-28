@@ -13,6 +13,7 @@ public static class PackageCache
     {
         var source = new ReleaseSource(origin);
         var state = source.StateRoot(cacheRoot);
+        CacheMaintenance.Selected(cacheRoot, state, warning);
         string receipt = Path.Combine(state, "bundled.txt");
         string manifest = Path.Combine(bundledRoot, "manifest.json");
         // An absent receipt is a first launch. Never acknowledge a changed bundle
@@ -34,7 +35,9 @@ public static class PackageCache
             catch (Exception ex) { warning("Bundle comparison failed: " + ex.Message); }
         }
         // An unscoped legacy pointer alone is not evidence of origin.
-        bool legacy = !File.Exists(receipt) && !File.Exists(Path.Combine(state, "active.txt")) && !File.Exists(Path.Combine(state, "previous.txt"));
+        bool legacy = !File.Exists(receipt) && !File.Exists(Path.Combine(state, "active.txt")) &&
+            !File.Exists(Path.Combine(state, "previous.txt")) && !File.Exists(Path.Combine(state, "retired-active.txt")) &&
+            !File.Exists(Path.Combine(state, "retired-previous.txt"));
         foreach (string filename in new[] { "active.txt", "previous.txt" })
         {
             var pointer = Path.Combine(legacy ? cacheRoot : state, filename);
@@ -46,6 +49,7 @@ public static class PackageCache
                 if (legacy && (!source.Mutable || source.Local(cacheRoot, name) == null)) continue;
                 var package = TranslationPackage.Load(Path.Combine(cacheRoot, "versions", name), includeNovels);
                 if (name != package.Identity) throw new InvalidDataException("Cached manifest identity changed");
+                if (legacy) CacheMaintenance.Selected(cacheRoot, cacheRoot, warning);
                 return package;
             }
             catch (Exception ex) { warning("Cached package rejected (" + filename + "): " + ex.Message); }

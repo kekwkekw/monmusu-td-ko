@@ -173,15 +173,18 @@ namespace MonmusuSetup
             string game = path.Text;
             busy = true;
             backups.Enabled = browse.Enabled = restore.Enabled = install.Enabled = false;
+            progress.Value = 0;
+            progress.Style = ProgressBarStyle.Marquee;
             status.Text = "백업별 용량을 확인하고 있습니다.";
             try {
                 string rows = await Task.Run(() => Program.Run("list",game,null));
-                using (var dialog = new Form {Text="백업 관리",Font=Font,ClientSize=new Size(650,330),
+                using (var dialog = new Form {Text="백업 관리",Font=Font,ClientSize=new Size(650,372),
                         StartPosition=FormStartPosition.CenterParent,MinimizeBox=false,MaximizeBox=false,FormBorderStyle=FormBorderStyle.FixedDialog})
-                using (var picker = new FolderBrowserDialog {Description="게임 폴더 밖의 보관 위치를 선택하세요."}) {
+                using (var picker = new FolderBrowserDialog {Description="게임 폴더 밖의 보관 위치를 선택하세요.",
+                        SelectedPath=Path.GetDirectoryName(game) ?? game}) {
                     var items = new ListBox {Bounds=new Rectangle(15,52,620,170),HorizontalScrollbar=true};
-                    var move = new Button {Text="선택한 백업 옮기기…",Bounds=new Rectangle(298,275,209,39),Enabled=false};
-                    var done = new Button {Text="닫기",Bounds=new Rectangle(520,275,115,39),DialogResult=DialogResult.Cancel};
+                    var move = new Button {Text="선택한 백업 옮기기…",Bounds=new Rectangle(298,317,209,39),Enabled=false};
+                    var done = new Button {Text="닫기",Bounds=new Rectangle(520,317,115,39),DialogResult=DialogResult.Cancel};
                     var lines = rows.Split(new[]{'\n'},StringSplitOptions.RemoveEmptyEntries).Select(x=>x.Split('|')).ToArray();
                     foreach (var row in lines) {
                         string kind = row[1]=="Restored" ? "복원 완료" : row[1]=="Previous" ? "이전 버전" :
@@ -202,16 +205,27 @@ namespace MonmusuSetup
                     };
                     dialog.Controls.AddRange(new Control[]{items,move,done,
                         new Label {Bounds=new Rectangle(15,16,620,30),Text=String.Format("게임 폴더의 백업 {0}개   ·   총 {1:N0} MiB",lines.Length,lines.Sum(x=>Int64.Parse(x[3])))},
-                        new Label {Bounds=new Rectangle(15,230,620,38),Text="현재 단계는 유지합니다. 이전 버전은 플러그인만, 복원 완료 항목은 전체를 옮깁니다."}});
+                        new Label {Bounds=new Rectangle(15,230,620,84),Text="현재 단계와 보존 기록은 유지하세요. 이전 버전은 플러그인만 옮깁니다.\n복원 완료 항목은 당시 설정과 파일을 포함합니다. 정리 전에 내용을 확인하세요.\n디스크 공간을 확보하려면 다른 드라이브를 선택하세요."}});
                     dialog.CancelButton=done;
                     if (dialog.ShowDialog(this)!=DialogResult.OK) return;
                     string id=lines[items.SelectedIndex][0], folder=picker.SelectedPath;
                     status.Text="선택한 백업을 확인하고 옮기는 중입니다.";
-                    string warnings = await Task.Run(()=>Program.Run("archive",game,p=>{},id,folder));
+                    string warnings = await Task.Run(()=>Program.Run("archive",game,p=>Report("백업을 확인하고 옮기고 있습니다.",p),id,folder));
+                    progress.Style = ProgressBarStyle.Continuous;
+                    progress.Value = 100;
                     MessageBox.Show(this,"백업을 보관했습니다.\n"+Path.Combine(folder,id)+"\n"+warnings,Text);
                 }
             } catch(Exception ex) { ShowError(ex); }
-            finally { busy=false; RefreshPlan(); }
+            finally { progress.Style=ProgressBarStyle.Continuous; progress.Value=0; busy=false; RefreshPlan(); }
+        }
+
+        void Report(string activity, int percent)
+        {
+            BeginInvoke(new Action(delegate {
+                progress.Style = ProgressBarStyle.Continuous;
+                progress.Value = percent;
+                status.Text = activity + "   " + percent + "%";
+            }));
         }
 
         void ShowError(Exception ex)
@@ -288,12 +302,8 @@ namespace MonmusuSetup
             progress.Style = ProgressBarStyle.Marquee;
             status.Text = fixing ? "동봉 로더를 복구하고 있습니다." : undo ? "이전 상태를 복원하고 있습니다." : "설치 파일을 확인하고 있습니다. 잠시 기다려 주세요.";
             try {
-                string warnings = await Task.Run(() => Program.Run(action,game,p =>
-                    BeginInvoke(new Action(delegate {
-                        progress.Style = ProgressBarStyle.Continuous;
-                        progress.Value = p;
-                        status.Text = "한국어 패치를 설치하고 있습니다.   " + p + "%";
-                    }))));
+                string activity = undo ? "이전 상태를 복원하고 있습니다." : fixing ? "로더를 복구하고 있습니다." : "한국어 패치를 설치하고 있습니다.";
+                string warnings = await Task.Run(() => Program.Run(action,game,p => Report(activity,p)));
                 progress.Style = ProgressBarStyle.Continuous;
                 progress.Value=100;
                 var message = fixing ? "로더를 복구했습니다. 패치 업데이트는 별도로 진행하세요." : undo ? "이전 설치 상태로 복원했습니다." : "설치가 완료됐습니다.\n평소처럼 게임을 실행하세요. F1은 설정, F2는 언어 전환입니다.";

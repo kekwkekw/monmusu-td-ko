@@ -33,7 +33,7 @@ function Check-Exit([string]$Step) { if ($LASTEXITCODE -ne 0) { throw "$Step fai
 $stage = $null
 Push-Location $root
 try {
-    & $Python -B -X utf8 tools/release_package.py
+    & $Python -B -X utf8 tools/release_package.py --check-loader
     Check-Exit 'Release metadata'
     & (Join-Path $PSScriptRoot 'Inspect-Game.ps1') -GameDir $game
     $stage = Join-Path $root ("dist/.build-" + [guid]::NewGuid().ToString('N'))

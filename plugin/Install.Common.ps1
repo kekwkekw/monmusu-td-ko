@@ -9,12 +9,50 @@ function Get-ModDirectory([string]$Path) {
     return $item.FullName.TrimEnd('\')
 }
 
+function Assert-ModReparse([string]$Path) {
+    # FindFirstFile reports the tag of the entry itself. Name-surrogates redirect
+    # a path. Cloud placeholders and compressed data need not redirect it.
+    if (!('MonmusuSetup.Reparse' -as [type])) {
+        Add-Type -TypeDefinition @'
+using System;
+using System.ComponentModel;
+using System.Runtime.InteropServices;
+namespace MonmusuSetup {
+    public static class Reparse {
+        [StructLayout(LayoutKind.Sequential, CharSet=CharSet.Unicode)]
+        struct FindData {
+            public uint attributes;
+            public System.Runtime.InteropServices.ComTypes.FILETIME creation, access, write;
+            public uint high, low, tag, reserved;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst=260)] public string name;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst=14)] public string alternate;
+        }
+        [DllImport("kernel32.dll", CharSet=CharSet.Unicode, SetLastError=true)]
+        static extern IntPtr FindFirstFile(string path, out FindData data);
+        [DllImport("kernel32.dll")] static extern bool FindClose(IntPtr handle);
+        public static bool Redirects(string path) {
+            FindData data;
+            var handle = FindFirstFile(path, out data);
+            if (handle == new IntPtr(-1)) throw new Win32Exception();
+            try {
+                if (data.tag == 0) throw new InvalidOperationException("Missing reparse tag");
+                return (data.tag & 0x20000000) != 0;
+            } finally { FindClose(handle); }
+        }
+    }
+}
+'@
+    }
+    try { $link = [MonmusuSetup.Reparse]::Redirects((Get-ModIoPath $Path -Extended).TrimEnd('\')) }
+    catch { throw "경로 연결 상태를 확인할 수 없습니다. $Path / $_" }
+    if ($link) { throw "연결된 설치 경로를 사용할 수 없습니다. $Path" }
+}
+
 function Assert-ModLocation([string]$Path) {
-    # Check the actual kind, not just ReparsePoint (also used by cloud placeholders).
     try { $item = Get-Item -LiteralPath $Path -Force -ErrorAction Stop }
     catch [System.Management.Automation.ItemNotFoundException] { return }
-    if ($item -and ($item.LinkType -eq 'Junction' -or $item.LinkType -eq 'SymbolicLink')) {
-        throw "연결된 설치 경로를 사용할 수 없습니다. $Path"
+    if ($item -and ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        Assert-ModReparse $item.FullName
     }
 }
 
@@ -102,7 +140,7 @@ function Read-ModConfig([string]$Path) {
 }
 
 function Get-ModDigest([string]$Path) {
-    if (![IO.File]::Exists($Path)) { throw "파일 누락. ZIP 전체 압축 해제와 백신 격리 내역을 확인하세요. $Path" }
+    if (![IO.File]::Exists($Path)) { throw "파일을 찾을 수 없습니다. 경로와 드라이브 연결 또는 백신 격리 내역을 확인하세요. $Path" }
     $stream = Invoke-ModIo { [IO.File]::OpenRead($Path) }
     try { return [BitConverter]::ToString($hasher.ComputeHash($stream)).Replace('-','') }
     finally { $stream.Dispose() }
@@ -230,6 +268,8 @@ function Test-ModExclusive {
         Assert-ModLocation $dir
         if (![IO.Directory]::Exists($dir)) { continue }
         foreach ($entry in [IO.Directory]::EnumerateFileSystemEntries($dir)) {
+            if ($dir -eq $plugins -and [IO.Path]::GetFileName($entry) -in 'README (AutoTranslator).md','README.md' -and
+                [IO.File]::Exists($entry) -and !([IO.File]::GetAttributes($entry) -band [IO.FileAttributes]::ReparsePoint)) { continue }
             if ($entry -ne $target) { return $false }
         }
     }
@@ -267,6 +307,10 @@ function Get-ModLoaderMode {
         } else {
             if (!$reason) {
                 foreach ($item in $origin.files.PSObject.Properties) {
+                    # Documentation is optional at startup. Keep the original
+                    # inventory intact for actual repair and loader removal.
+                    if ($item.Name -in 'BepInEx\core\BepInEx.Core.xml','BepInEx\core\BepInEx.Unity.Common.xml',
+                        'BepInEx\core\BepInEx.Preloader.Core.xml','BepInEx\core\BepInEx.Unity.IL2CPP.xml') { continue }
                     $file = [IO.FileInfo]::new((Get-ModIoPath "$game\$($item.Name)"))
                     if (!$file.Exists -or ($file.Extension -eq '.dll' -and !$file.Length)) {
                         $reason = $item.Name

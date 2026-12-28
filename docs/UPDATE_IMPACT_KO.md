@@ -29,6 +29,31 @@ $next = 'work/update-next'
 - `--audit <조사폴더>`는 12월 26일 조사 형식에 맞춘 입력이다. `manifest/summary.json`의 이전·현재 버전과 `manifest/assets.json`의 번들 키를 대조한다. `manifest/missing3.json`이 있으면 별도 수신본도 확인한다. 실제 파일과 기록의 해시가 일치한 변경분만 영수증 없이 새 색인에 보탤 수 있다. `text`와 `images`의 기존 대조 결과를 별도로 요약한다.
 - `--image-results <회차폴더>`는 해당 회차의 `common/decisions.json`, `texture/evidence.json`, `catalog/summary.json`, `catalog/changes.json`, `catalog/bindings.json`을 해시와 함께 연결한다. 다른 조사 파일은 `--comparison <파일>`로 반복해서 연결할 수 있다. 회차 결과가 바뀐 뒤 다시 실행해 기록을 갱신한다.
 
+## 회차 단위 실행
+
+저장소 루트의 PowerShell에서 수집기용 Python 환경을 사용한다. 이전 폴더에는 `remote/`와 `containers.jsonl`이 필요하다. 이전에 `round prepare`로 만든 폴더라면 `report.json`의 수집 위치와 `impact/containers.jsonl`을 사용한다. 외부 수집본을 재사용했다면 해당 폴더도 보존한다.
+
+```powershell
+$python = '.\extractor\.venv\Scripts\python.exe'
+& $python -X utf8 tools/update/cli.py round prepare --previous work/update-previous --out work/update-next
+```
+
+- 새 회차는 새 출력 폴더에서 시작한다. 이미 수집한 자료를 오프라인에서 분석하려면 `--current work/update-next/remote`를 지정한다. 내장 파일과 메타데이터는 설정에 지정한 현재 게임에서 읽는다.
+- 분석이 중단되면 같은 명령을 다시 실행한다. 완료된 `remote/`는 재수집하지 않는다. `pending.json`이 남은 경우 기본 수집기는 기존 스냅샷부터 이어받으며, 명시한 `--current`가 미완료이면 중단한다.
+- 미완료 분석의 `impact/`, `inputs/`, `common/`, `battle/`와 작업표는 `.interrupted-<ID>/`에 보존한 뒤 새로 만든다. 검수 파일은 이들 폴더 밖에 보관한다. 마지막에 `report.json`이 생성된 회차는 검토 필요 상태여도 덮어쓰지 않는다.
+- `REPORT_KO.md`에서 변경 범위와 분야별 `inputs/*-todo.json`을 확인한다. 시나리오는 같은 그리드·헤더·원문 셀이 양쪽에서 유일하게 일치한 이동 행에만 기존 번역을 제안한다. HOLD와 승인 기록은 유지한다. Master는 테이블·클래스·필드·원문을 대조한다. UI는 변경 번들의 표시 필드와 설치된 코드 문자열을 분류한다.
+- 독립 이미지 목록은 원본 위치와 픽셀 단위 후보를 구분한다. 전체 크기 스프라이트와 연결된 텍스처는 함께 살핀다. 사용자 제외는 기존 원본 해시에만 적용한다. 다른 아틀라스의 경로는 `inputs/atlases.json`, 삭제는 `inputs/removed.json`에 남긴다.
+- Common 변경 시 `common/index.html`에서 비교하고, 기존 규칙 밖의 캔버스 차이는 `common/unbound.json`으로 확인한다. 재압축에 따른 차이도 포함된다. 같은 원본 쌍을 검토한 기록만 `--reviews 경로`로 다시 사용한다. [전투 판정 절차](IMAGE_REBIND_KO.md)에 따른 `battle/catalog`는 로컬 검토용이다.
+- 종료 코드 2이면 오류 출력 또는 `inputs/issues.json`, `common/decisions.json`, `battle/report.json`을 확인한다. 정상 종료는 입력 준비까지 의미한다. 번역 및 의미검수, 승인본 반영은 분야별 기존 절차에서 수행한다.
+
+승인 데이터로 로컬 실행용 폴더를 만들 때는 다음 명령을 사용한다. 비어 있는 `dist/` 하위 폴더를 지정한다.
+
+```powershell
+& $python -X utf8 tools/update/cli.py round assemble --out work/update-next --destination dist/update-next
+```
+
+`assembly.json`에는 실제 포함한 매니페스트 해시와 이미지 버전, 수집 버전, 준비 이후 승인본 변경 여부가 기록된다. 승인 매니페스트에 없는 로컬 후보는 포함하지 않는다. 두 명령은 게임 설치나 Git·CDN 게시를 수행하지 않는다.
+
 ## 결과 해석
 
 |파일|확인할 항목|

@@ -95,7 +95,7 @@ def crop_sprite(flipped, rd):
     return im.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
 
 
-def scan_file(path, digest, pixels, standalone):
+def scan_file(path, digest, pixels, standalone, *, sprite_textures=None):
     import UnityPy
     from PIL import Image
     if standalone:
@@ -130,6 +130,8 @@ def scan_file(path, digest, pixels, standalone):
         if rd['texture']['m_FileID'] or (rd.get('alphaTexture') or {}).get('m_PathID'):
             raise ValueError(f'External or split-alpha texture: {path} / {path_id}')
         tex, flipped = textures[rd['texture']['m_PathID']]
+        if sprite_textures is not None:
+            sprite_textures[f'{digest}:{path_id}'] = f"{digest}:{rd['texture']['m_PathID']}"
         im = crop_sprite(flipped, rd)
         pixel = pixel_hash(im)
         if ptr.get('m_PathID') and not (pixels / (pixel + '.png')).exists():

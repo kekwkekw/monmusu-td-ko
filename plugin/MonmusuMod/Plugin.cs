@@ -16,7 +16,7 @@ namespace MonmusuMod;
 public sealed class Plugin : BasePlugin
 {
     public const string Guid = "kekwkekw.monmusu.ko";
-    const string PluginVersion = "0.9.9";
+    const string PluginVersion = "0.9.10";
     internal static Plugin Instance { get; private set; } = null!;
     TranslationPackage? package;
     internal TranslationPackage? Package => Volatile.Read(ref package);
@@ -88,7 +88,7 @@ public sealed class Plugin : BasePlugin
                     try
                     {
                         if (await edition.Next.ConfigureAwait(false) != null)
-                            CacheMaintenance.Trim(cache, edition.Package, msg => Log.LogInfo(msg));
+                            CacheMaintenance.Trim(cache, edition.Package, msg => Log.LogInfo(msg), cdnUri);
                     }
                     catch (Exception ex) { Log.LogWarning("MM_CACHE_TRIM_SKIPPED " + ex.Message); }
                 });

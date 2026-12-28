@@ -282,6 +282,7 @@ internal static class UiLanguage
         revision++;
         changed.Clear();
         UiLanguageMaster.Refresh();
+        long master = watch.ElapsedTicks;
         Prune();
         int updated = 0;
         Dictionary<int, HelpPage>? pages = null;
@@ -342,7 +343,10 @@ internal static class UiLanguage
             foreach (var page in pages.Values) UiHooks.Guard(page.Reflow);
         // Mixed master fragments may have Hangul but no reversible pair.
         // Their material and geometry must still follow the F2 state.
+        long labelsDone = watch.ElapsedTicks;
         UiPresentation.RefreshWeight();
-        Plugin.Instance.Log.LogInfo($"MM_UI_LANGUAGE korean={RuntimeLanguage.Korean} tracked={labels.Count} visible={updated} elapsed_ms={watch.ElapsedMilliseconds}");
+        watch.Stop();
+        static long Us(long ticks) => ticks * 1000000L / Stopwatch.Frequency;
+        Plugin.Instance.Log.LogInfo($"MM_UI_LANGUAGE korean={RuntimeLanguage.Korean} tracked={labels.Count} visible={updated} elapsed_ms={watch.ElapsedMilliseconds} master_start_us={Us(master)} labels_us={Us(labelsDone-master)} weight_us={Us(watch.ElapsedTicks-labelsDone)}");
     }
 }

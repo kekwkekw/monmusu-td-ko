@@ -39,7 +39,54 @@ public static class CacheMaintenance
         return true;
     }
 
-    public static void Trim(string cache, TranslationPackage current, Action<string> log)
+    const string Inactive = "inactive-since.txt";
+    static readonly string[] Pointers = { "active.txt", "previous.txt" };
+
+    // A selection also counts offline, before any network request. Old pointers
+    // can still be in daily use, so their timestamps alone cannot imply retirement.
+    internal static void Selected(string cache, string state, Action<string> warning)
+    {
+        try
+        {
+            string marker = Path.Combine(state, Inactive);
+            if (!File.Exists(marker) || Linked(cache) ||
+                (cache != state && (Linked(Path.Combine(cache, "pins")) || Linked(state))) || Linked(marker)) return;
+            File.Delete(marker);
+        }
+        catch (Exception ex) { warning("MM_CACHE_ACTIVITY_FAILED " + ex.Message); }
+    }
+
+    static void AgePointers(string state, DateTime now, Action<string> log)
+    {
+        var pointers = Pointers.Select(name => Path.Combine(state, name)).Where(File.Exists).ToArray();
+        if (pointers.Length == 0 || pointers.Any(Linked)) return;
+        string marker = Path.Combine(state, Inactive);
+        if (!File.Exists(marker))
+        {
+            using var created = new FileStream(marker, FileMode.CreateNew, FileAccess.Write);
+            return;
+        }
+        if (Linked(marker)) return;
+        var since = File.GetLastWriteTimeUtc(marker);
+        if (since > now || pointers.Any(p => File.GetLastWriteTimeUtc(p) > since))
+        {
+            File.SetLastWriteTimeUtc(marker, now);
+            return;
+        }
+        if (since > now.AddDays(-90)) return;
+        // Preserve evidence and prevent a return to this channel from consulting
+        // the old global pointers. Never follow links or delete a pins tree.
+        foreach (string path in pointers)
+        {
+            string retired = Path.Combine(state, "retired-" + Path.GetFileName(path));
+            if (!File.Exists(marker) || (File.Exists(retired) && Linked(retired))) return;
+            File.Move(path, retired, true);
+            log($"MM_CACHE_RETIRED state={Path.GetFileName(state)} pointer={Path.GetFileName(path)}");
+        }
+        File.Delete(marker);
+    }
+
+    public static void Trim(string cache, TranslationPackage current, Action<string> log, Uri? origin = null)
     {
         if (!Directory.Exists(cache) || Linked(cache)) return;
         var now = DateTime.UtcNow;
@@ -53,7 +100,7 @@ public static class CacheMaintenance
         var cutoff = now.AddDays(-30);
         string versions = Path.Combine(cache, "versions"), pins = Path.Combine(cache, "pins"),
             objects = Path.Combine(cache, "objects");
-        if (!Directory.Exists(versions) || Linked(versions) ||
+        if (Directory.Exists(versions) && Linked(versions) ||
             Directory.Exists(pins) && Linked(pins) || Directory.Exists(objects) && Linked(objects)) return;
 
         var retained = new HashSet<string> { current.Identity };
@@ -65,20 +112,32 @@ public static class CacheMaintenance
                 if (Linked(path)) return;
                 if (TranslationPackage.IsHash(Path.GetFileName(path))) sources.Add(path);
             }
-        // Include legacy pointers and every origin, even ones currently offline.
+        string? active = origin == null ? null : PackageCache.StateRoot(cache, origin);
+        // Only a successful refresh establishes which other origins are idle.
         foreach (string source in sources)
-            foreach (string name in new[] { "active.txt", "previous.txt" })
+        {
+            if (active != null && source != active)
+            {
+                try { AgePointers(source, now, log); }
+                catch (Exception ex) { log("MM_CACHE_RETIRE_SKIPPED " + ex.Message); }
+            }
+            foreach (string name in Pointers)
             {
                 string path = Path.Combine(source, name);
                 if (!File.Exists(path)) continue;
                 if (Linked(path)) return;
                 string id = File.ReadAllText(path).Trim();
-                if (!TranslationPackage.IsHash(id)) { log("MM_CACHE_TRIM_SKIPPED invalid pointer " + name); return; }
+                if (!TranslationPackage.IsHash(id))
+                {
+                    log($"MM_CACHE_INVALID_POINTER state={Path.GetFileName(source)} pointer={name}");
+                    continue; // LoadPreferred cannot select a malformed id either.
+                }
                 retained.Add(id);
             }
+        }
 
         var expired = new List<(string Directory, string Id, RuntimeManifest Manifest)>();
-        foreach (string folder in Directory.EnumerateDirectories(versions))
+        foreach (string folder in Directory.Exists(versions) ? Directory.EnumerateDirectories(versions) : Array.Empty<string>())
         {
             string id = Path.GetFileName(folder);
             if (!TranslationPackage.IsHash(id)) continue;
@@ -110,12 +169,21 @@ public static class CacheMaintenance
         {
             try
             {
-                if (!RemoveExpired(item.Directory, item.Manifest, cutoff)) continue;
-                foreach (var source in sources.Skip(1)) File.Delete(Path.Combine(source, item.Id + ".txt"));
+                if (!RemoveExpired(item.Directory, item.Manifest, cutoff))
+                {
+                    referenced.UnionWith(item.Manifest.Files.Select(e => e.Sha256));
+                    continue;
+                }
+                foreach (var source in sources.Skip(1))
+                {
+                    var pin = Path.Combine(source, item.Id + ".txt");
+                    if (File.Exists(pin) && !Linked(pin)) File.Delete(pin);
+                }
                 removed++;
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException)
             {
+                referenced.UnionWith(item.Manifest.Files.Select(e => e.Sha256));
                 log($"MM_CACHE_TRIM_RETAINED id={item.Id} reason={error.Message}");
             }
         }
