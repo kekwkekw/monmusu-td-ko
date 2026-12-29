@@ -26,12 +26,15 @@ internal static class UiLanguage
         {
             if (Path == path) return true;
             if (Slot != MasterSlot.None) return false;
+            if (MissionLabels.IsConditionPath(Path) && MissionLabels.IsConditionPath(path) &&
+                UiLanguageMaster.Ambiguous(Pair.Ko)) return true;
             // The popup animation reparents the entire carousel. Its labels
             // still belong to the same help body inside the new hierarchy.
             if (HelpBody.IsBody(Path) && HelpBody.IsBody(path) &&
                 (PendingHelp || ResolveBody(Renderer, Pair.Jp, true) == (Pair.Jp, Pair.Ko))) return true;
             if (UiDisplayText.MatchesLabel(Pair.Jp, Pair.Ko, path,
                 static key => Plugin.Instance.Package?.MasterUi.TranslateUi(key))) return true;
+            if (Plugin.Instance.Package?.MasterUi.Missions.Resolve(path, Pair.Jp) == (Pair.Jp, Pair.Ko)) return true;
             return UiDisplayText.FormattedLabel(path, Pair.Jp, UiLanguageMaster.ToKorean,
                 UiLanguageMaster.ToJapanese) == (Pair.Jp, Pair.Ko);
         }
@@ -47,7 +50,8 @@ internal static class UiLanguage
         path.StartsWith("MM_", StringComparison.Ordinal) || path.Contains("/MM_", StringComparison.Ordinal) ||
         path.Contains("MonmusuOptions", StringComparison.Ordinal) ||
         path.Contains("UserName", StringComparison.OrdinalIgnoreCase) ||
-        path.Contains("PlayerName", StringComparison.OrdinalIgnoreCase);
+        path.Contains("PlayerName", StringComparison.OrdinalIgnoreCase) ||
+        MissionLabels.IsRowTemplate(path);
 
     internal static string Forget(Graphic text, string value)
     {
@@ -61,6 +65,7 @@ internal static class UiLanguage
     {
         if (labels.TryGetValue(text.GetInstanceID(), out var known) && known.Renderer == text &&
             !known.PendingHelp && known.Matches(value) && known.ValidAt(path) &&
+            !NeedsMissionSource(path, value) &&
             // Recycled descriptions can share one Korean string. Resolve the
             // live table again when the game supplies a prelocalized value.
             !(known.Slot is MasterSlot.Ability or MasterSlot.UniqueWeapon && value == known.Pair.Ko))
@@ -141,6 +146,9 @@ internal static class UiLanguage
         return help.ResolvePage(blocks, index, jp => UiLanguageMaster.InHelpWindow(jp, group, id));
     }
 
+    static bool NeedsMissionSource(string path, string value) =>
+        UiLanguageMaster.Ambiguous(value) && MissionLabels.IsConditionPath(path);
+
     internal static string Bind(Graphic text, string value, string rendered, string path,
         MasterSlot slot = MasterSlot.None, (string Jp, string Ko)? display = null)
     {
@@ -155,6 +163,12 @@ internal static class UiLanguage
             else return Forget(text, value);
         }
         else if (display is { } resolved) pair = new(resolved.Jp, resolved.Ko);
+        else if (Plugin.Instance.Package?.MasterUi.Missions.Resolve(path, value) is { } mission)
+            pair = new(mission.Jp, mission.Ko);
+        // The row may not yet have its data during OnEnable. In Korean mode
+        // defer lookup until F2, when the visible row is fully initialized.
+        else if (NeedsMissionSource(path, value))
+            pair = new(RuntimeLanguage.Korean ? value : UiLanguageMaster.MissionSource(text, value) ?? value, value);
         else if (rendered != value) pair = new(UiDisplayText.ContainsHangul(value) ? Master(value, false) ?? value : value, rendered);
         else if (slot is MasterSlot.Ability or MasterSlot.UniqueWeapon)
         {
@@ -164,9 +178,8 @@ internal static class UiLanguage
             return value;
         }
         else if (Tribe(path, value) is { } tribe) pair = tribe;
-        // The status header and the message 能力値 share a Korean spelling.
-        else if (path.EndsWith("/HeaderTitleCommon(Clone)/Text", StringComparison.Ordinal) &&
-                 value == UiLanguageMaster.ToKorean("ステータス")) pair = new("ステータス", value);
+        else if (Plugin.Instance.Package?.MasterUi.HeaderSource(path, value) is { } title)
+            pair = new(title, value);
         else if (UiDisplayText.FormattedLabel(path, value, static s => UiLanguageMaster.ToKorean(s),
                  static s => UiLanguageMaster.ToJapanese(s)) is { } label) pair = new(label.Jp, label.Ko);
         else if (UiDisplayText.ContainsHangul(value) && Master(value, false, path) is { } jp) pair = new(jp, value);
@@ -177,6 +190,8 @@ internal static class UiLanguage
         else return Forget(text, value);
         var caption = text is TMP_Text tmp && DecorativeLayout.Eligible(tmp)
             ? DecorativeCaption.Parse(pair.Ko) : null;
+        if (caption != null && value == caption.Text && MissionLabels.IsClaimClone(path))
+            DecorativeLayout.RestoreCloneSpacing((TMP_Text)text, pair.Jp);
         var binding = new Label(text, path, slot, pair, caption);
         labels[id] = binding;
         if (UiLanguageMaster.Switching) changed[id] = (text, path);
@@ -307,6 +322,12 @@ internal static class UiLanguage
                     labels.Remove(renderer.GetInstanceID());
                     return;
                 }
+                if (!RuntimeLanguage.Korean && renderer is TMP_Text condition &&
+                    NeedsMissionSource(path, label.Pair.Ko) && condition.text == label.Pair.Ko)
+                {
+                    if (UiLanguageMaster.MissionSource(renderer, condition.text) is not { } jp) return;
+                    labels[renderer.GetInstanceID()] = label = label with { Pair = new(jp, condition.text) };
+                }
                 if (label.PendingHelp)
                 {
                     if (renderer is not TMP_Text pending || !label.Matches(pending.text) ||
@@ -344,6 +365,7 @@ internal static class UiLanguage
         // Mixed master fragments may have Hangul but no reversible pair.
         // Their material and geometry must still follow the F2 state.
         long labelsDone = watch.ElapsedTicks;
+        UiHooks.RefreshPeriod();
         UiPresentation.RefreshWeight();
         watch.Stop();
         static long Us(long ticks) => ticks * 1000000L / Stopwatch.Frequency;

@@ -140,6 +140,160 @@ try
         Check(Resolve(cool, "準備時間 <color=#78F9D3>?</color>秒") == null &&
               Resolve("/Other", "이름: 에테지아") == null && Resolve(name, "이름: ") == null, "not matching");
     });
+    const string list = "Canvas/MissionListView/";
+    const string missionRow = list + "CommonMissionScroll/ScrollView_Mission/Viewport/Mask/Content/Node(Clone)/";
+    const string claim = "<cspace=0>受け<cspace=-2>取る", claimKo = "<cspace=0>받<cspace=-2>기";
+    var missions = new MasterUiTranslations(new() { [claim] = claimKo },
+        new() {
+            ["message_data"] = new() { ["table[].message"] = new() {
+                ["報酬:{0}"] = "보상:{0}", ["進行度:{0}/{1}"] = "진행도:{0}/{1}",
+                ["{0}時間"] = "{0}시간", ["{0}分"] = "{0}분" } },
+            ["wallet_template"] = new() { ["table[].wallet_name"] = new() {
+                ["ランクEXP獲得"] = "랭크EXP획득", ["スタミナ回復"] = "스태미나회복",
+                ["500万人記念花束"] = "500만 명 기념 꽃다발", ["スキップチケット"] = "건너뛰기 티켓",
+                ["ゴールドコイン"] = "골드 코인", ["ビビ神社お守り"] = "비비 신사 부적",
+                ["鍵"] = "열쇠", ["カギ"] = "열쇠" } }
+        }, new() { SchemaVersion = 1, Tables = new() {
+            ["message_data"] = new() { Class = "Message" }, ["wallet_template"] = new() { Class = "Wallet" } } }).Missions;
+    Test("Event MP and daily MoP are distinct literal counters", () =>
+    {
+        string path = missionRow.Replace("CommonMissionScroll", "EventMissionScroll") + "Present";
+        const string jp = "報酬:ビビ神社お守り×3000,MP×20", ko = "보상:비비 신사 부적×3000,MP×20";
+        foreach (var value in new[] { jp, ko, "보상:ビビ神社お守り×3000,MP×20" })
+            Check(missions.Resolve(path, value) == (jp, ko), value);
+        Check(missions.Resolve(path, "報酬:スキップチケット×10,MP×20")?.Ko == "보상:건너뛰기 티켓×10,MP×20", "event ticket");
+        Check(missions.Resolve(path, "報酬:MP×") == null && missions.Resolve(path, "報酬:mp×2") == null, "unverified counter");
+    });
+    Test("Mission rewards retain quantities and MoP across mixed or recycled rows", () =>
+    {
+        const string jp = "報酬:ランクEXP獲得×2000,スタミナ回復×50,MoP×10";
+        const string ko = "보상:랭크EXP획득×2000,스태미나회복×50,MoP×10";
+        foreach (var text in new[] { jp, ko, ko.Replace("스태미나회복","スタミナ回復"), jp.Replace("報酬","보상") })
+            Check(missions.Resolve(missionRow+"Present", text) == (jp,ko), text);
+        Check(missions.Resolve(missionRow+"Present", "보상:스태미나회복×1") == ("報酬:スタミナ回復×1","보상:스태미나회복×1"), "single");
+        foreach (var text in new[] { "보상:열쇠×1", "보상:미확인×5", "報酬:MoP×", "報酬:MoP×10,", "報酬:MoP×-10" })
+            Check(missions.Resolve(missionRow+"Present", text) == null, text);
+        Check(missions.Resolve("Other/Present", ko) == null, "path");
+    });
+    Test("Event and nested mission rewards round-trip with the original names and amounts", () =>
+    {
+        const string events = list + "EventMissionScroll/ScrollView_Mission/Viewport/Mask/Content/Node(Clone)/";
+        const string nested = list + "CommonMissionScroll/ScrollView_Mission/Viewport/Mask/Content/ScrollContent_MissionHierarchy(Clone)/MainContent/";
+        foreach (var (path, jp, ko) in new[] {
+            (events, "報酬:500万人記念花束×10", "보상:500만 명 기념 꽃다발×10"),
+            (events, "報酬:スキップチケット×5", "보상:건너뛰기 티켓×5"),
+            (nested, "報酬:ゴールドコイン×50000", "보상:골드 코인×50000") })
+        {
+            foreach (string text in new[] {jp, ko, "報酬:" + ko[3..]})
+                Check(missions.Resolve(path+"Present", text) == (jp,ko), text);
+            Check(missions.Resolve(path+"Progress","進行度:2/5") == ("進行度:2/5","진행도:2/5"), "progress");
+            foreach (string other in new[] {path.Replace("(Clone)",""), path+"Icon/", path.Replace("MissionScroll","Unrelated")})
+                Check(missions.Resolve(other+"Present", ko) == null, other);
+            Check(missions.Resolve(path+"Present","보상:열쇠×3") == null, "ambiguous item");
+        }
+    });
+    Test("Only live mission condition fields can request a row-specific original", () =>
+    {
+        foreach (string scroll in new[] { "CommonMissionScroll", "EventMissionScroll" })
+        {
+            string content = list + scroll + "/ScrollView_Mission/Viewport/Mask/Content/";
+            foreach (string node in new[] { "Node(Clone)", "ScrollContent_MissionHierarchy(Clone)/MainContent",
+                         "ScrollContent_MissionHierarchy(Clone)/ChildArea/ChildContent(Clone)" })
+            {
+                string path = content + node + "/Mission";
+                Check(MissionLabels.IsConditionPath(path), path);
+                Check(!MissionLabels.IsConditionPath(path.Replace("(Clone)", "")) &&
+                      !MissionLabels.IsConditionPath(path.Replace(scroll, "Other")) &&
+                      !MissionLabels.IsConditionPath(path + "/Image") &&
+                      !MissionLabels.IsConditionPath(content + node + "/Present"), "out of scope " + path);
+            }
+        }
+    });
+    Test("Panel mission rows can request typed condition lookup outside the main list", () =>
+    {
+        Check(MissionLabels.IsConditionPath("Canvas/StartDash_Panel_Mission(Clone)/Content/ScrollView_Mission_Panel/Viewport/Mask/Content/Node(Clone)/Mission") &&
+              !MissionLabels.IsConditionPath("Canvas/Panel/Title"), "panel");
+    });
+    Test("Mission source rows retain native typography without excluding live clones", () =>
+    {
+        foreach (string scroll in new[] { "CommonMissionScroll", "EventMissionScroll" })
+        foreach (string node in new[] { "Node", "ScrollContent_MissionHierarchy" })
+        {
+            string root = list + scroll + "/ScrollView_Mission/Viewport/Mask/Content/" + node;
+            string suffix = (node == "Node" ? "" : "/ChildArea/ChildContent") + "/Present_Btn/Image";
+            Check(MissionLabels.IsRowTemplate(root + suffix), "source " + root);
+            Check(!MissionLabels.IsRowTemplate(root + "(Clone)" + suffix), "live " + root);
+        }
+        Check(MissionLabels.IsClaimClone(missionRow + "Present_Btn/Image") &&
+              !MissionLabels.IsClaimClone(missionRow + "Challenge_Btn/Image") &&
+              !MissionLabels.IsRowTemplate(list + "All_Present_Btn/Image") &&
+              !MissionLabels.IsRowTemplate("Other/ScrollView_Mission/Viewport/Mask/Content/Node/Present_Btn/Image"), "scope");
+    });
+    Test("Mission claim button restores exact spacing tags only on its own renderer", () =>
+    {
+        foreach (var row in new[] { missionRow, missionRow.Replace("CommonMissionScroll", "EventMissionScroll") })
+        {
+            string path = row + "Present_Btn/Image";
+            foreach (var text in new[] { claim, claimKo, "받기" })
+                Check(missions.Resolve(path, text) == (claim,claimKo), path + text);
+            Check(!MissionLabels.IsClaimClone(path.Replace("Node(Clone)", "Node")) &&
+                  !MissionLabels.IsClaimClone(path.Replace("Present_Btn", "Challenge_Btn")) &&
+                  !MissionLabels.IsClaimClone(path + "/Child"), "wrong clone " + path);
+        }
+        Check(missions.Resolve(list+"All_Present_Btn/Image","받기") == null &&
+              missions.Resolve(missionRow+"Present_Btn/Image","완료") == null, "wrong renderer or caption");
+    });
+    Test("Mission progress and countdown preserve digits in both directions", () =>
+    {
+        const string clock = list + "Time_Limit/Limit_Day/Frame/Day";
+        foreach (var pair in new[] { ("7時間05分","7시간05분"), ("5分","5분"), ("1時間","1시간") })
+            Check(missions.Resolve(clock,pair.Item1) == pair && missions.Resolve(clock,pair.Item2) == pair, "time");
+        Check(missions.Resolve(missionRow+"Progress","진행도:2/5") == ("進行度:2/5","진행도:2/5") &&
+              missions.Resolve(missionRow+"Progress","진행도:2/5/7") == null, "progress");
+    });
+    Test("Quest skip confirmation binds both languages and mixed arguments only for ticket plus stamina", () =>
+    {
+        const string path = "Page/Quest_StandbyDelegation(Clone)/WindowBase/Text_Explanation";
+        const string jp = "<color=#FF454A>スキップチケット</color>と<color=#FF454A>スタミナ</color>を消費して\r\nクエストをスキップします。";
+        const string ko = "<color=#FF454A>스킵 티켓</color>과 <color=#FF454A>스태미나</color>를 소비하여\r\n퀘스트를 건너뜁니다.";
+        const string mixed = "<color=#FF454A>건너뛰기 티켓</color>과(와) <color=#FF454A>スタミナ</color>을(를) 소비하여\r\n퀘스트를 건너뜁니다.";
+        var messages = new Dictionary<string,string> {
+            [jp] = ko, ["スキップチケット"] = "건너뛰기 티켓", ["スタミナ"] = "스태미나",
+            [jp.Replace("スキップチケット","{0}").Replace("スタミナ","{1}")] =
+                mixed.Replace("건너뛰기 티켓","{0}").Replace("スタミナ","{1}")
+        };
+        (string,string)? Resolve(string body, string at = path) =>
+            UiDisplayText.FormattedLabel(at,body,k => messages.GetValueOrDefault(k), _ => null);
+        foreach (var body in new[] { jp, ko, mixed, mixed.Replace("スタミナ","스태미나"),
+                                    jp.Replace("スキップチケット","건너뛰기 티켓") })
+        {
+            Check(Resolve(body) == (jp,ko), "F2 pair");
+            Check(Resolve(body.Replace("\r",""),path.Replace("(Clone)","")) ==
+                (jp.Replace("\r",""),ko.Replace("\r","")), "normalized newline");
+        }
+        Check(Resolve(mixed,"Other/WindowBase/Text_Explanation") == null &&
+              Resolve(mixed.Replace("スタミナ","鍵")) == null &&
+              Resolve(mixed.Replace("건너뛰기 티켓","別のチケット")) == null &&
+              Resolve(mixed+"!") == null, "different costs or text");
+        messages.Remove(jp);
+        Check(Resolve(mixed) == null, "missing fixed translation");
+    });
+    Test("Title maintenance dialog binds the native product name and switches from either language", () =>
+    {
+        const string jp = "ただいまメンテナンスを行っております。\r\nメンテナンス中は「{0}」を\r\nプレイすることができません。\r\n\r\n詳細はお知らせをご確認下さい。";
+        const string ko = "현재 점검 중입니다.\r\n점검 중에는 「{0}」을(를)\r\n플레이할 수 없습니다.\r\n\r\n자세한 내용은 공지를 확인해 주세요.";
+        foreach (string newline in new[] { "\r\n", "\n" })
+        {
+            string Fill(string s) => s.Replace("{0}", "モンスター娘TDX").Replace("\r\n", newline);
+            string original = Fill(jp), mixed = Fill(ko);
+            string translated = mixed.Replace("モンスター娘TDX」을(를)", "몬스터 소녀 TD X」를");
+            (string, string)? Resolve(string s) => UiDisplayText.FormattedLabel("Dialog/Text", s, key => key == jp ? ko : null, _ => null);
+            foreach (string body in new[] { original, mixed, translated })
+                Check(Resolve(body) == (original, translated), "maintenance round trip");
+            Check(Resolve(mixed + "!") == null && Resolve(original.Replace("TDX", "TD")) == null &&
+                  UiDisplayText.FormattedLabel("Dialog/Text", mixed, _ => null, _ => null) == null, "unrelated dialog");
+        }
+    });
     Test("Monthly pass modal retains its formatted clock and color when F2 changes language", () =>
     {
         const string jp = "現在開催中の<color=#ffff1e>マンスリーパス</color>が残り{1}で終了します。\r\nミッションからMoPの入手をお忘れないようご注意ください。";
@@ -331,9 +485,30 @@ try
                   "known atlas coordinates");
             Check(Pick(ok,"other") == ImageDecision.Mismatch && Pick(new string('0',64)) == ImageDecision.Mismatch &&
                   Pick(ok, path:"Shop/Label") == ImageDecision.Context, "unsafe match");
+            JsonElement Policy(string png) => JsonSerializer.SerializeToElement(new {
+                schema = "common-fixed-v1", @fixed = new Dictionary<string, object> {
+                    [item.Name] = new { id = item.Id, review = item.ReviewId, png, width = 1, height = 1,
+                        context = item.ContextSuffixes, shape = new[]{1,1,0,0,0} }
+                }});
+            draft.CommonPolicy = Policy(item.Sha256);
+            c = ImageCatalog.Parse(Serialize(), true);
+            Check(c.FixedCommonCount == 1 && Pick(null) == ImageDecision.Accepted &&
+                  Pick(null, source.Name, 50) == ImageDecision.Pending && Pick(null, source.Name) == ImageDecision.Mismatch &&
+                  Pick(null, path:"Shop/Label") == ImageDecision.Context && Pick(null,"other") == ImageDecision.Mismatch &&
+                  Pick(null, x:2048) == ImageDecision.Mismatch && Pick(new string('0',64)) == ImageDecision.Mismatch,
+                  "fixed Common leaked outside policy");
+            foreach (var revoked in new JsonElement?[] { null, Policy(new string('0',64)), JsonSerializer.SerializeToElement(new { broken = true }) })
+            {
+                draft.CommonPolicy = revoked;
+                c = ImageCatalog.Parse(Serialize(), true);
+                Check(Pick(null) == ImageDecision.Pending && Pick(ok) == ImageDecision.Accepted, "revocation lost strict fallback");
+            }
+            draft.CommonPolicy = Policy(item.Sha256);
+            c = ImageCatalog.Parse(Serialize(), true);
             var second = ImageCatalog.Parse(Serialize(), true).Entries.Single();
             second.Sha256 = new string('d',64);
             c.Entries.Add(second);
+            Check(Pick(null) == ImageDecision.Pending && c.FixedCommonCount == 0, "ambiguous pin");
             Check(Pick(ok) == ImageDecision.Ambiguous, "conflicting Korean results");
             source.Region[0] = 2048;
             Throws(() => ImageCatalog.Parse(Serialize(), true));
@@ -506,6 +681,20 @@ try
         new() { ["sample"] = new() { ["table[].name"] = new() { ["名前1"] = "이름1" },
                                        ["groups[].labels[]"] = new() { ["確認"] = "확인" } } },
         new() { SchemaVersion = 1, Tables = new() { ["sample"] = new() { Class = "Game.Table" } } });
+    Test("F2 restores exact common header titles independently of homonymous menu labels", () =>
+    {
+        const string header = "Page/HeaderTitleCommon(Clone)/Text";
+        var labels = new MasterUiTranslations(new() { ["ミッションパス"] = "미션 패스", ["能力値"] = "능력치" },
+            new() { ["header_message_data"] = new() { ["table[].title"] = new() {
+                ["ﾐｯｼｮﾝﾊﾟｽ"] = "미션 패스", ["ﾏﾝｽﾘｰﾊﾟｽ"] = "월간 패스", ["ステータス"] = "능력치",
+                ["同名"] = "동일", ["同じ"] = "동일" } } },
+            new() { SchemaVersion = 1, Tables = new() { ["header_message_data"] = new() { Class = "Game.Header" } } });
+        Check(labels.HeaderSource(header, "미션 패스") == "ﾐｯｼｮﾝﾊﾟｽ" &&
+              labels.HeaderSource(header, "월간 패스") == "ﾏﾝｽﾘｰﾊﾟｽ" &&
+              labels.HeaderSource(header, "능력치") == "ステータス", "wrong title");
+        Check(labels.HeaderSource(header, "동일") == null && labels.HeaderSource("Menu/Text", "미션 패스") == null &&
+              masterUi.HeaderSource(header, "미션 패스") == null, "ambiguous or unrelated title");
+    });
     Test("UI exact never uses substring or trims source", () =>
     {
         Check(masterUi.TranslateUi("確認") == "확인", "UI exact missing");

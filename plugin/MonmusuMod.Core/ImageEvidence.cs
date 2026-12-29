@@ -1,3 +1,6 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
 namespace MonmusuMod.Core;
 
 public enum ImageDecision { Missing, Context, Mismatch, Pending, Unsupported, Ambiguous, Accepted }
@@ -15,8 +18,8 @@ public readonly record struct ImageRegion(int X, int Y, int W, int H, int Offset
 
 public sealed partial class ImageCatalog
 {
-    // Never generalize the atlas-family check to arbitrary textures. A family
-    // match only authorizes a pixel comparison, never an actual replacement.
+    // A family match alone is never sufficient. Only an explicit, unambiguous
+    // reviewed pin may skip the readback on a previously unseen Common atlas.
     public static bool Common(string name)
     {
         if (!name.StartsWith("sactx-", StringComparison.Ordinal) || name.Length < 22) return false;
@@ -65,6 +68,45 @@ public sealed partial class ImageCatalog
     public static bool Battle(string name) => Pinned(name) &&
         (name.Contains("-Battle-", StringComparison.Ordinal) || name.Contains("-BattleResult-", StringComparison.Ordinal));
 
+    [JsonPropertyName("common_policy")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public JsonElement? CommonPolicy { get; set; }
+
+    readonly Dictionary<string, ImageEntry> fixedCommon = new(StringComparer.Ordinal);
+    public int FixedCommonCount => fixedCommon.Count;
+
+    // Parse separately so a malformed optional policy can't disable the strict catalog.
+    void IndexCommon()
+    {
+        fixedCommon.Clear();
+        if (!IsV2 || CommonPolicy is not { ValueKind: JsonValueKind.Object } policy) return;
+        try
+        {
+            if (policy.GetProperty("schema").GetString() != "common-fixed-v1") return;
+            foreach (var pair in policy.GetProperty("fixed").EnumerateObject())
+            {
+                var pin = pair.Value;
+                var width = pin.GetProperty("width").GetInt32();
+                var height = pin.GetProperty("height").GetInt32();
+                if (!index.TryGetValue(("sprite", pair.Name, width, height), out var bucket)) continue;
+                var id = pin.GetProperty("id").GetString();
+                var chosen = bucket.Find(e => e.Id == id);
+                if (chosen == null || chosen.ReviewId != pin.GetProperty("review").GetString() ||
+                    chosen.Sha256 != pin.GetProperty("png").GetString()) continue;
+                var shape = pin.GetProperty("shape").EnumerateArray().Select(v => v.GetInt32()).ToArray();
+                var paths = pin.GetProperty("context").EnumerateArray().Select(v => v.GetString()).ToArray();
+                if (shape.Length != 5 || bucket.Any(e => e.Sha256 != chosen.Sha256 ||
+                    !e.ContextSuffixes.SequenceEqual(paths) || e.SourceTextures.Any(s =>
+                    !Common(s.Name) || s.Region == null || !s.Region.Skip(2).SequenceEqual(shape)))) continue;
+                if (!fixedCommon.TryAdd(pair.Name, chosen)) { fixedCommon.Clear(); return; }
+            }
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or KeyNotFoundException or FormatException)
+        {
+            fixedCommon.Clear();
+        }
+    }
+
     public ImageDecision Choose(string kind, string name, int w, int h, string context,
         string textureName, int tw, int th, ImageRegion region, string? digest, out ImageEntry? selected,
         string? activeVersion = null, BattleBundleProof? proof = null)
@@ -75,6 +117,15 @@ public sealed partial class ImageCatalog
         if (!index.TryGetValue((kind, name, w, h), out var bucket)) return ImageDecision.Missing;
         bool common = kind == "sprite" && Common(textureName);
         bool known = common && bucket.Any(e => e.SourceTextures.Any(s => s.Name == textureName));
+        if (common && !known && digest == null && fixedCommon.TryGetValue(name, out var pin) &&
+            pin.Width == w && pin.Height == h && region.Fits(tw, th, w, h) &&
+            region.Compatible(pin.SourceTextures[0].Region!, true) &&
+            (pin.ContextSuffixes.Length == 0 || pin.ContextSuffixes.Any(s =>
+                context == s || context.EndsWith("/" + s, StringComparison.Ordinal))))
+        {
+            selected = pin;
+            return ImageDecision.Accepted;
+        }
         bool path = false, pending = false;
         ImageEntry? match = null;
         foreach (var entry in bucket)

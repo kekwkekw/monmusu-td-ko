@@ -9,7 +9,7 @@ internal static class UiPresentation
     // Keep the original white lettering and dark SDF border, tuned for RHR.
     // Per-renderer instances leave shared game and font-atlas materials intact.
     static readonly Dictionary<int, (TMP_Text Text, Material Original, Material Styled)> materials = new();
-    static readonly Dictionary<int, (TMP_Text Text, Vector4 Margin, float LineSpacing, bool Wrap, float MinSize)> layouts = new();
+    static readonly Dictionary<int, (TMP_Text Text, Vector4 Margin, float LineSpacing, bool Wrap, float MinSize, float MaxSize, float Size, bool FitGuide)> layouts = new();
     static bool SubskillName(string path) =>
         path.EndsWith("/SubSkillTextArea/Title/TitleText", StringComparison.Ordinal)
         || path.EndsWith("/SubSkillTextArea(Clone)/Title/TitleText", StringComparison.Ordinal)
@@ -21,20 +21,34 @@ internal static class UiPresentation
         bool header = path.EndsWith("/HeaderTitleCommon(Clone)/Text", StringComparison.Ordinal);
         bool slot = path.Contains("/DeckUnitSlot.", StringComparison.Ordinal) && path.EndsWith("/AbilityRoot/Image", StringComparison.Ordinal);
         bool card = SubskillName(path);
+        bool questGuide = path.EndsWith("/Quest_Story(Clone)/LeftZone/Unit/Guide/GuideMessageText", StringComparison.Ordinal)
+            || path.EndsWith("/Quest_Entrance(Clone)/LeftZone/Guide/GuideMessageText", StringComparison.Ordinal);
         bool ex = path.EndsWith("/ExSkillTextArea/TextArea/Text", StringComparison.Ordinal);
         bool blessing = path.EndsWith("/LeftZone/ScrollView_BeastGodsBlessing/Title/TitleTx", StringComparison.Ordinal);
         bool rangeBonus = path.EndsWith("/ParamsArea/AttackRange/TextMesh", StringComparison.Ordinal)
             && (path.Contains("/UniqueWeapon_StatusView", StringComparison.Ordinal)
                 || path.Contains("/UniqueWeapon_ReinforcePopup", StringComparison.Ordinal));
         int id = text.GetInstanceID();
-        if (!korean || !(header || slot || card || ex || rangeBonus || blessing))
+        if (!korean || !(header || slot || card || ex || rangeBonus || blessing || questGuide))
         {
             if (layouts.Remove(id, out var old) && old.Text == text)
-            { text.margin = old.Margin; text.lineSpacing = old.LineSpacing; text.enableWordWrapping = old.Wrap; text.fontSizeMin = old.MinSize; }
+            {
+                text.margin = old.Margin;
+                text.lineSpacing = old.LineSpacing;
+                text.enableWordWrapping = old.Wrap;
+                text.fontSizeMin = old.MinSize;
+                if (old.FitGuide)
+                {
+                    text.enableAutoSizing = false;
+                    text.fontSizeMax = old.MaxSize;
+                    text.fontSize = old.Size;
+                }
+            }
             return;
         }
         if (!layouts.TryGetValue(id, out var original) || original.Text != text)
-            layouts[id] = original = (text, text.margin, text.lineSpacing, text.enableWordWrapping, text.fontSizeMin);
+            layouts[id] = original = (text, text.margin, text.lineSpacing, text.enableWordWrapping, text.fontSizeMin,
+                text.fontSizeMax, text.fontSize, questGuide && !text.enableAutoSizing);
         var margin = original.Margin;
         // The detail popup leaves 92 units for 射程補正 at 20pt. Borrow the
         // gap before the right-aligned bonus for the longer 사거리 보정.
@@ -48,6 +62,15 @@ internal static class UiPresentation
             // Keep long titles clear of the back/help buttons on both sides.
             margin.x = Math.Max(margin.x, 6); margin.z = Math.Max(margin.z, 6);
             text.fontSizeMin = Math.Min(original.MinSize, 16);
+        }
+        // Both guide boxes use fixed-size Japanese metrics. Keep the text and box
+        // intact, fitting only the Korean presentation to the available height.
+        if (original.FitGuide)
+        {
+            text.fontSizeMax = original.Size;
+            text.fontSizeMin = Math.Min(15f, original.Size);
+            text.lineSpacing = original.LineSpacing - 28f;
+            text.enableAutoSizing = true;
         }
         if (slot || card) { margin.y = 0; margin.w = 0; }
         if (ex) { margin.w = 0; text.lineSpacing = original.LineSpacing - 20; }

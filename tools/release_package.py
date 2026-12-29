@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import io
 import os
 import re
 import shutil
@@ -14,7 +15,7 @@ from zipfile import BadZipFile, ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 from ui_font_corpus import build
 from setup_package import compile_setup, loader_files
-from release_sources import verified_sources, write_sources
+from release_sources import git_state, verified_sources, write_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / 'plugin'
@@ -157,6 +158,9 @@ def release_version():
             f'const string PluginVersion = "{version}"' not in (PLUGIN / 'MonmusuMod/Plugin.cs').read_text('utf8') or
             not re.search(rf'(?m)\bMonmusuMod {re.escape(version)}\.', readme) or f'MonmusuMod-{version}.zip' not in readme):
         raise ValueError('Version mismatch in plugin, Core or README_KO.md')
+    changelog = (ROOT / 'CHANGELOG.md').read_text('utf8')
+    if not re.search(rf'(?m)^## (?:{re.escape(version)}(?=\s|$)|\[{re.escape(version)}\]\()', changelog):
+        raise ValueError('Missing version heading in CHANGELOG.md')
     notice = (PLUGIN / 'Setup/NOTICE.txt').read_text('utf8')
     pin = json.loads((PLUGIN / 'Setup/loader.json').read_bytes())['BepInEx.zip']['sha256']
     common = (PLUGIN / 'Install.Common.ps1').read_text('utf-8-sig')
@@ -195,6 +199,50 @@ def check_binaries(stage):
             raise ValueError(f'Unexpected executable in staging directory: {name}')
 
 
+def verify_release(package):
+    """Offline check against the final clean checkout, before uploading."""
+    state = git_state()
+    if state['git_dirty']:
+        raise ValueError('Verify the release from a clean checkout')
+    version = release_version()
+    if package.name != f'MonmusuMod-{version}.zip' or (
+            package.with_name('SHA256SUMS').read_text('ascii').split() != [sha(package), package.name]):
+        raise ValueError('Release ZIP name or checksum mismatch')
+    with ZipFile(package) as archive:
+        report = json.loads(archive.read('BUILD.json'))
+        source = archive.read('notices/MonmusuMod-source.zip')
+        manifest = archive.read('payload/data/manifest.json')
+    if (report.get('git_dirty') is not False or report.get('git_commit') != state['git_commit']
+            or report.get('version') != version or report.get('published_input') is not True
+            or report.get('source_archive_sha256') != hashlib.sha256(source).hexdigest()
+            or manifest != (ROOT / 'translations/ko/manifest.json').read_bytes()):
+        raise ValueError('Release provenance mismatch')
+    with ZipFile(io.BytesIO(source)) as archive:
+        names = verified_sources()
+        if archive.namelist() != names or any(archive.read(n) != (ROOT / n).read_bytes() for n in names):
+            raise ValueError('Source differs from release checkout')
+    print('Verified release', version, state['git_commit'])
+
+
+def check_readme_counts(data, manifest, readme):
+    def read(entry):
+        return json.loads((data / entry['path']).read_bytes())
+
+    scenarios = manifest['scenarios']
+    rows = holds = 0
+    for entry in scenarios:
+        lines = read(entry)['rows']
+        rows += len(lines)
+        holds += sum(bool(row['hold']) for row in lines)
+    art = manifest['artwork_v2']
+    pairs = sum(len(pairs) for fields in read(manifest['master']).values() for pairs in fields.values())
+    summary = (f"{len(scenarios):,}장면·{rows:,}행(HOLD {holds:,}행), Names {len(read(manifest['names'])):,}건, "
+               f"UI {len(read(manifest['ui'])):,}건, Master 번역 키 {pairs:,}건, "
+               f"이미지 규칙 {len(read(art['images'])['entries']):,}개(PNG {len(art['image_files']):,}개)")
+    if summary not in readme:
+        raise ValueError(f'Update plugin/README_KO.md before release. Expected {summary}')
+
+
 def finish(stage, published):
     stage = stage.resolve()
     if stage.parent != DIST or not stage.name.startswith('.build-'):
@@ -212,11 +260,16 @@ def finish(stage, published):
         shutil.copyfile(PLUGIN / name, stage / name)
     manifest = plugin / 'data/manifest.json'
     doc = json.loads(manifest.read_bytes())
+    if published:
+        check_readme_counts(manifest.parent, doc, (stage / 'README_KO.md').read_text('utf8'))
     images = doc['artwork_v2']['image_files']
     covered = doc['scenarios'] + images + [doc['artwork_v2']['images']] + [doc[k] for k in ('names','ui','master','master_bindings')]
     for src, rel in loader_files():
         (stage / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, stage / rel)
+    state = git_state()
+    if state['git_dirty']:
+        print('WARNING: uncommitted local candidate. Rebuild from the clean release commit before upload.', file=sys.stderr)
     write_sources(stage / 'notices', version)
     files = {f.relative_to(stage).as_posix(): sha(f) for f in sorted(stage.rglob('*')) if f.is_file() and f.relative_to(stage).parts[0] != 'notices'}
     check_binaries(stage)
@@ -224,6 +277,7 @@ def finish(stage, published):
         if files['payload/data/' + item['path']] != item['sha256']:
             raise ValueError(item['path'])
     report = dict(status='BUILT_STATIC_ONLY', version=version, published_input=published,
+                  source_archive_sha256=sha(stage / 'notices/MonmusuMod-source.zip'), **state,
                   core_tests='PASSED', image_tests='PASSED', game_execution='NOT_RUN',
                   scenarios=len(doc['scenarios']), pngs=len(images), manifest_sha256=sha(manifest), sha256=files)
     (stage / 'BUILD.json').write_text(json.dumps(report, indent=2) + '\n', 'utf8', newline='\n')
@@ -260,6 +314,7 @@ def finish(stage, published):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--verify-release', type=Path, metavar='ZIP')
     parser.add_argument('--stage', type=Path)
     parser.add_argument('--published', action='store_true')
     parser.add_argument('--check-loader', action='store_true', help='Verify local loader dependencies without downloads')
@@ -268,6 +323,11 @@ if __name__ == '__main__':
     mode.add_argument('--prune-previous', action='store_true', help='Remove only verified redundant unpacked builds')
     parser.add_argument('--keep', type=int, help='Newest unpacked previous builds to keep (default 2)')
     args = parser.parse_args()
+    if args.verify_release:
+        if args.stage or args.published or args.check_loader or args.list_previous or args.prune_previous or args.keep is not None:
+            parser.error('Use --verify-release separately')
+        verify_release(args.verify_release)
+        sys.exit(0)
     if args.list_previous or args.prune_previous:
         if args.stage or args.published or args.check_loader:
             parser.error('Use previous build maintenance separately')

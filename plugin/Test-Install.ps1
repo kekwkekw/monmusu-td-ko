@@ -82,6 +82,54 @@ function Install-Fixture {
 function Restore-Fixture {
     & $restore -GameDir $game @args | ConvertFrom-Json
 }
+function Test-InterruptedTransfer([string]$Case) {
+    # Inject a real file lock only after detaching the disposable local tree.
+    $mock = "$root\transfer-$Case"
+    $bank = "$mock\BepInEx\MonmusuMod-backups"
+    $live = "$mock\BepInEx\plugins\MonmusuMod"
+    $id = [guid]::NewGuid().ToString('N')
+    $mid = "$bank\$id"
+    $latest = 'c'*32
+    $away = "$offsite\$Case"
+    $lock = @{stream=$null}
+    function Write-Progress($Activity,$Status,$PercentComplete) {
+        if ($Status -ne '삭제 전 원본 변경 확인') { return }
+        $file = "$Root\sample.txt"
+        if (!$Root.StartsWith("$mid.offload-") -or $Root -notmatch '\.offload-[a-f0-9]{32}$') { throw 'Unexpected test path' }
+        if ($Case -eq 'changed') {
+            $time = [IO.File]::GetLastWriteTimeUtc($file)
+            [IO.File]::WriteAllText($file,'4321')
+            [IO.File]::SetLastWriteTimeUtc($file,$time)
+        }
+        $lock.stream = [IO.File]::Open($file,'Open','Read','None')
+    }
+    [void][IO.Directory]::CreateDirectory($away)
+    Put-Fixture "$mock\monster_musume_tdx.exe" ''
+    Put-Fixture "$live\installation.id" $latest
+    Put-Fixture "$bank\$latest\previous\installation.id" $id
+    Put-Fixture "$mid\previous\installation.id" ('a'*32)
+    Put-Fixture "$mid\previous\sample.txt" '1234'
+    foreach ($step in $mid,"$bank\$latest") { Put-Fixture "$step\install.json" '{"previous":true,"config":false}' }
+    try { Fail-Fixture { & $restore -GameDir $mock -ArchiveTo $away -BackupId $id } '백업 이동 중단' }
+    finally { if ($lock.stream) { $lock.stream.Dispose() } }
+    $info = [IO.File]::ReadAllText("$mid.transfer.json") | ConvertFrom-Json
+    $local = "$mid.offload-$($info.token)\sample.txt"
+    $copy = "$away\$id\previous\sample.txt"
+    Check-Fixture ([IO.File]::Exists("$mid\archived.json") -and [IO.File]::ReadAllText($copy) -eq '1234') 'archive survives persistent lock'
+    if ($Case -eq 'offline') { [IO.Directory]::Move($away,"$away.unplugged") }
+    if ($Case -eq 'external') { [IO.File]::WriteAllText($copy,'4321') }
+    $first = & $restore -GameDir $mock | ConvertFrom-Json
+    Check-Fixture ($first.status -eq 'RESTORED') 'first restore after interrupted move'
+    if ($Case -in 'changed','external') {
+        Fail-Fixture { & $restore -GameDir $mock } '변경'
+        Check-Fixture ([IO.File]::ReadAllText($local) -ne [IO.File]::ReadAllText($copy) -and
+            [IO.File]::ReadAllText("$live\installation.id") -eq $id) "preserve divergent copies $Case"
+    } else {
+        $second = & $restore -GameDir $mock | ConvertFrom-Json
+        Check-Fixture ($second.status -eq 'RESTORED' -and [IO.File]::ReadAllText("$live\sample.txt") -eq '1234' -and
+            ![IO.File]::Exists("$mid.transfer.json")) "second restore after interrupted move $Case"
+    }
+}
 function Invoke-FixtureTests {
 Write-Host "PowerShell $($PSVersionTable.PSVersion) $root"
 Put-Fixture "$game\monster_musume_tdx.exe" ''
@@ -245,6 +293,21 @@ New-LoaderFixture $deep
 $long = & $install -GameDir $deep -PackageDir $pkg | ConvertFrom-Json
 $actual = "$deep\BepInEx\plugins\MonmusuMod\$png".Replace('/','\')
 Check-Fixture ($actual.Length -ge 260 -and [IO.File]::ReadAllText("\\?\$actual") -eq $png) "deep path ($($actual.Length) characters)"
+Check-Fixture (([IO.File]::ReadAllText("$($long.backup)\install.json") | ConvertFrom-Json).loader_origin -eq $null) 'external loader stores null owner'
+$middle = & $install -GameDir $deep -PackageDir $pkg | ConvertFrom-Json
+$latest = & $install -GameDir $deep -PackageDir $pkg | ConvertFrom-Json
+$listed = & $restore -GameDir $deep -ListBackups | Where-Object Id -eq $middle.id
+Check-Fixture ($listed.Kind -eq 'Previous' -and $listed.MiB -gt 0) 'deep previous listed'
+$far = Join-Path $offsite ('z' * [Math]::Max(1,155 - $offsite.Length))
+[void][IO.Directory]::CreateDirectory($far)
+$movedDeep = & $restore -GameDir $deep -ArchiveTo $far -BackupId $middle.id | ConvertFrom-Json
+$rel = $png.Replace('/','\')
+$farPng = "$($movedDeep.backup)\$rel"
+Check-Fixture ($farPng.Length -ge 260 -and [IO.File]::ReadAllText("\\?\$farPng") -eq $png) 'deep archive payload'
+Check-Fixture ((& $restore -GameDir $deep | ConvertFrom-Json).status -eq 'RESTORED') 'deep latest restored'
+Check-Fixture ((& $restore -GameDir $deep | ConvertFrom-Json).status -eq 'RESTORED' -and
+    [IO.File]::ReadAllText("\\?\$actual") -eq $png -and
+    [IO.File]::ReadAllText("$deep\BepInEx\plugins\MonmusuMod\installation.id").Trim() -eq $long.id) 'deep archived previous restored'
 $result = & $restore -GameDir $deep | ConvertFrom-Json
 Check-Fixture ($result.status -eq 'RESTORED' -and ![IO.Directory]::Exists("$deep/BepInEx/plugins/MonmusuMod") -and
     ![IO.File]::Exists("$deep/BepInEx/config/kekwkekw.monmusu.ko.cfg")) 'first install restored with no previous config'
@@ -280,6 +343,9 @@ try {
     Check-Fixture ((Get-FixtureHash $cfgPath) -eq $hashBefore) 'undecodable config unchanged'
 } finally {
     if ((Get-Item -LiteralPath $aliasGame).LinkType -eq 'Junction') { [IO.Directory]::Delete($aliasGame) }
+}
+if ([IO.Path]::GetPathRoot($root) -ne [IO.Path]::GetPathRoot($offsite)) {
+    foreach ($caseName in 'locked','offline','changed','external') { Test-InterruptedTransfer $caseName }
 }
 Put-Fixture "$pkg/Restore.ps1" 'changed'
 Fail-Fixture { Install-Fixture } '스크립트 해시 불일치'

@@ -17,7 +17,7 @@ ZIP 루트에 위 파일을 둔다. `STAGE_A_LOCK.json`, `CHECKPOINT.json`, `KNO
 
 완료본 파일명은 `INPUT_MANIFEST.json`의 `batch`에 있는 배치 번호로 정한다. `work/novels/pro-b009`는 **`RETURN009.zip`**, B010은 `RETURN010.zip`, 이후도 같은 규칙이다. ZIP 내부의 `stageA/`, `stageB/`와 작업 디렉터리 `RETURN/` 이름은 그대로다. 이미 생성된 INPUT.zip의 안내에 `RETURN.zip`이라고 적혀 있어도, 별도 첨부된 최신 운영 문서의 이 파일명·후속 명령 규칙을 적용한다.
 
-최종 응답에는 다운로드 링크와 함께 **import → READY_TO_APPLY이면 apply → apply 완료 후 다음 배치 export** 순서로 세 명령을 모두 제공한다. 배치 경로와 다운로드 파일명은 실제 반환물에 맞춘다. 아래는 B009 예시이며 명령 실행 위치는 `D:\monmusu_workspace`다.
+최종 응답에는 다운로드 링크와 함께 **import → READY_TO_APPLY이면 apply → apply 완료 후 다음 배치 export** 순서로 세 명령을 모두 제공한다. 배치 경로와 다운로드 파일명은 실제 반환물에 맞춘다. 아래는 B009 예시이며 명령 실행 위치는 저장소 루트다.
 
 ```powershell
 python -X utf8 tools/update/cli.py pro-batch import --batch work/novels/pro-b009 --return-zip 'D:\Downloads\RETURN009.zip'

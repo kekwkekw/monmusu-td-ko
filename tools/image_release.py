@@ -15,6 +15,8 @@ def digest(data):
 
 
 def verify(root, catalog):
+    from common_policy import checked
+    checked(catalog)
     ledger = read_json(root / 'translation/images/reviews.json')
     if (ledger['schema'] != 'monmusu-visual-reviews-v1' or
             ledger['asset_version'] != catalog['asset_version'] or

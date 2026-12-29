@@ -18,9 +18,10 @@ Assert-ModSource $PSScriptRoot
 Assert-ModLocation $package
 Assert-ModLocation "$package/BUILD.json"
 $origin = Get-ModOrigin
-$loaderMode = Get-ModLoaderMode
+$details = @{}
+$loaderMode = Get-ModLoaderMode $details
 if ($RepairLoader -and $loaderMode -ne 'repair') { throw '복구할 수 있는 동봉 로더가 없습니다.' }
-if (!$RepairLoader -and $loaderMode -eq 'repair') { throw '동봉 로더 복구가 필요합니다. Setup.exe에서 로더 복구를 선택하세요.' }
+if (!$RepairLoader -and $loaderMode -eq 'repair') { throw "동봉 로더 복구가 필요합니다. $($details.reason) 항목을 확인하고 Setup.exe에서 로더 복구를 선택하세요." }
 $loaderFiles = $null
 
 $disabled = "$bep/disabled-plugins"
@@ -144,7 +145,7 @@ try {
                 [void](Invoke-ModIo { [IO.Directory]::CreateDirectory((Get-ModIoPath "$stage/$dir")) })
                 $directories[$dir] = $true
             }
-            if ([IO.File]::GetAttributes($path) -band [IO.FileAttributes]::ReparsePoint) { Assert-ModLocation $path }
+            if ([IO.File]::GetAttributes($path) -band [IO.FileAttributes]::ReparsePoint) { Assert-ModReparse $path }
             $copy = Get-ModIoPath "$stage/$relative"
             Invoke-ModIo { [IO.File]::Copy($path,$copy) }
             $path = $copy
@@ -166,7 +167,7 @@ try {
             $isolated.Add($name)
         }
     }
-    $ownerId = if ($loaderFiles) { $id } elseif ($origin) { $origin.id }
+    $ownerId = if ($loaderFiles) { $id } elseif ($origin) { $origin.id } else { $null }
     $state = @{loader_origin=$ownerId; loader=$loaderFiles; version=$build.version; previous=$hadPlugin; config=$hadConfig; disabled=$isolated.ToArray()
         manifest_sha256=$build.manifest_sha256}
     [IO.File]::WriteAllText((Get-ModIoPath "$backup/pending.json"),($state | ConvertTo-Json),$utf8)

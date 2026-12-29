@@ -6,7 +6,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from image_catalog import validate
-from image_atlas_compare import matches
+from image_atlas_compare import matches, registered_source
 from image_stage import save
 
 
@@ -75,8 +75,21 @@ def refresh(base, atlas, out, version, texture=None, gpu=None, fixed=None):
     additions = defaultdict(list)
     changes, bindings = [], []
     for row in decisions['entries']:
+        if row['decision'] == 'history':
+            from common_policy import historical
+            previous = historical(entries, row['new'])
+            if previous is None or previous['id'] != row['id'] or previous['sha256'] != row['history_png']:
+                raise ValueError('Stale Common source history')
+            continue
+        if row['decision'] == 'fixed':
+            spec = catalog['common_policy']['fixed'][row['name']]
+            if spec['id'] != row['fixed_id']:
+                raise ValueError('Stale Common policy decision')
+            continue
+        if row.get('retire_fixed'):
+            catalog['common_policy']['fixed'].pop(row['name'], None)
         for phase in ('old', 'builtin', 'new'):
-            if phase == 'new' and row['decision'] not in ('exact', 'same_design'):
+            if phase == 'new' and row['decision'] not in ('registered', 'exact', 'same_design'):
                 changes.append(dict(name=row['name'], reason=row['reason'], source=(row['new'] or {}).get('rgba_sha256')))
                 continue
             image_id = row['id' if phase == 'new' else phase+'_id']
@@ -94,8 +107,14 @@ def refresh(base, atlas, out, version, texture=None, gpu=None, fixed=None):
                     raise ValueError('Origin is not bound to this art ' + image_id)
             reason = row['decision'] if phase == 'new' else phase
             evidence = reason + ':' + s['bundle_sha256'] + ':' + str(s['path_id'])
-            additions[image_id].append(dict(name=s['texture'], width=s['tw'], height=s['th'],
-                                          region=rect(s), rgba_sha256=[s['rgba_sha256']], evidence=evidence))
+            if reason == 'registered':
+                source = registered_source(e, s)
+                if not cumulative or origin != 'new' or not source or matches(entries, s) != [e]:
+                    raise ValueError('Invalid existing binding ' + image_id)
+                evidence = source['evidence']
+            else:
+                additions[image_id].append(dict(name=s['texture'], width=s['tw'], height=s['th'],
+                                              region=rect(s), rgba_sha256=[s['rgba_sha256']], evidence=evidence))
             bindings.append(dict(phase=phase, name=s['name'], id=image_id, png=e['sha256'],
                                  texture=s['texture'], region=rect(s), evidence=evidence,
                                  canvas_sha256=s['canvas_sha256'], review=e['review_id']))
@@ -133,7 +152,8 @@ def refresh(base, atlas, out, version, texture=None, gpu=None, fixed=None):
             # Do not forget a formerly reviewed drawing when a campaign ends.
             allowed = e['source_textures']
             for item in additions.get(ident, ()):
-                if not any(all(src.get(k) == item[k] for k in ('name', 'width', 'height', 'region', 'rgba_sha256'))
+                if not any(all(src.get(k) == item[k] for k in ('name', 'width', 'height', 'region'))
+                           and set(item['rgba_sha256']).issubset(src['rgba_sha256'])
                            for src in allowed):
                     allowed.append(item)
             source = allowed[0]['evidence'].split(':')[0]
@@ -166,7 +186,10 @@ def refresh(base, atlas, out, version, texture=None, gpu=None, fixed=None):
         if not path.startswith('images/') or not Path(path).name == path[7:] or not path.endswith('.png'):
             raise ValueError('Invalid relative PNG path')
         save(out/path, (base/path).read_bytes())
-    emit(out/'images.json', dict(schema='monmusu-images-v2', asset_version=version, entries=entries))
+    result = dict(schema='monmusu-images-v2', asset_version=version, entries=entries)
+    if 'common_policy' in catalog:
+        result['common_policy'] = catalog['common_policy']
+    emit(out/'images.json', result)
     validate(out, local=True)
     emit(out/'changes.json', changes)
     emit(out/'bindings.json', bindings)

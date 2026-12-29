@@ -73,7 +73,7 @@ work/image-tools-venv/Scripts/python.exe tools/render_ui_images.py
 
 ## 초기 구현과 GCMod 비교
 
-사용자의 `D:/GC_WORK/gctrans-crawler/source/GCMod.Candidate/`에 있는 ImagePatch, ImageCatalog, ImageCache를 참고했다. 원본 AssetBundle/공유 Texture를 수정하지 않고 Image의 sprite/overrideSprite 또는 RawImage의 texture 참조를 바꾸는 방식, PNG 검증, 재사용 cache, override가 없을 때 새 override를 만들지 않는 처리를 적용했다. 관련 MIT 고지는 `plugin/THIRD_PARTY/`에 보존했다.
+gctrans-crawler 저장소의 `source/GCMod.Candidate/`에 있는 ImagePatch, ImageCatalog, ImageCache를 참고했다. 원본 AssetBundle/공유 Texture를 수정하지 않고 Image의 sprite/overrideSprite 또는 RawImage의 texture 참조를 바꾸는 방식, PNG 검증, 재사용 cache, override가 없을 때 새 override를 만들지 않는 처리를 적용했다. 관련 MIT 고지는 `plugin/THIRD_PARTY/`에 보존했다.
 
 몬타디에서는 이름·크기 외에 실제 UI 경로와 원본 texture 이름/크기를 함께 비교한다. 중복되는 selector가 둘 이상이면 임의로 하나를 선택하지 않는다. catalog 수량에 GCMod의 256개 제한을 가져오지 않았다. 원본 객체 ID는 제작 출처이며 런타임에서 직접 얻는 ID로 오인하지 않는다. 향후 같은 화면·같은 텍스처 식별값을 공유하는 동적 배너는 로드 경로/픽셀 식별을 추가해야 한다.
 

@@ -1,63 +1,63 @@
 {
-  "asset_version": "bbd7a4ae3c",
+  "asset_version": "a205319acf",
   "rules": {
     "Common_FontImageReceived": {
       "basis": "baseline+received-context",
-      "entry_sha256": "5d03778911c85a0248a857c7c1fcd34a97d8c4893acebf07f8706f6f1e74b836",
+      "entry_sha256": "53b55e50169eefd7ea05a14ced25b8bcb4effc50859feca2d5e3f97fcc30063d",
       "png": "9a40f3250d47577d756478ae1db85de693cc32a1a7063569420bc6e66b47d6b1",
       "review_id": "codex-canonical-20261103-Common_FontImageReceived"
     },
     "Footer_ImageAdventure": {
       "basis": "baseline",
-      "entry_sha256": "39f657ca133028498249bc83b9a1118ec3d3a200c1ee2b184150332c5b59776b",
+      "entry_sha256": "d49ae5e0b860752bcd0159a6676025b07992f9ab95c510d5b61868d89cf52c7e",
       "png": "aa801f2d83960ae2e72b3a2a41d4cef7aaf59a1f4b8ad79b00cd80839bb093e0",
       "review_id": "codex-canonical-20261103-Footer_ImageAdventure"
     },
     "Footer_ImageGacha": {
       "basis": "baseline",
-      "entry_sha256": "c6bbd8470548b614e829d33c6a0830cc7b542306ce45aae3d83b10ae205d7de2",
+      "entry_sha256": "1e7b89fbe9bfbbb6e90160cdca6783bee2ef1caa40617b896ca9ff8a21575056",
       "png": "36c597066af2c70c694d4aac043592b1c7e3e135557e22232afec8e4c0ea4752",
       "review_id": "codex-canonical-20261103-Footer_ImageGacha"
     },
     "Footer_ImageHome": {
       "basis": "baseline",
-      "entry_sha256": "08c792685c528852926476f6cbe9a445aa5bf54a20b682b3ddaabc66dd6b521f",
+      "entry_sha256": "e317edf3f0a4d18ee2c76c93b8067dfbedb985dc605586f162695efbb4da34d6",
       "png": "5b5d0e9e16675c01a55f870aa2249cc25129917315af14afd3fa7d257db2082f",
       "review_id": "codex-canonical-20261103-Footer_ImageHome"
     },
     "Footer_ImageMission": {
       "basis": "baseline",
-      "entry_sha256": "dc4d69dd78d719c4f6fa89ff185ab3f1a6cffa6251bbef6bd0da060976f9a771",
+      "entry_sha256": "185de5644d282ffbeb4a79e49c75836fed5589a008bafc444acd02bc1cfab65b",
       "png": "1f0f7a786e2531cabfe332a1b0e8bd5fa507ee4df91812ad40949006a1ab707c",
       "review_id": "codex-canonical-20261103-Footer_ImageMission"
     },
     "Footer_ImageNurturing": {
       "basis": "baseline",
-      "entry_sha256": "7a8d5befb49017deaab4dc16c6cc627d61803bd166b8359792d04467f741acbf",
+      "entry_sha256": "bff65db35262218eaedfdc0c2a1a5cd2c74b0f01c664dce05662fc1c9a22d9c4",
       "png": "3259317893e6c011a523f0f464b2cfbd959f00c80b5baaa69ff882a2aa47fab9",
       "review_id": "codex-canonical-20261103-Footer_ImageNurturing"
     },
     "Footer_ImageOrganization": {
       "basis": "baseline",
-      "entry_sha256": "54c1bcfd6fa322c0f89775297cb274dd484a72cd657b2e04f782b639bbe40e68",
+      "entry_sha256": "66aee2a287f45826a67638cf9e8d6bb1c62a43908aa431aab74aee7da3c0db25",
       "png": "127a42b647e947712dbc55113753b7970e0442c5879757087c7090cac4bb267d",
       "review_id": "codex-canonical-20261103-Footer_ImageOrganization"
     },
     "Footer_ImageShop": {
       "basis": "baseline",
-      "entry_sha256": "eb1f850a686e259b0782c0d5078c52be1f2b8eab502f54196d38e776c2b6cae2",
+      "entry_sha256": "a2af55043ba32595ddec7e10cab4acbe7e113576f49790928fa65c45f755ae94",
       "png": "84d1274cdfc5189689b6757e83d0d4658f95cb6b960098a2f7370c9903ba1db0",
       "review_id": "codex-canonical-20261103-Footer_ImageShop"
     },
     "Shop_ImageSpeechbubble1": {
       "basis": "baseline",
-      "entry_sha256": "3fea37c28260ca66d512e0e4ea12944363209258e68e42cbf65a75470f3efbc8",
+      "entry_sha256": "1f36d8679955cc59642817a64e2ed4fe1c498e9fab7fc33b06212ef6caa43037",
       "png": "60a418522dd93ad6a1589017a5a95314a4979afea27aa48fb41abb3e84f53dfc",
       "review_id": "codex-canonical-20261103-Shop_ImageSpeechbubble1"
     },
     "Unitlist_BtnSortOff": {
       "basis": "baseline",
-      "entry_sha256": "d9d2c85ecb76c2f006eae301abd4d6a78469389df4b0679a83595badeb2c8eb1",
+      "entry_sha256": "014eea1a3117361efb8d625f12890eaaa322f4b0ad81d422a7b826f376a206f9",
       "png": "fa688cb01927a034f13e618baecb80b97eed51ef10d8dd2c5422e3e73b8592d8",
       "review_id": "codex-canonical-20261103-Unitlist_BtnSortOff"
     },
@@ -75,7 +75,7 @@
     },
     "local-sprite-004322ef64f5818c2aa5": {
       "basis": "baseline",
-      "entry_sha256": "4ece21f2d850835c9ffc790e5fac09f7969bd54a0e9c17d51a06e733322275c8",
+      "entry_sha256": "1915247a44df7a17dc9050acfa2ce7d0d8084e2b4345866e1bb5cf4190520aac",
       "png": "c174cd18761dafce46b23a0adbc39638e4499b5db76f75f823b4c010b207b78d",
       "review_id": "ready-2026-12-02-Battle_BtnSwitchBattleMemberOff"
     },
@@ -123,7 +123,7 @@
     },
     "local-sprite-03319d6ade6e0d11f96f": {
       "basis": "baseline",
-      "entry_sha256": "0130af2acfa67c7466ffb57fe26db231db6355e2bb9d38a696eca49110ab589e",
+      "entry_sha256": "ea5e1686280b85df4690425c0877057f0135eb4bb3c139dbff549753e7eaefd4",
       "png": "6b9f0927bc81d59f85d453f22ed3607ee8b199b5c9084291c05871a6178c21af",
       "review_id": "ready-2026-12-02-Home_BtnSalesPeriodOff"
     },
@@ -141,13 +141,13 @@
     },
     "local-sprite-03575493b55d873585ff": {
       "basis": "baseline",
-      "entry_sha256": "60967df59f367ea902a6c9f7b25f9ece27e3ecf7ab76d6027949fd95fa6a7f1f",
+      "entry_sha256": "95cc032ec7395664a51d230a9f5495811893fd5e1bfde6c425dcc8fe5fd01715",
       "png": "e7438d9e7347f27cbc3dfe8c10248c8b6dc1c315f125f8ed0511429de8d501dc",
       "review_id": "ready-2026-12-02-Friend_Btn_Descending_Order"
     },
     "local-sprite-0375debc02633548e3f2": {
       "basis": "baseline",
-      "entry_sha256": "6debcd19ad51b024e489037d7f62e4ce70c942c76a7c1d8066e9587eb563e2ee",
+      "entry_sha256": "48904160e6cd90e5cbeb73a5db8bf452aa093284aeedd31bf6ea5e73424f5e15",
       "png": "4a8e94008342108cbd2773e755f91b80068a3cff39670d3591b828048e654eac",
       "review_id": "ready-2026-12-02-Friend_Btn_Login__e28ba389"
     },
@@ -159,7 +159,7 @@
     },
     "local-sprite-03a67c8df670c7a4e6fd": {
       "basis": "baseline",
-      "entry_sha256": "4399f922d0388fd16aca91a8ad3ac5874364e438e974cf7464d6d0b67ea3b429",
+      "entry_sha256": "8258f234ea7b80f48d359dfd3601c9db037878a0776627763e0403937d335f42",
       "png": "d393562d2ab1065898fc06251f596fcc86b998f448a32eb2d3b32b2270b902f1",
       "review_id": "ready-2026-12-21-Common_ImageTextBase_Charm__dd567ce4"
     },
@@ -213,7 +213,7 @@
     },
     "local-sprite-06475ebd8afcb018db8a": {
       "basis": "baseline",
-      "entry_sha256": "5e43c8b68deb28be3c0404b8b6bce143f2855bac9f06c4ad3a5d2f2d95bc65d8",
+      "entry_sha256": "ec24291c8b5f7cb013d40a42e2d4fa725438eeb660623de60c5dc05417d00f13",
       "png": "a3122b4f3bbdcb8c0b3271362ec8d1540f2cd7a2c0a86f8733ada88be7a24c92",
       "review_id": "ready-2026-12-02-Battle_BtnCancel_On"
     },
@@ -225,7 +225,7 @@
     },
     "local-sprite-06a9f6bac1d5a474cbdf": {
       "basis": "baseline",
-      "entry_sha256": "d6f4d4e7326fd2601893096c143d122ed791cfe6bb443f5ca4eb10475692d173",
+      "entry_sha256": "c83c6d4563a2918537993a9b1ac7fa3f629715ccbedc774e17de2cfbdabd675c",
       "png": "46869445ef3587465f4c90ab39581b6aedbd0e5b9bcdb3045c41da8d4c712bea",
       "review_id": "ready-2026-12-02-Battle_ImageWithdrawalImpossible"
     },
@@ -261,7 +261,7 @@
     },
     "local-sprite-085457682411dd876305": {
       "basis": "baseline",
-      "entry_sha256": "e71adaab2934de13c972043a30ec1a4a5fe4aa3fb40a4887882fe1d2253c13e5",
+      "entry_sha256": "e6c4bc240313b864c8f3d872d9bde389814dda399b7a9c324f8c7704a6c068fc",
       "png": "9ba7be59161c6d77dfddaf77f1aeafa9e7a09cce30ade97d5c50aa99b55de046",
       "review_id": "ready-2026-12-02-QuestCategory_Event__cb6d3492"
     },
@@ -315,7 +315,7 @@
     },
     "local-sprite-0a1cdeb48e29e6c5d8dc": {
       "basis": "baseline",
-      "entry_sha256": "6e39757a20dc4638ec8bfb8a0b37a59abd9db0f76776115051d0b0a773732269",
+      "entry_sha256": "d74d5946bfb937f57b1ad22a64c59709bfb2d801219ff1e7bf1090d0d5c19cd5",
       "png": "57c0ad5510a547d1d7b5bda3219d0d996b77b7a379075fc144f76b3194e05b1d",
       "review_id": "ready-2026-12-02-Mission_FontImageMaintenance"
     },
@@ -339,7 +339,7 @@
     },
     "local-sprite-0b2198275e7ed737d180": {
       "basis": "baseline",
-      "entry_sha256": "11c1e125d40e66baa0e9bb978c62806ddb49b27ef5c6e85d9a28dcd616aab880",
+      "entry_sha256": "5cd925ab65c9ef93f7e82195366017de37224d7df3f81c28aa3261c745644547",
       "png": "5792b89410a7aa4e60a99edf8af5a24e0bf5ca6cef125e7bc79b068cc70feefd",
       "review_id": "ready-2026-12-02-Battle_ImageMoveImpossible"
     },
@@ -387,7 +387,7 @@
     },
     "local-sprite-0ce0a4e46ddd6f2c8583": {
       "basis": "baseline",
-      "entry_sha256": "e74932751e953b44a4dd96f4a097cc7bd5ab3411cff15aaf4c623cbe731e4203",
+      "entry_sha256": "61408c8db4fad817e8647afc751aa80c54e981173fd92fae3a7f3d5b2201a910",
       "png": "5123b9f54268fba2c7a91569a289579ca115fc2b028be3eab3d4e718a67a0c85",
       "review_id": "ready-2026-12-02-Battle_BtnMoveOff"
     },
@@ -447,7 +447,7 @@
     },
     "local-sprite-110bf208b328b9f55cab": {
       "basis": "baseline",
-      "entry_sha256": "4eaf597693697161c6cc5cf32eb20f69fe31b4b7ad654e0a9c2ab2794ab23164",
+      "entry_sha256": "3c72254cc6559b5bd0f1206ec65c93c86f997da5ad93b2c64f8907351aaf6210",
       "png": "4408caa983e35a0fd9a02f2ec8ec4dd3317be3b03730a1df222ea7a45f644efe",
       "review_id": "ready-2026-12-02-Battle_BtnSwitchBattleMemberOn"
     },
@@ -483,7 +483,7 @@
     },
     "local-sprite-1276de7bd59e88a87107": {
       "basis": "baseline",
-      "entry_sha256": "0a98d05f5f56abf82382ff524894f50d9e2e4a4b46c86ebed61669593b7f5a2b",
+      "entry_sha256": "3b999d319fbfdcab523b34eb893be03fa083aeacb6b712c4949225d64ad98aa6",
       "png": "42117e2e1ba6c0ec74f405e5d5575f0718a872654062fe1c2d7e644be3c59040",
       "review_id": "ready-2026-12-02-Battle_ImageActivateImpossible"
     },
@@ -543,7 +543,7 @@
     },
     "local-sprite-15f411172fb747b0c962": {
       "basis": "baseline",
-      "entry_sha256": "0f45befcae1fa35310a38088a4451cefab7f807dac1130aab9412ab07a483311",
+      "entry_sha256": "90e9ad970dc2c4aba4353787c815c65e8a87c7a50e5aeabf77d5614ecf4ba368",
       "png": "500a9c1d8c03bac7abc0c27844b55c66fe05e4ab9c1746f081b5637a0c761f64",
       "review_id": "ready-2026-12-02-Home_BtnSeasonPassOff"
     },
@@ -555,7 +555,7 @@
     },
     "local-sprite-172b6e27a24e8942dc96": {
       "basis": "baseline",
-      "entry_sha256": "972bc6654d1f754a84a068a25205d6360511840b0379b0ca51a56e6fdb1087b8",
+      "entry_sha256": "5cfad4262547d2435677f430b05e86486a122d6606cb25ebb7f1181bbf18307b",
       "png": "a4d52bf5d19b07e859e291a8f4a1c413fdcc1fb7426dd3ab0ab08e0ed5765a9e",
       "review_id": "ready-2026-12-02-AutoSkill_BtnSortOff__419d3b39"
     },
@@ -615,7 +615,7 @@
     },
     "local-sprite-19b55ddb16fbd8dfe9a3": {
       "basis": "baseline",
-      "entry_sha256": "6d5878eedb2652c29d608fde8bdbb338a48d004c30453def8d5503a5adbb2143",
+      "entry_sha256": "62231ed26502c6ac11571674dc3fcc204db182810ce388de0ee853fd78742dab",
       "png": "888653c3c0f0bae8ec27d0fefc704666b51089803711e26e3b86dfd01c56312a",
       "review_id": "ready-2026-12-02-Quest_ImageTitleText"
     },
@@ -741,7 +741,7 @@
     },
     "local-sprite-20c1843ab363af48b79d": {
       "basis": "baseline",
-      "entry_sha256": "d2e9b4aee5c0f504f4fb1cbf119c94fd67811c2851a4d6c5bff67274992e73ea",
+      "entry_sha256": "70549347d6d72b7615ffeb6a4840707dc5fe60e389d440ff38ab454f22f7ae30",
       "png": "b51ccb4551b87eab6f178c45ea5960e88057439bbbda3fc7b4e4c6da47869b24",
       "review_id": "ready-2026-12-02-Shop_FontImageExchange"
     },
@@ -793,6 +793,12 @@
       "png": "d7f39f7f1fa59f4961d0b0b1a5283ec5ea3839c67b8b6ae9f5e9b827bf9a0141",
       "review_id": "ready-2026-12-02-doujin_2-2__09adb4ba"
     },
+    "local-sprite-22c46d1926c172b28e6f": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "5e87d8e751ad833f6f573a38a4694d3ffc9dfd86a9763f7a053fe5e5cc4f2c7d",
+      "png": "ee2aeab9b99ca20aa34f9180bd01791c79a1759170c1ec648b7696ef5ea605ad",
+      "review_id": "user-65-a205319acf-091"
+    },
     "local-sprite-2357a06affb5d9fb6010": {
       "basis": "baseline",
       "entry_sha256": "734314a56487054b8db2b128f4fe2d6239b3bf868cf797123422bd03924fda5b",
@@ -801,13 +807,13 @@
     },
     "local-sprite-2431c195f288e8867ec3": {
       "basis": "baseline",
-      "entry_sha256": "eb4481726b5022ecc391bcdd42f3ce14629b8d89f6a7746373aa37e3c90596d3",
+      "entry_sha256": "d084df1f3d488bfea1c652ae40dbfa3b48c1658f318661980684a83acb220aae",
       "png": "cb663cd882ff87cbeae13dcb3ae31064341e30fb024b415fc613b60bb96f7961",
       "review_id": "ready-2026-12-02-SubStory_Btn_Old__a3bc2f52"
     },
     "local-sprite-24354d49dbe74e501d98": {
       "basis": "baseline",
-      "entry_sha256": "665b307d7070b439927e318712ca1980ab16644ef84d017cf07ce022eaded9de",
+      "entry_sha256": "e02cc6dc3610a32d7b4f75eae959be770524652e6ff4599bc4a34343a49a4bb0",
       "png": "68dd24809f9fa195aeebfed9c1305fb76fd4e1e1f59f1b5053f2c71730e290d9",
       "review_id": "ready-2026-12-02-Common_BtnDetailsOff"
     },
@@ -1041,13 +1047,13 @@
     },
     "local-sprite-2d813b569a2319296ef1": {
       "basis": "baseline",
-      "entry_sha256": "581dfdcaa23c14aefe4c774910bc8b598c5f89349fea1e8f5829fcde8ca5b80b",
+      "entry_sha256": "f0322416a55a18a9b61672e32478bebb2a2b3d3e1af466aa529ceab18d3e0ba3",
       "png": "5b65f18333fc03f9e5c490dc8cdf446f9c8fedbf3e9f2b38eaec2b3af40bc39b",
       "review_id": "ready-2026-12-02-Quest_BtnTopChallengeOff__8e00d75d"
     },
     "local-sprite-2da3bb4d2203c00e1b68": {
       "basis": "baseline",
-      "entry_sha256": "e3b17913f4e02472d95a9aadd9a59654ca698082a4bb10a5dae06b63d76ae7d9",
+      "entry_sha256": "daacb6aa6a54253eacd48666a70d1de36f3c3b582e2efd92a088771f38ab577a",
       "png": "60f06586e922e8526ddc8d8a81e5b83c86b5faa2649d55ae62ee926ab29bdf0d",
       "review_id": "ready-2026-12-02-Teamedit_BtnSwitchOff2"
     },
@@ -1155,7 +1161,7 @@
     },
     "local-sprite-326f35361e1663d55753": {
       "basis": "baseline",
-      "entry_sha256": "13221a5f52b77f7daeccdb154ecf44bb3b7e1707281ca530f673725544df9302",
+      "entry_sha256": "fc28fcd6c5c6a1767cfb1943365c6585fea0178b11ef3896825874611087b2ef",
       "png": "0ecd3f9bff961f57351850e3e67a4fc731bf43bee9429d87dde199477dcf09cd",
       "review_id": "ready-2026-12-02-Home_BtnNoticeOff"
     },
@@ -1215,7 +1221,7 @@
     },
     "local-sprite-35eab4db6f3777231b2d": {
       "basis": "baseline",
-      "entry_sha256": "ad469a3756a5da8474b0be6251d2295cf3439f08d6c42ffdb972203cd5a30897",
+      "entry_sha256": "997247f569bb2cf57e88a8a049e75ec9c1b55e05d6e6effd2bb2714188484ddf",
       "png": "46869445ef3587465f4c90ab39581b6aedbd0e5b9bcdb3045c41da8d4c712bea",
       "review_id": "ready-2026-12-02-Battle_ImageWithdrawalImpossible"
     },
@@ -1233,7 +1239,7 @@
     },
     "local-sprite-362cf9d98b022868d6e4": {
       "basis": "baseline",
-      "entry_sha256": "06722978d49b8e7069e693a75ec3eea8389535a96c40ea5a6c355fb6911fbb7b",
+      "entry_sha256": "797bb8f93353a426e035f860be542da861c319e968b8918f6bcd1ad645ddc7b0",
       "png": "fffa74854fffe97751743c6cbe53ed9981d13fde5da6b38dadeaf9ccda58ea9f",
       "review_id": "ready-2026-12-02-Home_BtnInitialBenefits__3ff17358"
     },
@@ -1251,7 +1257,7 @@
     },
     "local-sprite-367e7492760bbcbb947d": {
       "basis": "baseline",
-      "entry_sha256": "39e3b8b1f68922d181f0708fbe13b03ca9fd7b047878d9200e377b244a4593cb",
+      "entry_sha256": "349c6ac554b3011ae320b64c8e596e6428f406ee0045b4fefe1b6a8cdecf62a1",
       "png": "679f46191d99abb103ee7511f9846a5168315eb9743daa63ed196997fbbb6934",
       "review_id": "ready-2026-12-02-Battle_ImageUnrecoverable"
     },
@@ -1515,7 +1521,7 @@
     },
     "local-sprite-450462bb1bd1a5ef722b": {
       "basis": "baseline",
-      "entry_sha256": "515fd430bf31a22e089f29508134c332a3dc43ddd1ef863b48910835ea8ab70b",
+      "entry_sha256": "f6a4c2d46110a4bb4cb708d22093eaf1f1ea59b550aa6d51d2e344c755271b8e",
       "png": "e9e275ef9abaf2c8c5dc5769cf6f36cdafd5b9e879ff9d85d4f424a158b62260",
       "review_id": "ready-2026-12-02-Home_BtnMenuOff"
     },
@@ -1533,7 +1539,7 @@
     },
     "local-sprite-45cb4b8c5ab9328c84d7": {
       "basis": "baseline",
-      "entry_sha256": "2b216ecefb44f598fc5fc4d7cfd5e3001547592e2a905e893665fce8b487119e",
+      "entry_sha256": "aa6eecd78db74ed12cd2c50764c8c4cc50c031dd3d27f075e5c2cf13c9403f2d",
       "png": "1bc3d14fa00079b43601795e52d893fb4b666342fa38272e4031a67fa89520d0",
       "review_id": "ready-2026-12-02-Common_FontImageRentalUnit"
     },
@@ -1593,7 +1599,7 @@
     },
     "local-sprite-480a666f1b0644edf247": {
       "basis": "baseline",
-      "entry_sha256": "a5aceeb1b1191f7de526c8804cc4e36b4058d00228b84538fd740ddb5ed42272",
+      "entry_sha256": "066579fb3f12f86c7b5ddba7c13f467ef8b1059f6d541269e2529be0b2bd6170",
       "png": "f20a6c873e2a1bc3d5aec6e4a5968e5c4df2af8f9149f744e0f1ee7b359274e8",
       "review_id": "ready-2026-12-02-Quest_BtnTopLabyrinthOff__451762c5"
     },
@@ -1665,7 +1671,7 @@
     },
     "local-sprite-4bfcb27ce46e94521976": {
       "basis": "baseline",
-      "entry_sha256": "80890ca95e958c145d6f03b2407d7b77a05ce5dd0abe2c9649d00a63686f21a8",
+      "entry_sha256": "4922763332ffa0e8e77611b917d5c85e6106b947cea55e1a8328adbc3527a7a0",
       "png": "6a7b096a09bd338dc5713ea5e3a65a863c64378587a8d530c76426135f97f746",
       "review_id": "ready-2026-12-02-Battle_BtnAutoSkillOn"
     },
@@ -1683,7 +1689,7 @@
     },
     "local-sprite-4cc7544135411e4ff272": {
       "basis": "baseline",
-      "entry_sha256": "5b089103450d2bb04caef22d5a767dc9234f574a6157f22081c8472786957027",
+      "entry_sha256": "2974b6183ce7ea9b1243d96dc622afba09c39c65122710e80dde5045f41143b7",
       "png": "f3e706387fd9577380196b228a0f0d2e56144789b2b95ba560db22decc96e11d",
       "review_id": "ready-2026-12-02-Header_BtnStoryOff"
     },
@@ -1695,7 +1701,7 @@
     },
     "local-sprite-4d3978e19d41c5697c1f": {
       "basis": "baseline",
-      "entry_sha256": "d8b039769cdd2eff542f16294443310e68c7c3ba8593c6c1d4a6fd3d1409629c",
+      "entry_sha256": "864c5f3b0ce82ff2765dd094775518e6bcb2f782e44beaa3cfb4c6ba14ccb17d",
       "png": "7488d19efee6e256315e15187374cedb11a7678698e501b47a88ac05906594e8",
       "review_id": "ready-2026-12-02-Battle_ImageRecovery"
     },
@@ -1761,13 +1767,13 @@
     },
     "local-sprite-4f774518b7e7970eb903": {
       "basis": "baseline",
-      "entry_sha256": "021d2dc7f2c3942f1a6a020c7a468ed9935eedd727e3ff463d44c81289b724c1",
+      "entry_sha256": "ffd55ebb79b98a9aefe2d57aef338e71f8be12ff108b34d2d54194f73c491604",
       "png": "652590a73bc2585b6f20d2efb3a7bb2eee319ad72acf5537c71a9dc518b86057",
       "review_id": "ready-2026-12-02-Common_FontImageSortie2__093d0640"
     },
     "local-sprite-4f85b4b17f5bce4e53ed": {
       "basis": "baseline",
-      "entry_sha256": "850abccf615118946520c437200e4d3a344300f13b8fed8861f1b4724e119cdf",
+      "entry_sha256": "7105b3b6e222cd5fbbbe1ca3eb289b360c5ff6fb2e6283fdd898fab5f7f8df6d",
       "png": "87784dbfa051079934c58e993f6b76ef45e3bdc055c705788759218bf159eab3",
       "review_id": "ready-2026-12-02-Profile_BtnIDCopyOff__260a101d"
     },
@@ -1797,7 +1803,7 @@
     },
     "local-sprite-51f774cc66e7c3a85f33": {
       "basis": "baseline",
-      "entry_sha256": "0349e831594d6c72992c687861b4ed71c731eb660ca0cd228e18f73ec7bedca8",
+      "entry_sha256": "e2f495f3c80e2993e3c080d3d6434f15b56c69adaddfe2b00ffb50dfdca227d5",
       "png": "2651622c0306db9c4d54d5d3a76666cf9c4f8e6db69d5ddb5d3d1e2318d55ebf",
       "review_id": "ready-2026-12-02-Teamedit_BtnSetOff"
     },
@@ -1809,7 +1815,7 @@
     },
     "local-sprite-528b6402745284377257": {
       "basis": "baseline",
-      "entry_sha256": "09e24aadf1477c675b2d069448e9da36456a20f4a07d209594eaeaac9dd34f27",
+      "entry_sha256": "86e9a5d084032b58314380b517dd9c2e39ddbf1cad568ccaa60877003a6b5eee",
       "png": "a1bb87909ce23dcb1cb492d355a9c6e03f8cb1d66249e6888b8a6bf60e4533bd",
       "review_id": "ready-2026-12-02-Common__ImageIconAvailable"
     },
@@ -1821,13 +1827,13 @@
     },
     "local-sprite-53bfa679cdd05cb1f781": {
       "basis": "baseline",
-      "entry_sha256": "8e3aa2af5b5ff0ec41088848f990ef33a959132fd974327fbbba89ac378667fe",
+      "entry_sha256": "09f705ee62c6aa3cb49b3efea90ef417f627ab88a06906decb44ec7a93dfabe3",
       "png": "42117e2e1ba6c0ec74f405e5d5575f0718a872654062fe1c2d7e644be3c59040",
       "review_id": "ready-2026-12-02-Battle_ImageActivateImpossible"
     },
     "local-sprite-53e7180e91cf2e15f65d": {
       "basis": "baseline",
-      "entry_sha256": "e926e046a89dddbdbd4af6f2d999da2a7f43a879d2889008cd6912c147489ba4",
+      "entry_sha256": "45db58a0149599d2088b8e51915972cfc8def94f9c2b341c9f788b214a17dfb7",
       "png": "c174cd18761dafce46b23a0adbc39638e4499b5db76f75f823b4c010b207b78d",
       "review_id": "ready-2026-12-02-Battle_BtnSwitchBattleMemberOff"
     },
@@ -1983,13 +1989,13 @@
     },
     "local-sprite-5b465b32a4d62cb6499d": {
       "basis": "baseline",
-      "entry_sha256": "4b92b7aece0e72133c1fc34e1b029556651ad40d5ffdaf3b08c2d5d3f05dcdf9",
+      "entry_sha256": "462ad2eb8889a13554cac7817d9440d0a6da4cc95107673b8702af4196c97122",
       "png": "bc75180123e279a0745f5c0bf5a075289df70a5144167f77d12f063790d486ee",
       "review_id": "ready-2026-12-02-Shop_FontImageItemsale__fa663a25"
     },
     "local-sprite-5b5d3b77e4f39ae45ca7": {
       "basis": "baseline",
-      "entry_sha256": "9766203c1a9b3224255dc403ee4dbfb3f211f243db91d23523736df51ccf6f77",
+      "entry_sha256": "dd98a496bd824e5eaf97d62c48933daaf79d9009951517c2e7ded51c0d67ec58",
       "png": "88b9cf0ebbaa2aad6818f602d97e9c61417e62c8cd8b8b51e3472c5b855183cd",
       "review_id": "ready-2026-12-02-Battle_BtnCancel"
     },
@@ -2001,7 +2007,7 @@
     },
     "local-sprite-5c4491fcc530ba780331": {
       "basis": "baseline",
-      "entry_sha256": "b609a7957534867c461a3c14a9ffb79f4c111272028180c72449234d3e5df8ae",
+      "entry_sha256": "decc4ea8bc420d47704516405ef5849a5519c11af4339ef1d1a765620db0c106",
       "png": "fb20a12b913bdea0b20a04b8a16f7fc199a87b3f6593154a3b39e48f3be7fc7b",
       "review_id": "ready-2026-12-02-Battle_ImageSkillGaugeFrame"
     },
@@ -2025,7 +2031,7 @@
     },
     "local-sprite-5c80f352988739d29dde": {
       "basis": "baseline",
-      "entry_sha256": "52be868fa23cc8653c5135b3fb5bfa89db368c08cd3efe8f3afaa9159ef9dc37",
+      "entry_sha256": "90394c5488d5255ee5e703c2a4aac041b6d2d5820011cf6048deb0c304978b4c",
       "png": "f2a6c42a31bbba182786166ddeb7d306c1720ef2f6eeca89e135dd145add44fc",
       "review_id": "ready-2026-12-02-Gacha_imagestepcomplete__244047e6"
     },
@@ -2043,7 +2049,7 @@
     },
     "local-sprite-5cfe58a0ffe868b1f895": {
       "basis": "baseline",
-      "entry_sha256": "32ea8b6e4aa35d2b5712b2666a13082c7d7c9e49c2a57356489a0b789f09ad7b",
+      "entry_sha256": "70f1bf28fd34c0ea583189cb9c8e18ba742d460d4126a2a6a9fe84329e8af6c1",
       "png": "5123b9f54268fba2c7a91569a289579ca115fc2b028be3eab3d4e718a67a0c85",
       "review_id": "ready-2026-12-02-Battle_BtnMoveOff"
     },
@@ -2055,7 +2061,7 @@
     },
     "local-sprite-5d019fb01f6bf21efdc5": {
       "basis": "baseline",
-      "entry_sha256": "85fd6c89c20a00f8e79346b1e9fb0cb33f092534a073f11b3635029337d7c1cc",
+      "entry_sha256": "7f9f1f19fc14cf57f46cbd582e041651b62958e229628225dc260638eaa9dd76",
       "png": "b9957b62e719719b54326a5c9b9d26867e18be3e32f9460159b10d394b753714",
       "review_id": "ready-2026-12-02-Header_BtnFriendOff"
     },
@@ -2145,7 +2151,7 @@
     },
     "local-sprite-5f96f8076cd8dd452709": {
       "basis": "baseline",
-      "entry_sha256": "7e626e9ca1e97987c2d96114c13238608d0b13a5f9b942ebf639a609b12dae42",
+      "entry_sha256": "b068e6365ad337a0f89ffb3a23ca4016ae1c6a80cee4d846efbd2d61ffa19f47",
       "png": "d489f4cabc2c1005a48082863d88414bea3569db46c63e7eca52aa8c9d3729c0",
       "review_id": "ready-2026-12-02-Teamedit_BtnBigOff"
     },
@@ -2157,7 +2163,7 @@
     },
     "local-sprite-600e677ec7946da49879": {
       "basis": "baseline",
-      "entry_sha256": "bd067444fc6ca67019e37422a536ddf18cf09b13ff9ec18b057a45d3ab08f391",
+      "entry_sha256": "a190293124555cd5bdc18acf1699962505ab9baf8272740cd9bc3c7705ced1c5",
       "png": "3fde961df61c9cd78ad2d6c7aba2282ef6625425c4776afc749a63d0e78d2ca0",
       "review_id": "ready-2026-12-02-Friend_Btn_Rank"
     },
@@ -2187,7 +2193,7 @@
     },
     "local-sprite-61babb7d01b8e2d80f8b": {
       "basis": "baseline",
-      "entry_sha256": "82228de40ebed6041fea1c5682fad2813ae93aeee47af6b9f61bb53920db8278",
+      "entry_sha256": "d2bdce41a03c1a3a4d1e1a2d2b7ac7988ed8f2f26c5153398cf61401702a9142",
       "png": "7ab18a8579654c5ceb7ee6e8842172bf79a334a09ff9958d8a1e3e7b42a2e088",
       "review_id": "ready-2026-12-02-Home_BtnBattleLogOff__38261f33"
     },
@@ -2217,7 +2223,7 @@
     },
     "local-sprite-6266b136f7f31c9c0191": {
       "basis": "baseline",
-      "entry_sha256": "b94cb1ad07d54f90f06777afe05eb7cae45d1c86d479bdd423fc92d9a5114c89",
+      "entry_sha256": "e2f7af83c26d014579bc8a47c98cc7436557e8f9598e0cf2375d31a502c8f9e8",
       "png": "d8874af141328ce3c0c6eb85d8918b6b88054c2e6dbbe28ba589144b8abdca93",
       "review_id": "ready-2026-12-02-HomeRanch__838d106c"
     },
@@ -2229,7 +2235,7 @@
     },
     "local-sprite-627ed2299db9e4d4b4e7": {
       "basis": "baseline",
-      "entry_sha256": "618d817295e0f330f1616a8a8c3e66b939cd807c4c75b0a50d72bc6ada28ffa6",
+      "entry_sha256": "9d25159cdfe8b81b2471e78de1fc39b83c79c1c50d23d9075bfad8dcd0e2f314",
       "png": "08cf3e616108f325e50d756f83d65ce0514e32f641d9c257c83a8f04d26af13b",
       "review_id": "ready-2026-12-02-Common_BtnRandom__49633507"
     },
@@ -2271,13 +2277,13 @@
     },
     "local-sprite-63b9cf2d88e627d66513": {
       "basis": "baseline+battle-rebind",
-      "entry_sha256": "0995d5822cc65881f5744aff98a1246c82c64f54cb576a6ce2327f12e4caa966",
+      "entry_sha256": "60979e6eebd5071577cede87c5b1509e41c6514d73533383f8b5b285b99f2601",
       "png": "060930cdc6f40e8161482c9ffa248c5289f91fe6abc5e61ce7fb5ff57ff62d79",
       "review_id": "ready-2026-12-02-Btl_RangeTarget"
     },
     "local-sprite-63ddce6254dfd4d3289a": {
       "basis": "baseline",
-      "entry_sha256": "e6266d2b41185c2482bb2fd1399f8632595a585598b9876ff101de8593ec129d",
+      "entry_sha256": "5acc9a0b6d2d6b5eacc06d9337341faa3403bca32e5f0280f00023491b982eec",
       "png": "af68e321a80d6db434602d7d175f99297ecc89c4827c5cba3edcf9955271cbba",
       "review_id": "ready-2026-12-02-Common_BtnDetailOff2__fa4e5973"
     },
@@ -2298,6 +2304,12 @@
       "entry_sha256": "6fe451792225b7255dbb8463cab9babf9cda3725030216eb56b3932ebcc4aa59",
       "png": "397b3411a7a16f034d523ea4c4cbd4b7a9eac00dff72d1934543a45b39ca364b",
       "review_id": "ready-2026-12-02-PopUp_Com_MissionOpen_1__46d55095"
+    },
+    "local-sprite-64c0dd1f86a908ed7100": {
+      "basis": "user_approved_phase41",
+      "entry_sha256": "d5a3acd1df8af2c141bb279cbc2600e728b9bb4943a8c994df01d45182cd8515",
+      "png": "fa77afec6d50d52b538f8fd9ee5e5c9a46566d292af254d57f67c76f241618f4",
+      "review_id": "phase41-Common_ImageMissionNotificationBase-old"
     },
     "local-sprite-64dd4777c5d44bff905e": {
       "basis": "baseline",
@@ -2337,7 +2349,7 @@
     },
     "local-sprite-65e011ebd5ab10205553": {
       "basis": "baseline",
-      "entry_sha256": "d11f746ac73da6ecd338c53bd409510159680a7c9e710b9a2543400b08e655c0",
+      "entry_sha256": "2c1a39468b8cb54feb8c93e6890ec882ca2e8b7d32cdb82f2e6974e9c9820d36",
       "png": "a9f0cb9b357e36a8b103b8bb26634258f03082afbbfb2c2013e25913a98e5570",
       "review_id": "ready-2026-12-02-AutoSkill_BtnSortOn"
     },
@@ -2433,7 +2445,7 @@
     },
     "local-sprite-6976ad46af22e70d6b9f": {
       "basis": "baseline",
-      "entry_sha256": "10f1bfe29646dda9f69fd9661aa2ff90e66e37e8a191a8a65767119025029ec8",
+      "entry_sha256": "255bf1a580b345a983a87a06b577e4e40b315e745c5d978bad161f1f0042e17f",
       "png": "fb20a12b913bdea0b20a04b8a16f7fc199a87b3f6593154a3b39e48f3be7fc7b",
       "review_id": "ready-2026-12-02-Battle_ImageSkillGaugeFrame"
     },
@@ -2487,7 +2499,7 @@
     },
     "local-sprite-6c316b2d1ddf214d084b": {
       "basis": "baseline",
-      "entry_sha256": "23c53e8a0c47d9a65c4d6d02ee90b783cba3c21491d55239f406d9248477182a",
+      "entry_sha256": "b4c67213a0faab55f5427bf8d8fe566481b9339cc89d57a9d3d08657fc9503ef",
       "png": "9b5e108a5bc779dbc4c6ba3430e14547b476302a4c512e9785aeb4002afc452c",
       "review_id": "ready-2026-12-02-Story_ImageContentCostumeLabel"
     },
@@ -2517,7 +2529,7 @@
     },
     "local-sprite-6d393af846d10fc1431f": {
       "basis": "baseline",
-      "entry_sha256": "459fe604dccceb1bb24db8d9cf761693c74c2601f12ee13e01467efeb81d09d4",
+      "entry_sha256": "35e07ce364f6092d4ed8740c4054a3a0c5474c97ef6140a4c4d6d41023f33515",
       "png": "0644082ef98c741a2b26b0d85f4807c53c01348f721a3ff584f04960a7a268c1",
       "review_id": "ready-2026-12-02-Quest_FontImageDelegation__b64c230d"
     },
@@ -2553,7 +2565,7 @@
     },
     "local-sprite-6f68b7a506699a8067a3": {
       "basis": "baseline",
-      "entry_sha256": "9ad26e012297e833d55be1b5c46b62f13ad3fea8899608a82de2a55550b745aa",
+      "entry_sha256": "873eb4fd0d5d21a7b5e89232ee6f7801e035f6ef51b1bb7936e199c759f0365e",
       "png": "77629b8482542201cbdbf26f9fb3156442667a645b1a7c8299ca498cc28771c8",
       "review_id": "ready-2026-12-02-Shop_FontImageExclusiveOff"
     },
@@ -2616,6 +2628,12 @@
       "entry_sha256": "df6a9d3ef41dd33e0f1711fe84a13044f9efa2230c5762a46edb6655b6cad0b2",
       "png": "c5cac6a1fdb9688cc777d086d0821e953161ef0468fd6286e5dbcb0a85f347fe",
       "review_id": "ready-2026-12-02-announce_00346__81c422c5"
+    },
+    "local-sprite-70bdbb989118185a62a1": {
+      "basis": "user_approved_phase41",
+      "entry_sha256": "12960e859f2e100df9950f8d5bb5beca682e3a783bcac3c5144c041fb49626c0",
+      "png": "354612a007feec6e6da38ebf367e2afd7b2341d7659ca42e1f827434b76117aa",
+      "review_id": "phase41-QuestCategory_Dungeon-old"
     },
     "local-sprite-70fff1423536844d23bb": {
       "basis": "baseline",
@@ -2763,7 +2781,7 @@
     },
     "local-sprite-779080a72ae26b27e88d": {
       "basis": "baseline",
-      "entry_sha256": "e67d1a0b3c5e8cd390f0b4cf5df9b0422222735918bf5c99fd423c31e365fc72",
+      "entry_sha256": "325a5eacdccad1f308fed8bc64b5bca5cdd804cc30603be9a50da60ca8378329",
       "png": "d4d595483a282a33a753d17e017480f8eb79e94d4bee87e802045510bd5f4897",
       "review_id": "ready-2026-12-02-Home_BtnItemOff"
     },
@@ -2775,13 +2793,13 @@
     },
     "local-sprite-77d060d80f888498aff4": {
       "basis": "baseline",
-      "entry_sha256": "c1ae729b5caf6bf5da6f01bfe3e6a8eaede7e821fa2b4cdea89a4b0e6ed7a3af",
+      "entry_sha256": "0f8366315bff1f31bac27332449806654520ef43db6760c1042c085ed7cb3dca",
       "png": "0b29ba3581e0199869ca9075a1be880f4068c305158d90093bfbb211d2299324",
       "review_id": "ready-2026-12-02-Quest_BtnEnemyDetail__c4fe014f"
     },
     "local-sprite-77f4d06d3082569f10d4": {
       "basis": "baseline+battle-rebind",
-      "entry_sha256": "e869af690f04ef7bfc6948bea2525d1a53de61f25f4f5ec46a4a5482f731a347",
+      "entry_sha256": "8cea07d152ea5400b482567d929e6549b1fa93aa3cf350e222792186f901b027",
       "png": "f703b0053ec959074fe32cab811b11e94e758e508fbbfa58ca5800bb557023b5",
       "review_id": "ready-2026-12-02-Btl_EnemyRangeTarget"
     },
@@ -2811,7 +2829,7 @@
     },
     "local-sprite-79397229c0a58e695c2d": {
       "basis": "baseline",
-      "entry_sha256": "38ff6e2acb52d29f8fe904ba51f4552f03ff3cdff2004e7553be15a4a74f3864",
+      "entry_sha256": "01d1ac81fdd4936c7ebcac406072fde13b5ecde3ff88f4ee47e0bf95ff769597",
       "png": "5792b89410a7aa4e60a99edf8af5a24e0bf5ca6cef125e7bc79b068cc70feefd",
       "review_id": "ready-2026-12-02-Battle_ImageMoveImpossible"
     },
@@ -2901,7 +2919,7 @@
     },
     "local-sprite-7c937b35bd6f5798086f": {
       "basis": "baseline",
-      "entry_sha256": "6acef5332e96e8b827047457805ceb111f642dfff47a0645b2438b9cb0b65092",
+      "entry_sha256": "0a21026d81d81c5382cb36902c07c698bd7f15c786d112caf977edd50102bae1",
       "png": "88b9cf0ebbaa2aad6818f602d97e9c61417e62c8cd8b8b51e3472c5b855183cd",
       "review_id": "ready-2026-12-02-Battle_BtnCancel"
     },
@@ -2925,7 +2943,7 @@
     },
     "local-sprite-7dbf14206d701d469532": {
       "basis": "baseline",
-      "entry_sha256": "a85f7abec4609f477aab3a4edd411043bea80be646d577239904c569f330d9a3",
+      "entry_sha256": "a94c47f3ffc5f3381c995235f82c6181d0c2148f1d0294ca5bc2150d84d559eb",
       "png": "f9067faf98773b174ead04f56a058f006300cad793eb6a66efe50781a457f307",
       "review_id": "ready-2026-12-02-Shop_FontImageStonePurchase__b415ccc6"
     },
@@ -2955,7 +2973,7 @@
     },
     "local-sprite-7e4dc762e70ff7e7dc60": {
       "basis": "baseline",
-      "entry_sha256": "a33685491545a750d6cc555d5faed3eaaa4c212d2e691f42f809e0fd501e7c8d",
+      "entry_sha256": "4a2b01f2abb99cd4d0f47682a2c5aab2dc5f9c73e1d8c43b9c8c6b299361b7d9",
       "png": "032b045c93e3e3ca58c0926719fc556081e05bc991df3721566eb1f15e11514d",
       "review_id": "ready-2026-12-02-Common_FontImageSortie__d2bacc4a"
     },
@@ -2997,13 +3015,13 @@
     },
     "local-sprite-80351f27f331a57b12c5": {
       "basis": "baseline",
-      "entry_sha256": "1e428a602c956500cb44fcb76eae91ff01a5d57a7193581aaf3571f7165ac3e7",
+      "entry_sha256": "eee2144b5e2e7dc6453182bbafedb2353b4f64f1618e8bc23634d06d915ea53d",
       "png": "19869a35227865d0293524ff4b0be9525de41c0d6a2ca564ed1e1b516b34a6f7",
       "review_id": "ready-2026-12-02-Common_FontImageSortie1"
     },
     "local-sprite-80ade357115b62f602f7": {
       "basis": "baseline",
-      "entry_sha256": "19aadc89fb659cd7a00db946bf8f67fb88336892bc7543b33a8ea00b99966385",
+      "entry_sha256": "52cea29345088260fdf89b0e2876c5cb57212551b0001bbe9a4d596d1e700c2a",
       "png": "899723300b7e6f0c9941d61f8d338acebca6405357eaccd15a85930776be41bd",
       "review_id": "ready-2026-12-02-Teamedit_BtnBigOff2"
     },
@@ -3033,7 +3051,7 @@
     },
     "local-sprite-8146e14002a6ffde3292": {
       "basis": "baseline",
-      "entry_sha256": "3d2b01d61edd651dffdbbf864a88c4300ab49ea7f9415bf196586f64e6f4d95d",
+      "entry_sha256": "33139c02e9be458b0985602b54c77bceb987d08b2dec677ca6a46fee271b41bd",
       "png": "66a01f5cf10423f660f8f96c2df55e80b3bdcd7b21d26321360faf092a0274e7",
       "review_id": "ready-2026-12-02-Training_RankText"
     },
@@ -3051,13 +3069,13 @@
     },
     "local-sprite-8221576ebc55facc794a": {
       "basis": "baseline",
-      "entry_sha256": "0b908507edb5a808fa57a7c0b2abf4c743a78499bcf150ee4374760e79ae86df",
+      "entry_sha256": "9dd56118c1d15c83d0013d6db84d7e2fb30145b5a4346b20428ecb990b11faa3",
       "png": "cb62bc3c35b93e313af47bc5cbdeea863a1f9b27239985adfbcd5a8e49f793f6",
       "review_id": "ready-2026-12-02-QuestCategory_Secret"
     },
     "local-sprite-82295d70c9c93747cdb9": {
       "basis": "baseline",
-      "entry_sha256": "c5142ad790e93eb611cf6fbf17d19893d69c455f2dbf096a4f45ba94687bba8c",
+      "entry_sha256": "5f87d84af3279831ca735ec79c00454a13ef4bb00b807b37ca517aefdf832eb6",
       "png": "c68f67178fe8504c2c03428d8ccaf9024754ccce1be90c949e87877cb7287d2a",
       "review_id": "ready-2026-12-02-Quest_FontImageNormalDungeon"
     },
@@ -3069,7 +3087,7 @@
     },
     "local-sprite-82ba0469f85e12b40982": {
       "basis": "baseline",
-      "entry_sha256": "5cc0868656902b5ed269c7c3201f800c9169295c6ec6395c3f691f7742df1c8c",
+      "entry_sha256": "94404f8bcffac3ab502317a4935ff857684e8741fbf79785f5c9b9e654635554",
       "png": "22001642268ea55581a2c6d892fe0a94b32b52b2cbf09a228a09d60da5b4f142",
       "review_id": "ready-2026-12-02-Quest_BtnTopDungeontOff"
     },
@@ -3177,7 +3195,7 @@
     },
     "local-sprite-858942cd835275b4b010": {
       "basis": "baseline",
-      "entry_sha256": "f1b84c9446010d73a90b88b851efb225594ae0f08b573e7ec2a18c5e7397a916",
+      "entry_sha256": "38f158690a91e80089115f433d17f80bb6e601b8c0ae2870ad84ebbd02fd1b6a",
       "png": "4ba32b78f12a6011eb690cde76c276c1966055fcab38e34057c337cfd2d1ba8a",
       "review_id": "ready-2026-12-02-Gacha_BtnStatusOff"
     },
@@ -3228,6 +3246,12 @@
       "entry_sha256": "35d7e06011d2e628ac54e2e7574ee27a9338e49ad1168f1ac777e299875b8f50",
       "png": "98e1547e80797048e346cf3d48cf1f3345db23b13c55beaeb05bc88c5aaa6b4f",
       "review_id": "ready-2026-12-02-info_image_5__b1fced6a"
+    },
+    "local-sprite-86d18d5e5c024b5bcc0e": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "e6426cf19d0402f858b5a47bb8fce0375aec0b0ae4a84afed98759ef162d3702",
+      "png": "2f2a9bd0ebf23c40f3a8a3c54ac4777fb9b692b94d04f5eb0b69fb300bf8476a",
+      "review_id": "user-65-a205319acf-048"
     },
     "local-sprite-86f82fe4e2a064801565": {
       "basis": "baseline",
@@ -3453,7 +3477,7 @@
     },
     "local-sprite-90d8910741d52461eaa7": {
       "basis": "baseline",
-      "entry_sha256": "239e83aa68bbcc5edac1e7e80e9f5572a802bddfc1859e07454d72542c215878",
+      "entry_sha256": "8e42ca3fce0204d3a81e50fe0e7e3cfa931ea4ec62c013c64eb701211e301fd5",
       "png": "2b384eff7062d5c7abb732386a77324661ef0ffd61414e439cd0f55b1cf0b49c",
       "review_id": "ready-2026-12-02-Common_BtnSquareOff2"
     },
@@ -3579,7 +3603,7 @@
     },
     "local-sprite-95fe54d84314d72f4605": {
       "basis": "baseline",
-      "entry_sha256": "4dc6b8bf935f5750582b138a46305702d44fd416197edb48b80ecca62e5de591",
+      "entry_sha256": "f3f372e97803f7d8e973c78ac4ea625eb46e94029ad013ac8a8d6cac29850455",
       "png": "e242f9a4acf16509a7540e55a5328001191e8a182e3fe134dde7a35b6152a944",
       "review_id": "ready-2026-12-02-Common_BtnSquareOff"
     },
@@ -3591,7 +3615,7 @@
     },
     "local-sprite-96510b2a3720271307e1": {
       "basis": "baseline",
-      "entry_sha256": "63a3cd2055d0e1225a9113728152fc072903a9756d5b96f829f3ab9383d46352",
+      "entry_sha256": "5b849408c09bf816021071473d77f7fc9e70a080d07f0231bc2b2ad16f7c97e7",
       "png": "b0402e26fd1512b8244df01f46190f25add1aaf02300f82ad0a5e789651d7a50",
       "review_id": "ready-2026-12-02-Battle_BtnEscapeOff"
     },
@@ -3639,7 +3663,7 @@
     },
     "local-sprite-980a76532bec4fa18408": {
       "basis": "baseline",
-      "entry_sha256": "faab34577a0916068b397a0712d146d89f9dc1430aec1d4cf32cf85c06796fff",
+      "entry_sha256": "bc50351852104598f44f641fc8ff39fc0615deec88ebd673701db289491d1fac",
       "png": "c1e2ac25c2ae06c43e7c6a3cc9f8913ab0bb88d29413e6f521acf905928bb8c4",
       "review_id": "ready-2026-12-02-Home_BtnSettingOff"
     },
@@ -3657,7 +3681,7 @@
     },
     "local-sprite-98ab621c746f6d313cd1": {
       "basis": "baseline",
-      "entry_sha256": "de63139bbd6ce91bba10c67a075c03a0b16a4da8c213b318639435ed5f1692ae",
+      "entry_sha256": "f97a62e9a06166b40caffbc31aef5431d08c334229c64fcdcf46a998e0a8e41e",
       "png": "29cb52fce0ec5d80902008b64e1c3877fb9c95ee00806976db049d85edeb50e5",
       "review_id": "ready-2026-12-02-Boss_ImageStamp__c366e638"
     },
@@ -3747,7 +3771,7 @@
     },
     "local-sprite-9aca567f0e50b181c644": {
       "basis": "baseline",
-      "entry_sha256": "67b756a568aa87099aab007c35bea9cd4e83f3f592f4f35a96dc872946b44cc3",
+      "entry_sha256": "105ba342720feee6284d94102c3850e2b6887543f65a466b217f694f8b3656ff",
       "png": "f806251ce3f1b220d54c522110ea8890594f5bcf4561ce930d5fe92ca3dedfa6",
       "review_id": "ready-2026-12-02-Common_BtnNotSet__caaf8883"
     },
@@ -3843,7 +3867,7 @@
     },
     "local-sprite-9e1ef83de66dfe7b2237": {
       "basis": "baseline",
-      "entry_sha256": "e27ecaf3fb29dde41fa83bcfccfca6cff13eb220344bbb62d62ab26d4d368c7d",
+      "entry_sha256": "e1660ec546c6115307b997d99cbb524a1db298bfdf2c88f4568d2588b97e423f",
       "png": "3d08114a058acc0f4fa9837ec11a081c24c1a5a34af38f37c7f137e8a38f87db",
       "review_id": "ready-2026-12-02-Home_BtnMissionPassOff"
     },
@@ -3855,7 +3879,7 @@
     },
     "local-sprite-9e5978bb490c372116d7": {
       "basis": "baseline",
-      "entry_sha256": "cc336c66ee89d16b13c88785ce49f53e7f68e0e16bacca18d48ef9d4c4bf5c59",
+      "entry_sha256": "e0ba1cc35e5e0b39e19cea2794a06fda8e737f3582417821bec95b723a1831f2",
       "png": "c3f6e33952e144ce2b0823d9118850391b3092edffe76f11cc113d4f18e20f07",
       "review_id": "ready-2026-12-02-QuestCategory_Boss__41d9a54a"
     },
@@ -3873,7 +3897,7 @@
     },
     "local-sprite-9eefa6dbea6a7c9f6432": {
       "basis": "baseline",
-      "entry_sha256": "5c7976cecefd68aa7a662be9f4f743b13d845421d3c93b0501e62ac0cc22ea06",
+      "entry_sha256": "67c721d558dd4829e3b16a04ddd824b3a8bb834e39bee7589e8a34f24bd43a7f",
       "png": "d6e638b28ee1786bfbc7f50dc77eb6060e0fcf8f3fc1488a84855d6a19a850bd",
       "review_id": "ready-2026-12-02-Quest_BtnTopBossOff__759a2e52"
     },
@@ -3885,7 +3909,7 @@
     },
     "local-sprite-9f10c272e35d8afaf986": {
       "basis": "baseline",
-      "entry_sha256": "015971819a4511497c29648c59009e9fd45e0d1d1170aa6bd118f020a9e7cdc0",
+      "entry_sha256": "7e59e4d70c14a5a9c77e78e6d4da68aa7aed9dd3d4abd7154165551bcc046bfa",
       "png": "01df02e85a1493c5d747a597d8502b4e32fe0d25bbf49e39478defd2fabea729",
       "review_id": "ready-2026-12-02-Quest_BtnWelcomEvent__37092998"
     },
@@ -3903,13 +3927,13 @@
     },
     "local-sprite-9f68425492d054e96ccf": {
       "basis": "baseline",
-      "entry_sha256": "ed5789f51cfe94ec13fb01229c6f847caaff29c72e68c88e581658cffca955ef",
+      "entry_sha256": "fc5b5da6d50f60dd10981a71f51121dd501ac05a7fb7ede1051021e476214ad5",
       "png": "e5a29504b004d6c5dcc82609dbe5975302476f955434924601cd3bab0d84a67b",
       "review_id": "ready-2026-12-02-Profile_BtnRePlayOn__72df737e"
     },
     "local-sprite-a05b9dbb4735f97e51c9": {
       "basis": "baseline",
-      "entry_sha256": "629ceccb52d26a48f022ee155aa1ac58bdb3b86c121251aad79077f9dc58fbd7",
+      "entry_sha256": "fff0e3b68cbc3470f7946c1b77b5ff22f65a6f8dc7ad72d60d054b6f4c5bc61e",
       "png": "8f697a4a3de17fe446fb5a19870163847831a042e30e12760ef2c5c8f8594b85",
       "review_id": "ready-2026-12-02-Common_Btn_AutoExp"
     },
@@ -3999,7 +4023,7 @@
     },
     "local-sprite-a4b8f06fbb4543b6333e": {
       "basis": "phase3",
-      "entry_sha256": "03f1ba14ae8fe64be6c967c473da0cc320ffb9bc66e0802ffb551d7f2cbbad81",
+      "entry_sha256": "5418312ac9aea0886bf1f84928a51adacc229eabe666933bcb46e6e428622ada",
       "png": "bd44f2f8a5b6f4e7a0bdccf5aba96388bdd7c9dffd3c16aa2ba6c6ae9ea786c6",
       "review_id": "user-approved-20261226-phase3-31"
     },
@@ -4011,7 +4035,7 @@
     },
     "local-sprite-a50ecd8ec1897157e568": {
       "basis": "baseline",
-      "entry_sha256": "2970c9c1c28a5c3674e1a8093c0be6b59dbb8c9188097510666d9258f7284d42",
+      "entry_sha256": "0067b9fce7de49bb23c8fa534ee3f34c8c635fa3f8155adb1395f156514a7de1",
       "png": "e8bbd55ba54e6a19d02310a60055d2ecd4ad1367e601fd5f4768f03410edcd0b",
       "review_id": "ready-2026-12-02-Shop_FontImageGacha"
     },
@@ -4089,13 +4113,13 @@
     },
     "local-sprite-a9910ebfa2b87043b20e": {
       "basis": "baseline",
-      "entry_sha256": "0cd05ce9768c63c5c145f3b4bd3bc734861a129308f180ec485e76255ae33209",
+      "entry_sha256": "9af9cfb375e4b319aa40255985f757a5ff657d6f061fe8ed2e9cf9bb4eea5f3f",
       "png": "2200fac63192d3b198b3d7a10cc204dab883b6c11db5d81d62b88e1d65ba837e",
       "review_id": "ready-2026-12-02-QuestCategory_Growth__bdd67c57"
     },
     "local-sprite-a9c54ff978670a8eb877": {
       "basis": "baseline",
-      "entry_sha256": "46e660fff4fdd9a4336c703738c3c51e047cc49b80ecb2f26773d8689cb609e8",
+      "entry_sha256": "f742c16903a993782e347453e7ebcb7b964978d12e07ec40f75334bf2d15042f",
       "png": "047f5e7f2096f0cedb037512e17ff2f8399a85877c81428c2c21cd1116e18fd2",
       "review_id": "ready-2026-12-02-Common_BtnRemove"
     },
@@ -4119,7 +4143,7 @@
     },
     "local-sprite-aa76b860a5a115bb6f44": {
       "basis": "baseline",
-      "entry_sha256": "5b2be2d90742222906df4e59898efcd2ab944a05f92f2c9906eb6598841299c2",
+      "entry_sha256": "60e36777863b8b5c046849d10a42a068ad52ac1f2a47386bbe28fad039dc2e66",
       "png": "679f46191d99abb103ee7511f9846a5168315eb9743daa63ed196997fbbb6934",
       "review_id": "ready-2026-12-02-Battle_ImageUnrecoverable"
     },
@@ -4167,7 +4191,7 @@
     },
     "local-sprite-ab9d927de6ee0b33d62a": {
       "basis": "baseline",
-      "entry_sha256": "e0d54d2a74294e05573970d0cabe18084fe6beb847a94cdd1b36800d19f6d5bd",
+      "entry_sha256": "9e85922c2ef7d64ee3628f5c8b308436f410020050f46f9869261429e649ce86",
       "png": "cfcf0b30fdf323803ee107b3834910b457b27eb988e95fb44aeb44db05a0650b",
       "review_id": "ready-2026-12-02-Unitlist_BtnSortOn__01c2dff4"
     },
@@ -4251,7 +4275,7 @@
     },
     "local-sprite-aea3d0765ea8bb337a18": {
       "basis": "baseline",
-      "entry_sha256": "f17c50bf0c6638903a0d148ca482c827a716f0ec829fb6850cdbe762ecec9f02",
+      "entry_sha256": "ae05a5f28f16dcda02085a20f46e8b1a0d26af8ec4e85d053a7649e1b08cb788",
       "png": "f2b5294b41b38719d087486be7754b846c445c4a04393e5aa8fea9a710d61794",
       "review_id": "ready-2026-12-02-Shop_FontImageExclusive__fe3ae232"
     },
@@ -4275,7 +4299,7 @@
     },
     "local-sprite-afb41265fe8ecc972063": {
       "basis": "baseline",
-      "entry_sha256": "b69cf254fdb070f96adc98239f9c81ced83196ff2cdc0289aefbf4866c34bc48",
+      "entry_sha256": "9406543f1771915cbcf04e5e65264186a87e70b34ebbb4dc87b570e0c1cfd3b8",
       "png": "4408caa983e35a0fd9a02f2ec8ec4dd3317be3b03730a1df222ea7a45f644efe",
       "review_id": "ready-2026-12-02-Battle_BtnSwitchBattleMemberOn"
     },
@@ -4419,7 +4443,7 @@
     },
     "local-sprite-b5336c84213d7f022afd": {
       "basis": "baseline",
-      "entry_sha256": "f4dfaee1aa04e9b1883fa497bee89c75307269088cd86b39470f4c6e25deb68f",
+      "entry_sha256": "969ae7372350c4238dc49d32633f6ddf417abe140434215b5cf3054d34432af0",
       "png": "c2142b97a8fe3a8952498c2ee52ec70b075bd10de27dc1dfb84458055973c665",
       "review_id": "ready-2026-12-02-Unitlist_BtnEasyUpgradeOff__de03fabc"
     },
@@ -4449,7 +4473,7 @@
     },
     "local-sprite-b6461df64e017b79fee8": {
       "basis": "baseline",
-      "entry_sha256": "4c8a3b4c339a33f979065fe284fa7283590195d845a49072a60ac3e13f030abb",
+      "entry_sha256": "1c991a5f1755d96f0fd729ee04987805ab6c18bf10a8b18e969d8312d50c03f2",
       "png": "57813db99ee92521d4a2a15e46b3d501154993566372f674d60a4070c0f24b6b",
       "review_id": "ready-2026-12-02-QuestCategory_Special__5b738554"
     },
@@ -4539,7 +4563,7 @@
     },
     "local-sprite-b902d58dad7678723029": {
       "basis": "baseline",
-      "entry_sha256": "511e71725423fdb7fafe2623d6963ae3112cbab22c4137899c4e7fb7d447a4fc",
+      "entry_sha256": "eaf5ae5c45e2fc09f079307dad23bb7a74526e2f25fa1254b2ee1f33c655b525",
       "png": "7082cf04836f382b2c5ecadc550d91fc5926ded7af96f957afd1fedf8060f5eb",
       "review_id": "ready-2026-12-02-Gacha_ImageSpeechbubble2__415eca3f"
     },
@@ -4551,7 +4575,7 @@
     },
     "local-sprite-b98818c9416941e36144": {
       "basis": "phase3",
-      "entry_sha256": "056b6f4ca08c0209a6d6eac07d38d598b03e3cc69f1f6e28a42921201331c47f",
+      "entry_sha256": "d43fb172690f9222fc4c841bf784abe646d8fb172ef1d0dfd378cb906113a40e",
       "png": "02c182e5cc906ba8113f3b41c7106250147d3b0c657234d2ba8f1b5f6014a082",
       "review_id": "user-approved-20261226-phase3-34"
     },
@@ -4563,7 +4587,7 @@
     },
     "local-sprite-bac256bf99f89ce2bae6": {
       "basis": "baseline",
-      "entry_sha256": "07a49a923eaf3838b7c01fa4c8cd7983e3311148df20e83784e571a907639e4e",
+      "entry_sha256": "13c55a714f7c70a061ed045a4796e779a399cd719a9b2986eb5b6f91a27711ef",
       "png": "0ac02c46a5f01918da8e03b28e8ed299f7ce7fc48b4cf9785653e7954be60c72",
       "review_id": "ready-2026-12-02-Quest_BtnTopTempleTowerOff__7d8f3695"
     },
@@ -4659,7 +4683,7 @@
     },
     "local-sprite-bf8089d5e1a009b9087c": {
       "basis": "baseline",
-      "entry_sha256": "25d24d7b7575158f51db56bdd74b1a58eb5f1c89cba9cdcf3b9e571c5501218e",
+      "entry_sha256": "743ffd60194f9960265261893d004d4bd1d42e4e543b27bb2b9f2461aae15e69",
       "png": "9c4f6ddc7c354fa364488a86bbe4c0ef37cff706ceb8e73c89ec4e4b40c26716",
       "review_id": "ready-2026-12-02-Friend_Btn_Ascending_Order__36d5f04a"
     },
@@ -4725,7 +4749,7 @@
     },
     "local-sprite-c24ddf3074554b47e62f": {
       "basis": "baseline",
-      "entry_sha256": "43d809b99f85bc2184c2551fb3544b940b94a74ba79732fbec420dc6a79cf320",
+      "entry_sha256": "eb2614674893a91c9d2cb3df552d168515a2ad9f14e64638347fc4997caa83dd",
       "png": "98090efa4275cca41252e032eca204b857ec7c7b0a7283bdb4fc9703cc60d174",
       "review_id": "ready-2026-12-02-Unitlist_BtnWeaponOff__d74ee703"
     },
@@ -4791,7 +4815,7 @@
     },
     "local-sprite-c498fca131523df585c3": {
       "basis": "baseline",
-      "entry_sha256": "e03147f326baa626a120f67fd7c242b1b011d19bcb6e2171ef555c0011eb6b3e",
+      "entry_sha256": "2bb238561d21f91af7479bd628f0c718387d8eef0dbd87941e7a6c54dddf8fa6",
       "png": "ca09ed8770f6ffe1af862480f8b523777bef66db16c7287a4749a143fa6ccfa7",
       "review_id": "ready-2026-12-02-Gacha_BtnLatentAwakening"
     },
@@ -4893,7 +4917,7 @@
     },
     "local-sprite-c7bbbac66788e0d8914f": {
       "basis": "baseline",
-      "entry_sha256": "2312de66f7666f9b75412398d6bcfc4d65fc8709f2d9dfdbd46c91582ba00fdb",
+      "entry_sha256": "bebf5b23173a99ec6421af378e818390d848c0f410bfbdbbca9c37deb517f2d0",
       "png": "6c1b8bed299a7eaabb231c8a57865ee5fd3bcc26d930c866c2b34b4bdf29aa48",
       "review_id": "ready-2026-12-02-Teamedit_BtnSwitchOff__6d141d8b"
     },
@@ -4923,7 +4947,7 @@
     },
     "local-sprite-c95ebf82539b23631caf": {
       "basis": "baseline",
-      "entry_sha256": "c075a3e9f59c4da522cd68fa467f570de366a40c3b3b938b43db2de4e31980f8",
+      "entry_sha256": "4920a449fed5f427d0492b7f6320883036bc277b743b3e1a81b546912c902106",
       "png": "a23ae7482721288d7aba9383b8c0bcbf0cecf0181e188f9be22decb7e606651e",
       "review_id": "ready-2026-12-02-instant_stamina__effa99b7"
     },
@@ -5007,7 +5031,7 @@
     },
     "local-sprite-cbe1b2e92a3276d9fa5b": {
       "basis": "baseline",
-      "entry_sha256": "858014c9415091c9dd66772fac2c899e9438b15adbf4071b10320270cd31c2f2",
+      "entry_sha256": "3d1ccce98b473cd297c86924ebee1c4304bd15f78c58f8c5417f93d9fd9add10",
       "png": "72977b878473e503976b940d50bd7a123e4e6b5986d7118f3290033577e25d5b",
       "review_id": "ready-2026-12-02-Dmm_PointIcon__45cc4b44"
     },
@@ -5043,7 +5067,7 @@
     },
     "local-sprite-cce6398489ac593c44b5": {
       "basis": "baseline",
-      "entry_sha256": "4b5acc3be7742d03f9696abf16fab983c6e71442a810267b014c50576d437eea",
+      "entry_sha256": "2e9430abcc688f7cf6e6dc07e2ce1ef304be47e9c034d1b627175e1abb17af78",
       "png": "252cf79eb1e319f095f5226bbc546dd795725c94d020c4479e181900377c8e60",
       "review_id": "ready-2026-12-02-Gacha_ImageSpeechbubble1__0cbdaa2b"
     },
@@ -5055,7 +5079,7 @@
     },
     "local-sprite-cd52a84008afda7d9aba": {
       "basis": "baseline",
-      "entry_sha256": "1eca04c87aca6acb6f1873b5ef855106a270535376185e208ec0aed64141d842",
+      "entry_sha256": "8ef3623994e4011c77b29153a24f1657375f146b44c53eecb800bc1e28f3d317",
       "png": "14b6fb92e678f41b9022ab4dac4053b7ff97d4ed9ab7b95646d1145548a7196c",
       "review_id": "ready-2026-12-02-Common_FontImageSortie3"
     },
@@ -5103,7 +5127,7 @@
     },
     "local-sprite-cf0a745a9b1b8ca5e02d": {
       "basis": "baseline",
-      "entry_sha256": "8e98474b69694f44a6c6f1d3b2e1b2faaaddf68367a1da0eef60ff2f4f5869c3",
+      "entry_sha256": "fc6fe05c3024629db5a296c177cf6acf0894fca8db57844749423a7106ecc65a",
       "png": "b0402e26fd1512b8244df01f46190f25add1aaf02300f82ad0a5e789651d7a50",
       "review_id": "ready-2026-12-02-Battle_BtnEscapeOff"
     },
@@ -5121,7 +5145,7 @@
     },
     "local-sprite-cf99b394ae20a03086e8": {
       "basis": "baseline",
-      "entry_sha256": "65ac5310cdcfc23511cd9c2a1438ccd69da112ab40ebbee5984740cb5b8aa418",
+      "entry_sha256": "df2333cbff6463820c9d6c10fbc460e16e8698bd3e1decb56033fd749a415d66",
       "png": "cf7733102bba4499641f523bcbc2ebca7d9896746bf45c2972c11700eed18253",
       "review_id": "ready-2026-12-02-QuestCategory_Main__d24d75f8"
     },
@@ -5133,7 +5157,7 @@
     },
     "local-sprite-cff906952424eeadbfa4": {
       "basis": "baseline",
-      "entry_sha256": "f1a6b83852eac75c31b748c0f81e3872246cdcd402c889f926be3c35fb6204b7",
+      "entry_sha256": "b505ec58f66a2ff6af526ed2e80c56eff08afeea2bb9b7869eb843b54b8a9b4b",
       "png": "2b682ffa17e169693d2bf3c2403c3bd52e28f36a696a320c4a910bc2e605f0a6",
       "review_id": "ready-2026-12-02-Battle_BtnAutoSkillOff"
     },
@@ -5247,7 +5271,7 @@
     },
     "local-sprite-d46fc3bbafba3e390486": {
       "basis": "baseline",
-      "entry_sha256": "aef344a9042c44dda1584c0ed75527abd6d0980c13a8e924ab2b6d265cfc3f8d",
+      "entry_sha256": "55ed8c0e34b03bfb6195c1df54f957ac0f03ee43e26373fefff5e4d0102b4c62",
       "png": "6a7b096a09bd338dc5713ea5e3a65a863c64378587a8d530c76426135f97f746",
       "review_id": "ready-2026-12-02-Battle_BtnAutoSkillOn"
     },
@@ -5301,7 +5325,7 @@
     },
     "local-sprite-d7784e9ab0464f440dad": {
       "basis": "baseline",
-      "entry_sha256": "8c37d596e5e3b05ab90ed5a82940446565bd69a0d0bb6e39ff53fdd79bd608d3",
+      "entry_sha256": "07b415d7611afc2c6369b548bd4a4d92b4eafb76727636f1618487f8b4165205",
       "png": "a3122b4f3bbdcb8c0b3271362ec8d1540f2cd7a2c0a86f8733ada88be7a24c92",
       "review_id": "ready-2026-12-02-Battle_BtnCancel_On"
     },
@@ -5343,7 +5367,7 @@
     },
     "local-sprite-d9154a26439621b7fdea": {
       "basis": "baseline",
-      "entry_sha256": "5ffb3902bc38e49bb23563e5f2600e4552a20707115724bd84a2925b878d6b36",
+      "entry_sha256": "7cf8ee103579cc6f454fee318d01e43eace1023665d47ad0a8bca396f3d0e6e5",
       "png": "c6c718ac70241aa141dca778ac8aa69a4ad29497a9902b49e07d85524cc29ef0",
       "review_id": "ready-2026-12-02-SubStory_Btn_NotCompleted"
     },
@@ -5373,7 +5397,7 @@
     },
     "local-sprite-d9fbb418e7652cb1b2bc": {
       "basis": "baseline",
-      "entry_sha256": "9cb3c8a2d37adf2790daae6f0c4fc3b1662dbf6de6e840586f06ccf8ba5aaec9",
+      "entry_sha256": "9746ce4dd599b0fec7b37a104b5b75668313d2d285c0e7dda32bd0f757ac58cb",
       "png": "7488d19efee6e256315e15187374cedb11a7678698e501b47a88ac05906594e8",
       "review_id": "ready-2026-12-02-Battle_ImageRecovery"
     },
@@ -5425,6 +5449,12 @@
       "png": "99d0ba712f629ebfc3bf01cf14fa47bcf0ec03e1287872e556a8bb82f6b909b6",
       "review_id": "ready-2026-12-02-QuestCategory_Growth__0e8799eb"
     },
+    "local-sprite-db634fd6bc32c18569a1": {
+      "basis": "user_approved_phase41",
+      "entry_sha256": "ad654f080745d67b70f5ebaae557f129004d0278e755bda96a3ed189e4e4c6d0",
+      "png": "354612a007feec6e6da38ebf367e2afd7b2341d7659ca42e1f827434b76117aa",
+      "review_id": "phase41-QuestCategory_Dungeon-builtin"
+    },
     "local-sprite-dbe718e8d5f1ec254881": {
       "basis": "baseline",
       "entry_sha256": "483e41f754ea3ec01f4d5cdb6fcff4bf83d09e6244494daffdd8f8b3ea367692",
@@ -5451,7 +5481,7 @@
     },
     "local-sprite-dc891613ed4d82922fb6": {
       "basis": "baseline",
-      "entry_sha256": "e4c5fa59eefa381332da73efe214818a4338e03f73ab462a6fca6ecc5a15da7f",
+      "entry_sha256": "ca40fe5c6c29462c2cda8b78387223eabcb44f497fe0402ad1b221380f54814a",
       "png": "57278b023214763b750d658c1e16f492d4e4cc7c533ae6042de8db3073efd650",
       "review_id": "ready-2026-12-02-Profile_BtnRePlayOff"
     },
@@ -5487,7 +5517,7 @@
     },
     "local-sprite-decc6abbc649aed7b897": {
       "basis": "baseline",
-      "entry_sha256": "ca89ef59361c0e34d4b4cc4970f908ce6b65f40799c20a547c32253fef6d9c5e",
+      "entry_sha256": "42da39a926f782765fbbc80a2e7280e2c90fb0f88c4a9055ecd34194a7ace84d",
       "png": "ff2ee3c9262fd9f5222bc32b7cc5a9dd4eb5b6416d6aaf31b46e975b8f714e57",
       "review_id": "ready-2026-12-02-Unitlist_BtnPowerOff__b7dca9a2"
     },
@@ -5535,7 +5565,7 @@
     },
     "local-sprite-e1f9ef03f6513ff7c9c0": {
       "basis": "baseline",
-      "entry_sha256": "b6f3a836bd4e900c107d0d22a2b27fced761dfa4885e8a606221d7e1653c00d9",
+      "entry_sha256": "5e14c9078e893ae10c8cb919369b46fb97c52fbc0cd961492216648b7902a99c",
       "png": "301af14b4cb87f0434df54a8e6c986250bd70786e4651025666374dca22eb887",
       "review_id": "ready-2026-12-02-Quest_FontImagePremiumDungeon__f8c426ab"
     },
@@ -5583,7 +5613,7 @@
     },
     "local-sprite-e4a02a7ed66648818fe5": {
       "basis": "baseline",
-      "entry_sha256": "d458818f978cc0e4bdec1a0e1c20949283a4145a2ebf5ed6e3eddadae40cd98e",
+      "entry_sha256": "1940d56a2f0199b4089b47759121cfc437880989c23ac9a894d1e97ef104b6d3",
       "png": "3b5fe1b5a2a2bb395fb7e5d1800c2c99619a7c9c86111468b7d9a88f99b06b26",
       "review_id": "ready-2026-12-02-Unitlist_BtnLevelupMaxOff"
     },
@@ -5601,7 +5631,7 @@
     },
     "local-sprite-e4fcaa3dcc6e603a249f": {
       "basis": "baseline",
-      "entry_sha256": "f12e190e88b2c21af404d6f9b2fd132e8e29c2e3f418b797114b1a0ece54f022",
+      "entry_sha256": "f9051be23ff8dc09e1dc627c16f57f3592ff9e891bbdd55cda8107d9c5d8a23e",
       "png": "d3087931d88f30397067c874d0b4007cfe914b523d4ede2ad69d41af58953755",
       "review_id": "ready-2026-12-02-SubStory_Btn_New"
     },
@@ -5655,7 +5685,7 @@
     },
     "local-sprite-e8c8fdb22356ff05c904": {
       "basis": "baseline",
-      "entry_sha256": "ec5ce87395391862a91c63fdbce44a11bbb491b1a4584061d7e95bad69387f09",
+      "entry_sha256": "a97c1af1ca46dfbad0a1246b1cd0bfa267f2195df024ab919aee773c91eeb940",
       "png": "a7e502213ad5583251ca6371f94a45da4208d9b7d1e41d4fa71491c0da219b81",
       "review_id": "ready-2026-12-02-QuestCategory_Infinite__cb3f603d"
     },
@@ -5737,6 +5767,12 @@
       "png": "7509128bd175a1664a8840ef3864843279e5bc162fbb91f81f4d03568453097a",
       "review_id": "ready-2026-12-02-announce_00380__0b9f2d43"
     },
+    "local-sprite-ec20d8317d901b291773": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "2898474a507867f9c9f75a9ca1b424af7509a0dc2af62a163078268d56c0c013",
+      "png": "943b3e07a794853025a627fe63eb9dffad4d3d74995724320d40dde4cc9b2d35",
+      "review_id": "user-65-a205319acf-000"
+    },
     "local-sprite-ec2674294a0e545b86b9": {
       "basis": "baseline",
       "entry_sha256": "1bb2d367b01ac846855daf3d2a70b6fdc0a01685ceea8172ac176164c3f1d436",
@@ -5763,7 +5799,7 @@
     },
     "local-sprite-ecceb67e1c02819a7aff": {
       "basis": "baseline",
-      "entry_sha256": "387b7931416c3293c521f7c71a5d9f39e6770fe1c5fcb9369642ac1b86e36185",
+      "entry_sha256": "dddf61cd6b06d3b26e8a7c3ad8a12723d8e5b2e7007c14136ca529325467e022",
       "png": "1cae4a28c71f19b113ad5945feb5bee1a26ab34806b697476371c46f57eeea91",
       "review_id": "ready-2026-12-02-Unitlist_BtnDressUp__f9544a95"
     },
@@ -5793,9 +5829,15 @@
     },
     "local-sprite-ed79bf79b7dc092150cb": {
       "basis": "baseline",
-      "entry_sha256": "c3c50727da86d0bb49969e9b75afaaa5fe47d1444b2f288b110ab27148c18caf",
+      "entry_sha256": "db6b88414a0412ab8bc9b7bad94dc0180638f8323ecb1672d12afe55934a2ae5",
       "png": "4ba566697b0c21cd08dad3b5b59342dbf5096434d0cf8b71fbfc437cd76660b0",
       "review_id": "ready-2026-12-21-Home_BeginnerPanelMission__5346e341"
+    },
+    "local-sprite-edbe57c8eaea9602d406": {
+      "basis": "user_approved_phase41",
+      "entry_sha256": "a5ce8636b7e1415e662300985044b9f6b554f36e342674b3579b951ffbcd9ccb",
+      "png": "fa77afec6d50d52b538f8fd9ee5e5c9a46566d292af254d57f67c76f241618f4",
+      "review_id": "phase41-Common_ImageMissionNotificationBase-builtin"
     },
     "local-sprite-ee1913a27119b42e3972": {
       "basis": "baseline",
@@ -5823,7 +5865,7 @@
     },
     "local-sprite-ee96821e0eb9145e0658": {
       "basis": "baseline",
-      "entry_sha256": "18215f3b736be0342b6243ebd5c1b83759d01f90d79a8913a3e0ce1102bfb772",
+      "entry_sha256": "531e041b71ddbc2558a3ec2b114485e140916f8b1dfb5311d3c3ae4d8e3fe6aa",
       "png": "39b1e51ecd637bbbf526b59a094592af67eb0d1c4fb130bcd559b2a31a6c9c1a",
       "review_id": "ready-2026-12-21-Beginner_Title2__4047f72a"
     },
@@ -5835,7 +5877,7 @@
     },
     "local-sprite-eed2f4dc774c1d5beb86": {
       "basis": "baseline",
-      "entry_sha256": "13c9599594e7cae91458d9005db1efaddd0267c65a81b1a0843b261fdfaaacc2",
+      "entry_sha256": "d1ed520cc695bde60589dae20aa1889c078a6d12207e2ed70a7fa17c7c34ca8f",
       "png": "e661c8c4365e7c45e2ab4c7db6196c327dca32b04958e1569d72f5138ae9a706",
       "review_id": "ready-2026-12-02-Home_BtnPresentOff__87e78338"
     },
@@ -5847,13 +5889,13 @@
     },
     "local-sprite-eef49a559e2eab367c8e": {
       "basis": "phase3",
-      "entry_sha256": "23f704d2db465cd233a456042a536691262206709cbe0fed117ab02b906743df",
+      "entry_sha256": "005ebf85d1bd480804b82a121297f7508a23a6382cbdbb3dbe2343b298f956e7",
       "png": "15258709a530ddfffb20c6d6f03b7939cd6d7684a04423bd4700e95b53e78028",
       "review_id": "user-approved-20261226-phase3-32"
     },
     "local-sprite-ef14fdfb878a04aa240a": {
       "basis": "baseline",
-      "entry_sha256": "f325c8547232daa72238279706d857515da628b501c7047ea719ad8a8bb06738",
+      "entry_sha256": "553a008799aae7e9715bbb7f62c2b9cc80b84665c8213f2c43a04a108dd020ec",
       "png": "2b682ffa17e169693d2bf3c2403c3bd52e28f36a696a320c4a910bc2e605f0a6",
       "review_id": "ready-2026-12-02-Battle_BtnAutoSkillOff"
     },
@@ -5907,7 +5949,7 @@
     },
     "local-sprite-f0fee79d346f200d8bf1": {
       "basis": "baseline",
-      "entry_sha256": "b07a89c1a803d325b7036de4ad5909cecddad47d9e086281511f01064131c5b9",
+      "entry_sha256": "d86364b2932cd40ff4517ffc406d1891e6333a21d03ea6a28ad6a1339e6cfd57",
       "png": "28225fdfa8dacc9c106b41e827b64166792cf1b9a580f044505d667cd6a71568",
       "review_id": "ready-2026-12-02-BattleResult_ScoreRecord__48faa5a9"
     },
@@ -6045,7 +6087,7 @@
     },
     "local-sprite-f9bb92bd6cda7599c1f4": {
       "basis": "baseline",
-      "entry_sha256": "be78bcafcd31f990e32c86e24c446e1015cc4272d5b301ae9c5179dd90419087",
+      "entry_sha256": "e8b2356722fe5cc1718e738bc6646401eb4dec7364dfc2e3aa8935fd39f70e0b",
       "png": "48d0eb2400159f06e3261c58aab3791f0f3d606801fed5df08d89a19925dc6a2",
       "review_id": "ready-2026-12-02-Quest_BtnBossEnemyDetail"
     },
@@ -6147,7 +6189,7 @@
     },
     "local-sprite-fdfa78e4ff75dc7e641c": {
       "basis": "baseline",
-      "entry_sha256": "311e32a72edc6c45f194c20056556776860fef178b60868551660e0210eb2112",
+      "entry_sha256": "74921922352a0a4a8756b2f5d922a0b35a249a01241c6f620e7bb767e1074be8",
       "png": "b5bf75f03420fb12f75ba2ab6636f2e2cd9a105373094013206148d69fc025f8",
       "review_id": "ready-2026-12-02-Beginner_Title__24ad7a76"
     },
@@ -6481,11 +6523,23 @@
       "png": "993e8815f3b09148fefc0fd87a58f1a12debb2b95f5174f736e52b1063bd931a",
       "review_id": "ready-2026-12-02-charaname_2__47d36e36"
     },
+    "local-texture-0d3a8bfb24f31221fea1": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "9e4766a48d6894b64673f5cf925a0af3e6e9f2d67afb222cb4308f7cb8784f50",
+      "png": "750da86c4b869b2fc2d4f661c8de080cb8a956d2618f567f8724a6db9d3860c7",
+      "review_id": "user-65-a205319acf-203"
+    },
     "local-texture-0d5d5c5ca444d83f5ae6": {
       "basis": "baseline",
       "entry_sha256": "b02d362ba89a7abbc34c5ed4d0901fb353a25d27219b365129ef81c8bf90849b",
       "png": "105695db36e39b17b817ca07c11b468690d46c8838a3da605c843be6386458b2",
       "review_id": "ready-2026-12-02-PopUp_Com_BonusStart__86084ead"
+    },
+    "local-texture-0f99c4fedd2fc4045d4c": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "f99a3c5af1e39dcf6921541f80bb0c2b0db22291bb3584877bcebe9f3ed9e2dc",
+      "png": "9a25e367661d48dfc4f04953db42bd6fec9a6d7b846b08f0a020262e3dc9602e",
+      "review_id": "user-65-a205319acf-069"
     },
     "local-texture-105a50787fb18e4cf2e4": {
       "basis": "baseline",
@@ -6528,6 +6582,12 @@
       "entry_sha256": "252c4d5880e0995a596b53aa97839bd9d18da5779033d42fe2cad2d5ca529926",
       "png": "1b1cce280613225a801a9a2f0d48a949bfbbb1dd43ec4a3c4df90d1f50ee27df",
       "review_id": "ready-2026-12-02-shop_beginnerltike01__0ccdf313"
+    },
+    "local-texture-1206835196119843821c": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "0498f2563380a368511273fd47fdef576db024dbd01f1edd4ad6729a87d0963c",
+      "png": "e7b639e97e8eff207aceac322220367daf74e6e9d59224ca510ac3ba24ac7b32",
+      "review_id": "user-65-a205319acf-021"
     },
     "local-texture-12695dda496487db2f96": {
       "basis": "baseline",
@@ -6679,6 +6739,12 @@
       "png": "1001419fa52b4cf2eb84c06092112ae849b28d30fd0b10baa8c4e4010485d95d",
       "review_id": "ready-2026-12-02-announce_00393__63577a21"
     },
+    "local-texture-1a2e5602635e55a98133": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "cef72481cb83d8a1ce916403f7da24e22100271fb30ddfa15d243dcf3ba2b625",
+      "png": "689d4ccd1009b2982cd34f05067d1ab9cd6aea19203801e29e9e844ada6016f9",
+      "review_id": "user-65-a205319acf-004"
+    },
     "local-texture-1a4048e7649461a8e37e": {
       "basis": "phase3",
       "entry_sha256": "bfc6dd9635ba72f43934fce21ecbf3bddfbce1e733c1a27c33daf55948597082",
@@ -6762,6 +6828,12 @@
       "entry_sha256": "1bbb68203443ab716109b1aa19b8086477b70458656aec9c8e53cca0fd50d2e0",
       "png": "54c8bf2d8a6416cafcee79f2b86ab41519ffe0201e573a9c281ba0ee5ed7d77e",
       "review_id": "ready-2026-12-02-announce_00445__c5df6d06"
+    },
+    "local-texture-1ec6dd0d6ba37595f38d": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "495166cedf67bcfc52c7ec8fbe6349811786ff15de4e9b9346846eed0ee778dd",
+      "png": "d4b6bfdfeee42dc984a7eb68d3f307fb08304bdbff195d6228af4c732b57b3e7",
+      "review_id": "user-65-a205319acf-081"
     },
     "local-texture-1efffa7c8f2787dae9af": {
       "basis": "baseline",
@@ -6889,6 +6961,12 @@
       "png": "115beb05da5a8f7c0a078e8c62bc9a4f9d3094660d9562636222f22e0d9c4f56",
       "review_id": "ready-2026-12-21-Login_Event_Logo13__d8e92bdb"
     },
+    "local-texture-22d72e4ae878adcfdd14": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "8712387bcdfd2c9194e418d77b266d7ed82dd623b7526a74388f0154124729e0",
+      "png": "d38eadbe153e611e4965c34dc8190aab122f459911942d0ba358681de3c7396c",
+      "review_id": "user-65-a205319acf-052"
+    },
     "local-texture-239562d49251f014ce1f": {
       "basis": "baseline",
       "entry_sha256": "d7ffdd4df15d6c0c5f1b3d8d3ad2091039a6317dfffdac6ae5598dc4c332fdc3",
@@ -6973,6 +7051,12 @@
       "png": "c676a6774f90d602f0354ae0235de66c969cad7f1bdfe0c31e92548ad6dab65a",
       "review_id": "ready-2026-12-02-SeasonPassSkill__43e454cf"
     },
+    "local-texture-2657bcac63fdc29250fb": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "51f5ae1601bf7791156c4601085ef199234dbde8720414e25f6cc0b117640d5c",
+      "png": "506dccc884c53c1a832cf33c252e5525f5bb83918a24e8a6813ad4b2c5474438",
+      "review_id": "user-65-a205319acf-051"
+    },
     "local-texture-26a9136668b4e2c1cf51": {
       "basis": "baseline",
       "entry_sha256": "2d845b8c0425966fde54fc19272bae3c77437235521df1431af16ab3ed69dbc5",
@@ -7027,6 +7111,12 @@
       "png": "e7f12f32f2de74329d33a12e0c08e139a7069fce63ad34bca59b37f42da492b4",
       "review_id": "ready-2026-12-02-announce_00348__0061a1a3"
     },
+    "local-texture-2917a7fac78102bca2b1": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "6c6b55a048af16506164dc0994ccdef4b93025a8dc644faf98698289f5b49e55",
+      "png": "7f9ef69956bf7d4c454f773336817d2d1e1a9ad09d5edee2aec0586f35a27119",
+      "review_id": "user-65-a205319acf-043"
+    },
     "local-texture-2921541fe8c1f47a03df": {
       "basis": "baseline",
       "entry_sha256": "1e4d4280bf104b6adc960f484fb710506053269680a290597a049a0f3c8aabaf",
@@ -7050,6 +7140,18 @@
       "entry_sha256": "79939fd1dcb20f04f8f7e7a4f3b513562203f508a474c84bd0d7f3841832466d",
       "png": "c384c0a4ad4a6003d94333a5bbe357560125187731651a5d66e964054a970d35",
       "review_id": "ready-2026-12-02-Icon_Com_Txt_NotCreated"
+    },
+    "local-texture-29850c54046ec3b19925": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "03060da367a122112085b385242f7c9db467e61451012cb6794d3821f15f7b6f",
+      "png": "ac753d2233f5c90ecd662424c2ab6d0b004fcc3c7070caad09b95f07a99a8a83",
+      "review_id": "user-65-a205319acf-074"
+    },
+    "local-texture-29f0e41a9edeec7f0b87": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "7d503c0851cba61d88f7de94a406701977a896c7617c882a8b3a44ddb11bbb25",
+      "png": "83b27b5436c2eba451eed458220029f06e82609f5acd2e048c853f33e75f0d2a",
+      "review_id": "user-65-a205319acf-009"
     },
     "local-texture-2a1355249b213068565a": {
       "basis": "baseline",
@@ -7165,6 +7267,12 @@
       "png": "50e82d477c1f7019b4ebf4cd61491b21cac52823042f520e9d5ebcd3e0045661",
       "review_id": "ready-2026-12-02-announce_00457__630b65a8"
     },
+    "local-texture-2ddf3b42cd002cd7dead": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "592f5e0f2c11e7ff81fd9a1db12c1ee2ce4257e48338237c57c6aa8889194d46",
+      "png": "ee2aeab9b99ca20aa34f9180bd01791c79a1759170c1ec648b7696ef5ea605ad",
+      "review_id": "user-65-a205319acf-091"
+    },
     "local-texture-2df43866611d025e94fd": {
       "basis": "baseline",
       "entry_sha256": "f61636b7533bdf9c5816841f8d3ff3a86bb56fa8d57edecdf38307d60c252675",
@@ -7219,6 +7327,12 @@
       "png": "a2af86b93dcbefc3201ee1d0ba0a24525ff0c2a93317ebcc7e8b3da593a0678e",
       "review_id": "ready-2026-12-02-darkness__36fb40fa"
     },
+    "local-texture-2ff78ccaa3a869ee492e": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "f035cd869b16bfafa6100254e92321c665728b11a16e35710e08b6c0fbc30033",
+      "png": "19ae3c267cf627074a3fd15f322d682bcf62cdbe772e163a2f486ffea65909b4",
+      "review_id": "user-65-a205319acf-022"
+    },
     "local-texture-2ffc523e264e5889d505": {
       "basis": "baseline",
       "entry_sha256": "32138fd6d35374bbaf78e2d5f43093e3703c4ad65520ff3dd0dcd9764f98cc63",
@@ -7267,6 +7381,12 @@
       "png": "f68d1c55d67b34b1538b04d759b9afeb02097f0ddd22961b5f1eeb00979e3161",
       "review_id": "ready-2026-12-02-announce_00568__312a2085"
     },
+    "local-texture-320e8c58cc63665f61b9": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "90b5badff3fbc663c5948f44b4fce6daf16ced86ccfe7d00b694bcf7514267e7",
+      "png": "b9b2475fd0f871b72bef5086eb5f20a093ed3847de1937bdad89838025469495",
+      "review_id": "user-65-a205319acf-073"
+    },
     "local-texture-32db921ca5b3bfcdeac3": {
       "basis": "baseline",
       "entry_sha256": "c08398813689ba7e264c10f81e624a4ee2b675b3376a01f3832350fee676101e",
@@ -7278,6 +7398,12 @@
       "entry_sha256": "1dfc61d54d5973ced29b8044a75f57fcf0f88cbe60418f056b81a9138f0b3653",
       "png": "86e743d4f3ac714e121b94b5f947d538cc6ae31c776f5a70476f0d501218fea5",
       "review_id": "ready-2026-12-02-shop_stonej05__6b55b261"
+    },
+    "local-texture-331a0fceccfd3447df92": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "2bcfe4dd82566ccf4c97fcfadf66e690aecf48ebc9f2b0db4783a1ede8d34460",
+      "png": "ba78c079c240444e4f6dd20ca4a88d55e47c3c676fa2b554a9f2901bed0de762",
+      "review_id": "user-65-a205319acf-075"
     },
     "local-texture-334821b57d25bd87eda1": {
       "basis": "baseline",
@@ -7489,6 +7615,12 @@
       "png": "5051eeae1b8c7a29bcc3dca79779bae748eeea7fca11a8e17da82e5421b95905",
       "review_id": "ready-2026-12-02-announce_00383__0c5e31ff"
     },
+    "local-texture-3c1ffae9b11e858fd39b": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "f119b0f991a08604fe2702de9c92f44bfeda01060d5ffffe05eee950d89cbc34",
+      "png": "c3c7711d43d55268b44fec0c998afbf8e4500419a45dca7cf18209f3bb993bf2",
+      "review_id": "user-65-a205319acf-064"
+    },
     "local-texture-3c2cdbaecda3903ceaa7": {
       "basis": "baseline",
       "entry_sha256": "f199ed416342a4d2b4a4e890785575646113630f69d58ebdf517a755cbf481b0",
@@ -7627,6 +7759,12 @@
       "png": "4702494ee54d36ffd458c9a5bd9b885d84a8df5e28398270cfa194976fc5495b",
       "review_id": "ready-2026-12-02-announce_00557__c3858cfc"
     },
+    "local-texture-41b2a2cd1e00a5f4b96d": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "ce77c37cf782457b3ee7357cd03568bfa001bac5042ede183ab3c1a2014ee571",
+      "png": "5989c8e370a698e3b97d5f88dc2e9f030c2fb3d16159bea34abee19394773f93",
+      "review_id": "user-65-a205319acf-037"
+    },
     "local-texture-41e8b0753d1b1459e1d6": {
       "basis": "baseline",
       "entry_sha256": "878d60dd1df6cd604909aedf5af3303f12978f52e14e378624e0d45dc4f4fc0b",
@@ -7729,6 +7867,12 @@
       "png": "34b7f8ee01af1b8d448f84a16722e8ba7469bdef6c1579d421b49a100ccfb8d6",
       "review_id": "ready-2026-12-02-shop_bossa02__11c7cf08"
     },
+    "local-texture-45ab69f9d1265032c54f": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "16efb24b76e157fd0f6605a538c6e9af7b25e0d68c2a3121b1350be82087b21e",
+      "png": "c85b1da5004ad107a059d7751626baedf0482f78f432cfb4581ea48aa7460710",
+      "review_id": "user-65-a205319acf-099"
+    },
     "local-texture-45f19f12edc4ce6c7569": {
       "basis": "baseline",
       "entry_sha256": "1ea0860249062810b940fbc272fc16e9a36950e29c6df4f575658b2193d2504c",
@@ -7794,6 +7938,12 @@
       "entry_sha256": "4174063139b6bf0df079352f64e99ab962b64b460858d5e422c759964661e869",
       "png": "8b6ba2d0f8b595b47dce17ce0f37659ceb064b3539d5df3293b88c5d35fa567e",
       "review_id": "ready-2026-12-02-announce_00525__c339e423"
+    },
+    "local-texture-490febc95d2b97b518d3": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "b3410f4b7ac4125fbe992fb25214fb6fcc0e312c8f005f40443730f728e45fae",
+      "png": "c888cc8146f25a08fb0445a985d4672d3055b91f3876b540b5a4c98d08b30c59",
+      "review_id": "user-65-a205319acf-082"
     },
     "local-texture-4910d4430943c60cea95": {
       "basis": "baseline",
@@ -7885,6 +8035,12 @@
       "png": "388b546aeaa3d5010a2589fc98627e78d2a9d5bdd0e24c367acc4b620463d2a8",
       "review_id": "ready-2026-12-02-announce_00466__fb8d84a7"
     },
+    "local-texture-4bb26500dc1c86e09fcd": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "823b12bec51620c3446a7d8b5b5c94cc57f914e08c0b2a3fed5055a7d42b4da0",
+      "png": "154bdb7eb56e2478d6dfb46861c43d86078141f0ead92445979654703102c774",
+      "review_id": "user-65-a205319acf-015"
+    },
     "local-texture-4be784f22f74b16998ab": {
       "basis": "baseline",
       "entry_sha256": "66123e4546644283c8e521516847a9b9d63dff8c1c98393659d6626b62ee64f9",
@@ -7945,6 +8101,24 @@
       "png": "316a187580d2d96d8aba26bbdce8e9d1eff7949e97321983532c34ab1353bf4f",
       "review_id": "ready-2026-12-02-announce_00522__c8333733"
     },
+    "local-texture-50a6a86f7e09afd3e715": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "622fc2ae7c76ad66f94a63605af78914b8b66540e7236d8dcaacb9538b37ee13",
+      "png": "750da86c4b869b2fc2d4f661c8de080cb8a956d2618f567f8724a6db9d3860c7",
+      "review_id": "user-65-a205319acf-203"
+    },
+    "local-texture-50b7713f837c0d1cbd2c": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "04cf96dde9ab99c2f68e875ec22fad1411b580c37a7a3cbdf3e594255faf93b9",
+      "png": "7f8d3a3a7fd95ce654bafae79db9d3961c58351aa6c12e2d00bbee968627274a",
+      "review_id": "user-65-a205319acf-077"
+    },
+    "local-texture-50ccebd1ee1e27b08711": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "9955c1fbecaa9686419c43f2470c4b71d216c109907fcfd1e2f19555c96f1d57",
+      "png": "40af1dc333096806cbf2090c219786de227c7de2ffe48a20758afe54b902bddd",
+      "review_id": "user-65-a205319acf-068"
+    },
     "local-texture-50cffe0c64b57489605a": {
       "basis": "baseline",
       "entry_sha256": "3a63439c697173945a7c241819f8d42749a3cf75bb6e2f9dcb933bba36cfc3e8",
@@ -7975,6 +8149,12 @@
       "png": "6974130197b1fa0cf1baae8a990492f3d73e2f9cfc7633d28e31ce158936ce8c",
       "review_id": "ready-2026-12-21-banner_gacha1__bd6e4c89"
     },
+    "local-texture-51912228aa43dec427ff": {
+      "basis": "user-approved-phase65-layout-fit",
+      "entry_sha256": "aa76f468ce15d9ca74963a8a8f972d14faba4d381261d73301483579c288515b",
+      "png": "2fd6163c1d1aeadff89953cf3e3fd5133b5ab52ecd749559c86566b0b7afa942",
+      "review_id": "user-65-a205319acf-020"
+    },
     "local-texture-51bf0237072a109e7548": {
       "basis": "baseline",
       "entry_sha256": "69aafeafa2468140f11683d610d2255dd21c755900f7d7bf2a2ef2b778b9fd19",
@@ -7998,6 +8178,12 @@
       "entry_sha256": "3f2c497d5aeee61f0fe1fef01d65ce8a1a1d73894660e952abdc7bb25224d072",
       "png": "38bd993c240c217df330bec785a8ae6b0dab774e0a106b0968740c8419414ead",
       "review_id": "ready-2026-12-02-announce_00455__eb65c04f"
+    },
+    "local-texture-5319bb9291f158e3f446": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "479071f210e0283a5a21d9c53e44fcb944f51e2faa4f010470b83ccdc30baea2",
+      "png": "7f2cedf099fe963bae8b4adedf37b75db0f0b710d0676e6c0f6e7a1003df4107",
+      "review_id": "user-65-a205319acf-036"
     },
     "local-texture-531ddc40bde7a3180415": {
       "basis": "baseline",
@@ -8299,6 +8485,12 @@
       "png": "1b5d0b6a1ffb543e3b256d5cc77038bfa691b5d9719dc192b6d8158678781857",
       "review_id": "ready-2026-12-02-announce_00475__3982e875"
     },
+    "local-texture-62a1a899eb39ff90984e": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "98fb12df1f2720612e5d4f34d4754bbd080e466003f18617db934d8818a16655",
+      "png": "00929f5346e3ebdbdedd230cf09ef188224dc5f3f3ec9139c291c1a67abcf103",
+      "review_id": "user-65-a205319acf-067"
+    },
     "local-texture-62af663edeee1c4daf86": {
       "basis": "baseline",
       "entry_sha256": "21d2edbc8705f6a2a1b5d7a082010024e4bcf80e8cca6287ae80d087202e7c98",
@@ -8478,6 +8670,12 @@
       "entry_sha256": "c5b2463f58fe0aa391da9fcfc07b526bc6b0fb9bcf409a089180f2284e23210c",
       "png": "ad69b7c25cc0098d761ae3e5ef7c9cf3828702ecef31269960e8f02a5450b1c5",
       "review_id": "ready-2026-12-02-tutorial_5__08c1171b"
+    },
+    "local-texture-6a11bc128909aa327c97": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "8822dfccad76f3493d4b371bf9de396bb3a4226b3056553374dc4f50e7535f7e",
+      "png": "f5864d2e100923d5bbb7180f5ea3f0d2028c4e70ba9e76e0c5ee874b6ac35f6b",
+      "review_id": "user-65-a205319acf-003"
     },
     "local-texture-6a437ec191bd44f3529d": {
       "basis": "baseline",
@@ -8767,6 +8965,12 @@
       "png": "d46d14c7a0bbd6cf7afd8c9afc01ce909878c5d96a3f6a81bdbb97a6131e4d2c",
       "review_id": "ready-2026-12-02-announce_00510__8d43a4d1"
     },
+    "local-texture-780145c612a3d6381a95": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "80a071ca8cd2da10966284dd607d078fa3746f1c69ac12737f7851dc2727e743",
+      "png": "e2c32f41a9fabb70b49cbc4eea998a8f142cb5efd98dc1a4584a00f063c0869d",
+      "review_id": "user-65-a205319acf-008"
+    },
     "local-texture-780fc2ce0bb717cb6be2": {
       "basis": "baseline",
       "entry_sha256": "6fb4d1047dfa1729707be60e5c127ff3ceaa1c9bbfcf0e6c3e598a0a36c189c3",
@@ -8953,6 +9157,12 @@
       "png": "809f7dfe59f992e6e647b456c60e053bc650f3e3e879d485450c5347af5aec29",
       "review_id": "ready-2026-12-02-charaname_1__9f33b802"
     },
+    "local-texture-7f6b9f9407bd35e77ac4": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "9a34de32aacf6d9fbf24e098d5895b8fcfd80c44c6832eefdb2a1f5d353f1130",
+      "png": "1e17f9fadd47b6530ee622c7148fca7612d8cfde87142ca14411f55b376aa54e",
+      "review_id": "user-65-a205319acf-055"
+    },
     "local-texture-7f813d558e204cc2396e": {
       "basis": "baseline",
       "entry_sha256": "30fab0992f9ed58fc41a8e7fe14adb75de6b6d9a9aa532c3e713d6d79e657e0c",
@@ -8994,6 +9204,12 @@
       "entry_sha256": "2752e2c5f2405ec36b0a8b47938f703bfd5a20e5337e6d350b96578db0eb2f80",
       "png": "f2eecfc4441b154f0f96e32f1298334ceb817ed69e85275fb6e3d2f6139ea9da",
       "review_id": "ready-2026-12-12-announce_00359__725368fe"
+    },
+    "local-texture-80f3e5ed8f2252119333": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "03c2d367796eec3559b9f167e27fe943e84de218e3cd04d2b591b8f3ce1ab55d",
+      "png": "1e17f9fadd47b6530ee622c7148fca7612d8cfde87142ca14411f55b376aa54e",
+      "review_id": "user-65-a205319acf-055"
     },
     "local-texture-81017ebfcb5d57c1f767": {
       "basis": "baseline",
@@ -9120,6 +9336,12 @@
       "entry_sha256": "19212b60b862fbbe8399e2c9c4414723181b60738023247a0f4cea898abc2a6e",
       "png": "8e6762c9aad133a3e3132640d98e567e281695ff6c1d226052579502b88cfc84",
       "review_id": "ready-2026-12-02-announce_00389__1c5ec814"
+    },
+    "local-texture-867260ee5ed63105890f": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "f97b036028ba178b6d1a8e9a66bda68cfff0b9c292888a45775131fcaf95ac1d",
+      "png": "6bca095fcd8413bb672fc7615f899944ed4bd4c4727dc04ecb3c23085d7c4fc8",
+      "review_id": "user-65-a205319acf-050"
     },
     "local-texture-8697d50ac6c7d5d85248": {
       "basis": "baseline",
@@ -9253,6 +9475,12 @@
       "png": "a9309f3412d437e3eef3b9986d38a4c324d67f5419830502d8ac0b782e54dc18",
       "review_id": "ready-2026-12-02-announce_00521__5f44e6a8"
     },
+    "local-texture-8cd8e2f088d6032962e4": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "af8d6c15c8d76a30db37ee87f5ce1324cb70d0de76d06f56de3153ffa9ea839a",
+      "png": "df7fbd7b75ab40f4ba3f841896d75287fe2c7c2479f7f0bdfde5438d81c22e5a",
+      "review_id": "user-65-a205319acf-046"
+    },
     "local-texture-8cf887c2d8d5c8d7e02a": {
       "basis": "baseline",
       "entry_sha256": "2b5e409b39b712154bda5781ce3bc198e7a54048ef8c1c4b0b99466b16254ae5",
@@ -9355,6 +9583,12 @@
       "png": "ef8e7c4fc66ab978687f549132fc92eeceea316b3fb833d9e83e86849a37108a",
       "review_id": "ready-2026-12-02-shop_stonea04__c54261d3"
     },
+    "local-texture-91277989de7a4fe33619": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "048bb8da09a1f061c60da2c48f06e06a5894d2644732e7d16248e01fa9efba22",
+      "png": "ebe348a99f288332687882c14e5b23045394d50169362c1d99b46768944dde68",
+      "review_id": "user-65-a205319acf-002"
+    },
     "local-texture-912c7ace8dc0799f8d11": {
       "basis": "baseline",
       "entry_sha256": "dcf6631714465ea7f16a80700e1cca91aa0b62a352bdf74df8a0021865a8d27d",
@@ -9384,6 +9618,12 @@
       "entry_sha256": "be931522b9a1477e4430fde2cea23f2d1398f06d5e22b53238ca3491a7d7ee43",
       "png": "73cdc41756bcf82b5f55ff58bdbf97eb0041a7c43a53de838aad9c99de05b3e7",
       "review_id": "ready-2026-12-02-announce_00452__7660cb0c"
+    },
+    "local-texture-92c6e704d3c7b3494479": {
+      "basis": "user-approved-phase65-layout-fit",
+      "entry_sha256": "b0d4479ce5c041b88874b9988e75fe76dd1e30a0a56aaedc4a0d3ca2fe534fff",
+      "png": "46f5337b34167403131b6dada96582950ba6cb0414651e74606d8d7e12b2b86c",
+      "review_id": "user-65-a205319acf-039"
     },
     "local-texture-92d02a720ed10d4c436a": {
       "basis": "baseline",
@@ -9468,6 +9708,12 @@
       "entry_sha256": "5b28ed10f0ac1b8ac427c7e6bc1853a725388c8d805c15f979709f094480a822",
       "png": "2c71e8f40f1acfc575141461b5a7209a9729df347e11fdc2317d1c3dd6455997",
       "review_id": "ready-2026-12-02-announce_00540__45145363"
+    },
+    "local-texture-980021252b76a4d27ae5": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "968eaf31696240e454c6e41bd41086baa0d23ded96dc77b494f8c3af0c50199f",
+      "png": "acd3c5130d07847637098a81e9c57b59544bbc4712cc63f4dee34fd16fa7103c",
+      "review_id": "user-65-a205319acf-078"
     },
     "local-texture-9920e103201780328ef9": {
       "basis": "baseline",
@@ -9769,6 +10015,12 @@
       "png": "f6a693bbe40a1af4af4f3c107289f12289ccffe456a035e75654b8706d5d808d",
       "review_id": "ready-2026-12-02-announce_00463__30991698"
     },
+    "local-texture-a79eba6cdcb24eee154f": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "f750b58af85d91801ae6fb3caa12132df2c17f6baad003785c8e14eecb9b87b4",
+      "png": "e4a6ab7aac921aefef6a0a04f71e68cca29a68473b16d50a6cae2002db352679",
+      "review_id": "user-65-a205319acf-059"
+    },
     "local-texture-a7b63be3956b1931da24": {
       "basis": "baseline",
       "entry_sha256": "a3fa1371886df4b99c8c0fc485133d8121394efb4f0271d579a2e5e2c2ad5912",
@@ -9786,6 +10038,12 @@
       "entry_sha256": "3c00e74bcb05594b55caeb083f539f2adb9c0c6ee143550da305a9b55b0334ec",
       "png": "9bf306a5e5350c1d4d3f79ec1c9a09d9b19e481e6e95dad1d6284ce0874beca9",
       "review_id": "ready-2026-12-02-shop_weapon05__1061b91d"
+    },
+    "local-texture-a824c27a8c9b25e18a40": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "8a7c6ede0404145f8e1bbe2d7d0e63c4ad08547cfa5e9d4cfe92e65ddde4b4a4",
+      "png": "c1e8a7391af95f72926f1ee3d7e4049e2ff28df1206630fb3e5551a0e706fc6f",
+      "review_id": "user-65-a205319acf-005"
     },
     "local-texture-a86ba53ba80a12d1afb8": {
       "basis": "baseline",
@@ -9966,6 +10224,12 @@
       "entry_sha256": "80b7b628a14cafff507732ebd98ec0edea0f28c79712387aaab30f772215d5e4",
       "png": "68bb1c96f48488a3c9d389eeec6ff89d6cdd7c8ee4362dd817189da6095a5990",
       "review_id": "ready-2026-12-02-announce_00324__4ce26adb"
+    },
+    "local-texture-af16d7c2c9070fe9e0ad": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "414590201d4f107f427287ece181977fb316650bdad29660773532608358a02f",
+      "png": "6c3c0fc77f1d29265782eba182d603524228ea2a9ddc6cc629fd669270571fd3",
+      "review_id": "user-65-a205319acf-054"
     },
     "local-texture-af1848575492d0b8e1d4": {
       "basis": "baseline",
@@ -10153,11 +10417,23 @@
       "png": "484552375dfd5d93b6030c358eef718d2b7574325e6488863df328629944d415",
       "review_id": "ready-2026-12-02-announce_00400__142262ed"
     },
+    "local-texture-b7924c71664df99276b2": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "920b7da3d32cc702a334e6fc913df845460fdbe553f931bee022991e20753a31",
+      "png": "28a5ab05e3470ac515020b6ab5eac408d0aec97973342ac720669cf63b7a9f0f",
+      "review_id": "user-65-a205319acf-007"
+    },
     "local-texture-b7cf86d85c7767637ddf": {
       "basis": "baseline",
       "entry_sha256": "1afd1974bd4e7329bb40d6803eabafc8c421462df4d9ce4462caf2f1919da9f6",
       "png": "031649eab16e86b2b45080bd8b441852dacb1bff4498284bf30ebad30e5d7649",
       "review_id": "ready-2026-12-02-230904_M1__de2d7765"
+    },
+    "local-texture-b7f1928388508b5f656e": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "b31a861c0cd11258fd77ad45c5bda1df486cd73ead07fe70f842d3cb317f034e",
+      "png": "292260c7546a0825f079a02cd9981d5a8c698c5c05a3465ab18b792f308a6ae0",
+      "review_id": "user-65-a205319acf-024"
     },
     "local-texture-b827615777999ea28971": {
       "basis": "baseline",
@@ -10321,6 +10597,12 @@
       "png": "2e73f25b5a470abf545bee742434c2abdbc42adcc7c7bb5caf691ac7aca11fa5",
       "review_id": "ready-2026-12-02-Icon_Com_Txt_Configuration"
     },
+    "local-texture-bf93d64d06323413f280": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "b93601133b6f0fb840f43a75a33d4040d4b292a427c3acb934f54adc8817fa22",
+      "png": "09eb5cbbf03d5b99e0c245ad46f1a70c6fbcb6dcd9cbf5809a55c4c8c72b7f7b",
+      "review_id": "user-65-a205319acf-100"
+    },
     "local-texture-bf9a5a86465fc090dbf5": {
       "basis": "baseline",
       "entry_sha256": "34ae88f317de752cb0e6ba4d95ece6e309ad65cb3e7b568d10ca319ad3892c68",
@@ -10392,6 +10674,12 @@
       "entry_sha256": "821f781ff6019079205fd2d7ed16bec508612efa5af4ddbbf47ac84b7dd34847",
       "png": "9f484f07ce2d5387307eda86a9234206d2c8589f5a9f9848fa22ad85092c6d1a",
       "review_id": "ready-2026-12-02-announce_00438__b3854a87"
+    },
+    "local-texture-c3256644a7d16c3315e5": {
+      "basis": "user-approved-phase65-layout-fit",
+      "entry_sha256": "fe2873775d9702ca3d70834cd23040740738c1362ae493a0919df516fe38d075",
+      "png": "55151802fa4e0d339e502d4816be75e7b6c553238b99f22f70ab7c9923a78f20",
+      "review_id": "user-65-a205319acf-019"
     },
     "local-texture-c3ced926aaf57304b7bb": {
       "basis": "baseline",
@@ -10531,6 +10819,12 @@
       "png": "2c1aa53656cd4efa052d0062219eeff9f1fe252a8a2377868dbe377dcfdb117e",
       "review_id": "ready-2026-12-02-announce_00543__93de980b"
     },
+    "local-texture-c89542dad12f9b631407": {
+      "basis": "user-approved-phase65-layout-fit",
+      "entry_sha256": "84cbc04fbda3c215a8223d25eb3e092c8733afd4520d6c2f62930082b2bbd32f",
+      "png": "0dee0c76112c1d85fb6fe90b0be56245df4dc731f0b872e11050d61fd7fe0240",
+      "review_id": "user-65-a205319acf-013"
+    },
     "local-texture-c8cde5ba7e5abf73cf3a": {
       "basis": "baseline",
       "entry_sha256": "7392078deff91898b439b26a9ea60c9c49be3fc6bae14d93edde0a84401860a7",
@@ -10591,6 +10885,12 @@
       "png": "dbeddd05e887f6a7bcbdeb62d902db2cb49f3911d767c244c72766181704afab",
       "review_id": "ready-2026-12-21-banner_quest1__4ac6eba3"
     },
+    "local-texture-cbad15171ca5bafd6e02": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "01a7700aa77e28679dd7e4115178bda740a7768fe4549fe0290dd3f03a76f87f",
+      "png": "f8914d7b66976bd187213feb46d19a5eb2ec437ad79b164ada38752473a26e43",
+      "review_id": "user-65-a205319acf-079"
+    },
     "local-texture-cbb5229f7528ffdfbeaf": {
       "basis": "baseline",
       "entry_sha256": "b19b88afe8398af841726dc0b96337d9bb6b6155d1ed35ccd2081e4d136bfb57",
@@ -10626,6 +10926,18 @@
       "entry_sha256": "90e181308f04e91f01a7d6313710f2fd97f6d5140c21dcdec08e2f73ea8183b4",
       "png": "5c205a1f59ec6bf524b230417834c30bc60e83bb4d34a5a4245757582216d578",
       "review_id": "ready-2026-12-02-announce_00433__6a85fa41"
+    },
+    "local-texture-cd11d7425eff3b8c24ab": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "f048424f442bae96af52e83be6648ca5556ce4e0b4a14a13f595d5534a910316",
+      "png": "9eb01d9852658c990647bc166169eb67db8fa4795186e4b4c250ee611b51ca8a",
+      "review_id": "user-65-a205319acf-006"
+    },
+    "local-texture-cd5473dc51319cd1de44": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "9b168478422d88f5ec26a84f561909c4a65ce0cc1e9271c1af68cd6e944bfe63",
+      "png": "750da86c4b869b2fc2d4f661c8de080cb8a956d2618f567f8724a6db9d3860c7",
+      "review_id": "user-65-a205319acf-203"
     },
     "local-texture-cd5fdb81b20b5d48416d": {
       "basis": "baseline",
@@ -10716,6 +11028,12 @@
       "entry_sha256": "02256c7b35d463ec08a4a1a4f4ca7b9799e876adf89273af24364a260e6f487b",
       "png": "e2dc6bbb95bd5cd8878ac167bd270279057f458224b99e8ee6bca4ec6c561ef6",
       "review_id": "ready-2026-12-02-shop_spaphealer_ssr__7a6d0c87"
+    },
+    "local-texture-cfe888e023db94452fe7": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "234271406325c7ea9e62b3d1520aae09f4f7b75f96520e262ead407e00fc104d",
+      "png": "c48e6e7cd12da409f1b8d39fa0c7eacedd339b99d8b12dec56b65914f45bd2e8",
+      "review_id": "user-65-a205319acf-047"
     },
     "local-texture-d08889f092376b04faec": {
       "basis": "baseline",
@@ -10891,6 +11209,12 @@
       "png": "2f78fcdd17ef841f98bdc491e2ed4d50048a6a50663e00b2bde0cb1fb82833e3",
       "review_id": "ready-2026-12-02-announce_00420__fe33a90c"
     },
+    "local-texture-dd05814ebddcc61e4425": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "7becd5940f435dea87706f9fa8b6fca43ac008d90b244fb17d177aea3d999bf4",
+      "png": "0a57d7029add3e168b19eea015e74da1b55c37f45247298e8ba729ba301351c9",
+      "review_id": "user-65-a205319acf-070"
+    },
     "local-texture-dd4a0a3ff52dd4effdf5": {
       "basis": "baseline",
       "entry_sha256": "55ef1ed9b1f602cbe389d73f8b7c6c057e26818e51ec3ebb7634597cebe553c5",
@@ -10908,6 +11232,12 @@
       "entry_sha256": "9b829e5824aa70663a58eacd26ffbc9f0a47c63be616ff140ca3a0525a4fcac7",
       "png": "fcc593b090416a2b13e8854d862bec9bcdc3771e1feccfa74010c25326c26a53",
       "review_id": "ready-2026-12-02-announce_00624__a2f128d0"
+    },
+    "local-texture-de04ae31062611956f64": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "f7f7daea9c179b63dfcdf8e9109d0b8e835169f8b99bcdb9b5371347155f9480",
+      "png": "df5eb20673733e31f7ca24bd143ed864b21384d445823ff423e523e1f7ec6b53",
+      "review_id": "user-65-a205319acf-023"
     },
     "local-texture-de735289a4ed09a46a1e": {
       "basis": "baseline",
@@ -11028,6 +11358,12 @@
       "entry_sha256": "fd2b5d9e1c4825891ea13c2ccbcd201f5678c18c3e3c2a2f671eaa94f8da6984",
       "png": "ae87648d75576776406ab2dcef5d6aa4de59f1f2554184c2314fda541c4f088a",
       "review_id": "ready-2026-12-02-Boss_Bg2__036f0589"
+    },
+    "local-texture-e3c0f6a12612be2b553c": {
+      "basis": "user-approved-phase65-layout-fit",
+      "entry_sha256": "c661b48cd45d810b42c258b05d27ca45a383ff37ce38a722230b942bcbd1fc9d",
+      "png": "434193699b6c8300e8e620a17efc9e1b328f15a41c648e84d6e9778f6e654274",
+      "review_id": "user-65-a205319acf-053"
     },
     "local-texture-e3fd2584c4e9704ae2be": {
       "basis": "baseline",
@@ -11173,6 +11509,12 @@
       "png": "b8f647c4fd074a785dff7984309a941a04050010d050cd6bc8fa02a7155b80c9",
       "review_id": "ready-2026-12-12-announce_00645__e8acb03c"
     },
+    "local-texture-e876a14e82e339ef75e7": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "7835d6e8a874df53dcf2cad5092d1d7166753a57bf538ccd8ff61e8e46fecf4a",
+      "png": "a3b5d569ad07c073575cf5caa63fa17ecb079924329f2ff48bbfb5eb5a277d37",
+      "review_id": "user-65-a205319acf-014"
+    },
     "local-texture-e8a080e2fdc5ada94331": {
       "basis": "baseline",
       "entry_sha256": "766b5b0ab9b4adc51005df4166a3ca2e6fba27eb0784df6a43c382d368cd4fe1",
@@ -11281,6 +11623,12 @@
       "png": "8d4d6f6fda750b56bb4a845ee8cb45906e2c685172777482ec6af42e7e125c30",
       "review_id": "ready-2026-12-02-charaname_2__f8ab4767"
     },
+    "local-texture-ec045422a0bae249f36a": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "9055d36deed015afad01dc6c42656b91048b535fad9d857991fa9769591cd3e4",
+      "png": "a0067f07379fc420abcfa35956cb2ee74538efd8c538c77b5d1da409079c87be",
+      "review_id": "user-65-a205319acf-042"
+    },
     "local-texture-eca81e9a59438df9b839": {
       "basis": "baseline",
       "entry_sha256": "af3efe8f346337716c3d58fed8f2426fb46668b9b9f902ea045fc96ef44f3781",
@@ -11346,6 +11694,12 @@
       "entry_sha256": "b8029404327209e9150b65c43bb1253a2d7811168fb92c5582e7217c92a3f610",
       "png": "33268bb78ca2d057cceceb0f76ead6d9e545232175a166ccc917d682a307967b",
       "review_id": "ready-2026-12-02-announce_00337__02b2b138"
+    },
+    "local-texture-efbcdaf1538d71fe2169": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "f6ba14f0bf1e376d8b619d3c2080520b9a603dfaaec4d1643769749037ad55f9",
+      "png": "4ab28bdf4789c4ec9359558fb09103a4c8aa27ed42af7d10c1f19f63c7e6caf1",
+      "review_id": "user-65-a205319acf-010"
     },
     "local-texture-efd7986b20cbda6923bb": {
       "basis": "baseline",
@@ -11425,6 +11779,12 @@
       "png": "9db34bb391ccf84a59dfde1f7a2e0587e0bb6827d389a597c2425534071814ef",
       "review_id": "ready-2026-12-02-ef_10171__a16b9fd4"
     },
+    "local-texture-f1f47a8b3f34369e606a": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "a0ec8e3a96853e741cd5deb1b50b8e02bc579de69e974a6bf4d612d759a65854",
+      "png": "2f2a9bd0ebf23c40f3a8a3c54ac4777fb9b692b94d04f5eb0b69fb300bf8476a",
+      "review_id": "user-65-a205319acf-048"
+    },
     "local-texture-f2196e3508e6b1fec29e": {
       "basis": "baseline",
       "entry_sha256": "d8d922e515dfff39e2b7add3200c04c31ac6c80b8415fad1d99a1eabffa3758a",
@@ -11497,6 +11857,12 @@
       "png": "fe7c8a6fb12401ab6eb100d5485e8526ac603f5b23b3c92b160a0239bb4915a5",
       "review_id": "ready-2026-12-02-tutorial_8__f5916b3e"
     },
+    "local-texture-f74f4b5b8d5a024d736e": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "40f0ef66370395922dd11faa28a015d3f7bbd6b544fc480b8e9c3cf3ed656a7a",
+      "png": "cc2eeef89a6a86b94d6eac4dbc7388132d8b73e02f7a48b0f51db91c97bf6954",
+      "review_id": "user-65-a205319acf-025"
+    },
     "local-texture-f7da0df404dddbc168d7": {
       "basis": "baseline",
       "entry_sha256": "910462c0fd9982e8683a8fb0f0840988a62f432420c23479293e2887319a7485",
@@ -11521,6 +11887,12 @@
       "png": "c1d4e0f48323e9a6519c9990aa0309f847d6ec8f0c57f7e6b3dba145a8ca5b6b",
       "review_id": "ready-2026-12-02-info_image_3__df755aa2"
     },
+    "local-texture-f91849235a8528d63ca9": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "65eb42b14e552335d4e7636b2780d0c5f9905677e5b909cb1a7f5f54ead3d20d",
+      "png": "932608f2f7181b825cbc2092a8b3307ba8d1c064391c370ab4307666ac2e17d3",
+      "review_id": "user-65-a205319acf-088"
+    },
     "local-texture-f92087be9f3a52c26c28": {
       "basis": "baseline",
       "entry_sha256": "9705e8084bb764ca7da4f7b39d8d9720028e6fc83b5bb5f5e8f2d2234f21f0e6",
@@ -11532,6 +11904,12 @@
       "entry_sha256": "afb61acc5892b36cc600cd1d145d3ee11babb5cfdaa095aa5145097f78afec2b",
       "png": "4e1bc7c89359f5f4b7b7dc343d9a0e28bf6879ddc360296442752956b4454a88",
       "review_id": "ready-2026-12-02-Login_Base_Logo5__85f9ecdb"
+    },
+    "local-texture-f9dad60e5c592b6c1abe": {
+      "basis": "user-approved-phase65",
+      "entry_sha256": "cb27f859240d2005b36bc5e5700158e26b6d7bfb0f4ce4b9b2c6db1c80148077",
+      "png": "513bf6e55a5ac26f01fe5096b562d26dae17756a7398cbdc470f1b04a2bd31e8",
+      "review_id": "user-65-a205319acf-001"
     },
     "local-texture-fa5f59b06b0912246482": {
       "basis": "baseline",
@@ -11673,5 +12051,5 @@
     }
   },
   "schema": "monmusu-visual-reviews-v1",
-  "source_catalog": "35fb68f2d024dab1eafbd1e79b11006c53b37fca667f94bcc8bd8c5a1e8cd704"
+  "source_catalog": "ff5f276e7c2e187e270fd6692131d101b6d1d7561156504b127cb91f8c8401f8"
 }

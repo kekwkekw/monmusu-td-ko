@@ -1,6 +1,6 @@
 # 몬타디 원본 추출기
 
-`extractor/`는 파이프라인의 수집·추출 단계다. 기존 workspace는 `D:\monmusu_workspace`를 계속 사용한다. 번역 API 호출, Git 커밋, push, 게임 파일 수정을 하지 않는다. gctrans Novel 흐름에 맞춰 원문과 위치를 보존하고, 몬타디의 Utage book 형식을 독립적으로 해석한다.
+`extractor/`는 파이프라인의 수집·추출 단계다. 번역 API 호출, Git 커밋, push, 게임 파일 수정을 하지 않는다. gctrans Novel 흐름에 맞춰 원문과 위치를 보존하고, 몬타디의 Utage book 형식을 독립적으로 해석한다.
 
 2026-10-28 전체 수집·추출·분류·검증 완료 결과는 [스냅샷 기록](../docs/EXTRACTION_SNAPSHOT_KO.md)에 있다. 세부 REPORT.md와 RESUME.md는 기존 workspace의 로컬 기록이다. 아래 명령은 갱신 수집 또는 재실행용이다. 10월 28일 스냅샷은 `output/`에 유지하며, 이후 기본 실행은 `output-current/`에 쓴다.
 

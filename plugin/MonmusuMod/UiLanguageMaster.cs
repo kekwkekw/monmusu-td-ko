@@ -55,12 +55,14 @@ internal static class UiLanguageMaster
     {
         public readonly Asset Asset;
         public readonly bool IsHelp;
+        public readonly bool IsMission;
         public readonly Dictionary<(IntPtr, int, string?), Cell> Cells = new();
         public int Writes { get; private set; }
         public Table(Asset asset)
         {
             Asset = asset;
             IsHelp = asset.name == "help_window_data";
+            IsMission = asset.name == "mission_data";
         }
 
         public void Bind(Slot slot, string jp, string ko)
@@ -94,6 +96,29 @@ internal static class UiLanguageMaster
 
     internal static string? ToJapanese(string ko) => reverse.GetValueOrDefault(ko);
     internal static string? ToKorean(string jp) => forward.GetValueOrDefault(jp);
+
+    internal static bool Ambiguous(string ko) => reverse.TryGetValue(ko, out var source) && source == null;
+
+    // Read the original captured at preload, even while F2 is rewriting the
+    // live table. A recycled row can show the same Korean for a different ID.
+    internal static string? MissionSource(UnityEngine.UI.Graphic label, string ko)
+    {
+        var row = label.GetComponentInParent(Il2CppType.Of<cMissionListContent>(), true)?.TryCast<cMissionListContent>();
+        var record = row != null && row.m_MissionName == label ? row.m_MissionData?.m_MissionData : null;
+        if (row == null)
+        {
+            var beginner = label.GetComponentInParent(Il2CppType.Of<cBeginnerPanelMissionListContent>(), true)
+                ?.TryCast<cBeginnerPanelMissionListContent>();
+            if (beginner != null && beginner.m_MissionName == label)
+                record = beginner.m_MissionData?.m_MissionData;
+        }
+        if (record == null) return null;
+        foreach (var table in tables.Values)
+            if (table.IsMission && table.Asset != null &&
+                table.Cells.TryGetValue((record.Pointer, 0, "text"), out var cell) && cell.Korean == ko)
+                return cell.Japanese;
+        return null;
+    }
 
     // Only when complete text blocks are still ambiguous. Consult the live
     // record of the matching source, without holding extra native references.

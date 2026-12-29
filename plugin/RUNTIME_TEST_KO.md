@@ -2,7 +2,7 @@
 
 > 당시 환경의 실기 기록입니다. [현재 설치 안내](../README.md)와 [버전별 검증 이력](../docs/HISTORY_INDEX_KO.md)을 참고하세요.
 
-대상은 검수 확정된 `10001A0_Nml` 26행이다. `C:\Users\user\mnms_td_r18`에 설치하고, 사용자가 지정한 `C:\Users\user\Desktop\kekw\dmm-ex-launcher.ps1`의 `mnms_td_r18`로 실행했다. 테스트 후 게임을 종료했다. Git/CDN 게시 작업은 수행하지 않았다.
+대상은 검수 확정된 `10001A0_Nml` 26행이다. `%USERPROFILE%\mnms_td_r18`에 설치하고, 사용자가 지정한 `dmm-ex-launcher.ps1`의 `mnms_td_r18`로 실행했다. 테스트 후 게임을 종료했다. Git/CDN 게시 작업은 수행하지 않았다.
 
 ## 환경과 설치
 

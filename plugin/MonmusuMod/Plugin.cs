@@ -16,7 +16,7 @@ namespace MonmusuMod;
 public sealed class Plugin : BasePlugin
 {
     public const string Guid = "kekwkekw.monmusu.ko";
-    const string PluginVersion = "0.9.10";
+    const string PluginVersion = "0.9.11";
     internal static Plugin Instance { get; private set; } = null!;
     TranslationPackage? package;
     internal TranslationPackage? Package => Volatile.Read(ref package);

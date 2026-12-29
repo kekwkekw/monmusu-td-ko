@@ -72,4 +72,6 @@ def validate(folder, local=False):
     if release and not local:
         from image_release import verify
         verify(folder.parent.parent, doc)
+    from common_policy import checked
+    checked(doc)
     return files

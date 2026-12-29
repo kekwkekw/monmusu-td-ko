@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 from image_catalog import validate
-from image_atlas_compare import matches
+from image_atlas_compare import compare, matches
 from image_battle import bind, resolve
 from image_refresh import refresh
 
@@ -31,6 +31,53 @@ class ImageCatalogTests(unittest.TestCase):
 
     def tearDown(self):
         self.temp.cleanup()
+
+    def test_common_policy_is_opt_in_and_pinned(self):
+        import common_policy as cp
+        e = self.entry
+        src = e['source_textures'][0]
+        src.update(name='sactx-0-4096x4096-BC7-Common-1234abcd', region=[0,0,1,1,0,0,0])
+        doc = dict(schema='monmusu-images-v2', entries=[e])
+        self.assertEqual(cp.checked(doc), {})
+        spec = cp.pin([e], e['id'])
+        doc['common_policy'] = dict(schema=cp.SCHEMA, fixed={'label':spec})
+        self.assertEqual(cp.checked(doc)['label'], spec)
+        for field, value in [('sha256', 'a'*64), ('context_suffixes', []), ('review_id', 'different')]:
+            other = copy.deepcopy(doc)
+            other['entries'][0][field] = value
+            with self.assertRaises(ValueError):
+                cp.checked(other)
+        for name in cp.VARIABLE | cp.HOLD:
+            with self.assertRaises(ValueError):
+                cp.pin([dict(e, name=name)], e['id'])
+        row = dict(texture=src['name'], asset_path='sprite', logical_bundle='common', path_id='123',
+                   width=1, height=1, w=1, h=1, offsetX=0, offsetY=0, rotation=0)
+        record = dict(old=row, new=row.copy(), old_diff=dict(margin_changed=False, mean=1, peak=38))
+        self.assertIsNone(cp.watch(record, spec))
+        record['old_diff']['local_change'] = True
+        self.assertTrue(cp.watch(record, spec))
+        record['old_diff']['local_change'] = False
+        record['new']['path_id'] = '456'
+        self.assertTrue(cp.watch(record, spec))
+        detached = copy.deepcopy(doc)
+        cp.retire(detached, ['label'])
+        self.assertEqual(cp.checked(detached), {})
+        self.assertEqual(detached['entries'], doc['entries'])
+        with self.assertRaises(ValueError):
+            cp.retire(detached, ['label'])
+
+    def test_common_history_requires_known_pixels_and_unique_result(self):
+        from common_policy import historical
+        e = self.entry
+        src = e['source_textures'][0]
+        src.update(name='sactx-0-4096x4096-BC7-Common-1234abcd', region=[0,0,1,1,0,0,0],
+                   rgba_sha256=['a'*64])
+        target = dict(name='label', width=1, height=1, w=1, h=1, offsetX=0, offsetY=0, rotation=0,
+                      texture='sactx-0-4096x4096-BC7-Common-bbbbbbbb', rgba_sha256='a'*64)
+        self.assertIs(historical([e], target), e)
+        for change in (dict(texture=src['name']), dict(rgba_sha256='c'*64), dict(w=2), dict(texture='other')):
+            self.assertIsNone(historical([e], dict(target, **change)))
+        self.assertIsNone(historical([e, dict(e, sha256='f'*64)], target))
 
     def write(self, entry):
         (self.root / 'images.json').write_text(json.dumps(dict(schema='monmusu-images-v1', entries=[entry])), encoding='utf-8')
@@ -130,6 +177,38 @@ class ImageCatalogTests(unittest.TestCase):
         self.assertEqual(matches([entry], probe), [entry])
         for change in [dict(x=21), dict(texture='other'), dict(rgba_sha256='d'*64), dict(rotation=2)]:
             self.assertEqual(matches([entry], dict(probe, **change)), [])
+
+    def test_replay_registered_target_preserves_proof_and_rechecks_identity(self):
+        sha = 'a'*64
+        source = self.entry['source_textures'][0]
+        source.update(region=[20,30,1,1,0,0,0], rgba_sha256=['c'*64, 'b'*64],
+                      evidence=f'same_design:{sha}:1')
+        target = dict(name='label', width=1, height=1, texture='atlas', tw=4096, th=4096,
+                      x=20, y=30, w=1, h=1, offsetX=0, offsetY=0, rotation=0, rgba_sha256='c'*64,
+                      canvas_sha256='canvas', bundle_sha256=sha, path_id='1')
+        catalog = self.root/'images.json'
+        decisions = self.root/'common.json'
+        document = dict(schema='monmusu-images-v2', asset_version='test', entries=[self.entry])
+        catalog.write_bytes(json.dumps(document).encode())
+        def replay(row):
+            return compare({}, {'label':row}, {}, catalog, {}, self.root)
+        def apply(record):
+            summary = dict(catalog_sha256=hashlib.sha256(catalog.read_bytes()).hexdigest(),
+                           decisions={'registered':1})
+            decisions.write_bytes(json.dumps(dict(summary=summary, entries=[record])).encode())
+            refresh(self.root, decisions, self.root/'out', 'test')
+        record, = replay(target)
+        self.assertEqual((record['decision'], record['origin']), ('registered','new'))
+        apply(record)
+        self.assertEqual(json.loads((self.root/'out/images.json').read_bytes()), document)
+        for change in [dict(x=21), dict(path_id='2'), dict(rgba_sha256='d'*64), dict(bundle_sha256='f'*64)]:
+            changed = dict(target, **change)
+            self.assertFalse(replay(changed))
+            with self.assertRaisesRegex(ValueError, 'Invalid existing binding'):
+                apply(dict(record, new=changed))
+        document['entries'].append(dict(self.entry, id='ambiguous'))
+        catalog.write_bytes(json.dumps(document).encode())
+        self.assertEqual(replay(target)[0]['decision'], 'review')
 
     def test_battle_discovery_rejects_stale_index_ambiguous_or_modified_bundle(self):
         logical = 'a'*32 + '.bytes'

@@ -5,7 +5,8 @@ from pathlib import Path
 
 import image_rebind as ir
 
-STATES = {"exclude": "재사용 제외", "review": "대조 필요", "same_design": "도안 확인", "exact": "원본 일치"}
+STATES = {"exclude": "재사용 제외", "review": "대조 필요", "same_design": "도안 확인", "exact": "원본 일치",
+          "registered": "승인본 유지", "fixed": "고정 연결", "history": "과거 원본 일치"}
 VERSIONS = {"old": "이전 원격", "new": "최신 원격", "builtin": "내장"}
 
 HEAD = """<!doctype html>
@@ -88,12 +89,14 @@ def card(index, r):
             info.append(
                 f"<p>{label} · {escape(v['texture'])} · {region}<br><code>{v['canvas_sha256']}</code></p>"
             )
-    for k in ("old", "builtin"):
-        digest = r[k + "_png"]
-        if not digest or k == "builtin" and digest == r["old_png"]:
+    shown = set()
+    for k in ("new", "old", "builtin", "history"):
+        digest = r.get(k + "_png")
+        if not digest or digest in shown:
             continue
+        shown.add(digest)
         good = origin and digest == r[origin + "_png"]
-        label = ("재사용 한글" if good else "기존 한글") + " · " + VERSIONS[k]
+        label = ("재사용 한글" if good else "기존 한글") + " · " + VERSIONS.get(k, "과거 승인")
         main.append(panel(label, "ko/" + digest + ".png"))
     return "".join(
         main
@@ -116,7 +119,7 @@ def render(out):
         HEAD,
         f"<title>{title}</title><header><h1>{title}</h1>",
         f"<p>최신 원본 {summary['inventory']['new']}종 · 기존 한글 연결 대상 {len(rows)}종 · "
-        f"재사용 {totals.get('same_design', 0) + totals.get('exact', 0)}종</p>",
+        f"승인본 유지 {totals.get('registered', 0)}종 · 재사용 {totals.get('same_design', 0) + totals.get('exact', 0)}종</p>",
         "<p>✓ 표시는 채택한 원본입니다. 그림을 누르면 원래 크기로 열립니다. "
         '<a href="decisions.json">판정 기록 보기</a></p></header>',
         '<nav><button value="" class="active">전체</button>',

@@ -12,12 +12,22 @@ CODE = {'.cs', '.csproj', '.cpp', '.py', '.ps1', '.psm1', '.props', '.targets'}
 PRIVATE_TOOLS = {'tools/audit_project_data.py', 'tools/audit_transfer.py', 'tools/finalize_transfer.py'}
 
 
-def source_paths():
+def git_output(*args):
     windows_git = Path(os.environ.get('ProgramFiles', 'C:/Program Files')) / 'Git/cmd/git.exe'
     git = str(windows_git) if os.name == 'nt' and windows_git.is_file() else 'git'
-    raw = subprocess.check_output([git, 'ls-files', '-z', '--', 'plugin', 'tools', 'extractor',
+    return subprocess.check_output([git, '--no-optional-locks', *args], cwd=ROOT)
+
+
+def git_state():
+    commit = git_output('rev-parse', '--verify', 'HEAD').decode('ascii').strip()
+    dirty = bool(git_output('status', '--porcelain=v1', '-z', '--untracked-files=normal'))
+    return dict(git_commit=commit, git_dirty=dirty)
+
+
+def source_paths():
+    raw = git_output('ls-files', '-z', '--', 'plugin', 'tools', 'extractor',
                                    'docs', 'README.md', 'HOLD_POLICY.md', 'LICENSE', 'THIRD_PARTY.md',
-                                   'CHANGELOG.md', 'SECURITY.md', 'CONTRIBUTING.md'], cwd=ROOT)
+                                   'CHANGELOG.md', 'SECURITY.md', 'CONTRIBUTING.md')
     names = raw.decode('utf-8').split('\0')
     return [name for name in names if name and not name.startswith(('plugin/Fonts/Runtime/', 'docs/screenshots/'))
             and Path(name).suffix.lower() in CODE | {'', '.json', '.md', '.txt', '.sha256', '.gitignore'}]

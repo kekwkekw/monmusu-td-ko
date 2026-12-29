@@ -34,7 +34,7 @@ Stage B — 실제 원문 재대조
 
 전체 Stage A → freeze → 전체 Stage B → 최종 ZIP까지가 정상 완료 경로다. 실제 플랫폼 중단이면 작성한 파일과 CHECKPOINT.json(완료 id, 다음 위치, 단계)을 PARTIAL_UI_RESTART001.zip에 보존한다. 재개에는 원본 INPUT과 이 PARTIAL을 함께 사용한다. 처리하지 못한 행이나 기술 오류를 HOLD/승인으로 바꾸지 않는다. 모델 외 번역기·MT fallback으로 초벌이나 검수를 대체하지 않는다.
 
-최종 응답에는 아래 명령을 check → apply → 상태 확인 순서로 제공한다. D:\monmusu_workspace에서 PowerShell을 연 기준이며 반환 ZIP을 work로 옮길 필요가 없다. check가 READY_TO_APPLY일 때 apply한다.
+최종 응답에는 아래 명령을 check → apply → 상태 확인 순서로 제공한다. 저장소 루트에서 PowerShell을 연 기준이며 반환 ZIP을 work로 옮길 필요가 없다. check가 READY_TO_APPLY일 때 apply한다.
 
 python -X utf8 tools/update/cli.py ui check --return-zip 'D:\Downloads\RETURN_UI_RESTART001.zip'
 python -X utf8 tools/update/cli.py ui apply --return-zip 'D:\Downloads\RETURN_UI_RESTART001.zip'

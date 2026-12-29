@@ -85,6 +85,28 @@ class SetupTests(unittest.TestCase):
         self.assertFalse(self.receipt.exists())
         self.assertFalse((self.game / 'winhttp.dll').exists())
 
+    def test_legacy_empty_owner_and_version_marker(self):
+        original = self.invoke('apply')
+        update = self.invoke('apply')
+        log = Path(update['backup'])/'install.json'
+        meta = json.loads(log.read_bytes())
+        meta['loader_origin'] = {}
+        log.write_text(json.dumps(meta), encoding='utf8')
+        prior = log.read_bytes()
+        marker = self.game/'.doorstop_version'
+        saved = marker.read_bytes()
+        marker.write_bytes(b'')
+        self.assertEqual(self.invoke('plan')['loader'], 'repair')
+        result = self.invoke('repair')
+        self.assertEqual(result['loader_origin'], original['id'])
+        self.assertEqual((Path(result['backup'])/marker.name).read_bytes(), b'')
+        self.assertEqual(marker.read_bytes(), saved)
+        self.assertEqual(prior, log.read_bytes())
+        marker.write_bytes(b'custom')
+        (self.game/'winhttp.dll').write_bytes(b'')
+        self.assertIn('.doorstop_version', self.invoke('repair', fail=True))
+        self.assertEqual(marker.read_bytes(), b'custom')
+
     def test_repair_across_updates(self):
         original = self.invoke('apply')
         update = self.invoke('apply')
@@ -141,6 +163,35 @@ class SetupTests(unittest.TestCase):
         self.invoke('restore')
         self.assertFalse(self.invoke('restore')['loader_removed'])
         self.assertEqual(ini.read_bytes(), custom)
+
+    def test_loader_diagnostics_and_metadata(self):
+        original = self.invoke('apply')
+        log = Path(original['backup'])/'install.json'
+        before = log.read_bytes()
+        meta = json.loads(before)
+        (self.game/'winhttp.dll').unlink()
+        for directory in ('plugins','patchers'):
+            for name in ('desktop.ini','Thumbs.db'):
+                f = self.bep/directory/name
+                f.parent.mkdir(exist_ok=True)
+                f.mkdir()
+                self.assertIn(name, self.invoke('plan', fail=True))
+                f.rmdir()
+                f.write_bytes(b'metadata')
+                plan = self.invoke('plan')
+                self.assertEqual(plan['loader'], 'repair')
+                self.assertIn('winhttp.dll', plan['reason'])
+        meta['loader']['winhttp.dll'] = '0'*64
+        for version, expected in [('0.9.9','ZIP (MonmusuMod 0.9.9)으로'), (None,'ZIP으로')]:
+            meta['version'] = version
+            log.write_text(json.dumps(meta), encoding='utf8')
+            self.assertIn(expected, self.invoke('repair', fail=True))
+        log.write_bytes(before)
+        self.assertEqual(self.invoke('repair')['files'], 1)
+        self.assertTrue(self.invoke('restore')['loader_removed'])
+        for directory in ('plugins','patchers'):
+            for name in ('desktop.ini','Thumbs.db'):
+                self.assertEqual((self.bep/directory/name).read_bytes(), b'metadata')
 
     def test_optional_docs_and_shared_loader(self):
         self.invoke('apply')
@@ -233,7 +284,9 @@ class SetupTests(unittest.TestCase):
         other = self.bep / 'plugins/Other.dll'
         other.write_bytes(b'unchanged')
         (self.game/'winhttp.dll').write_bytes(b'changed')
-        self.assertIn('공유', self.invoke('repair', fail=True))
+        message = self.invoke('repair', fail=True)
+        self.assertIn('공유', message)
+        self.assertIn('Other.dll', message)
         self.assertFalse(self.invoke('restore')['loader_removed'])
         self.assertEqual(other.read_bytes(), b'unchanged')
         self.assertTrue((self.game / 'winhttp.dll').exists())

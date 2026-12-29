@@ -95,7 +95,7 @@ def crop_sprite(flipped, rd):
     return im.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
 
 
-def scan_file(path, digest, pixels, standalone, *, sprite_textures=None):
+def scan_file(path, digest, pixels, standalone, *, sprite_textures=None, on_texture=None):
     import UnityPy
     from PIL import Image
     if standalone:
@@ -116,6 +116,8 @@ def scan_file(path, digest, pixels, standalone, *, sprite_textures=None):
             pixel = pixel_hash(im)
             textures[obj.path_id] = (tex.m_Name, im.transpose(Image.Transpose.FLIP_TOP_BOTTOM))
             sources.append(Source(f'{digest}:{obj.path_id}', 'texture', tex.m_Name, *im.size, pixel, tex.m_Name, *im.size))
+            if on_texture is not None:
+                on_texture(sources[-1], tex, im)
             if not (pixels / (pixel + '.bin')).exists():
                 (pixels / (pixel + '.bin')).write_bytes(fingerprint(im))
         elif obj.type.name == 'SpriteAtlas':
