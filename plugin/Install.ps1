@@ -18,9 +18,10 @@ Assert-ModSource $PSScriptRoot
 Assert-ModLocation $package
 Assert-ModLocation "$package/BUILD.json"
 $origin = Get-ModOrigin
-$loaderMode = Get-ModLoaderMode
+$details = @{}
+$loaderMode = Get-ModLoaderMode $details
 if ($RepairLoader -and $loaderMode -ne 'repair') { throw '복구할 수 있는 동봉 로더가 없습니다.' }
-if (!$RepairLoader -and $loaderMode -eq 'repair') { throw '동봉 로더 복구가 필요합니다. Setup.exe에서 로더 복구를 선택하세요.' }
+if (!$RepairLoader -and $loaderMode -eq 'repair') { throw "동봉 로더 복구가 필요합니다. $($details.reason) 항목을 확인하고 Setup.exe에서 로더 복구를 선택하세요." }
 $loaderFiles = $null
 
 $disabled = "$bep/disabled-plugins"

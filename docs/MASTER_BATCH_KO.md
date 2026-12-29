@@ -12,7 +12,7 @@ UI 1,183행은 UI_RESTART001로 로컬 적용 완료했다. Master는 별도 `ma
 
 `master_packet.py`는 UI에서 사용한 `ui_packet.py`의 동일한 검사·freeze 구현을 사용한다. Stage A와 Stage B를 따로 보존하고, 원문과 행 ID·순서, 초벌 해시, 명시적 승인, 태그·개행·숫자를 연결한다. 새로운 별도 승인 단계는 없다. 기계 검사는 의미 검수를 증명하지 않는다. 실제 게임 표시와 전체 번역 품질 확인도 별도다.
 
-아래 명령은 `D:\monmusu_workspace`의 PowerShell 기준이다.
+아래 명령은 저장소 루트의 PowerShell 기준이다.
 
 ```powershell
 python -X utf8 tools/update/cli.py master plan
@@ -46,7 +46,7 @@ Master에서 확정한 번역은 다음 입력의 `reference/approved_master.jso
 
 `master plan`은 기존 계획을 다시 연다. 이전 배치가 모두 적용된 상태에서 원본 버전이 바뀌면 `master increment`로 새 작업 사본을 만든다. 두 버전의 `ablist.json`과 수집한 Master 번들을 사용한다. 번들 디렉터리가 여러 개면 `--bundles`를 반복해서 지정한다. 번들 읽기에는 추출기 가상환경이 필요하다.
 
-다음은 `D:\monmusu_workspace` PowerShell에서 사용하는 예시다. 실제 저장 위치와 버전에 맞게 경로를 지정한다. 현재 목록의 상위 폴더 이름은 `버전_수집시각` 형식이다.
+다음은 저장소 루트 PowerShell에서 사용하는 예시다. 실제 저장 위치와 버전에 맞게 경로를 지정한다. 현재 목록의 상위 폴더 이름은 `버전_수집시각` 형식이다.
 
 ```powershell
 $stage = 'work/master-staging/bbd7a4ae3c'

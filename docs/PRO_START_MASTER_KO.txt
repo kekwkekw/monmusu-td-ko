@@ -38,7 +38,7 @@ REPORT_KO.txt
 
 실제 플랫폼 중단이면 작성한 파일과 CHECKPOINT.json(현재 단계, 완료 id, 다음 위치)을 PARTIAL_<배치>.zip에 보존한다. 원본 INPUT과 PARTIAL을 함께 올려 재개한다. 미처리/기술 오류를 HOLD나 승인으로 바꾸지 않는다. MT fallback으로 Pro 번역·검수를 대체하지 않는다.
 
-최종 응답에는 D:\monmusu_workspace에서 PowerShell을 연 기준으로 check → apply → 다음 입력 export 명령을 각각 제공한다. 다운로드 ZIP을 work에 옮기지 않는다. 실제 배치에 맞춰 return_zip 파일명만 바꾼다.
+최종 응답에는 저장소 루트에서 PowerShell을 연 기준으로 check → apply → 다음 입력 export 명령을 각각 제공한다. 다운로드 ZIP을 work에 옮기지 않는다. 실제 배치에 맞춰 return_zip 파일명만 바꾼다.
 
 python -X utf8 tools/update/cli.py master check --return-zip 'D:\Downloads\RETURN_MASTER001.zip'
 

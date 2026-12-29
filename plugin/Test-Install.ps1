@@ -82,6 +82,54 @@ function Install-Fixture {
 function Restore-Fixture {
     & $restore -GameDir $game @args | ConvertFrom-Json
 }
+function Test-InterruptedTransfer([string]$Case) {
+    # Inject a real file lock only after detaching the disposable local tree.
+    $mock = "$root\transfer-$Case"
+    $bank = "$mock\BepInEx\MonmusuMod-backups"
+    $live = "$mock\BepInEx\plugins\MonmusuMod"
+    $id = [guid]::NewGuid().ToString('N')
+    $mid = "$bank\$id"
+    $latest = 'c'*32
+    $away = "$offsite\$Case"
+    $lock = @{stream=$null}
+    function Write-Progress($Activity,$Status,$PercentComplete) {
+        if ($Status -ne '삭제 전 원본 변경 확인') { return }
+        $file = "$Root\sample.txt"
+        if (!$Root.StartsWith("$mid.offload-") -or $Root -notmatch '\.offload-[a-f0-9]{32}$') { throw 'Unexpected test path' }
+        if ($Case -eq 'changed') {
+            $time = [IO.File]::GetLastWriteTimeUtc($file)
+            [IO.File]::WriteAllText($file,'4321')
+            [IO.File]::SetLastWriteTimeUtc($file,$time)
+        }
+        $lock.stream = [IO.File]::Open($file,'Open','Read','None')
+    }
+    [void][IO.Directory]::CreateDirectory($away)
+    Put-Fixture "$mock\monster_musume_tdx.exe" ''
+    Put-Fixture "$live\installation.id" $latest
+    Put-Fixture "$bank\$latest\previous\installation.id" $id
+    Put-Fixture "$mid\previous\installation.id" ('a'*32)
+    Put-Fixture "$mid\previous\sample.txt" '1234'
+    foreach ($step in $mid,"$bank\$latest") { Put-Fixture "$step\install.json" '{"previous":true,"config":false}' }
+    try { Fail-Fixture { & $restore -GameDir $mock -ArchiveTo $away -BackupId $id } '백업 이동 중단' }
+    finally { if ($lock.stream) { $lock.stream.Dispose() } }
+    $info = [IO.File]::ReadAllText("$mid.transfer.json") | ConvertFrom-Json
+    $local = "$mid.offload-$($info.token)\sample.txt"
+    $copy = "$away\$id\previous\sample.txt"
+    Check-Fixture ([IO.File]::Exists("$mid\archived.json") -and [IO.File]::ReadAllText($copy) -eq '1234') 'archive survives persistent lock'
+    if ($Case -eq 'offline') { [IO.Directory]::Move($away,"$away.unplugged") }
+    if ($Case -eq 'external') { [IO.File]::WriteAllText($copy,'4321') }
+    $first = & $restore -GameDir $mock | ConvertFrom-Json
+    Check-Fixture ($first.status -eq 'RESTORED') 'first restore after interrupted move'
+    if ($Case -in 'changed','external') {
+        Fail-Fixture { & $restore -GameDir $mock } '변경'
+        Check-Fixture ([IO.File]::ReadAllText($local) -ne [IO.File]::ReadAllText($copy) -and
+            [IO.File]::ReadAllText("$live\installation.id") -eq $id) "preserve divergent copies $Case"
+    } else {
+        $second = & $restore -GameDir $mock | ConvertFrom-Json
+        Check-Fixture ($second.status -eq 'RESTORED' -and [IO.File]::ReadAllText("$live\sample.txt") -eq '1234' -and
+            ![IO.File]::Exists("$mid.transfer.json")) "second restore after interrupted move $Case"
+    }
+}
 function Invoke-FixtureTests {
 Write-Host "PowerShell $($PSVersionTable.PSVersion) $root"
 Put-Fixture "$game\monster_musume_tdx.exe" ''
@@ -295,6 +343,9 @@ try {
     Check-Fixture ((Get-FixtureHash $cfgPath) -eq $hashBefore) 'undecodable config unchanged'
 } finally {
     if ((Get-Item -LiteralPath $aliasGame).LinkType -eq 'Junction') { [IO.Directory]::Delete($aliasGame) }
+}
+if ([IO.Path]::GetPathRoot($root) -ne [IO.Path]::GetPathRoot($offsite)) {
+    foreach ($caseName in 'locked','offline','changed','external') { Test-InterruptedTransfer $caseName }
 }
 Put-Fixture "$pkg/Restore.ps1" 'changed'
 Fail-Fixture { Install-Fixture } '스크립트 해시 불일치'

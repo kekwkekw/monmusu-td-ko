@@ -13,7 +13,8 @@ function Assert-ModReparse([string]$Path) {
     # FindFirstFile reports the tag of the entry itself. Name-surrogates redirect
     # a path. Cloud placeholders and compressed data need not redirect it.
     if (!('MonmusuSetup.Reparse' -as [type])) {
-        Add-Type -TypeDefinition @'
+        try {
+            Add-Type -ErrorAction Stop -TypeDefinition @'
 using System;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
@@ -42,6 +43,7 @@ namespace MonmusuSetup {
     }
 }
 '@
+        } catch { throw "파일 연결 검사 도우미를 불러오지 못했습니다. 동봉 Setup.exe로 다시 시도하세요. $Path / $_" }
     }
     try { $link = [MonmusuSetup.Reparse]::Redirects((Get-ModIoPath $Path -Extended).TrimEnd('\')) }
     catch { throw "경로 연결 상태를 확인할 수 없습니다. $Path / $_" }
@@ -49,11 +51,10 @@ namespace MonmusuSetup {
 }
 
 function Assert-ModLocation([string]$Path) {
-    try { $item = Get-Item -LiteralPath $Path -Force -ErrorAction Stop }
-    catch [System.Management.Automation.ItemNotFoundException] { return }
-    if ($item -and ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
-        Assert-ModReparse $item.FullName
-    }
+    $io = Get-ModIoPath $Path
+    try { $attr = [IO.File]::GetAttributes($io) }
+    catch [IO.FileNotFoundException], [IO.DirectoryNotFoundException] { return }
+    if ($attr -band [IO.FileAttributes]::ReparsePoint) { Assert-ModReparse $io }
 }
 
 function Assert-ModSource([string]$Root) {
@@ -66,7 +67,16 @@ function Assert-ModSource([string]$Root) {
 
 function Get-ModIoPath([string]$Path,[switch]$Extended) {
     # Only pass extended absolute paths to System.IO, never to a PS provider.
-    $full = [IO.Path]::GetFullPath($Path)
+    # Framework can reject a long absolute path before the prefix is added.
+    # Prefix only canonical components. Leave . and .. to normal resolution.
+    $path = $Path.Replace('/','\')
+    if ($path.StartsWith('\\?\')) { return $path }
+    if ($path.Length -ge 248 -and $path -match '^(?:[a-z]:\\|\\\\[^\\]+\\[^\\]+\\)' -and
+        $path -notmatch '(^|\\)\.{1,2}(\\|$)|[. ](\\|$)') {
+        if ($path.StartsWith('\\')) { return '\\?\UNC\' + $path.Substring(2) }
+        return '\\?\' + $path
+    }
+    $full = [IO.Path]::GetFullPath($path)
     if ((!$Extended -and $full.Length -lt 248) -or $full.StartsWith('\\?\')) { return $full }
     if ($full.StartsWith('\\')) { return '\\?\UNC\' + $full.Substring(2) }
     return '\\?\' + $full
@@ -189,8 +199,8 @@ function Get-ModOrigin {
             continue
         }
         Assert-ModLocation "$base\archived.json"
-        if ([IO.File]::Exists("$base\archived.json")) {
-            $cursor = ([IO.File]::ReadAllText("$base\archived.json",$utf8) | ConvertFrom-Json).previous_id
+        if ([IO.File]::Exists((Get-ModIoPath "$base\archived.json"))) {
+            $cursor = ([IO.File]::ReadAllText((Get-ModIoPath "$base\archived.json"),$utf8) | ConvertFrom-Json).previous_id
             continue
         }
         Assert-ModLocation "$base\previous"
@@ -273,8 +283,9 @@ function Get-ModSharedEntry {
         Assert-ModLocation $dir
         if (![IO.Directory]::Exists($dir)) { continue }
         foreach ($entry in [IO.Directory]::EnumerateFileSystemEntries($dir)) {
-            if ($dir -eq $plugins -and [IO.Path]::GetFileName($entry) -in 'README (AutoTranslator).md','README.md' -and
-                [IO.File]::Exists($entry)) {
+            $name = [IO.Path]::GetFileName($entry)
+            $readme = $dir -eq $plugins -and $name -in 'README (AutoTranslator).md','README.md'
+            if (($readme -or $name -in 'desktop.ini','Thumbs.db') -and [IO.File]::Exists($entry)) {
                 if ([IO.File]::GetAttributes($entry) -band [IO.FileAttributes]::ReparsePoint) {
                     try { Assert-ModReparse $entry } catch { return $entry }
                 }
@@ -287,7 +298,7 @@ function Get-ModSharedEntry {
 
 function Test-ModExclusive { return !(Get-ModSharedEntry) }
 
-function Get-ModLoaderMode {
+function Get-ModLoaderMode([hashtable]$Details = @{}) {
     $found = $false
     foreach ($part in $loaderParts + @('version.dll','BepInEx/patchers','BepInEx/plugins/MonmusuMod')) {
         Assert-ModLocation "$game/$part"
@@ -331,7 +342,7 @@ function Get-ModLoaderMode {
             }
             if ($reason) {
                 $shared = Get-ModSharedEntry
-                if (!$shared) { return 'repair' }
+                if (!$shared) { $Details.reason = $reason; return 'repair' }
             }
         }
     }
@@ -408,7 +419,7 @@ function Test-ModLoaderRestore($Recorded,[switch]$RequireAll) {
 function Repair-ModLoader([string]$Stage) {
     $expected = Get-ModLoaderInventory $Stage
     $version = if ($origin.version -match '^\d+\.\d+\.\d+$') { " (MonmusuMod $($origin.version))" }
-    $mismatch = "동봉 로더가 다릅니다. 처음 설치한 버전의 ZIP$version으로 복구하세요."
+    $mismatch = "동봉 로더가 다릅니다. 처음 설치한 버전의 ZIP${version}으로 복구하세요."
     if ($expected.Count -ne @($origin.files.PSObject.Properties).Count) { throw $mismatch }
     foreach ($key in $expected.Keys) {
         if ($origin.files.PSObject.Properties[$key].Value -ne $expected[$key]) { throw $mismatch }
@@ -447,7 +458,19 @@ function Repair-ModLoader([string]$Stage) {
         [void](Invoke-ModIo { [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName((Get-ModIoPath $dest))) })
         Move-ModItem "$Stage\$key" $dest
     }
-    if ((Get-ModRuntimeProblem) -or !(Test-ModLoaderRestore ([pscustomobject]$expected) -RequireAll)) { throw '복구 파일 확인 실패' }
+    $problem = Get-ModRuntimeProblem
+    if (!$problem) {
+        $shared = Get-ModSharedEntry
+        if ($shared) { throw "복구 중 다른 로더 항목이 발견되었습니다. $shared" }
+        $after = Get-ModLoaderInventory $game -AllowMissing
+        foreach ($key in $expected.Keys) {
+            if ($expected[$key] -ne $after[$key]) { $problem = $key; break }
+        }
+        foreach ($key in $after.Keys) {
+            if (!$expected.ContainsKey($key)) { throw "복구 중 새 파일이 발견되었습니다. $key" }
+        }
+    }
+    if ($problem) { throw "복구 파일 확인 실패. $problem 항목의 상태와 백신 격리 내역을 확인하세요." }
     Move-ModItem "$store\pending.json" "$store\loader_repair.json"
     @{status='REPAIRED'; loader_origin=$origin.id; backup=$store; files=$changes.Count} | ConvertTo-Json
 }

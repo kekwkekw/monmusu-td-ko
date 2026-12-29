@@ -1,6 +1,6 @@
 # 몬타디 에셋과 텍스트 구조
 
-실제 게임 `C:\Users\user\mnms_td_r18`는 IL2CPP 빌드다. 보존된 `monmusurelated/MonmusuTD X`는 Mono 기반 플레이어이며, 두 실행 환경을 구분한다. 원문은 일반 텍스트 파일뿐 아니라 Unity MonoBehaviour 안의 직렬화 필드에 들어 있다.
+실제 게임 `%USERPROFILE%\mnms_td_r18`는 IL2CPP 빌드다. 보존된 `monmusurelated/MonmusuTD X`는 Mono 기반 플레이어이며, 두 실행 환경을 구분한다. 원문은 일반 텍스트 파일뿐 아니라 Unity MonoBehaviour 안의 직렬화 필드에 들어 있다.
 
 ## 수집 경로
 

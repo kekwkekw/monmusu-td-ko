@@ -2,7 +2,7 @@
 
 **현재 운영(2026-11-05):** API 작업은 보류한다. [Pro 전체 배치 운영](PRO_BATCH_KO.md)에 따라 Pro가 초벌과 별도 자체 재검수를 담당하고, `pro-batch plan/export/import`와 기존 `novel apply`로 연결한다. 아래의 Codex/API 초벌 설명은 기존 경로와 과거 작업을 재개할 때의 참고다. 같은 Pro의 자체 재검수를 독립 검수라고 표시하지 않는다.
 
-명령은 저장소 루트에서 Python 3.14 이상으로 실행한다. 초기 환경 구성은 루트 README를 따른다. 기존 workspace는 `D:\monmusu_workspace`를 계속 사용한다. gctrans의 현행 `prepare → 초벌 → PRO 의미검수 → check → apply` 흐름을 따른다. 초벌은 기존 Codex 파일 작성 또는 선택적인 [API 초벌 도구](NOVEL_API_KO.md)를 사용한다. `novel` 명령은 API를 호출하지 않으며 `novel-api run`만 확인된 계획에 따라 호출한다. 의미검수는 실제 PRO 검수자가 기록하며 코드가 대신 수행했다고 표시하지 않는다.
+명령은 저장소 루트에서 Python 3.14 이상으로 실행한다. 초기 환경 구성은 루트 README를 따른다. gctrans의 현행 `prepare → 초벌 → PRO 의미검수 → check → apply` 흐름을 따른다. 초벌은 기존 Codex 파일 작성 또는 선택적인 [API 초벌 도구](NOVEL_API_KO.md)를 사용한다. `novel` 명령은 API를 호출하지 않으며 `novel-api run`만 확인된 계획에 따라 호출한다. 의미검수는 실제 PRO 검수자가 기록하며 코드가 대신 수행했다고 표시하지 않는다.
 
 ## 정본
 

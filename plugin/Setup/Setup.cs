@@ -92,7 +92,11 @@ namespace MonmusuSetup
                             if (warnings.Length != 0) Console.Error.WriteLine(warnings);
                             return json;
                         }
-                        if (action == "plan") return warnings.Length>0 && json=="existing" ? "custom" : json;
+                        if (action == "plan") {
+                            string mode = (string)result[0].Properties["loader"].Value;
+                            if (mode == "repair") return "repair|" + result[0].Properties["reason"].Value;
+                            return warnings.Length>0 && mode=="existing" ? "custom" : mode;
+                        }
                         return warnings;
                     }
                 } catch (Exception e) {
@@ -188,7 +192,7 @@ namespace MonmusuSetup
                     var lines = rows.Split(new[]{'\n'},StringSplitOptions.RemoveEmptyEntries).Select(x=>x.Split('|')).ToArray();
                     foreach (var row in lines) {
                         string kind = row[1]=="Restored" ? "복원 완료" : row[1]=="Previous" ? "이전 버전" :
-                            row[1]=="Archived" ? "별도 보관" : row[1]=="Current" ? "현재 단계" : "보존";
+                            row[1]=="Pending" ? "이동 중단" : row[1]=="Archived" ? "별도 보관" : row[1]=="Current" ? "현재 단계" : "보존";
                         items.Items.Add(String.Format("{0}   {1}   {2:N0} MiB   {3}",row[2],kind,Int64.Parse(row[3]),row[0]));
                     }
                     items.SelectedIndexChanged += delegate {
@@ -205,7 +209,7 @@ namespace MonmusuSetup
                     };
                     dialog.Controls.AddRange(new Control[]{items,move,done,
                         new Label {Bounds=new Rectangle(15,16,620,30),Text=String.Format("게임 폴더의 백업 {0}개   ·   총 {1:N0} MiB",lines.Length,lines.Sum(x=>Int64.Parse(x[3])))},
-                        new Label {Bounds=new Rectangle(15,230,620,84),Text="현재 단계와 보존 기록은 유지하세요. 이전 버전은 플러그인만 옮깁니다.\n복원 완료 항목은 당시 설정과 파일을 포함합니다. 보관할 파일과 설정을 먼저 확인하세요.\n같은 드라이브로 옮기면 여유 공간은 늘지 않습니다."}});
+                        new Label {Bounds=new Rectangle(15,230,620,84),Text="현재 단계와 보존 기록은 유지하세요. 이동 중단 항목은 복원 시 다시 확인합니다.\n복원 완료 항목은 당시 설정과 파일을 포함합니다. 보관할 파일과 설정을 먼저 확인하세요.\n같은 드라이브로 옮기면 여유 공간은 늘지 않습니다."}});
                     dialog.CancelButton=done;
                     if (dialog.ShowDialog(this)!=DialogResult.OK) return;
                     string id=lines[items.SelectedIndex][0], folder=picker.SelectedPath;
@@ -264,10 +268,10 @@ namespace MonmusuSetup
             string game = path.Text;
             try {
                 string plan = await Task.Run(() => Program.Run("plan",game,(step,p) => {}));
-                repair = plan == "repair";
+                repair = plan.StartsWith("repair|",StringComparison.Ordinal);
                 install.Enabled = true;
                 if (repair) install.Text = "로더 복구";
-                status.Text = repair ? "동봉 로더의 파일이 없거나 변경됐습니다.\r\n로더를 복구한 뒤 업데이트할 수 있습니다."
+                status.Text = repair ? "로더 확인 필요  ·  " + plan.Substring(7) + "\r\n로더를 복구한 뒤 업데이트하세요."
                     : plan == "custom" ? "변경된 로더를 유지하고 패치만 설치합니다. 로더 복구는 별도로 진행하세요."
                     : update ? "기존 한국어 패치를 찾았습니다.\r\n개인 설정과 기존 로더를 유지합니다."
                     : plan == "existing" ? "기존 BepInEx를 유지하고 한국어 패치를 설치합니다."

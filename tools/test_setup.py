@@ -164,6 +164,35 @@ class SetupTests(unittest.TestCase):
         self.assertFalse(self.invoke('restore')['loader_removed'])
         self.assertEqual(ini.read_bytes(), custom)
 
+    def test_loader_diagnostics_and_metadata(self):
+        original = self.invoke('apply')
+        log = Path(original['backup'])/'install.json'
+        before = log.read_bytes()
+        meta = json.loads(before)
+        (self.game/'winhttp.dll').unlink()
+        for directory in ('plugins','patchers'):
+            for name in ('desktop.ini','Thumbs.db'):
+                f = self.bep/directory/name
+                f.parent.mkdir(exist_ok=True)
+                f.mkdir()
+                self.assertIn(name, self.invoke('plan', fail=True))
+                f.rmdir()
+                f.write_bytes(b'metadata')
+                plan = self.invoke('plan')
+                self.assertEqual(plan['loader'], 'repair')
+                self.assertIn('winhttp.dll', plan['reason'])
+        meta['loader']['winhttp.dll'] = '0'*64
+        for version, expected in [('0.9.9','ZIP (MonmusuMod 0.9.9)으로'), (None,'ZIP으로')]:
+            meta['version'] = version
+            log.write_text(json.dumps(meta), encoding='utf8')
+            self.assertIn(expected, self.invoke('repair', fail=True))
+        log.write_bytes(before)
+        self.assertEqual(self.invoke('repair')['files'], 1)
+        self.assertTrue(self.invoke('restore')['loader_removed'])
+        for directory in ('plugins','patchers'):
+            for name in ('desktop.ini','Thumbs.db'):
+                self.assertEqual((self.bep/directory/name).read_bytes(), b'metadata')
+
     def test_optional_docs_and_shared_loader(self):
         self.invoke('apply')
         doc = self.bep/'core/BepInEx.Core.xml'

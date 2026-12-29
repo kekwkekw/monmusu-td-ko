@@ -224,6 +224,25 @@ def verify_release(package):
     print('Verified release', version, state['git_commit'])
 
 
+def check_readme_counts(data, manifest, readme):
+    def read(entry):
+        return json.loads((data / entry['path']).read_bytes())
+
+    scenarios = manifest['scenarios']
+    rows = holds = 0
+    for entry in scenarios:
+        lines = read(entry)['rows']
+        rows += len(lines)
+        holds += sum(bool(row['hold']) for row in lines)
+    art = manifest['artwork_v2']
+    pairs = sum(len(pairs) for fields in read(manifest['master']).values() for pairs in fields.values())
+    summary = (f"{len(scenarios):,}장면·{rows:,}행(HOLD {holds:,}행), Names {len(read(manifest['names'])):,}건, "
+               f"UI {len(read(manifest['ui'])):,}건, Master 번역 키 {pairs:,}건, "
+               f"이미지 규칙 {len(read(art['images'])['entries']):,}개(PNG {len(art['image_files']):,}개)")
+    if summary not in readme:
+        raise ValueError(f'Update plugin/README_KO.md before release. Expected {summary}')
+
+
 def finish(stage, published):
     stage = stage.resolve()
     if stage.parent != DIST or not stage.name.startswith('.build-'):
@@ -241,6 +260,8 @@ def finish(stage, published):
         shutil.copyfile(PLUGIN / name, stage / name)
     manifest = plugin / 'data/manifest.json'
     doc = json.loads(manifest.read_bytes())
+    if published:
+        check_readme_counts(manifest.parent, doc, (stage / 'README_KO.md').read_text('utf8'))
     images = doc['artwork_v2']['image_files']
     covered = doc['scenarios'] + images + [doc['artwork_v2']['images']] + [doc[k] for k in ('names','ui','master','master_bindings')]
     for src, rel in loader_files():

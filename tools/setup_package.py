@@ -41,13 +41,22 @@ $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/Install.Common.ps1"
 Assert-ModSource $PackageDir
 $origin = Get-ModOrigin
-$mode = Get-ModLoaderMode
-if ($Window) { return $mode }
-@{loader=$mode; update=[IO.Directory]::Exists($target); game=$game} | ConvertTo-Json''',
+$details = @{}
+$mode = Get-ModLoaderMode $details
+if ($Window) { return [pscustomobject]@{loader=$mode; reason=$details.reason} }
+@{loader=$mode; reason=$details.reason; update=[IO.Directory]::Exists($target); game=$game} | ConvertTo-Json''',
                'apply': (stage / 'Install.ps1').read_text('utf-8-sig'),
                'restore': (stage / 'Restore.ps1').read_text('utf-8-sig')}
     with TemporaryDirectory(dir=stage.parent) as tmp:
         folder = Path(tmp)
+        # Compile the standalone script's native tag reader into the GUI too.
+        helper = folder / 'Reparse.cs'
+        prefix, sep, tail = common.partition("-TypeDefinition @'\n")
+        source, close, rest = tail.partition("\n'@")
+        if not sep or not close or 'class Reparse' not in source:
+            raise ValueError('Missing reparse helper')
+        helper.write_text(source, 'utf8')
+        common = prefix.rsplit('Add-Type', 1)[0] + "throw 'Setup.exe 파일을 확인하세요.'" + rest
         meta = folder / 'Product.cs'
         meta.write_text(f'''[assembly:System.Reflection.AssemblyVersion("{version}.0")]
 namespace MonmusuSetup {{
@@ -73,7 +82,7 @@ namespace MonmusuSetup {{
             resource = folder / (action + '.ps1')
             resource.write_text(script, encoding='utf8')
             cmd.append('/resource:' + str(resource) + ',' + action)
-        subprocess.run([*cmd, str(meta), str(SETUP / 'Setup.cs')], check=True)
+        subprocess.run([*cmd, str(helper), str(meta), str(SETUP / 'Setup.cs')], check=True)
 
 
 if __name__ == '__main__':
