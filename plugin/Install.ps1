@@ -144,7 +144,7 @@ try {
                 [void](Invoke-ModIo { [IO.Directory]::CreateDirectory((Get-ModIoPath "$stage/$dir")) })
                 $directories[$dir] = $true
             }
-            if ([IO.File]::GetAttributes($path) -band [IO.FileAttributes]::ReparsePoint) { Assert-ModLocation $path }
+            if ([IO.File]::GetAttributes($path) -band [IO.FileAttributes]::ReparsePoint) { Assert-ModReparse $path }
             $copy = Get-ModIoPath "$stage/$relative"
             Invoke-ModIo { [IO.File]::Copy($path,$copy) }
             $path = $copy
@@ -166,7 +166,7 @@ try {
             $isolated.Add($name)
         }
     }
-    $ownerId = if ($loaderFiles) { $id } elseif ($origin) { $origin.id }
+    $ownerId = if ($loaderFiles) { $id } elseif ($origin) { $origin.id } else { $null }
     $state = @{loader_origin=$ownerId; loader=$loaderFiles; version=$build.version; previous=$hadPlugin; config=$hadConfig; disabled=$isolated.ToArray()
         manifest_sha256=$build.manifest_sha256}
     [IO.File]::WriteAllText((Get-ModIoPath "$backup/pending.json"),($state | ConvertTo-Json),$utf8)

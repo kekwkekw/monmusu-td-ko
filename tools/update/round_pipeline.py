@@ -125,6 +125,9 @@ def prepare(args):
         command('tools/image_atlas_compare.py', '--old', before, '--new', after, '--builtin',
                 game/'sharedassets0.assets', '--catalog', BASE/'images.json', '--out', out/'common', *options)
         comparison = out/'common/decisions.json'
+        retired = [r['name'] for r in read(comparison)['entries'] if r.get('retire_fixed')]
+        dump(out/'common/retire-fixed.json', retired)
+        text['common_retire_fixed'] = len(retired)
         text['common_unbound_changes'] = common_changes(out/'common')
     result = battle(BASE, current, index, game/'sharedassets1.assets', out/'battle',
                     previous=old, atlas=comparison)
@@ -151,8 +154,13 @@ def prepare(args):
               "[삭제](inputs/removed.json) · [영향 범위](impact/impact.json)",
               '', '이동 행의 기존 번역은 검토용이다. 이미지 inspect는 문자 유무 확인 전의 원본 후보다. '
               '이번 회차의 변경 번들과 설치된 메타데이터를 조사했다. 승인·게시를 실행하지 않았다.']
+    if text['observation_locations']:
+        lines += ['', f"[기존 그림과 원본 유지 의견](inputs/image-observations.json) {text['observation_locations']}곳. "
+                  "작업 분류용 기록이며 승인 및 사용자 제외 목록에 추가하지 않았다."]
     if comparison:
-        lines += ['', f"[Common 비교](common/index.html) · [기존 규칙 밖 캔버스 차이](common/unbound.json) "
+        lines += ['', f"[Common 비교](common/index.html) · 고정 연결 {common.get('fixed', 0)}건 · 기존 승인 연결 {common.get('registered', 0)}건 · "
+                  f"과거 원본 일치 {common.get('history', 0)}건 · [고정 해제 검토](common/retire-fixed.json) {text['common_retire_fixed']}건 · "
+                  f"재검토 {common.get('review', 0)}건 · [기존 규칙 밖 캔버스 차이](common/unbound.json) "
                   f"{text['common_unbound_changes']}건. 압축 차이가 포함될 수 있다."]
     (out/'REPORT_KO.md').write_text('\n'.join(lines)+'\n', encoding='utf8')
     # Atomic completion marker comes last, including for inspection-required rounds.

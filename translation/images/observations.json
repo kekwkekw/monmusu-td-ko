@@ -1,0 +1,21 @@
+{
+  "scope": "inventory_only",
+  "observations": [
+    {
+      "names": ["event_pt_5000kover"],
+      "width": 256,
+      "height": 256,
+      "texture_pixel": "7b650303d88f76e2e9937e37a7b4b57b8386c43e1519c4c5eacbf0c6d0df70ad",
+      "sprite_pixel": "66f9bb13a50a471de9883a8d4da47d63526623bc76578ffa65c6b5691adc32fb",
+      "note": "38차 확인. 숫자 500과 꽃다발이 그려진 행사 아이콘. 원본 유지 권장."
+    },
+    {
+      "names": ["title_bg", "title_bg_r18"],
+      "width": 1920,
+      "height": 1080,
+      "texture_pixel": "3bc961f8dfa0d9d7a675f8ac5fe5cdde2663d0a3c57fb82c3406007dfad2a0f9",
+      "sprite_pixel": "3bc961f8dfa0d9d7a675f8ac5fe5cdde2663d0a3c57fb82c3406007dfad2a0f9",
+      "note": "38차 확인. 겨울 타이틀 배경의 제작팀 서명과 저작권 표기. 원본 유지 권장."
+    }
+  ]
+}

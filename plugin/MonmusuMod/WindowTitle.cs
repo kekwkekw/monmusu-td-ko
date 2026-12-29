@@ -7,8 +7,8 @@ namespace MonmusuMod;
 internal static class WindowTitle
 {
     const string PlayerClass = "UnityWndClass";
-    const string Original = "モンスター娘TDX";
-    const string Localized = "몬스터 소녀 TD X";
+    const string Original = Core.UiDisplayText.GameTitleJp;
+    const string Localized = Core.UiDisplayText.GameTitleKo;
     const uint GwOwner = 4;
     static IntPtr owned;
     static string lastTitle = Original;

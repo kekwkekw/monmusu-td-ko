@@ -34,6 +34,42 @@ internal static class UiHooks
         path = UiPresentation.PathOf(text.transform);
         return UiLanguage.ProtectedPath(path) ? UiLanguage.Forget(text, value) : UiLanguage.Bind(text, value, direct, path);
     }
+    // This button can regenerate the countdown directly from its own formats.
+    // Only observe the home instance and leave the portal and unknown formats alone.
+    const string PeriodSuffix = "/HomeSugorokuEventButton/Period";
+    static TMP_Text? periodText;
+    static void ObservePeriod(TMP_Text text)
+    {
+        if (text == periodText) return;
+        periodText = text;
+        SetPeriodLanguage(text);
+    }
+    internal static void RefreshPeriod() => Guard(() =>
+    {
+        if (periodText != null && UiPresentation.PathOf(periodText.transform).EndsWith(PeriodSuffix, StringComparison.Ordinal))
+            SetPeriodLanguage(periodText);
+        else periodText = null;
+    });
+    static void SetPeriodLanguage(TMP_Text label)
+    {
+        var owner = label.GetComponentInParent(Il2CppType.Of<SugorokuPeriodButton>(), true)?.TryCast<SugorokuPeriodButton>();
+        if (owner == null || owner.m_periodText != label) return;
+        string? Lookup(string jp) => Plugin.Instance.Package?.MasterUi.TranslateUi(jp);
+        string Select(string current, string jp) => Lookup(jp) is { } ko && (current == jp || current == ko)
+            ? (RuntimeLanguage.Korean ? ko : jp) : current;
+        var days = Select(owner.m_periodDayFormat, "あと {0}日");
+        var time = Select(owner.m_periodTimeFormat, "あと {0:00}:{1:00}");
+        if (days != owner.m_periodDayFormat) owner.m_periodDayFormat = days;
+        if (time != owner.m_periodTimeFormat) owner.m_periodTimeFormat = time;
+        if (!label.isActiveAndEnabled || !owner.isActiveAndEnabled || owner.m_data == null) return;
+        owner.UpdatePeriod();
+        if (RuntimeLanguage.Korean && !string.IsNullOrEmpty(label.text))
+        {
+            var translated = UiDisplayText.Render(label.text, PeriodSuffix, Lookup);
+            if (label.text != translated) label.text = translated;
+            Style(label, UiPresentation.PathOf(label.transform));
+        }
+    }
     static string Tmp(TMP_Text text, string value, string path)
     {
         if (string.IsNullOrEmpty(value) || UiLanguage.ProtectedPath(path)) return UiLanguage.Forget(text, value);
@@ -107,6 +143,7 @@ internal static class UiHooks
         if (current != translated) __instance.text = translated;
         Style(__instance, path);
         HomeOptions.Observe(__instance, path);
+        if (path.EndsWith(PeriodSuffix, StringComparison.Ordinal)) ObservePeriod(__instance);
     });
     internal static void Style(TMP_Text __instance, string path)
     {

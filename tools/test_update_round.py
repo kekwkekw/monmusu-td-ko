@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent/'update'))
 import round_pipeline as pipeline
-from round_inputs import display_fields, group_images, scene_rows, read
+from round_inputs import display_fields, group_added_images, group_images, scene_rows, read, texture_index, texture_matches
 
 
 class RoundTest(unittest.TestCase):
@@ -90,9 +90,68 @@ class RoundTest(unittest.TestCase):
         sprite = dict(parent, id='b', kind='sprite', pixel='crop', texture_id='a', decision='inspect', rules=[])
         rows = [parent, sprite, dict(sprite, width=24), dict(sprite, texture_id='other'),
                 dict(sprite, pixel='old'), dict(sprite, decision='excluded'), dict(sprite, pixel='full')]
-        group_images(rows, {'old'})
+        group_images(rows, {('sprite', 'banner', 32, 16, 'old')})
         self.assertEqual([r['decision'] for r in rows], ['known_source', 'known_texture', 'inspect',
                          'inspect', 'existing_pixels', 'excluded', 'known_pixels'])
+
+    def test_texture_requires_matching_bytes_pixels_and_one_unconditional_output(self):
+        key = ('label', 32, 16)
+        proof = dict(name='label', width=32, height=16, region=[0,0,32,16,0,0,0],
+                     evidence='texture:raw', rgba_sha256=['pixels', 'gpu'])
+        entry = dict(kind='texture', id='id', name='label', width=32, height=16, sha256='ko',
+                     context_suffixes=[], source_textures=[proof])
+        choices = texture_index([entry])[key]
+        self.assertEqual(texture_matches(choices, 'raw', 'pixels'), ['id'])
+        self.assertFalse(texture_matches(choices, 'raw', 'different'))
+        self.assertFalse(texture_matches(choices, 'other', 'pixels'))
+        for change in [dict(context_suffixes=['Page']), dict(kind='sprite'), dict(width=64),
+                       dict(source_textures=[dict(proof, region=[0,0,16,16,0,0,0])])]:
+            self.assertFalse(texture_matches(texture_index([dict(entry, **change)])[key], 'raw', 'pixels'))
+        ambiguous = texture_index([entry, dict(entry, id='other', sha256='different')])
+        self.assertFalse(texture_matches(ambiguous[key], 'raw', 'pixels'))
+
+    def test_observations_do_not_hide_changed_art_or_override_exclusions(self):
+        parent = dict(id='a', kind='texture', name='icon', pixel='full', width=32, height=16,
+                      decision='inspect', rules=[])
+        sprite = dict(parent, id='b', kind='sprite', pixel='crop', texture_id='a')
+        rows = [parent, sprite, dict(sprite, pixel='changed'), dict(sprite, width=31),
+                dict(parent, id='c', pixel='different'), dict(parent, id='d', name='other'),
+                dict(sprite, decision='excluded'), dict(sprite, texture_id='missing')]
+        notes = {('icon', 32, 16, 'full'): dict(sprite_pixel='crop', note='original')}
+        group_images(rows, {('texture', 'unrelated', 32, 16, 'full')}, notes)
+        self.assertEqual([r['decision'] for r in rows], ['observed_original'] * 2 + ['inspect'] * 4 +
+                         ['excluded', 'inspect'])
+        self.assertFalse(any(r['rules'] for r in rows))
+
+    def test_repeated_icon_alias_does_not_hide_a_redesign(self):
+        previous = {('texture', name, 16, 16, 'same') for name in ['a','b']}
+        previous.add(('texture','replaced',16,16,'old'))
+        def classify(name, pixel='same', protected=()):
+            row = dict(kind='texture', id='x', name=name, pixel=pixel, width=16, height=16,
+                       decision='inspect', rules=[])
+            group_images([row], previous, {}, protected)
+            self.assertFalse(row['rules'])
+            return row['decision']
+        self.assertEqual(classify('new'), 'existing_alias')
+        self.assertEqual(classify('a'), 'existing_pixels')
+        self.assertEqual(classify('replaced'), 'inspect')
+        self.assertEqual(classify('new', 'changed'), 'inspect')
+        self.assertEqual(classify('new', protected={'new'}), 'inspect')
+        self.assertEqual(classify('new', protected={'b'}), 'inspect')
+        previous.remove(('texture','b',16,16,'same'))
+        self.assertEqual(classify('new'), 'inspect')
+
+    def test_added_bundle_icon_requires_an_unchanged_peer(self):
+        stable = dict(id='a', kind='texture', name='cursor', pixel='same', width=8, height=16,
+                      decision='existing_pixels', bundle='prior')
+        new = dict(stable, id='b', decision='inspect', bundle='added')
+        rows = [stable, new, dict(new, bundle='changed'), dict(new, name='other'),
+                dict(new, width=32), dict(new, pixel='other'),
+                dict(new, id='c', kind='sprite', decision='inspect_with_texture', texture_id='b'),
+                dict(new, decision='excluded')]
+        group_added_images(rows, {'added'}, ())
+        self.assertEqual([r['decision'] for r in rows], ['existing_pixels']*2 + ['inspect']*5 + ['excluded'])
+        self.assertEqual(new['same_as'], 'a')
 
     def test_independent_canvas_changes(self):
         with tempfile.TemporaryDirectory() as tmp:

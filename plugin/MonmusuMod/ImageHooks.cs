@@ -32,7 +32,7 @@ internal static class ImageHooks
         public Task<byte[]>? Bytes;
         public string Path = "";
         public int RetryAt;
-        public bool PooledButton, Battle;
+        public bool PooledButton, Battle, Evacuate;
         public Binding(Component owner, Slot slot, Object original)
             => (Owner, Slot, Original) = (owner, slot, original);
         public Object? Current => Owner switch
@@ -196,6 +196,15 @@ internal static class ImageHooks
             }
             else if (state == b.Original && b.Current == b.Assigned)
                 Observe(image, Property.Override, state);
+            else if (b.Evacuate && b.Current == b.Assigned)
+            {
+                // Selecting a fixed guest writes the disabled art directly to
+                // the native slot, even after the pooled button was hidden.
+                if (bindings.TryGetValue(new Slot(b.Slot.Owner, Property.Override), out var current) &&
+                    (state == current.Assigned || current.Assigned == null && state == current.Original)) continue;
+                if (state.name == "Battle_ImageWithdrawalImpossible")
+                    Observe(image, Property.Override, state);
+            }
         }
         activeSwaps.Clear();
     }
@@ -321,6 +330,8 @@ internal static class ImageHooks
         if (!cachedOnly && decision != ImageDecision.Pending)
         {
             var area = key.Area;
+            if (decision == ImageDecision.Accepted && digest == null && ImageCatalog.Common(src.name))
+                Info($"fixed:{lookup}:{src.name}", $"MM_COMMON_FIXED name={lookup} texture={src.name} id={b.Entry?.Id}");
             Info($"decision:{decision}:{lookup}:{src.name}:{digest}:{b.Path}:{b.Slot.Property}",
                 $"MM_IMAGE_MATCH decision={decision} name={lookup} texture={src.name} region={area.X},{area.Y},{area.W},{area.H},{area.OffsetX},{area.OffsetY},{area.Rotation} digest={digest ?? "-"} id={b.Entry?.Id ?? "-"} slot={b.Slot.Property} context={b.Path}");
         }
@@ -465,11 +476,14 @@ internal static class ImageHooks
         b.Assigned = value;
         pending--;
         b.Set(value);
-        if (Live(b) && b.Slot.Property == Property.Base && b.Owner is Image image &&
-            BattleVisuals.IsSwap(image))
+        if (Live(b) && b.Slot.Property == Property.Base && b.Owner is Image image)
         {
-            swaps.Add(b);
-            OverrideChanged(image);
+            b.Evacuate = b.Original.name == "Battle_BtnEscapeOff";
+            if (b.Evacuate || BattleVisuals.IsSwap(image))
+            {
+                swaps.Add(b);
+                OverrideChanged(image);
+            }
         }
         if (Live(b) && Id(b.Current) == Id(value))
             Info(entry.Id + ":" + b.Path, $"MM_IMAGE_APPLIED id={entry.Id} name={b.Original.name} slot={b.Slot.Property} context={b.Path}");

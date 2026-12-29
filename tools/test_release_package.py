@@ -1,6 +1,8 @@
 """Exercise local release handoff without game files, credentials or any network."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import hashlib
+import json
 import os
 import re
 from urllib.parse import unquote
@@ -165,6 +167,33 @@ class ReleaseTests(unittest.TestCase):
             (folder / 'Assembly-CSharp.DLL').touch()
             with self.assertRaisesRegex(ValueError, 'Assembly-CSharp'):
                 release.check_binaries(folder.parent)
+
+    def test_release_provenance(self):
+        with TemporaryDirectory() as tmp, patch.object(release, 'git_state') as state:
+            state.return_value = dict(git_commit='1' * 40, git_dirty=False)
+            version = release.release_version()
+            folder = Path(tmp)
+            release.write_sources(folder, version)
+            source = (folder / 'MonmusuMod-source.zip').read_bytes()
+            package = folder / f'MonmusuMod-{version}.zip'
+            base = dict(version=version, published_input=True, **state.return_value,
+                        source_archive_sha256=hashlib.sha256(source).hexdigest())
+            for diff in ({}, {'git_commit': '2' * 40}, {'git_dirty': True},
+                         {'source_archive_sha256': '0' * 64}, {'published_input': False}):
+                with self.subTest(diff=diff):
+                    with ZipFile(package, 'w') as archive:
+                        archive.writestr('BUILD.json', json.dumps({**base, **diff}))
+                        archive.writestr('notices/MonmusuMod-source.zip', source)
+                        archive.write(release.ROOT/'translations/ko/manifest.json', 'payload/data/manifest.json')
+                    (folder/'SHA256SUMS').write_text(f'{release.sha(package)}  {package.name}', 'ascii')
+                    if diff:
+                        with self.assertRaisesRegex(ValueError, 'provenance'):
+                            release.verify_release(package)
+                    else:
+                        release.verify_release(package)
+            state.return_value['git_dirty'] = True
+            with self.assertRaisesRegex(ValueError, 'clean checkout'):
+                release.verify_release(package)
 
     def test_version(self):
         self.assertTrue(release.release_version())

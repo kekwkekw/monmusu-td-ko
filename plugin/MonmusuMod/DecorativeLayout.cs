@@ -1,3 +1,4 @@
+using Il2CppInterop.Runtime;
 using MonmusuMod.Core;
 using TMPro;
 
@@ -22,6 +23,20 @@ internal static class DecorativeLayout
 
     internal static bool Eligible(TMP_Text text) =>
         text.font?.name.Contains("Kurokane", StringComparison.OrdinalIgnoreCase) == true && text.richText;
+
+    // A second-generation clone may already contain the plain Korean caption
+    // and its tracking. Never record that tracking as the Japanese baseline.
+    internal static void RestoreCloneSpacing(TMP_Text text, string original)
+    {
+        if (text.characterSpacing <= 0 || states.ContainsKey(text.GetInstanceID())) return;
+        var content = text.transform.parent.parent.parent;
+        var source = content.Find("Node/Present_Btn/Image");
+        if (source == null || source.gameObject.activeInHierarchy) return;
+        var template = source.GetComponent(Il2CppType.Of<TextMeshProUGUI>())?.TryCast<TextMeshProUGUI>();
+        if (template != null && template.text == original && template.font == text.font &&
+            template.fontSize == text.fontSize && template.characterSpacing != text.characterSpacing)
+            text.characterSpacing = template.characterSpacing;
+    }
 
     internal static void Apply(TMP_Text text, DecorativeCaption? caption)
     {

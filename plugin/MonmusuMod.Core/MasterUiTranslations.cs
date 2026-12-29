@@ -30,6 +30,7 @@ public sealed class MasterUiTranslations
     static readonly Regex Segment = new(@"^[A-Za-z_][A-Za-z_0-9]*(?:\[\])*$");
     static readonly Regex Numeric = new(@"\d+(?:[.,]\d+)*");
     public MasterDisplay Display { get; } = new();
+    public MissionLabels Missions { get; }
     public int UiCount => ui.Count;
     public int MasterCount => master.Values.Sum(t => t.Values.Sum(f => f.Count));
     public IEnumerable<string> KoreanTexts => ui.Values.Concat(master.Values.SelectMany(t => t.Values).SelectMany(f => f.Values));
@@ -57,6 +58,8 @@ public sealed class MasterUiTranslations
             foreach (var group in messages.Values.SelectMany(f => f).Distinct().GroupBy(p => p.Value))
                 if (group.Count() > 1 && group.All(p => !p.Key.Contains('{') && TranslateUi(p.Key) == p.Value))
                     displayMessages.Add(group.Key);
+        Missions = new(ui, messages?.GetValueOrDefault("table[].message"),
+            master.GetValueOrDefault("wallet_template")?.GetValueOrDefault("table[].wallet_name"));
     }
     public static bool Structural(string path)
     {
@@ -72,6 +75,22 @@ public sealed class MasterUiTranslations
             throw new InvalidDataException("Invalid Master/UI pair or changed controls/numbers");
     }
     public string? TranslateUi(string exact) => ui.TryGetValue(exact, out var result) ? result : null;
+    // Header titles use half-width kana even when menus use the same Korean
+    // spelling for full-width labels. Never guess across tables or tied titles.
+    public string? HeaderSource(string path, string displayed)
+    {
+        if (!path.EndsWith("/HeaderTitleCommon(Clone)/Text", StringComparison.Ordinal) ||
+            !master.TryGetValue("header_message_data", out var fields) ||
+            !fields.TryGetValue("table[].title", out var titles)) return null;
+        string? source = null;
+        foreach (var pair in titles)
+        {
+            if (pair.Value != displayed) continue;
+            if (source != null) return null;
+            source = pair.Key;
+        }
+        return source;
+    }
     public bool HasMasterAsset(string name) => master.ContainsKey(name);
     public bool HasMaster(string name, string className) => master.ContainsKey(name) && bindings.Tables[name].Class == className;
     // Keep legacy snapshots from writing lookup keys excluded by tools/ui_workflow.py.

@@ -169,6 +169,14 @@
       "class": "ntd.database.cUnitCard",
       "source_id": "75108201b4715c53d0cd9d6baa8dfab86387f8fc59ff7e409f84f97ac7129555:000004_-6312918952801108557"
     },
+    "10014": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "a21b7bad678bbfb3a61ad77a91c32ae556e29bba5cdc72aa9b149cacc14378ec:000025_3498669014299493484"
+    },
+    "10015": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "a21b7bad678bbfb3a61ad77a91c32ae556e29bba5cdc72aa9b149cacc14378ec:000028_4726158018672463909"
+    },
     "101": {
       "class": "ntd.database.cUnitCard",
       "source_id": "3ac97ca0fd1e8390db9f17c71e79b5e5ad5ccb11a47f4daf129c9fbb925e3f06:000284_-1614344848924051979"
@@ -2269,6 +2277,46 @@
       "class": "ntd.database.cEnemyData",
       "source_id": "243f0216ad86fb628086a43e0012f9151f1c6035bc6b5873b065cf621d5c5afd:002276_3310676220529607210"
     },
+    "300087": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:002453_3642088791874955142"
+    },
+    "300088": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:001956_1099466322458685568"
+    },
+    "300089": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:001303_-2458087429260142611"
+    },
+    "300090": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:002977_6307979020035588668"
+    },
+    "300091": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:003280_7898201170247427758"
+    },
+    "300092": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:001184_-3124892237895309293"
+    },
+    "300093": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:000211_-8128504049544749189"
+    },
+    "300094": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:002460_3667935598329300807"
+    },
+    "300095": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:003385_8398125079814147730"
+    },
+    "300096": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:000814_-5074002371061387077"
+    },
     "301": {
       "class": "ntd.database.cUnitCard",
       "source_id": "3ac97ca0fd1e8390db9f17c71e79b5e5ad5ccb11a47f4daf129c9fbb925e3f06:000390_1713619390345523973"
@@ -3089,9 +3137,29 @@
       "class": "ntd.database.cUnitCard",
       "source_id": "778dd1927e710650669ee045e1382be40ca51e492c623baa0e99ee0915bb26f3:000401_1590726343086436517"
     },
+    "494": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "204b7582973c4c8008ada2a366effee6efd96450fdee776dd85fddab0905c510:000495_4407126254718384460"
+    },
+    "495": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "204b7582973c4c8008ada2a366effee6efd96450fdee776dd85fddab0905c510:000125_-5593519798367645716"
+    },
+    "496": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "204b7582973c4c8008ada2a366effee6efd96450fdee776dd85fddab0905c510:000157_-4908536100860515820"
+    },
     "497": {
       "class": "ntd.database.cUnitCard",
       "source_id": "5559b7c03f992119cb2a8d97dd7097193be2dd907f8564b94caf635d9882ef6f:000188_-4180466458903192581"
+    },
+    "498": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "204b7582973c4c8008ada2a366effee6efd96450fdee776dd85fddab0905c510:000306_-1380934491070982410"
+    },
+    "499": {
+      "class": "ntd.database.cUnitCard",
+      "source_id": "204b7582973c4c8008ada2a366effee6efd96450fdee776dd85fddab0905c510:000406_1586844333391341430"
     },
     "5": {
       "class": "ntd.database.cUnitCard",
@@ -10853,6 +10921,54 @@
       "class": "ntd.database.cEnemyData",
       "source_id": "ec7bbd69f1b0177ec83a471879b70b05c49a5cd638d5a30e01b6a1a26956203b:000025_-9123457039686817994"
     },
+    "501853": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:000122_-8500360662597414216"
+    },
+    "501854": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:000433_-7072209375906072630"
+    },
+    "501855": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:001193_-3098970428913847031"
+    },
+    "501856": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:002689_4810513242852507977"
+    },
+    "501857": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:001179_-3139832648176176382"
+    },
+    "501858": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:000179_-8266995220884355479"
+    },
+    "501859": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:003515_9015973103355928641"
+    },
+    "501860": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:000704_-5689563455547237284"
+    },
+    "501861": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:001473_-1553045448642993615"
+    },
+    "501862": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:002793_5359124960100553673"
+    },
+    "501863": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:001570_-1030777145867076617"
+    },
+    "501864": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:002860_5713185470105368015"
+    },
     "51": {
       "class": "ntd.database.cUnitCard",
       "source_id": "3ac97ca0fd1e8390db9f17c71e79b5e5ad5ccb11a47f4daf129c9fbb925e3f06:000288_-1541113178799297625"
@@ -15652,6 +15768,62 @@
     "800396": {
       "class": "ntd.database.cEnemyData",
       "source_id": "243f0216ad86fb628086a43e0012f9151f1c6035bc6b5873b065cf621d5c5afd:001904_1315614473615675967"
+    },
+    "800397": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:000084_-8728251988963929279"
+    },
+    "800398": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:001834_372769264019194567"
+    },
+    "800399": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:002294_2901018905998982473"
+    },
+    "800400": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:001723_-172466351517394303"
+    },
+    "800401": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:000390_-7313664489125771285"
+    },
+    "800402": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:002878_5798098018868325522"
+    },
+    "800403": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:001788_168570179108682278"
+    },
+    "800404": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:000276_-7800324815093815962"
+    },
+    "800405": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:001349_-2196168195317984780"
+    },
+    "800406": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:002356_3201636214474054538"
+    },
+    "800407": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:000496_-6710265981429269013"
+    },
+    "800408": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:001208_-2989470799562400604"
+    },
+    "800409": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:001064_-3751540263564840399"
+    },
+    "800410": {
+      "class": "ntd.database.cEnemyData",
+      "source_id": "b088c8c44305fbbffdb4e281461f87c441561af7e1ec74f2503da373746521d5:002355_3201601864232766945"
     },
     "81": {
       "class": "ntd.database.cUnitCard",

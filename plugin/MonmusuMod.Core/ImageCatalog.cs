@@ -25,6 +25,7 @@ public sealed partial class ImageCatalog
             bucket.Add(e);
         }
         indexed = Entries.Count;
+        IndexCommon();
     }
     public static ImageCatalog Parse(byte[] json, bool localPreview = false)
     {

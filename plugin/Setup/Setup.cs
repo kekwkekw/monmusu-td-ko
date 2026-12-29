@@ -45,7 +45,7 @@ namespace MonmusuSetup
             }
         }
 
-        public static string Run(string action, string game, Action<int> progress, string backupId = null, string destination = null)
+        public static string Run(string action, string game, Action<string,int> progress, string backupId = null, string destination = null)
         {
             using (var guard = new Mutex(false, @"Local\MonmusuModSetup"))
             {
@@ -75,7 +75,7 @@ namespace MonmusuSetup
                         if (action == "plan" && progress != null) ps.AddParameter("Window");
                         if (progress != null) ps.Streams.Progress.DataAdded += (s,e) => {
                             int percent = ps.Streams.Progress[e.Index].PercentComplete;
-                            if (percent >= 0 && percent <= 100) progress(percent);
+                            if (percent >= 0 && percent <= 100) progress(ps.Streams.Progress[e.Index].StatusDescription, percent);
                         };
                         var result = ps.Invoke();
                         // HadErrors also includes caught lookups of optional files.
@@ -205,12 +205,12 @@ namespace MonmusuSetup
                     };
                     dialog.Controls.AddRange(new Control[]{items,move,done,
                         new Label {Bounds=new Rectangle(15,16,620,30),Text=String.Format("게임 폴더의 백업 {0}개   ·   총 {1:N0} MiB",lines.Length,lines.Sum(x=>Int64.Parse(x[3])))},
-                        new Label {Bounds=new Rectangle(15,230,620,84),Text="현재 단계와 보존 기록은 유지하세요. 이전 버전은 플러그인만 옮깁니다.\n복원 완료 항목은 당시 설정과 파일을 포함합니다. 정리 전에 내용을 확인하세요.\n디스크 공간을 확보하려면 다른 드라이브를 선택하세요."}});
+                        new Label {Bounds=new Rectangle(15,230,620,84),Text="현재 단계와 보존 기록은 유지하세요. 이전 버전은 플러그인만 옮깁니다.\n복원 완료 항목은 당시 설정과 파일을 포함합니다. 보관할 파일과 설정을 먼저 확인하세요.\n같은 드라이브로 옮기면 여유 공간은 늘지 않습니다."}});
                     dialog.CancelButton=done;
                     if (dialog.ShowDialog(this)!=DialogResult.OK) return;
                     string id=lines[items.SelectedIndex][0], folder=picker.SelectedPath;
                     status.Text="선택한 백업을 확인하고 옮기는 중입니다.";
-                    string warnings = await Task.Run(()=>Program.Run("archive",game,p=>Report("백업을 확인하고 옮기고 있습니다.",p),id,folder));
+                    string warnings = await Task.Run(()=>Program.Run("archive",game,Report,id,folder));
                     progress.Style = ProgressBarStyle.Continuous;
                     progress.Value = 100;
                     MessageBox.Show(this,"백업을 보관했습니다.\n"+Path.Combine(folder,id)+"\n"+warnings,Text);
@@ -263,7 +263,7 @@ namespace MonmusuSetup
             status.Text = "설치 상태를 확인하고 있습니다.";
             string game = path.Text;
             try {
-                string plan = await Task.Run(() => Program.Run("plan",game,p => {}));
+                string plan = await Task.Run(() => Program.Run("plan",game,(step,p) => {}));
                 repair = plan == "repair";
                 install.Enabled = true;
                 if (repair) install.Text = "로더 복구";
@@ -303,7 +303,7 @@ namespace MonmusuSetup
             status.Text = fixing ? "동봉 로더를 복구하고 있습니다." : undo ? "이전 상태를 복원하고 있습니다." : "설치 파일을 확인하고 있습니다. 잠시 기다려 주세요.";
             try {
                 string activity = undo ? "이전 상태를 복원하고 있습니다." : fixing ? "로더를 복구하고 있습니다." : "한국어 패치를 설치하고 있습니다.";
-                string warnings = await Task.Run(() => Program.Run(action,game,p => Report(activity,p)));
+                string warnings = await Task.Run(() => Program.Run(action,game,(step,p) => Report(undo ? step : activity,p)));
                 progress.Style = ProgressBarStyle.Continuous;
                 progress.Value=100;
                 var message = fixing ? "로더를 복구했습니다. 패치 업데이트는 별도로 진행하세요." : undo ? "이전 설치 상태로 복원했습니다." : "설치가 완료됐습니다.\n평소처럼 게임을 실행하세요. F1은 설정, F2는 언어 전환입니다.";

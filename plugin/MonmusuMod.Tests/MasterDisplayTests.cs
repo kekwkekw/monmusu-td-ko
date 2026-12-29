@@ -20,6 +20,20 @@ static class MasterDisplayTests
 
     public static void Run(Action<string, Action> test)
     {
+        test("Both login reward messages keep their Japanese sources until the UI renders them", () =>
+        {
+            const string ko = "아래 보상을 획득했습니다.";
+            var messages = new Dictionary<string,string> { ["下記の報酬を獲得しました。"] = ko, ["下記報酬を獲得しました。"] = ko };
+            var catalog = new MasterUiTranslations(new(messages), new() { ["message_data"] = new() { ["table[].message"] = messages } },
+                new() { SchemaVersion = 1, Tables = new() { ["message_data"] = new() { Class = "TestMessage" } } });
+            var rows = new JsonArray(messages.Keys.Select(s => new JsonObject { ["message"] = s }).ToArray());
+            var root = new JsonMasterNode(new JsonObject { ["table"] = rows });
+            Check(catalog.ApplyMaster("message_data", "TestMessage", root, displayEnabled: true) == 0);
+            Check(rows.Select(x => x!["message"]!.GetValue<string>()).SequenceEqual(messages.Keys));
+            foreach (var jp in messages.Keys)
+                Check(UiDisplayText.MatchesLabel(jp, ko, "RewardItemsViewPopup(Clone)/WindowBase/Text_Message", catalog.TranslateUi));
+            Check(catalog.ApplyMaster("message_data", "TestMessage", root) == 2);
+        });
         test("First download matches the approved body only and preserves the complete formatted size", () =>
         {
             const string path = "Canvas/Title_FirstDownload(Clone)/WindowBase/Text";
@@ -47,11 +61,13 @@ static class MasterDisplayTests
         {
             const string path = "ExtraCanvas/DownLoad/Text";
             string? Lookup(string jp) => jp == "ダウンロード中({0}/{1})" ? "다운로드 중({0}/{1})" : null;
-            foreach (var counts in new[] { "0/0", "05/12", "11/12", "12/12", "459/461" })
+            foreach (var counts in new[] { "0/0", "05/12", "11/12", "12/12", "459/461", "274/307", "2/26", "8/26", "18/26" })
             {
                 var input = "ダウンロード中(" + counts + ")";
                 var expected = "다운로드 중(" + counts + ")";
                 Check(UiDisplayText.Render(input, path, Lookup) == expected);
+                Check(UiDisplayText.Render(input, "ExtraCanvas/CanvasManagerContent/DownLoad/Text", Lookup) == expected);
+                Check(UiDisplayText.Render(input, "Other/CanvasManagerContent/DownLoad/Text", Lookup) == input);
                 Check(UiDisplayText.Render(input, "ExtraCanvas/GameStartLoadingScreen/Message/MessageText", Lookup) == expected);
                 Check(UiDisplayText.Render(input, "Other/DownLoad/Text", Lookup) == input);
                 Check(UiDisplayText.Render(input, path, _ => null) == input);

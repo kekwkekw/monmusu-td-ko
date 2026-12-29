@@ -37,7 +37,7 @@ function Get-ModTree([string]$Root,[switch]$MetadataOnly,[int]$Start=0,[int]$Spa
     $dirs.Push('')
     while ($dirs.Count) {
         $rel = $dirs.Pop()
-        $folder = [IO.DirectoryInfo]::new((Get-ModIoPath "$Root\$rel"))
+        $folder = [IO.DirectoryInfo]::new((Get-ModIoPath "$Root\$rel" -Extended))
         if ($folder.Attributes -band [IO.FileAttributes]::ReparsePoint) { Assert-ModReparse $folder.FullName }
         foreach ($child in $folder.EnumerateFileSystemInfos()) {
             if ($child.Attributes -band [IO.FileAttributes]::ReparsePoint) { Assert-ModReparse $child.FullName }
@@ -48,10 +48,15 @@ function Get-ModTree([string]$Root,[switch]$MetadataOnly,[int]$Start=0,[int]$Spa
         }
     }
     if ($MetadataOnly) { return }
+    $phase = switch ($Start) {
+        50 { '복사본 무결성 확인' }
+        75 { '삭제 전 원본 변경 확인' }
+        default { '원본 파일 확인' }
+    }
     $i = 0
     foreach ($name in @($map.Keys)) {
         if (($i++ % 100) -eq 0) {
-            Write-Progress -Activity '백업' -Status '파일 확인' -PercentComplete ($Start + $Span * $i / $map.Count)
+            Write-Progress -Activity '백업' -Status $phase -PercentComplete ($Start + $Span * $i / $map.Count)
         }
         $item = $map[$name]
         if ($item -is [IO.DirectoryInfo]) { $map[$name] = 'dir' }
@@ -120,11 +125,11 @@ if ($ListBackups) {
         if ($folder.Name -notmatch '^[0-9a-f]{32}$' -or $folder.LinkType) { continue }
         $total = [long]0
         $dirs = [Collections.Generic.Stack[string]]::new()
-        $dirs.Push((Get-ModIoPath $folder.FullName))
+        $dirs.Push((Get-ModIoPath $folder.FullName -Extended))
         while ($dirs.Count) {
             foreach ($item in [IO.DirectoryInfo]::new($dirs.Pop()).EnumerateFileSystemInfos()) {
                 if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) {
-                    try { Assert-ModLocation $item.FullName } catch { continue }
+                    try { Assert-ModReparse $item.FullName } catch { continue }
                 }
                 if ($item -is [IO.DirectoryInfo]) { $dirs.Push($item.FullName) } else { $total += $item.Length }
             }

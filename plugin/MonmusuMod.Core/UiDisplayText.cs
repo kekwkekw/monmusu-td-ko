@@ -4,6 +4,9 @@ namespace MonmusuMod.Core;
 
 public static class UiDisplayText
 {
+    public const string GameTitleJp = "モンスター娘TDX";
+    public const string GameTitleKo = "몬스터 소녀 TD X";
+
     public static bool ContainsHangul(string? value) => value != null && value.Any(ch =>
         ch is >= '\uAC00' and <= '\uD7A3' or >= '\u1100' and <= '\u11FF' or >= '\u3130' and <= '\u318F');
 
@@ -76,7 +79,9 @@ public static class UiDisplayText
     static string Download(string value, string path, Func<string, string?> translate)
     {
         bool At(string suffix) => path == suffix || path.EndsWith("/" + suffix, StringComparison.Ordinal);
+        // The live canvas manager reparents the serialized DownLoad bar on startup.
         if (value[0] == 'ダ' && (At("ExtraCanvas/DownLoad/Text") ||
+            At("ExtraCanvas/CanvasManagerContent/DownLoad/Text") ||
             At("GameStartLoadingScreen/Message/MessageText") || At("GameStartLoadingScreen(Clone)/Message/MessageText")))
         {
             var match = DownloadCount.Match(value);
@@ -150,12 +155,56 @@ public static class UiDisplayText
         ("ガチャ更新のお知らせ", "뽑기 갱신 안내")
     };
 
+    // The quest dialog combines a translated format, a wallet name and a
+    // literal stamina argument. Bind the complete, reviewed fixed message
+    // in both directions. A different cost (e.g. a key) must pass through.
+    static (string Jp, string Ko)? SkipConfirmation(string value, Func<string, string?> toKorean)
+    {
+        const string format = "<color=#FF454A>{0}</color>と<color=#FF454A>{1}</color>を消費して\r\nクエストをスキップします。";
+        const string ticket = "スキップチケット", stamina = "スタミナ";
+        string Lines(string s) => value.Contains("\r\n", StringComparison.Ordinal) ? s : s.Replace("\r\n", "\n");
+        static string Expand(string s, string a, string b) => s.Replace("{0}", a).Replace("{1}", b);
+        var original = Expand(format, ticket, stamina);
+        if (toKorean(original) is not { } localized) return null;
+        var pair = (Jp: Lines(original), Ko: Lines(localized));
+        if (value == pair.Jp || value == pair.Ko) return pair;
+        if (toKorean(format) is not { } translated ||
+            !translated.Contains("{0}", StringComparison.Ordinal) ||
+            !translated.Contains("{1}", StringComparison.Ordinal)) return null;
+        var ticketKo = toKorean(ticket) ?? ticket;
+        var staminaKo = toKorean(stamina) ?? stamina;
+        foreach (var template in new[] { Lines(format), Lines(translated) })
+            if (value == Expand(template, ticketKo, stamina) || value == Expand(template, ticketKo, staminaKo) ||
+                value == Expand(template, ticket, stamina) || value == Expand(template, ticket, staminaKo))
+                return pair;
+        return null;
+    }
+
+    // The title scene inserts the native product name even when the master
+    // template has already been localized. Match the entire expanded dialog.
+    static (string Jp, string Ko)? Maintenance(string value, Func<string, string?> toKorean)
+    {
+        const string format = "ただいまメンテナンスを行っております。\r\nメンテナンス中は「{0}」を\r\nプレイすることができません。\r\n\r\n詳細はお知らせをご確認下さい。";
+        if (toKorean(format) is not { } ko || !ko.Contains("{0}", StringComparison.Ordinal)) return null;
+        string Lines(string body) => value.Contains("\r\n", StringComparison.Ordinal) ? body : body.Replace("\r\n", "\n");
+        var jp = Lines(format.Replace("{0}", GameTitleJp));
+        var localized = Lines(ko.Replace("「{0}」을(를)", "「{0}」를").Replace("{0}", GameTitleKo));
+        return value == jp || value == localized || value == Lines(ko.Replace("{0}", GameTitleJp))
+            ? (jp, localized) : null;
+    }
+
     // Unity formats these master strings before assigning the TMP label.
     // Reconstruct only the observed slot, using the actual reviewed template.
     public static (string Jp, string Ko)? FormattedLabel(string path, string value,
         Func<string, string?> toKorean, Func<string, string?> toJapanese)
     {
         bool Ends(string suffix) => path.EndsWith(suffix, StringComparison.Ordinal);
+        if (value.Length > 40 && (value.Contains("「" + GameTitleJp + "」", StringComparison.Ordinal) ||
+            value.Contains("「" + GameTitleKo + "」", StringComparison.Ordinal)) &&
+            Maintenance(value, toKorean) is { } maintenance) return maintenance;
+        if (Ends("/Quest_StandbyDelegation(Clone)/WindowBase/Text_Explanation") ||
+            Ends("/Quest_StandbyDelegation/WindowBase/Text_Explanation"))
+            return SkipConfirmation(value, toKorean);
         // This modal is reparented during opening. Require the complete
         // reviewed body on either side and preserve only its live clock.
         if (value.Contains("MoP", StringComparison.Ordinal))

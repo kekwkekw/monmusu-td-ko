@@ -140,6 +140,7 @@ function Read-ModConfig([string]$Path) {
 }
 
 function Get-ModDigest([string]$Path) {
+    $Path = Get-ModIoPath $Path
     if (![IO.File]::Exists($Path)) { throw "파일을 찾을 수 없습니다. 경로와 드라이브 연결 또는 백신 격리 내역을 확인하세요. $Path" }
     $stream = Invoke-ModIo { [IO.File]::OpenRead($Path) }
     try { return [BitConverter]::ToString($hasher.ComputeHash($stream)).Replace('-','') }
@@ -179,10 +180,14 @@ function Get-ModOrigin {
         if (![IO.File]::Exists($log) -or [IO.File]::Exists((Get-ModIoPath "$base\restored.json"))) { return }
         $record = [IO.File]::ReadAllText($log,$utf8) | ConvertFrom-Json
         if ($record.loader -and $record.previous -eq $false) {
-            return @{id=$cursor; files=$record.loader}
+            return @{id=$cursor; files=$record.loader; version=$record.version}
         }
         if (!$record.previous) { return }
-        if ($record.loader_origin) { $cursor = [string]$record.loader_origin; continue }
+        # Windows PowerShell 5.1 wrote {} for an absent owner in older receipts.
+        if ($record.loader_origin -is [string] -and $record.loader_origin -match '^[a-f0-9]{32}$') {
+            $cursor = $record.loader_origin
+            continue
+        }
         Assert-ModLocation "$base\archived.json"
         if ([IO.File]::Exists("$base\archived.json")) {
             $cursor = ([IO.File]::ReadAllText("$base\archived.json",$utf8) | ConvertFrom-Json).previous_id
@@ -262,19 +267,25 @@ function Get-ModRuntimeProblem {
     }
 }
 
-function Test-ModExclusive {
-    if (Test-Path -LiteralPath "$game/version.dll") { return $false }
+function Get-ModSharedEntry {
+    if (Test-Path -LiteralPath "$game/version.dll") { return 'version.dll' }
     foreach ($dir in @($plugins,"$bep/patchers")) {
         Assert-ModLocation $dir
         if (![IO.Directory]::Exists($dir)) { continue }
         foreach ($entry in [IO.Directory]::EnumerateFileSystemEntries($dir)) {
             if ($dir -eq $plugins -and [IO.Path]::GetFileName($entry) -in 'README (AutoTranslator).md','README.md' -and
-                [IO.File]::Exists($entry) -and !([IO.File]::GetAttributes($entry) -band [IO.FileAttributes]::ReparsePoint)) { continue }
-            if ($entry -ne $target) { return $false }
+                [IO.File]::Exists($entry)) {
+                if ([IO.File]::GetAttributes($entry) -band [IO.FileAttributes]::ReparsePoint) {
+                    try { Assert-ModReparse $entry } catch { return $entry }
+                }
+                continue
+            }
+            if ($entry -ne $target) { return $entry }
         }
     }
-    return $true
 }
+
+function Test-ModExclusive { return !(Get-ModSharedEntry) }
 
 function Get-ModLoaderMode {
     $found = $false
@@ -288,15 +299,15 @@ function Get-ModLoaderMode {
         # Full inventories are reserved for repair and removal.
         $paths = @{}
         $null = Get-ModIniProblem $paths
-        $custom = [IO.File]::Exists("$game/version.dll")
+        $custom = if ([IO.File]::Exists("$game/version.dll")) { 'version.dll' }
         foreach ($key in $paths.Keys) {
-            if ($paths[$key] -ne (Join-Path $game $standardPaths[$key])) { $custom = $true }
+            if ($paths[$key] -ne (Join-Path $game $standardPaths[$key])) { $custom = $paths[$key] }
         }
         $hasher = [Security.Cryptography.SHA256]::Create()
         try {
             foreach ($name in 'BepInEx\core\BepInEx.Core.dll',$standardPaths['General.target_assembly'],'winhttp.dll') {
                 $file = Join-Path $game $name
-                if ((Test-ModBinary $file) -and (Get-ModDigest $file) -ne $origin.files.PSObject.Properties[$name].Value) { $custom = $true }
+                if ((Test-ModBinary $file) -and (Get-ModDigest $file) -ne $origin.files.PSObject.Properties[$name].Value) { $custom = $name }
             }
         } finally { $hasher.Dispose() }
         if ($custom) {
@@ -312,17 +323,23 @@ function Get-ModLoaderMode {
                     if ($item.Name -in 'BepInEx\core\BepInEx.Core.xml','BepInEx\core\BepInEx.Unity.Common.xml',
                         'BepInEx\core\BepInEx.Preloader.Core.xml','BepInEx\core\BepInEx.Unity.IL2CPP.xml') { continue }
                     $file = [IO.FileInfo]::new((Get-ModIoPath "$game\$($item.Name)"))
-                    if (!$file.Exists -or ($file.Extension -eq '.dll' -and !$file.Length)) {
+                    if (!$file.Exists -or (($file.Extension -eq '.dll' -or $item.Name -eq '.doorstop_version') -and !$file.Length)) {
                         $reason = $item.Name
                         break
                     }
                 }
             }
-            if ($reason -and (Test-ModExclusive)) { return 'repair' }
+            if ($reason) {
+                $shared = Get-ModSharedEntry
+                if (!$shared) { return 'repair' }
+            }
         }
     }
     if ($reason) {
-        throw "기존 로더를 확인하세요. $reason 항목에 문제가 있습니다. 외부 또는 공유 로더를 덮어쓰지 않았습니다. 기존 BepInEx 설정과 파일을 확인하세요."
+        $detail = if (!$origin) { '외부 로더이거나 최초 설치 기록을 확인할 수 없습니다.' }
+            elseif ($custom) { "사용자 지정 로더 또는 경로가 있습니다. $custom" }
+            else { "공유 로더로 판단한 항목을 확인하세요. $shared" }
+        throw "기존 로더를 확인하세요. $reason 항목에 문제가 있습니다. $detail 기존 로더를 덮어쓰지 않았습니다."
     }
     return 'existing'
 }
@@ -363,7 +380,7 @@ function Get-ModLoaderInventory([string]$Root,[switch]$AllowMissing) {
         $rel = $stack.Pop()
         $path = Get-ModIoPath "$Root\$rel"
         $attr = [IO.File]::GetAttributes($path)
-        if ($attr -band [IO.FileAttributes]::ReparsePoint) { Assert-ModLocation "$Root\$rel" }
+        if ($attr -band [IO.FileAttributes]::ReparsePoint) { Assert-ModReparse $path }
         if ($attr -band [IO.FileAttributes]::Directory) {
             foreach ($item in [IO.Directory]::EnumerateFileSystemEntries($path)) {
                 $stack.Push([IO.Path]::Combine($rel,[IO.Path]::GetFileName($item)))
@@ -390,9 +407,11 @@ function Test-ModLoaderRestore($Recorded,[switch]$RequireAll) {
 # stack as installation. A later plugin rollback keeps the repaired loader.
 function Repair-ModLoader([string]$Stage) {
     $expected = Get-ModLoaderInventory $Stage
-    if ($expected.Count -ne @($origin.files.PSObject.Properties).Count) { throw '처음 설치한 버전의 ZIP으로 복구하세요.' }
+    $version = if ($origin.version -match '^\d+\.\d+\.\d+$') { " (MonmusuMod $($origin.version))" }
+    $mismatch = "동봉 로더가 다릅니다. 처음 설치한 버전의 ZIP$version으로 복구하세요."
+    if ($expected.Count -ne @($origin.files.PSObject.Properties).Count) { throw $mismatch }
     foreach ($key in $expected.Keys) {
-        if ($origin.files.PSObject.Properties[$key].Value -ne $expected[$key]) { throw '처음 설치한 버전의 ZIP으로 복구하세요.' }
+        if ($origin.files.PSObject.Properties[$key].Value -ne $expected[$key]) { throw $mismatch }
     }
     $current = Get-ModLoaderInventory $game -AllowMissing
     foreach ($key in $current.Keys) {
@@ -402,7 +421,10 @@ function Repair-ModLoader([string]$Stage) {
     $ini = 'doorstop_config.ini'
     $paths = @{}
     if (!(Get-ModIniProblem $paths)) { $expected[$ini] = $current[$ini] }
+    $emptyHash = [BitConverter]::ToString($hasher.ComputeHash([byte[]]@())).Replace('-','')
     foreach ($key in $current.Keys) {
+        # Only the empty version marker is safe to replace. Preserve nonempty edits.
+        if ($key -eq '.doorstop_version' -and $current[$key] -eq $emptyHash) { continue }
         if ($key -ne $ini -and $current[$key] -ne $expected[$key] -and
             ($key -notlike '*.dll' -or (Test-ModBinary "$game\$key"))) {
             throw "변경된 로더 파일을 보존했습니다. 기존 로더 구성을 확인하세요. $key"

@@ -245,6 +245,21 @@ New-LoaderFixture $deep
 $long = & $install -GameDir $deep -PackageDir $pkg | ConvertFrom-Json
 $actual = "$deep\BepInEx\plugins\MonmusuMod\$png".Replace('/','\')
 Check-Fixture ($actual.Length -ge 260 -and [IO.File]::ReadAllText("\\?\$actual") -eq $png) "deep path ($($actual.Length) characters)"
+Check-Fixture (([IO.File]::ReadAllText("$($long.backup)\install.json") | ConvertFrom-Json).loader_origin -eq $null) 'external loader stores null owner'
+$middle = & $install -GameDir $deep -PackageDir $pkg | ConvertFrom-Json
+$latest = & $install -GameDir $deep -PackageDir $pkg | ConvertFrom-Json
+$listed = & $restore -GameDir $deep -ListBackups | Where-Object Id -eq $middle.id
+Check-Fixture ($listed.Kind -eq 'Previous' -and $listed.MiB -gt 0) 'deep previous listed'
+$far = Join-Path $offsite ('z' * [Math]::Max(1,155 - $offsite.Length))
+[void][IO.Directory]::CreateDirectory($far)
+$movedDeep = & $restore -GameDir $deep -ArchiveTo $far -BackupId $middle.id | ConvertFrom-Json
+$rel = $png.Replace('/','\')
+$farPng = "$($movedDeep.backup)\$rel"
+Check-Fixture ($farPng.Length -ge 260 -and [IO.File]::ReadAllText("\\?\$farPng") -eq $png) 'deep archive payload'
+Check-Fixture ((& $restore -GameDir $deep | ConvertFrom-Json).status -eq 'RESTORED') 'deep latest restored'
+Check-Fixture ((& $restore -GameDir $deep | ConvertFrom-Json).status -eq 'RESTORED' -and
+    [IO.File]::ReadAllText("\\?\$actual") -eq $png -and
+    [IO.File]::ReadAllText("$deep\BepInEx\plugins\MonmusuMod\installation.id").Trim() -eq $long.id) 'deep archived previous restored'
 $result = & $restore -GameDir $deep | ConvertFrom-Json
 Check-Fixture ($result.status -eq 'RESTORED' -and ![IO.Directory]::Exists("$deep/BepInEx/plugins/MonmusuMod") -and
     ![IO.File]::Exists("$deep/BepInEx/config/kekwkekw.monmusu.ko.cfg")) 'first install restored with no previous config'

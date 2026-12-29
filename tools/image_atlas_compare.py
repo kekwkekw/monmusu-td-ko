@@ -11,6 +11,7 @@ from pathlib import Path
 import struct
 
 import image_rebind as ir
+import common_policy
 
 
 def normalized_rgba(im):
@@ -119,7 +120,12 @@ def inventory(path, atlas_name, out, tag, *, save_canvases=True):
         tid = rd["texture"]["m_PathID"]
         if tid not in decoded:
             t = tex_by_id[tid].read()
-            raw_sha = ir.sha(t.image_data)
+            # A streamed atlas has an empty inline field. Hash its actual mip chain.
+            raw = t.get_image_data()
+            if not raw:
+                raise ValueError("Empty texture data: " + t.m_Name)
+            raw_sha = ir.sha(raw)
+            del raw
             flipped = t.image.convert("RGBA").transpose(Image.Transpose.FLIP_TOP_BOTTOM)
             decoded[tid] = (t.m_Name, raw_sha, flipped)
         texture, raw_sha, flipped = decoded[tid]
@@ -171,6 +177,21 @@ def inventory(path, atlas_name, out, tag, *, save_canvases=True):
     return items
 
 
+def region_matches(s, row):
+    return (s["name"], s["width"], s["height"]) == (row["texture"], row["tw"], row["th"]) and (
+        row["rgba_sha256"] in s["rgba_sha256"] and
+        s["region"] == [row[k] for k in ("x","y","w","h","offsetX","offsetY","rotation")])
+
+
+def registered_source(entry, row):
+    """An exact, already bound bundle object. Never infer approval from the sprite name."""
+    if not row or row.get("error") or not row.get("bundle_sha256") or not row.get("path_id"):
+        return None
+    suffix = f":{row['bundle_sha256']}:{row['path_id']}"
+    return next((s for s in entry["source_textures"] if s.get("region")
+                 and s.get("evidence", "").endswith(suffix) and region_matches(s, row)), None)
+
+
 def matches(entries, row):
     if not row or row.get("error"):
         return []
@@ -180,8 +201,7 @@ def matches(entries, row):
             return False
         if s.get("region") is None:
             return s.get("rgba_sha256") is None
-        return (row["rgba_sha256"] in s["rgba_sha256"] and
-                s["region"] == [row[k] for k in ("x","y","w","h","offsetX","offsetY","rotation")])
+        return region_matches(s, row)
     return [
         e
         for e in entries
@@ -230,7 +250,11 @@ def delta(source, target, out):
         *(ImageChops.difference(rendered(source, bg), rendered(target, bg)) for bg in ("black", "white"))
     )
     err = ImageStat.Stat(diff)
+    # Inspect small high-contrast edits even on large buttons with a low mean.
+    red, green, blue = diff.split()
+    mask = ImageChops.lighter(red, ImageChops.lighter(green, blue)).point([0] * 65 + [255] * 191)
     return dict(
+        local_change=mask.reduce(8).getextrema()[1] >= 64,
         mean=round(sum(err.mean) / 3, 4),
         peak=max(high for _, high in err.extrema),
         bounds=diff.getbbox(),
@@ -238,13 +262,30 @@ def delta(source, target, out):
     )
 
 
+def approval_excluded(approval):
+    return approval and approval["decision"] == "exclude"
+
+
 def compare(old, new, builtin, catalog, approvals, out):
-    entries = ir.read(catalog)["entries"]
+    doc = ir.read(catalog)
+    entries = doc["entries"]
+    pins = common_policy.checked(doc)
     records = []
     (out / "ko").mkdir(exist_ok=True)
-    for name in sorted(set(old) | set(new) | set(builtin)):
+    for name in sorted(set(old) | set(new) | set(builtin) | set(pins)):
         variants = {"old": old.get(name), "builtin": builtin.get(name)}
         candidates = {v: matches(entries, r) for v, r in variants.items()}
+        target = new.get(name)
+        direct = matches(entries, target) if doc.get("schema") == "monmusu-images-v2" else []
+        if len(direct) > 1 or (direct and registered_source(direct[0], target)):
+            candidates["new"] = direct
+        past = (common_policy.historical(entries, target)
+                if not direct and doc.get("schema") == "monmusu-images-v2" and
+                name not in pins and not approval_excluded(approvals.get(name)) else None)
+        if past:
+            candidates["history"] = [past]
+        if name in pins and not any(candidates.values()):
+            candidates["history"] = [e for e in entries if e["id"] == pins[name]["id"]]
         if not any(candidates.values()):
             continue
         row = dict(name=name, old=old.get(name), new=new.get(name), builtin=builtin.get(name))
@@ -266,10 +307,17 @@ def compare(old, new, builtin, catalog, approvals, out):
                 if ir.sha(data) != e["sha256"]:
                     raise ValueError("Korean PNG mismatch: " + name)
                 (out / "ko" / (e["sha256"] + ".png")).write_bytes(data)
-            row[origin + "_diff"] = delta(variants[origin], row["new"], out)
-            statuses[origin] = relation(variants[origin], row["new"], origin, approval, e)
+            if origin in variants:
+                row[origin + "_diff"] = delta(variants[origin], row["new"], out)
+                statuses[origin] = relation(variants[origin], row["new"], origin, approval, e)
         approved = [k for k, v in statuses.items() if v in ("exact", "same_design")]
-        if len({row[k + "_png"] for k in approved}) > 1 or any(len(v) > 1 for v in candidates.values()):
+        if past:
+            choice, decision, reason = "history", "history", "과거 승인 원본과 영역 구조·픽셀 일치"
+        elif len(direct) > 1:
+            choice, decision, reason = None, "review", "최신 원본의 한글 연결 후보가 여러 개임"
+        elif "new" in candidates:
+            choice, decision, reason = "new", "registered", "최신 원본 파일·객체·영역·픽셀의 기존 승인 연결 확인"
+        elif len({row[k + "_png"] for k in approved}) > 1 or any(len(v) > 1 for v in candidates.values()):
             choice, decision, reason = None, "exclude", "여러 한글 연결 후보"
         elif approved:
             choice = approved[0]
@@ -285,6 +333,20 @@ def compare(old, new, builtin, catalog, approvals, out):
             choice = None
             decision = "review" if "review" in statuses.values() else "exclude"
             reason = "원본 대조 필요" if decision == "review" else "원본 누락 또는 캔버스·경로 불일치"
+        if name in pins and decision != "registered":
+            spec = pins[name]
+            # A fixed sprite need not have an exact hash for the previous round either.
+            warning = common_policy.watch(row, spec)
+            if approval_excluded(approval):
+                warning = "수동 제외 확인 필요"
+            if warning:
+                row["retire_fixed"] = True
+                choice, decision, reason = None, "review", warning + " · 고정 연결 보류"
+            elif not direct and not any(s["name"] == target["texture"] for e in entries
+                                        if e["name"] == name for s in e["source_textures"]):
+                # Keep reporting the full before/after pair even if no new binding is needed.
+                choice, decision, reason = None, "fixed", "고정 연결 유지 · 신규 픽셀 승인 없음"
+                row["fixed_id"] = spec["id"]
         row.update(
             id=row[choice + "_id"] if choice else row["old_id"],
             origin=choice,
