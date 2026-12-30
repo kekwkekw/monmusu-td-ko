@@ -16,7 +16,7 @@ DATA_FILES = ('HOLD_POLICY.md', 'translation/knowledge.jsonl', 'translation/hold
 CODE_FILES = ('tools/novel_workflow.py', 'tools/novel_storage.py', 'tools/novel_api.py',
               'tools/novel_wire.py', 'tools/novel_usage.py', 'tools/novel_batch.py',
               'tools/novel_campaign.py', 'tools/novel_maintenance.py', 'tools/translation_knowledge.py',
-              'tools/update/cli.py', 'extractor/novel_intake.py', 'extractor/core.py')
+              'tools/update/cli.py', 'tools/novel_input.py')
 
 
 def data_files(root, exclude=None):
@@ -60,7 +60,8 @@ def backup(root, out):
 
 
 def permitted(name):
-    return name in DATA_FILES + CODE_FILES or any(name.startswith(d + '/') for d in DATA_DIRS)
+    # Read-only compatibility for code carried in pre-split offline backups.
+    return name in DATA_FILES + CODE_FILES + ('extractor/novel_intake.py', 'extractor/core.py') or any(name.startswith(d + '/') for d in DATA_DIRS)
 
 
 def inspect_backup(path):
@@ -164,7 +165,7 @@ def source_plan(root, snapshot, folder):
     flow.batch_relative(root, folder)
     require(not folder.exists(), 'Use a new source-update plan directory')
     old = flow.catalog(root)
-    manifest = flow.intake.run('generate', snapshot, folder / 'input', 8)
+    manifest = flow.intake.run('generate', snapshot, folder / 'input')
     old_by_name = {s['scenario_name']: s for s in old['scenarios']}
     new_by_name = {s['scenario_name']: s for s in manifest['scenarios']}
     differences = []
@@ -309,7 +310,7 @@ def source_apply(root, folder, approved_sha):
     require(plan['staged'] == fingerprint(folder, sorted((folder / 'input').rglob('*.json'))), 'Staged source changed')
     require(all(file_hash(root / name) == sha for name, sha in plan['implementation'].items()), 'Migration code changed; prepare another plan')
     flow.verify_all(root)
-    manifest = flow.intake.run('verify', Path(plan['snapshot']), folder / 'input', 8)
+    manifest = flow.intake.run('verify', Path(plan['snapshot']), folder / 'input')
     old_catalog = flow.catalog(root)
     old_by_name = {s['scenario_name']: s for s in old_catalog['scenarios']}
     kinds = {d['scenario_name']: d['kind'] for d in plan['differences']}

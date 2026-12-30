@@ -209,7 +209,7 @@ def main():
     for key in ('base', 'atlas', 'out'):
         parser.add_argument('--'+key, type=Path, required=True)
     parser.add_argument('--texture', type=Path, help='Offline texture evidence for the initial v1 migration')
-    parser.add_argument('--fixed', type=Path, help='Battle, BattleResult and Event evidence from image_fixed_atlas.py')
+    parser.add_argument('--fixed', type=Path, help='Battle, BattleResult and Event evidence from the local handoff')
     parser.add_argument('--version', required=True)
     parser.add_argument('--gpu', type=Path, action='append', help='Hardware decoder evidence, repeat for each adapter')
     print(json.dumps(refresh(**vars(parser.parse_args())), ensure_ascii=False))

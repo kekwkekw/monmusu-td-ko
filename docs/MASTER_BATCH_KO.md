@@ -44,17 +44,15 @@ Master에서 확정한 번역은 다음 입력의 `reference/approved_master.jso
 
 ## 게임 업데이트 후 Master 증분
 
-`master plan`은 기존 계획을 다시 연다. 이전 배치가 모두 적용된 상태에서 원본 버전이 바뀌면 `master increment`로 새 작업 사본을 만든다. 두 버전의 `ablist.json`과 수집한 Master 번들을 사용한다. 번들 디렉터리가 여러 개면 `--bundles`를 반복해서 지정한다. 번들 읽기에는 추출기 가상환경이 필요하다.
+이전 배치를 모두 적용한 후 두 버전의 전체 Master 레코드 묶음을 전달받아 새 작업 사본에서 비교한다. 입력은 테이블 객체, 클래스명, 출처 ID의 세 값으로 구성된 행 목록을 UTF-8 JSON으로 저장하고 gzip으로 압축한 파일이다. 전체 문맥을 공개 Git에 추가하지 않는다.
 
 다음은 저장소 루트 PowerShell에서 사용하는 예시다. 실제 저장 위치와 버전에 맞게 경로를 지정한다. 현재 목록의 상위 폴더 이름은 `버전_수집시각` 형식이다.
 
 ```powershell
 $stage = 'work/master-staging/bbd7a4ae3c'
-extractor/.venv/Scripts/python.exe -X utf8 tools/update/cli.py master increment `
-  --previous-manifest 'work/update-20261221/remote/manifests/48d68e8c30_20261220T203710128665Z/ablist.json' `
-  --manifest 'work/audit-1223/manifest/manifests/bbd7a4ae3c_20261226T041931684633Z/ablist.json' `
-  --bundles 'work/audit-1223/manifest/missing3' `
-  --bundles 'work/update-20261221/remote/bundles' --stage $stage
+python -X utf8 tools/update/cli.py master increment `
+  --previous-records local-input/48d68e8c30_old/records.json.gz `
+  --records local-input/bbd7a4ae3c_new/records.json.gz --stage $stage
 ```
 
 `MASTER_STAGED`의 `current`는 해당 게임 버전의 전체 원문 쌍이고 `cumulative`는 이전 버전에만 있던 쌍까지 보관하는 누적 계획이다. 사본의 `work/master/pro-plan/active.json`은 현재 테이블·클래스와 비활성 행 ID를, `increments/<버전>.json`은 추가·삭제·번역 대상·제외 사유·실제 위치를 기록한다. 이미 승인된 동일한 테이블·필드·원문이 다시 등장하면 이전 판정을 유지한다. 다른 테이블에서 승인된 원문은 새 위치에서 검수한다.

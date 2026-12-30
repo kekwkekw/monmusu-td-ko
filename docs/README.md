@@ -4,7 +4,7 @@
 |---|---|
 | 처음 설치하거나 업데이트하기 | [사용자 안내](../README.md) · [설치 오류와 상세 설정](../plugin/README_KO.md) |
 | 문제 확인 및 제보 | [알려진 제약](KNOWN_LIMITATIONS_KO.md) · [기여 안내](../CONTRIBUTING.md) · [비공개 보안 제보](../SECURITY.md) |
-| 개발 환경 준비 | [개발자 안내](DEVELOPER_KO.md) · [추출기](../extractor/README.md) |
+| 개발 환경 준비 | [개발자 안내](DEVELOPER_KO.md) · [입력 인계](UPDATE_IMPACT_KO.md) |
 | 게임 업데이트 조사 | [변경분 판별](UPDATE_IMPACT_KO.md) · [이미지 재연결](IMAGE_REBIND_KO.md) |
 | 시나리오 번역·검수 | [운영 정본](OPERATOR_KO.md) · [배치](PRO_BATCH_KO.md) · [반환 형식](PRO_RETURN_KO.md) · [동결 정책](../HOLD_POLICY.md) |
 | UI와 Master 번역 | [UI 작업](../translation/ui/README_KO.md) · [Master 작업](MASTER_BATCH_KO.md) |

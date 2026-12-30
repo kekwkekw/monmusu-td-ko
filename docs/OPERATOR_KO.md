@@ -9,7 +9,7 @@
 | 위치 | 역할 |
 | --- | --- |
 | `HOLD_POLICY.md` | 사용자가 동결한 프로젝트 HOLD 최상위 정본. 수정·자동 갱신 금지 |
-| `translation/novel/scenarios/` | 검증된 원문 입력 4,146개, 159,834행 |
+| `translation/novel/scenarios/` | 작업 시점의 검증된 원문 입력. 현재 수량은 로컬 `translation/novel/manifest.json`에서 확인한다. 0.9.11 기준 4,296장면·165,378행 |
 | `translations/ko/names.json` | 검수 승인된 exact JP 이름 표시 |
 | `translation/knowledge.jsonl` | 현재 승인된 실제 내용과 명시적 scope를 가진 Knowledge. 용어집은 `kind=term` |
 | `translation/holds.jsonl` | 검수 확정된 행별 HOLD, 사유, 원문 해시, 위치, 검수 ID |
@@ -27,12 +27,12 @@
 
 ## 시작과 초벌
 
-기존 workspace에는 전체 입력과 초기화 결과가 보존되어 있다. 새 clone에서는 원본 추출 스냅샷을 준비하고 intake를 생성한 뒤 init을 실행한다. 이후 같은 명령을 다시 실행해도 초벌과 검수 내용을 초기화하지 않는다. 새 추출의 기본 경로를 사용할 때는 intake generate와 novel init에 `--snapshot extractor/output-current`를 전달한다.
+기존 작업본은 현재 배치를 이어간다. 새 작업본에서는 독립 검증된 [전체 원문 입력](UPDATE_IMPACT_KO.md)을 준비한다.
 
 이 `init` 절차는 최초 준비 또는 동일 입력의 재검증이다. **이미 번역 작업이 있는 상태에서 새 스냅샷으로 갱신할 때는 [원문 갱신·백업 절차](NOVEL_MAINTENANCE_KO.md)의 `update-plan → update-apply`를 사용한다.** 변경된 원문에 예전 승인을 그대로 연결하지 않으며 초벌·검수 이력을 보존한다.
 
 ```powershell
-python -X utf8 tools/update/cli.py novel init
+python -X utf8 tools/update/cli.py novel init --snapshot local-input/novel
 python -X utf8 tools/update/cli.py novel status --out translation/state/status.json
 ```
 
@@ -151,7 +151,6 @@ gctrans의 record 종류와 현재 지식 검증·projection·변경 방식은 �
 python -X utf8 tools/update/cli.py novel status --batch work/novels/20261101-001
 python -X utf8 tools/update/cli.py novel recover
 python -X utf8 tools/update/cli.py novel verify
-python -X utf8 extractor/novel_intake.py verify
 python -X utf8 -m unittest discover -s tools -p test_novel_workflow.py -v
 ```
 

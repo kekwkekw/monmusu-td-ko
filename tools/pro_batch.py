@@ -21,7 +21,7 @@ from novel_storage import digest, encode, file_hash, owned, publish, read_json, 
 ROOT = Path(__file__).resolve().parents[1]
 CODE_FILES = ['tools/pro_batch.py', 'tools/pro_packet.py', 'tools/novel_workflow.py',
               'tools/novel_storage.py', 'tools/translation_knowledge.py',
-              'extractor/novel_intake.py', 'extractor/core.py']
+              'tools/novel_input.py']
 
 
 def stamp():

@@ -2,53 +2,53 @@
 from collections import Counter, defaultdict
 import gzip
 import json
-from pathlib import Path
 import re
 import shutil
-import sys
 
 from novel_storage import atomic_write, digest, encode, read_json, require, workspace_lock
 import master_selection as selection
-from ui_intake import strings, field_path, JP
+
+JP = re.compile(r'[\u3040-\u30ff\u3400-\u9fff]')
+
+def strings(value, pointer=''):
+    if isinstance(value, str):
+        yield pointer, value
+    elif isinstance(value, dict):
+        for key, child in value.items():
+            yield from strings(child, pointer + '/' + key.replace('~', '~0').replace('/', '~1'))
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            yield from strings(child, pointer + '/' + str(index))
+
+
+def field_path(pointer):
+    """Serialized field path; [] means every array item, never an ID substitution."""
+    parts = pointer.strip('/').split('/')
+    result = []
+    for part in parts:
+        if part.isdigit() and result:
+            result[-1] += '[]'
+        else:
+            result.append(part.replace('~1', '/').replace('~0', '~'))
+    return '.'.join(result)
+
+
+
 
 SOURCE = 'translation/ui/source'
 PLAN = 'work/master/pro-plan'
 
 
-def records(manifest, directories):
-    """Use only local files named by the supplied game manifest."""
-    import UnityPy
-    extractor = str(Path(__file__).resolve().parents[1] / 'extractor')
-    if extractor not in sys.path:
-        sys.path.insert(0, extractor)
-    from audit_coverage import bundle_suffix
-    from core import decrypt
-
-    names = {bundle_suffix('MdF_Output/' + group)
-             for group in ('Data', 'Bomcard', 'UnitClass', 'UnitCard', 'EnemyData')}
-    parts = [r for r in read_json(manifest)['data'] if r['path'] in names]
-    require(len(parts) == len(names) and {r['path'] for r in parts} == names,
-            'Incomplete Master manifest')
-    for entry in parts:
-        require(re.fullmatch('[0-9a-f]{32}', entry['hash']), 'Invalid Master bundle name')
-        name = entry['hash'] + entry['path']
-        path = next((directory / name for directory in directories if (directory / name).is_file()), None)
-        require(path, 'Missing local Master bundle ' + name)
-        raw = path.read_bytes()
-        require(len(raw) == entry['size'], 'Master bundle length mismatch ' + name)
-        sha = digest(raw)
-        env = UnityPy.Environment()
-        env.load_file(raw if raw.startswith(b'UnityFS') else decrypt(raw), name=name)
-        ids = {ref.asset.m_PathID for asset in env.assets for key, ref in asset.container.container
-               if not ref.asset.m_FileID and '/mdf_output/' in key}
-        scripts = {obj.path_id: obj.read_typetree() for obj in env.objects if obj.type.name == 'MonoScript'}
-        for i, obj in enumerate(env.objects):
-            if obj.type.name != 'MonoBehaviour' or obj.path_id not in ids:
-                continue
-            tree = obj.read_typetree()
-            script = scripts[tree['m_Script']['m_PathID']]
-            cls = '.'.join(filter(None, [script.get('m_Namespace'), script['m_ClassName']]))
-            yield tree, cls, f'{sha}:{i:06d}_{obj.path_id}'
+def records(path):
+    """Verified, offline table records from an explicit local export."""
+    with gzip.open(path, 'rt', encoding='utf8') as stream:
+        rows = json.load(stream)
+    require(isinstance(rows, list) and rows, 'Missing Master records')
+    for tree, cls, sid in rows:
+        require(isinstance(tree, dict) and isinstance(tree.get('m_Name'), str)
+                and isinstance(cls, str) and re.fullmatch(r'[0-9a-f]{64}:[0-9]+_-?[0-9]+', sid),
+                'Invalid Master record')
+        yield tree, cls, sid
 
 
 def extracted(rows, known):
@@ -169,13 +169,13 @@ def merge(root, stage, previous, current, version):
     return summary
 
 
-def prepare(root, stage, previous, manifest, directories):
+def prepare(root, stage, previous, manifest):
     from master_workflow import status
     require(not stage.exists(), 'Choose a new Master staging directory')
     version = manifest.parent.name.split('_')[0]
     require(re.fullmatch('[A-Za-z0-9-]+', version), 'Expected a versioned manifest directory')
-    prior, *_ = extracted(records(previous, directories), None)
+    prior, *_ = extracted(records(previous), None)
     with workspace_lock(root):
         require(status(root)['status'] == 'MASTER_COMPLETE', 'Finish the preceding Master batch first')
-        summary = merge(root, stage, prior, records(manifest, directories), version)
+        summary = merge(root, stage, prior, records(manifest), version)
         return {'status': 'MASTER_STAGED', 'stage': str(stage), **summary}

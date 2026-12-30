@@ -151,6 +151,10 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual(payload['THIRD_PARTY/LICENSE'].read_bytes(), license_text)
             with ZipFile(notices / 'MonmusuMod-source.zip') as archive:
                 self.assertIsNone(archive.testzip())
+                self.assertIn('tools/novel_input.py', archive.namelist())
+                self.assertIn('tools/update/round_pipeline.py', archive.namelist())
+                self.assertFalse(any(k.startswith(('extractor/', 'local-input/', 'tools/update/impact.',
+                                                   'tools/update/round_inputs.')) for k in archive.namelist()))
                 for name in ('LICENSE', 'THIRD_PARTY.md', 'plugin/Setup/Setup.cs',
                              'plugin/Install.ps1', 'plugin/Fonts/Editor/NovelFontBuilder.cs',
                              'tools/release_sources.py', 'plugin/MonmusuMod.Core/NovelSpeakers.json'):

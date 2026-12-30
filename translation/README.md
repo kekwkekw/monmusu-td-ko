@@ -17,17 +17,17 @@
 | `row_id`, `message_index_0based` | 선택한 소스 안의 고유 행 ID와 book 전체의 대사 순번. 같은 문장이 두 번 나오면 각각 별도 행이다. |
 | `grid_index`, `row_index_0based`, `serialized_row_index`, `physical_line_1based` | 원본 grid 번호, 배열에서의 행 위치, 게임이 기록한 행 번호, 사람이 읽는 grid 내 1 기준 행 번호. `header_row_index_0based`로 해당 헤더를 찾고 `text_column_index_0based`로 원래 Text 셀을 찾는다. |
 
-원문 근거는 `extractor/output/` 아래에서 각 문서의 `source_folder`가 가리키는 `book.json`과 `rows.jsonl`이다. 파일명 뒤의 짧은 해시는 대소문자·끝 공백·유니코드 표기가 다른 이름도 Windows에서 구별한다. JSON 안의 `scenario_name`과 `book_name`은 원래 표기를 유지한다.
+원문 근거는 로컬에서 각 문서의 `source_folder`와 연결한다. 원본과 추출 기록은 수정하지 않는다.
 
 ## 생성과 검증
 
-workspace 루트에서 실행한다.
+[오프라인 인계](../docs/UPDATE_IMPACT_KO.md)에서 전체 시나리오 입력을 받아 원문과 대조한다.
 
 ```powershell
-& 'extractor\.venv\Scripts\python.exe' -X utf8 extractor/novel_intake.py generate
-& 'extractor\.venv\Scripts\python.exe' -X utf8 extractor/novel_intake.py verify
+python -X utf8 tools/update/cli.py novel init --snapshot local-input/novel
+python -X utf8 tools/update/cli.py novel verify
 ```
 
-처음 생성할 때는 검증을 마친 전체 파일을 한 번에 작업 폴더에 반영한다. 같은 폴더에 다시 실행하면 이미 작성한 네 편집 필드를 보존하고 원문·위치·파일 목록을 검증한다. `verify`는 한국어의 번역 품질과 검수 상태값의 의미를 판정하지 않는다. 새 추출 스냅샷을 사용하려면 `--snapshot`에 그 경로를, `--out`에 새 작업 폴더를 지정한다.
+새 작업 폴더만 초기화한다. 기존 작업은 [갱신 절차](../docs/NOVEL_MAINTENANCE_KO.md)를 따른다. 기계 검증은 의미검수와 별개다.
 
-gctrans Novel의 정확한 JP 키, 행 식별자, 화자·명령·물리 위치를 함께 넘기는 방식을 적용했다. 몬타디의 위치는 Utage book의 grid·행·셀을 기준으로 기록한다. [gctrans 참조](../docs/UPSTREAM_KO.md) · [몬타디 입력 생성기](../extractor/novel_intake.py)
+gctrans Novel의 정확한 JP 키, 행 식별자, 화자·명령·물리 위치를 함께 넘기는 방식을 적용했다. 몬타디의 위치는 Utage book의 grid·행·셀을 기준으로 기록한다. [gctrans 참조](../docs/UPSTREAM_KO.md) · [몬타디 입력 검사기](../tools/novel_input.py)

@@ -1,14 +1,11 @@
-"""Reconcile a crawled image inventory with locally reviewed PNGs. Never publishes."""
-import argparse
+"""Reconcile an offline image inventory with locally reviewed PNGs. Never publishes."""
 import base64
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass
-import gc
 import hashlib
 import json
 from pathlib import Path
 import re
-import sqlite3
 import struct
 
 
@@ -60,27 +57,6 @@ class Source:
         return self.kind, self.name, self.width, self.height, self.texture, self.tw, self.th
 
 
-def old_inventory(db):
-    """Resolve Sprite.rect (full canvas), not the possibly trimmed pixel crop."""
-    inventory = defaultdict(list)
-    with sqlite3.connect(db.resolve().as_uri() + '?mode=ro', uri=True) as con:
-        rows = {r[0]: r for r in con.execute(
-            "select id,kind,sha,name,pixel,width,height,details from objects join decoded using(id) "
-            "where pixel is not null and kind in ('Texture2D','Sprite')")}
-    for row in rows.values():
-        i, kind, bundle, name, pixel, w, h, details = row
-        if kind == 'Sprite':
-            detail = json.loads(details)
-            rect = detail['rect']
-            w, h = int(rect['width']), int(rect['height'])
-            texture = rows[detail['texture_id']]
-        else:
-            texture = row
-        inventory[bundle].append(Source(i, 'sprite' if kind == 'Sprite' else 'texture', name,
-                                        w, h, pixel, texture[3], texture[5], texture[6]))
-    return inventory
-
-
 def crop_sprite(flipped, rd):
     from PIL import Image
     # Same bottom-up crop/packing convention as image_intake.Decoder.sprite.
@@ -93,132 +69,6 @@ def crop_sprite(flipped, rd):
               Image.Transpose.ROTATE_180, Image.Transpose.ROTATE_270)[rotation - 1]
         im = im.transpose(op)
     return im.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
-
-
-def scan_file(path, digest, pixels, standalone, *, sprite_textures=None, on_texture=None):
-    import UnityPy
-    from PIL import Image
-    if standalone:
-        env = UnityPy.load(str(path))
-    else:
-        raw = path.read_bytes()
-        if sha(raw) != digest:
-            raise ValueError(f'Crawler receipt mismatch for {path}')
-        env = UnityPy.Environment()
-        env.load_file(raw, name=path.name)
-    textures, atlases, sprites, sources = {}, {}, [], []
-    for obj in env.objects:
-        if obj.type.name == 'Texture2D':
-            tex = obj.read()
-            if not tex.m_Width or not tex.m_Height:
-                continue
-            im = tex.image.convert('RGBA')
-            pixel = pixel_hash(im)
-            textures[obj.path_id] = (tex.m_Name, im.transpose(Image.Transpose.FLIP_TOP_BOTTOM))
-            sources.append(Source(f'{digest}:{obj.path_id}', 'texture', tex.m_Name, *im.size, pixel, tex.m_Name, *im.size))
-            if on_texture is not None:
-                on_texture(sources[-1], tex, im)
-            if not (pixels / (pixel + '.bin')).exists():
-                (pixels / (pixel + '.bin')).write_bytes(fingerprint(im))
-        elif obj.type.name == 'SpriteAtlas':
-            atlases[obj.path_id] = {json.dumps(k, sort_keys=True): v for k, v in obj.read_typetree()['m_RenderDataMap']}
-        elif obj.type.name == 'Sprite':
-            sprites.append((obj.path_id, obj.read_typetree()))
-    for path_id, sprite in sprites:
-        rd = sprite['m_RD']
-        ptr = sprite.get('m_SpriteAtlas') or {}
-        if ptr.get('m_PathID'):
-            rd = atlases[ptr['m_PathID']][json.dumps(sprite['m_RenderDataKey'], sort_keys=True)]
-        if rd['texture']['m_FileID'] or (rd.get('alphaTexture') or {}).get('m_PathID'):
-            raise ValueError(f'External or split-alpha texture: {path} / {path_id}')
-        tex, flipped = textures[rd['texture']['m_PathID']]
-        if sprite_textures is not None:
-            sprite_textures[f'{digest}:{path_id}'] = f"{digest}:{rd['texture']['m_PathID']}"
-        im = crop_sprite(flipped, rd)
-        pixel = pixel_hash(im)
-        if ptr.get('m_PathID') and not (pixels / (pixel + '.png')).exists():
-            im.save(pixels / (pixel + '.png'), compress_level=1)
-        rect = sprite['m_Rect']
-        sources.append(Source(f'{digest}:{path_id}', 'sprite', sprite['m_Name'],
-                              int(rect['width']), int(rect['height']), pixel, tex, *flipped.size))
-    return sources
-
-
-def game_extras(data, remote):
-    """Supplement the crawler with installed atlases and newly cached local bundles.
-
-    mtime only narrows the set to scan. Cached copies never replace the remote
-    receipt. The same collision checks apply to both sources.
-    """
-    yield from data.glob("sharedassets*.assets")
-    since = (remote / 'version.json').stat().st_mtime
-    root = data / 'Caches'
-    if root.is_dir():
-        for folder in root.iterdir():
-            if len(folder.name) == 64 and folder.stat().st_mtime >= since:
-                yield from folder.glob('*/__data')
-
-
-def current_inventory(args, old):
-    indexed, targets = set(), {}
-    for row in lines(args.containers):
-        indexed.add(row['sha256'])
-        if row['types'].get('Texture2D'):
-            targets[row['sha256']] = row
-    acquired, paths = set(), {}
-    for row in lines(args.remote / 'acquisition-final.jsonl'):
-        acquired.add(row['sha256'])
-        if row['sha256'] in targets:
-            paths[row['sha256']] = Path(row['path'])
-    if indexed != acquired:
-        raise ValueError("Container index does not describe this acquisition")
-    extra = {}
-    game_paths = list(game_extras(args.game_data, args.remote)) if args.game_data else []
-    for path in sorted(set(args.extra_bundle + game_paths)):
-        digest = sha(path.read_bytes())
-        stream = path.with_suffix(path.suffix + '.resS')
-        if stream.exists():
-            digest = sha(bytes.fromhex(digest) + bytes.fromhex(sha(stream.read_bytes())))
-        if digest not in paths:
-            extra[digest] = path
-    stats = Counter(texture_bundles=len(paths), extra_bundles=len(extra))
-    pixels = args.cache / 'pixels'
-    pixels.mkdir(parents=True, exist_ok=True)
-    active = []
-    for digest, path in (paths | extra).items():
-        record = args.cache / ('v1-' + digest + '.json')
-        cached = old.get(digest)
-        if cached and digest in targets and Counter(s.kind for s in cached) == Counter(
-                texture=targets[digest]['types']['Texture2D'], sprite=targets[digest]['types'].get('Sprite', 0)):
-            stats['reused_inventory'] += 1
-        elif record.exists():
-            cached = [Source(**obj) for obj in read(record)]
-            stats['reused_delta'] += 1
-        else:
-            cached = scan_file(path, digest, pixels, path.suffix == '.assets')
-            write(record, [asdict(s) for s in cached])
-            stats['decoded'] += 1
-            if stats['decoded'] % 32 == 0:
-                print('Newly indexed', stats['decoded'], flush=True)
-                gc.collect()
-        active.extend(cached)
-    write(args.cache / 'game-sources.json', {k: str(v) for k, v in extra.items()})
-    return active, stats
-
-
-def options():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--containers', type=Path, required=True)
-    p.add_argument('--remote', type=Path, required=True)
-    p.add_argument('--inventory', type=Path, required=True)
-    p.add_argument('--extra-bundle', type=Path, action='append', default=[])
-    p.add_argument('--game-data', type=Path)
-    p.add_argument('--cache', type=Path, required=True)
-    p.add_argument('--ready', type=Path, action='append', required=True)
-    p.add_argument('--out', type=Path, required=True)
-    p.add_argument('--base', type=Path)
-    p.add_argument('--aliases', type=Path)
-    return p.parse_args()
 
 
 def load_ready(indices):
@@ -418,14 +268,3 @@ def rebind(args, active, old, stats):
     write(out / 'summary.json', summary)
     write(out / 'images.json', dict(schema='monmusu-images-v1', entries=rows))
     return summary
-
-
-def main():
-    args = options()
-    old = old_inventory(args.inventory)
-    active, stats = current_inventory(args, old)
-    print(json.dumps(rebind(args, active, old, stats), ensure_ascii=False))
-
-
-if __name__ == '__main__':
-    main()

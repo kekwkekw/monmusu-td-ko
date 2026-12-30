@@ -7,14 +7,12 @@ from collections import Counter
 import copy
 from pathlib import Path
 import re
-import sys
 
 from novel_storage import digest, encode, file_hash, owned, publish, read_json, require, workspace_lock
 import translation_knowledge as knowledge
+import novel_input as intake
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'extractor'))
-import novel_intake as intake
 
 POLICY_SHA256 = 'b5e7fd3e9caca00c1d40cf24880559ba1b79d6fec6b53af3006698eb26c34f6b'
 SCHEMA = 'monmusu-novel-batch-v1'
@@ -93,7 +91,7 @@ def catalog(root):
 
 def initialize(root, snapshot):
     policy(root)
-    manifest = intake.run('verify', snapshot, root / 'translation/novel', 8)
+    manifest = intake.run('generate', snapshot, root / 'translation/novel')
     sources = []
     for item in manifest['scenarios']:
         doc = read_json(root / 'translation/novel' / item['file'])
@@ -548,7 +546,7 @@ def main(argv=None):
     parser.add_argument('--root', type=Path, default=ROOT)
     actions = parser.add_subparsers(dest='command', required=True)
     init = actions.add_parser('init')
-    init.add_argument('--snapshot', type=Path)
+    init.add_argument('--snapshot', required=True, type=Path, help='Independent normalized Novel input directory')
     for name in ('prepare', 'checkpoint', 'review', 'check', 'apply'):
         sub = actions.add_parser(name)
         sub.add_argument('--batch', type=Path, required=True)
@@ -573,7 +571,7 @@ def main(argv=None):
         policy(root)  # Never rewrite or silently re-pin the user's canonical policy.
         with workspace_lock(root):
             if args.command == 'init':
-                result = initialize(root, (args.snapshot or root / 'extractor/output').resolve())
+                result = initialize(root, args.snapshot.resolve())
             elif args.command == 'recover':
                 result = {'status': 'RECOVERED'}
             elif args.command == 'verify':

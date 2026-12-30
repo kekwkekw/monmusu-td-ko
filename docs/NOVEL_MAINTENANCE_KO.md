@@ -4,14 +4,13 @@
 
 ## 원문 갱신
 
-먼저 [추출기 순서](../extractor/README.md)를 따라 새 스냅샷을 완성한다. `crawl --refresh-manifest` 뒤의 `finish_acquisition.py`를 생략하지 않는다. 기존 `extractor/output/`은 보존하고 새 결과는 `output-current/`를 사용한다.
+로컬에서 원본과 대조한 [정규화 입력](UPDATE_IMPACT_KO.md)을 새 폴더에 준비한다. 전체 장면 목록을 사용한다. 변경분 목록만 넣으면 누락된 장면을 삭제 후보로 잘못 분류할 수 있다.
 
 ```powershell
-python -X utf8 tools/update/cli.py novel-maintenance update-plan --snapshot extractor/output-current --out work/novels/source-update-001
+python -X utf8 tools/update/cli.py novel-maintenance update-plan --snapshot local-input/novel-next --out work/novels/source-update-001
 # plan.json의 added/changed/unchanged/removed와 승인 승계 범위를 확인
 python -X utf8 tools/update/cli.py novel-maintenance update-apply --plan work/novels/source-update-001 --approve-plan <plan.json_SHA256>
 python -X utf8 tools/update/cli.py novel verify
-python -X utf8 tools/update/cli.py intake verify --snapshot extractor/output-current
 ```
 
 - 계획은 새 입력을 별도 `input/`에 만들고 현재 원문·상태·초벌·검수본·출력 해시를 고정한다. 계획 후 기존 작업이 바뀌면 적용하지 않고 새 계획을 준비한다.
@@ -42,6 +41,6 @@ python -X utf8 tools/update/cli.py novel --repo work/restore-check-001 verify
 
 복원 대상은 **새 빈 폴더**여야 한다. 기존 Git clone 위로 덮어쓰지 않는다. ZIP 전체의 경로·해시·정책을 먼저 검증하고 경로 탈출, 링크, 중복 경로를 거절한다. 복원 후 승인 상태와 출력도 다시 대조한다.
 
-이 백업은 원본 번들/전체 extractor 스냅샷과 게임 파일을 포함하지 않는다. 원본 추출 스냅샷은 별도로 보존해야 한다. 같은 드라이브의 복원 시험 사본은 장치 고장에 대비한 외부 백업을 대신하지 않는다. 실제 외부 보관 위치는 사용자가 정한다.
+이 백업은 원본 번들/전체 로컬 수집 자료 스냅샷과 게임 파일을 포함하지 않는다. 원본 추출 스냅샷은 별도로 보존해야 한다. 같은 드라이브의 복원 시험 사본은 장치 고장에 대비한 외부 백업을 대신하지 않는다. 실제 외부 보관 위치는 사용자가 정한다.
 
 기본 명령과 API 실행 범위는 [OPERATOR_KO.md](OPERATOR_KO.md), [NOVEL_API_KO.md](NOVEL_API_KO.md)를 따른다. UI/master API 초벌·플러그인·폰트·이미지 작업은 이 도구의 변경 범위가 아니다.

@@ -2,7 +2,7 @@
 
 ## 다음 정식 배포의 소스와 고지
 
-0.9.10까지 공개된 ZIP과 체크섬은 그대로 보관한다. 실제 릴리스 시에는 새 버전을 지정하고 [변경 이력](../CHANGELOG.md)에 배포 범위를 적는다.
+기존에 공개한 버전별 ZIP과 체크섬은 그대로 보관한다. 실제 릴리스 시에는 새 버전을 지정하고 [변경 이력](../CHANGELOG.md)에 배포 범위를 적는다.
 
 1. Git이 설치된 깨끗한 체크아웃에서 빌드한다. 자체 코드 및 빌드 입력은 커밋된 파일을 기준으로 한다. 새 소스는 먼저 Git 추적 대상에 추가한다. 빌드 후 배포 태그가 그 소스와 같은 커밋을 가리키는지 확인한다.
 2. [소스 수집기](../tools/release_sources.py)가 추적 파일 중 플러그인·설치기·빌더·도구·문서와 고지를 `notices/MonmusuMod-source.zip`에 담는다. 게임 참조 DLL, 로컬 설정, 작업 폴더와 번역 데이터는 이 소스 모음에 넣지 않는다. 전체 빌드에는 같은 태그의 공개 데이터와 폰트가 필요하다.
@@ -19,7 +19,7 @@
 python -B -X utf8 tools/release_package.py --verify-release dist/MonmusuMod-0.9.11.zip
 ```
 
-검사기는 ZIP 체크섬, BUILD.json의 git_commit과 git_dirty, 동봉 매니페스트, 대응 소스 ZIP의 source_archive_sha256과 소스별 실제 내용을 대조한다. 출력한 커밋과 배포 태그의 대상이 일치하는지 확인한다. 공개 CDN 매니페스트가 동봉본과 일치한 뒤 자동 갱신을 켜고 두 번 기동해 확인한다.
+검사기는 ZIP 체크섬, BUILD.json의 git_commit과 git_dirty, 동봉 매니페스트, 대응 소스 ZIP의 source_archive_sha256과 소스별 실제 내용을 대조한다. 출력한 커밋과 배포 태그의 대상이 일치하는지 확인한다. 과거 ZIP을 재검증할 때는 해당 태그를 사용한다. 후속 문서 커밋이나 체크아웃의 줄바꿈 차이도 소스 바이트 대조에 영향을 준다. 공개 CDN 매니페스트가 동봉본과 일치한 뒤 자동 갱신을 켜고 두 번 기동해 확인한다.
 
 ## 0.9.11 통합 설치기
 
@@ -96,8 +96,10 @@ ZIP의 `payload/`에는 설치할 모드 파일만 둔다. 루트에는 `Setup.e
 ```powershell
 powershell.exe -NoProfile -File plugin/Test-Install.ps1
 pwsh -NoProfile -File plugin/Test-Install.ps1
-powershell.exe -NoProfile -File plugin/Test-Install.ps1 -PackageDir work/phase14/unpacked
-pwsh -NoProfile -File plugin/Test-Install.ps1 -PackageDir work/phase14/unpacked
+$testPackage = Join-Path 'work' ('release-check-' + [guid]::NewGuid().ToString('N'))
+Expand-Archive -LiteralPath 'dist/MonmusuMod-0.9.11.zip' -DestinationPath $testPackage -ErrorAction Stop
+powershell.exe -NoProfile -File plugin/Test-Install.ps1 -PackageDir $testPackage
+pwsh -NoProfile -File plugin/Test-Install.ps1 -PackageDir $testPackage
 ```
 
 [설치와 복원](../plugin/README_KO.md)을 따른다. 게시 전에는 동봉본으로 기동해 F2 전환을 확인한다. 공개 후에는 커밋 고정, 다음 실행에서 새 판 선택, 변경된 PNG만 지연 취득하는 동작을 따로 확인한다. 빌드와 CI는 PR, 태그, 릴리스 또는 CDN 갱신을 실행하지 않는다.

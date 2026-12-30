@@ -9,7 +9,7 @@ import unittest
 
 from image_catalog import validate
 from image_atlas_compare import compare, matches
-from image_battle import bind, resolve
+from image_battle import bind
 from image_refresh import refresh
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -209,21 +209,6 @@ class ImageCatalogTests(unittest.TestCase):
         document['entries'].append(dict(self.entry, id='ambiguous'))
         catalog.write_bytes(json.dumps(document).encode())
         self.assertEqual(replay(target)[0]['decision'], 'review')
-
-    def test_battle_discovery_rejects_stale_index_ambiguous_or_modified_bundle(self):
-        logical = 'a'*32 + '.bytes'
-        name = 'b'*32 + logical
-        row = dict(name=name, sha256=hashlib.sha256(self.png).hexdigest())
-        assets = {logical: dict(hash='b'*32, size=len(self.png))}
-        path = self.root/name
-        path.write_bytes(self.png)
-        self.assertEqual(resolve([row], assets, [self.root], {})[0], path)
-        for entries, manifest in (([], assets), ([row, row], assets), ([row], {logical: dict(hash='c'*32)})):
-            with self.assertRaises(ValueError):
-                resolve(entries, manifest, [self.root], {})
-        path.write_bytes(self.png[:-1] + b'!')
-        with self.assertRaisesRegex(ValueError, 'mismatch'):
-            resolve([row], assets, [self.root], {})
 
     def test_battle_rebind_preserves_approvals_and_binds_target_version(self):
         entry = self.entry
