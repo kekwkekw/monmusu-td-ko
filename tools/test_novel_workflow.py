@@ -26,7 +26,9 @@ def save_scene(folder, doc, char, name):
 
 class WorkflowTests(unittest.TestCase):
     def setUp(self):
-        temporary = tempfile.TemporaryDirectory(prefix='.test-novel-', dir=Path(__file__).resolve().parent)
+        scratch = flow.ROOT / 'work' / 'novel-tests'
+        scratch.mkdir(parents=True, exist_ok=True)
+        temporary = tempfile.TemporaryDirectory(prefix='.test-novel-', dir=scratch)
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
         (self.root / 'HOLD_POLICY.md').write_bytes((flow.ROOT / 'HOLD_POLICY.md').read_bytes())
