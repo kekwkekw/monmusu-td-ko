@@ -36,7 +36,7 @@ class MasterWorkflowTests(unittest.TestCase):
         self.put('translation/ui/source/master-bindings.jsonl', ''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in bindings).encode('utf-8'))
         tree = {'table': [{'id': '内部ID', 'name': '名前', 'text': '<b>残り2</b>\r\n{0}'},
                           {'id': 2, 'name': '次の名前', 'text': '次の説明'}]}
-        self.put('extractor/output/kept/masterdata/fi/fixture/record/tree.json.gz', gzip.compress(encode(tree)))
+        self.put('work/master/context/fixture/record/tree.json.gz', gzip.compress(encode(tree)))
         self.put('translation/ui/source/ui.json', {'確認': ''})
         self.put('translations/ko/names.json', {})
         self.put('translation/knowledge.jsonl', b'')
@@ -161,7 +161,7 @@ class MasterWorkflowTests(unittest.TestCase):
                                               {'id': 18, 'name': '名前'}]}, 'Game.Bonus', 'new:bonus')]
         stage = self.root / 'isolated'
         with patch.object(master_increment, 'records', side_effect=[old, now]):
-            report = master_increment.prepare(self.root, stage, Path('a/ablist.json'), Path('b/ablist.json'), [])
+            report = master_increment.prepare(self.root, stage, Path('a/records.json.gz'), Path('b/records.json.gz'))
         self.assertEqual(report['status'], 'MASTER_STAGED')
         self.assertEqual((report['added'], report['dropped'], report['target_rows'],
                           report['source_only_rows'], report['target_locations']), (2, 1, 1, 1, 2))
@@ -184,7 +184,7 @@ class MasterWorkflowTests(unittest.TestCase):
         # Reintroducing an older key preserves its reviewed result without a new batch.
         again = self.root / 'reactivated'
         with patch.object(master_increment, 'records', side_effect=[now, old]):
-            report = master_increment.prepare(stage, again, Path('b/ablist.json'), Path('c/ablist.json'), [])
+            report = master_increment.prepare(stage, again, Path('b/records.json.gz'), Path('c/records.json.gz'))
         self.assertEqual((report['reactivated'], report['batch']), (1, None))
         self.assertTrue((again / master.PLAN_DIR / 'increments/b.json').exists())
         self.assertEqual(master.export(again)['status'], 'MASTER_COMPLETE')

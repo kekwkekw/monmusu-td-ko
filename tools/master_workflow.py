@@ -220,9 +220,8 @@ def main():
     parser.add_argument('--batch-size', type=int, default=10000)
     parser.add_argument('--return-zip', type=Path)
     parser.add_argument('--stage', type=Path, help='New isolated copy for a Master increment')
-    parser.add_argument('--previous-manifest', type=Path, help='Preceding ablist.json')
-    parser.add_argument('--manifest', type=Path, help='Current ablist.json')
-    parser.add_argument('--bundles', type=Path, action='append', help='Local bundle directory (repeatable)')
+    parser.add_argument('--previous-records', type=Path, help='Preceding Master records (.json.gz)')
+    parser.add_argument('--records', type=Path, help='Current Master records (.json.gz)')
     args = parser.parse_args()
     root = args.root.resolve()
     if args.action in {'check', 'apply'}:
@@ -230,11 +229,11 @@ def main():
             parser.error('--return-zip is required')
         result = apply(root, args.return_zip, args.action == 'check')
     elif args.action == 'increment':
-        if not all((args.stage, args.previous_manifest, args.manifest, args.bundles)):
-            parser.error('increment requires --stage, --previous-manifest, --manifest and --bundles')
+        if not all((args.stage, args.previous_records, args.records)):
+            parser.error('increment requires --stage, --previous-records, --records')
         import master_increment
-        result = master_increment.prepare(root, args.stage.resolve(), args.previous_manifest.resolve(),
-                                          args.manifest.resolve(), args.bundles)
+        result = master_increment.prepare(root, args.stage.resolve(), args.previous_records.resolve(),
+                                          args.records.resolve())
     elif args.action == 'plan':
         result = plan(root, args.batch_size)
     elif args.action == 'export':

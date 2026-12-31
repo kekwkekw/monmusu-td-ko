@@ -1,10 +1,10 @@
 # UI 전용 번역 운영
 
-2026-11-13부터 UI와 Master를 분리한다. UI 2,799개 추출 후보에서 로컬 Codex가 번역 문구를 선정하고, Pro는 번역·자체 재검수·행별 HOLD만 수행한다. Master 82,503쌍과 이미지 번역은 별도 작업이다. UI 배포 형식은 `{JP: KO}`이며 Text/TMP 표시 치환용이다.
+UI와 Master는 별도로 검수한다. 0.9.11의 원문 후보는 UI 2,824개, Master 85,731쌍이며, 배포본에는 각각 1,206개와 77,520개 번역 키가 있다. UI는 표시용 문구를 선정한 뒤 번역·검수하고 행별 HOLD를 기록한다. UI 배포 형식은 `{JP: KO}`다. 이미지 번역은 별도 절차를 따른다.
 
 `tools/ui_selection.py`는 Text/TMP 문구에서 숫자·기호·약어·시험값·개발 표시를 제외하고, 코드 문자열에서는 로컬에서 고른 메뉴·상태·희귀도·안내·표시 서식만 포함한다. 코드 전용 문자열의 실제 호출 위치는 추출 자료에 없다. `cNgWordData` 등 이름 검사 기능의 존재와 문자열 내용을 참고해 입력 검사 어휘·내부 문자열은 로컬 분류에 보존한다. 모든 호출 경로를 역분석했다는 뜻은 아니다. 동적 서식의 화면 치환은 런타임 작업에서 확인한다.
 
-과거 UI 43건도 새로 번역·검수한다. 기존 원문·반환물·UI001/UI002 묶음은 보존하고, 새 승인본을 apply하기 전까지 기존 배포 UI를 유지한다. 입력은 빈 Stage A에서 시작하며 과거 43건은 용어 참고 자료로만 제공한다.
+아래 43건과 UI001/UI002, RESTART001은 초기 재검수 예시다. 기존 원문과 반환물은 보관하며, 이후 갱신에는 해당 회차의 입력 및 승인 기록을 사용한다.
 
 | 위치 | 내용 |
 | --- | --- |
@@ -38,6 +38,6 @@ apply는 승인 번역·HOLD를 기존 transaction journal로 로컬 적용한�
 
 ## Master와 기존 이력
 
-Master 원문 82,503쌍은 `source/master.json`에 보존한다. 배포 형식은 `{table: {field: {JP: KO}}}`이며 `master-bindings.json`으로 native class를 연결한다. UI 사전에 합치지 않는다. 기존 식별자/조회 값 7,790쌍에 더해 조건 option 배열·searchName 등을 로컬 분류한다. Master는 별도 `master plan/export/check/apply/status` 명령으로 진행하며 [Master 운영 문서](../../docs/MASTER_BATCH_KO.md)를 따른다.
+최초 추출 당시의 82,503쌍은 `source/intake-report.json`의 2026-10-28 기준이다. 이후 변경분을 반영한 Master 원문은 `source/master.json`에 보존한다. 배포 형식은 `{table: {field: {JP: KO}}}`이며 `master-bindings.json`으로 native class를 연결한다. UI 사전에 합치지 않는다. 기존 식별자/조회 값 7,790쌍에 더해 조건 option 배열·searchName 등을 로컬 분류한다. Master는 별도 `master plan/export/check/apply/status` 명령으로 진행하며 [Master 운영 문서](../../docs/MASTER_BATCH_KO.md)를 따른다.
 
 기존 `monmusu-ui-review-v1` 및 `--review`는 명시 검수 이력/교정용으로 유지한다. 새 UI 입력은 v2 형식이다. 과거 실기 표본 UI 43건·Master 8건은 Codex 검수이며, 2026-11-09 승인된 정책 이관 기록을 보존한다. 루트 HOLD_POLICY.md를 도구가 수정하거나 재동결하지 않는다. 공개 descriptor 갱신은 별도 manifests 명령이며 자동 게시하지 않는다.

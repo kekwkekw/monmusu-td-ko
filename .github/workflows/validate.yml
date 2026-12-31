@@ -33,9 +33,11 @@ jobs:
         run: python -X utf8 tools/update/cli.py preflight --report reports/preflight.json
       - name: Verify UI and Master decisions
         run: python -X utf8 -m unittest discover -s tools -p test_ui_workflow.py -v
+      - name: Check normalized Master input
+        run: python -X utf8 -m unittest discover -s tools -p test_master_workflow.py -v
       - name: Check image review evidence
         run: python -X utf8 -m unittest discover -s tools -p test_image_catalog.py -v
-      - name: Check update round and dependency changes
+      - name: Check offline handoffs and queue integrity
         run: python -X utf8 -m unittest discover -s tools -p "test_update*.py" -v
       - name: Check runtime grid routing
         run: python -X utf8 -m unittest discover -s tools -p test_runtime_grid_index.py -v

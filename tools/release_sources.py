@@ -25,7 +25,7 @@ def git_state():
 
 
 def source_paths():
-    raw = git_output('ls-files', '-z', '--', 'plugin', 'tools', 'extractor',
+    raw = git_output('ls-files', '-z', '--', 'plugin', 'tools',
                                    'docs', 'README.md', 'HOLD_POLICY.md', 'LICENSE', 'THIRD_PARTY.md',
                                    'CHANGELOG.md', 'SECURITY.md', 'CONTRIBUTING.md')
     names = raw.decode('utf-8').split('\0')
@@ -51,6 +51,10 @@ def check_coverage(root, names):
 
 def verified_sources():
     names = source_paths()
+    forbidden = {'tools/ui_intake.py', 'tools/update/impact.py', 'tools/update/round_inputs.py',
+                 'tools/image_texture_evidence.py', 'tools/image_fixed_atlas.py', 'tools/image_intake.py'}
+    if git_output('ls-files', '-z', '--', 'extractor') or forbidden.intersection(names):
+        raise ValueError('Local collection tools cannot enter a public checkout')
     check_coverage(ROOT, set(names))
     required = {*NOTICES, 'plugin/Setup/Setup.cs', 'plugin/Build.ps1', 'tools/setup_package.py',
                 'tools/release_package.py', 'tools/release_sources.py', 'plugin/Install.Common.ps1',

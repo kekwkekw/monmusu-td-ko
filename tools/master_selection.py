@@ -105,15 +105,15 @@ def select_pairs(master, tables, bindings):
 
 
 def context_rows(root, source_rows, bindings):
-    """Local source ancestors supply IDs/names without exposing an entire tree."""
+    """Supplied offline context records supply IDs/names without exposing an entire tree."""
     trees, result = {}, []
     for row in source_rows:
         sid = row['source_id']
         if sid not in trees:
             sha, suffix = sid.split(':', 1)
+            if not all(re.fullmatch(r'[A-Za-z0-9_-]+', part) for part in (sha, suffix)):
+                raise ValueError('Invalid Master context ID')
             path = root / 'work/master/context' / sha / suffix / 'tree.json.gz'
-            if not path.exists():
-                path = root / 'extractor/output/kept/masterdata' / sha[:2] / sha / suffix / 'tree.json.gz'
             if path.exists():
                 with gzip.open(path, 'rt', encoding='utf-8') as stream:
                     trees[sid] = json.load(stream)

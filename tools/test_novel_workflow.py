@@ -10,42 +10,39 @@ from unittest.mock import patch
 import novel_workflow as flow
 import novel_storage as storage
 import translation_knowledge as knowledge
-from core import book_rows
+
+
+def save_scene(folder, doc, char, name):
+    sha = char * 64
+    oid = '000001_-123'
+    doc.update(scenario_name=name, book_name=name+'.book', source_id=sha+':'+oid,
+               source_folder=f'kept/scenario_books/{sha[:2]}/{sha}/{oid}')
+    for r in doc['rows']:
+        r['row_id'] = f"{doc['source_id']}:g{r['grid_index']}:r{r['row_index_0based']}"
+    file = flow.intake.scenario_file(name)
+    storage.atomic_write(folder/file, storage.encode(doc))
+    return dict(file=file, **{k:v for k,v in doc.items() if k not in ('schema','headers','rows')})
 
 
 class WorkflowTests(unittest.TestCase):
     def setUp(self):
-        temporary = tempfile.TemporaryDirectory(prefix='.test-novel-', dir=Path(__file__).resolve().parent)
+        scratch = flow.ROOT / 'work' / 'novel-tests'
+        scratch.mkdir(parents=True, exist_ok=True)
+        temporary = tempfile.TemporaryDirectory(prefix='.test-novel-', dir=scratch)
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
         (self.root / 'HOLD_POLICY.md').write_bytes((flow.ROOT / 'HOLD_POLICY.md').read_bytes())
-        self.snapshot = self.root / 'extractor/output'
+        self.snapshot = self.root / 'incoming'
         self.input = self.root / 'translation/novel'
         self.names = ['Scene_Nmⅼ ', 'Other_Nml']
-        index = []
+        entries = []
         for char, name in zip('ab', self.names):
-            sha = char * 64
-            identity = sha + ':000001_-123'
-            folder = self.snapshot / 'kept/scenario_books' / sha[:2] / sha / '000001_-123'
-            folder.mkdir(parents=True)
-            jp = '<ruby=はな>花</ruby><interval=0.4>\r\n花です。'
-            grids = [{'name': '前半', 'rows': [
-                {'rowIndex': 50, 'strings': ['Command', 'Arg1', 'Text', 'PageCtrl', 'Voice']},
-                {'rowIndex': 55, 'strings': ['', '案内人', jp, 'Next\t', 'voice01']},
-                {'rowIndex': 60, 'strings': ['', '案内人', jp, 'Br ', 'voice02']}]},
-                {'name': '後半', 'rows': [['Arg1', 'Text', 'Command'], ['*次', '進む', 'Selection']]}]
-            book = {'m_Name': name + '.book', 'importGridList': grids}
-            self.save(folder / 'book.json', book)
-            (folder / 'rows.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in book_rows(book, identity)), encoding='utf-8')
-            raw = json.dumps(grids, ensure_ascii=True, sort_keys=True, separators=(',', ':')).encode()
-            variant = {'source_id': identity, 'name': name + '.book', 'rows': 3,
-                       'sources': ['current_remote'], 'grid_sha256': hashlib.sha256(raw).hexdigest()}
-            index.append({'scenario_name': name, 'preferred_source_id': identity, 'variants': [variant]})
-        (self.snapshot / 'indexes').mkdir()
-        (self.snapshot / 'indexes/scenario-variants.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in index), encoding='utf-8')
-        self.save(self.snapshot / 'verification.json', {'passed': True, 'missing_output_paths': [], 'unreadable_records': 0,
-            'scenario_names_including_config': 2, 'scenario_names_with_text_rows': 2, 'preferred_variant_text_rows': 6})
-        flow.intake.run('generate', self.snapshot, self.input, 1)
+            doc = storage.read_json(Path(__file__).with_name('sample_scene.json'))
+            entries.append(save_scene(self.snapshot, doc, char, name))
+        self.save(self.snapshot / 'manifest.json', dict(schema=flow.intake.SCHEMA, source_language='ja',
+            target_language='ko', variants_index_sha256='d'*64, scenario_count=2, scenarios=entries,
+            counts=dict(rows=6, selection_rows=2, inline_tags=12, rows_with_inline_tags=4)))
+        flow.intake.run('generate', self.snapshot, self.input)
         flow.initialize(self.root, self.snapshot)
         self.batch = self.root / 'work/novels/first'
         flow.prepare(self.root, self.batch, [self.names[0]])

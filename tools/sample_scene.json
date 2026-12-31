@@ -1,0 +1,157 @@
+{
+  "schema": "monmusu-novel-input-v1",
+  "scenario_name": "Scene_Nmⅼ ",
+  "book_name": "Scene_Nmⅼ .book",
+  "source_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:000001_-123",
+  "sources": [
+    "current_remote"
+  ],
+  "grid_sha256": "0f65534b70652d505e0851a51f04803a224677d539fc7d8d153e079f1032fc7a",
+  "source_folder": "kept/scenario_books/aa/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/000001_-123",
+  "row_count": 3,
+  "headers": [
+    {
+      "grid_index": 0,
+      "grid_name": "前半",
+      "header_row_index_0based": 0,
+      "columns": [
+        "Command",
+        "Arg1",
+        "Text",
+        "PageCtrl",
+        "Voice"
+      ],
+      "text_column_index_0based": 2
+    },
+    {
+      "grid_index": 1,
+      "grid_name": "後半",
+      "header_row_index_0based": 0,
+      "columns": [
+        "Arg1",
+        "Text",
+        "Command"
+      ],
+      "text_column_index_0based": 1
+    }
+  ],
+  "rows": [
+    {
+      "row_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:000001_-123:g0:r1",
+      "kind": "dialogue",
+      "speaker": "案内人",
+      "jp": "<ruby=はな>花</ruby><interval=0.4>\r\n花です。",
+      "ko": "",
+      "translation_status": "untranslated",
+      "review_status": "unreviewed",
+      "review_note": "",
+      "command": "",
+      "voice": "voice01",
+      "page_ctrl": "Next\t",
+      "inline_tags": [
+        {
+          "raw": "<ruby=はな>",
+          "start": 0,
+          "end": 9
+        },
+        {
+          "raw": "</ruby>",
+          "start": 10,
+          "end": 17
+        },
+        {
+          "raw": "<interval=0.4>",
+          "start": 17,
+          "end": 31
+        }
+      ],
+      "jp_sha256": "6dd44b8868446756c019f24b64498d94b6cb94e0765f3d1f2c0778ed9e5c1161",
+      "grid_index": 0,
+      "header_row_index_0based": 0,
+      "row_index_0based": 1,
+      "serialized_row_index": 55,
+      "physical_line_1based": 2,
+      "message_index_0based": 0,
+      "grid_message_index_0based": 0,
+      "source_cells": [
+        "",
+        "案内人",
+        "<ruby=はな>花</ruby><interval=0.4>\r\n花です。",
+        "Next\t",
+        "voice01"
+      ]
+    },
+    {
+      "row_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:000001_-123:g0:r2",
+      "kind": "dialogue",
+      "speaker": "案内人",
+      "jp": "<ruby=はな>花</ruby><interval=0.4>\r\n花です。",
+      "ko": "",
+      "translation_status": "untranslated",
+      "review_status": "unreviewed",
+      "review_note": "",
+      "command": "",
+      "voice": "voice02",
+      "page_ctrl": "Br ",
+      "inline_tags": [
+        {
+          "raw": "<ruby=はな>",
+          "start": 0,
+          "end": 9
+        },
+        {
+          "raw": "</ruby>",
+          "start": 10,
+          "end": 17
+        },
+        {
+          "raw": "<interval=0.4>",
+          "start": 17,
+          "end": 31
+        }
+      ],
+      "jp_sha256": "6dd44b8868446756c019f24b64498d94b6cb94e0765f3d1f2c0778ed9e5c1161",
+      "grid_index": 0,
+      "header_row_index_0based": 0,
+      "row_index_0based": 2,
+      "serialized_row_index": 60,
+      "physical_line_1based": 3,
+      "message_index_0based": 1,
+      "grid_message_index_0based": 1,
+      "source_cells": [
+        "",
+        "案内人",
+        "<ruby=はな>花</ruby><interval=0.4>\r\n花です。",
+        "Br ",
+        "voice02"
+      ]
+    },
+    {
+      "row_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:000001_-123:g1:r1",
+      "kind": "selection",
+      "speaker": "*次",
+      "jp": "進む",
+      "ko": "",
+      "translation_status": "untranslated",
+      "review_status": "unreviewed",
+      "review_note": "",
+      "command": "Selection",
+      "voice": "",
+      "page_ctrl": "",
+      "inline_tags": [],
+      "jp_sha256": "75fca1d94916da77a01bb77be41a772585ea36d3ce59a62c85a3029513f14e01",
+      "grid_index": 1,
+      "header_row_index_0based": 0,
+      "row_index_0based": 1,
+      "serialized_row_index": null,
+      "physical_line_1based": 2,
+      "message_index_0based": 2,
+      "grid_message_index_0based": 0,
+      "source_cells": [
+        "*次",
+        "進む",
+        "Selection"
+      ]
+    }
+  ]
+}

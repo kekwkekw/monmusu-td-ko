@@ -1,6 +1,6 @@
 # 폰트 선정 상태
 
-0.9.8과 0.9.9 정식 배포판은 시나리오 본문·백로그 RHR Medium, 일반 UI·설정 RHR Bold, 장식 UI 메이플스토리 Bold를 사용한다. 정적 TMP 문자 집합은 2,949자다. [배포 절차](RELEASE_KO.md)와 [번들 구성](../plugin/Fonts/README_KO.md)을 따른다. 아래는 선정 과정과 이전 실험 기록이다.
+0.9.11 정식 배포판은 시나리오 본문·백로그 RHR Medium, 일반 UI·설정 RHR Bold, 장식 UI 메이플스토리 Bold를 사용한다. 정적 TMP 문자 집합은 2,949자다. [배포 절차](RELEASE_KO.md)와 [번들 구성](../plugin/Fonts/README_KO.md)을 따른다. 아래는 선정 과정과 이전 실험 기록이다.
 
 ## 초기 선정 기록
 

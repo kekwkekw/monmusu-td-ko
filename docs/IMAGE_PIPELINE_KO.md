@@ -1,14 +1,14 @@
 # 이미지 선별과 치환
 
-## 0.9.10 운영 기준
+## 0.9.11 운영 기준
 
-0.9.10은 `monmusu-images-v2`의 승인 규칙 1,945개를 사용한다. [배포 절차](RELEASE_KO.md)에 따라 검수 근거와 PNG를 대조하고 런타임 매니페스트의 `artwork_v2`에 목록과 파일 해시를 포함한다. 기동 시 목록을 읽고 PNG는 필요할 때 검증한다. 게임 업데이트에 따른 원본 판별과 전투 이미지 검증은 [원본 재연결](IMAGE_REBIND_KO.md)을 따른다.
+0.9.11은 `monmusu-images-v2`의 승인 규칙 2,008개와 PNG 1,308개를 사용한다. 처음 보는 Common에 한해 고정 목록 95종에서 [별도 판별 조건](IMAGE_REBIND_KO.md)을 적용한다. [배포 절차](RELEASE_KO.md)에 따라 검수 근거와 PNG를 대조하고 런타임 매니페스트의 `artwork_v2`에 목록과 파일 해시를 포함한다. 기동 시 목록을 읽고 PNG는 필요할 때 검증한다. 게임 업데이트에 따른 원본 판별과 전투 이미지 검증은 [원본 재연결](IMAGE_REBIND_KO.md)을 따른다.
 
 이미지는 Novel 행과 별도로 관리한다. 원본 텍스트·이미지·출처를 보존하고, 문자 후보 선별, 문구 검수, 그래픽 제작, 실기 확인을 서로 다른 상태로 기록한다. 최초 선별 근거는 2026-10-28 보존 스냅샷이다. OCR 결과는 의미 검수나 글자 유무의 확정 판정이 아니다.
 
 ## 전체 이미지 선별
 
-사용자가 개별적으로 번역에서 제외한 원본은 로컬 `translation/state/image-exclusions.json`에서 관리한다. `image_report.py`는 크기와 RGBA 픽셀이 일치하는 원본을 `excluded/user/`로 분리하고, `update-impact`는 신규 후보 집계에서 분리해 `excluded_user`에 기록한다. 수동 선별에서도 동일한 원본만 제외한다. 원본과 그 시안은 미완료 목록, 번역 판단의 선례, 디자인 참고 자료에서 제외한다. 이름·문구·등장인물·구도에 따른 일반 규칙을 만들지 않는다. 원본 기록과 OCR 결과는 보존한다.
+사용자 제외 결정은 `translation/images/exclusions.json`과 작업자의 로컬 장부를 함께 대조한다. 지정된 원본 및 검증된 디코딩 변형만 해당하며 이름·문구·등장인물·구도에 따른 일반 규칙으로 확대하지 않는다. 원본과 시안은 미완료 목록과 제작 참고에서 제외하고 출처 기록은 보존한다.
 
 2026-11-02 실행 결과: 2026-10-28 스냅샷의 원본 이미지 관련 객체 143,542건과 Cubemap에서 파생한 면 102건을 연결했다. 중복을 합친 비트맵 27,907개 전부를 검사했으며 복원/OCR 실행 오류와 검사 대기는 0건이다.
 
@@ -24,20 +24,7 @@
 
 최종 검색 화면은 `work/images/20261028/gallery.html`, 집계는 `summary.json`, 설정·모델 해시는 `analysis-settings.json`에 있다. `work/images/partition-audit.json`에서 전 비트맵의 단일 분류 소속과 원본 동일성, 첫 10개 포함 여부를 확인했다.
 
-추가 의존성은 `tools/requirements-images.lock.txt`에 기록한다. OCR 모델은 RapidOCR가 제공하는 PP-OCRv5 문자 검출 mobile / 문자 인식 server의 중·영·일 대응 조합이다. 모델 파일과 SHA-256, 실행 설정은 로컬 작업 폴더에 보존한다. 별도 번역 API를 호출하지 않는다.
-
-```powershell
-python tools/image_intake.py inventory --snapshot extractor/output --out work/images/20261028
-python tools/image_intake.py decode --out work/images/20261028
-python tools/image_screen.py --out work/images/20261028 --models work/images/models
-python tools/image_report.py --out work/images/20261028
-```
-
-이미지 의존성을 설치한 Python 환경에서 실행한다. 현재 workspace의 전용 환경은 `work/image-tools-venv/Scripts/python.exe`다. GPU용 실행 환경은 CUDA 12.8/cuDNN 9이며 CPU에서는 `image_screen.py --cpu`를 사용한다. 모델이 없으면 최초 실행에서 공개 모델을 내려받으므로 오프라인 실행 전에 모델을 준비한다.
-
-`catalog.sqlite`는 원본 객체와 좌표, 출처, 복원 성공/실패, 픽셀 해시를 저장한다. `screen.sqlite`는 중복 제거한 픽셀별 OCR 결과를 저장한다. 재실행은 완료 항목을 이어 쓰며 실패 항목을 별도로 보존한다. 새로운 스냅샷은 다른 `--out`에 생성하여 이전 판정을 유지한다.
-
-메모리 사용량이 큰 아틀라스를 연속 처리할 때 OCR 세션을 1,000개마다 교체한다. 이미 저장된 판정은 유지한다. 최종 이름 단서는 모든 출처에서 다시 계산하며, 일반 폴더명 `Texture`를 글자용 `Text` 이름으로 오인하지 않는다. `image_report.py --preview`는 분류 폴더를 만들지 않고 처리 중인 임시 검색 화면만 생성한다.
+아래는 최초 로컬 작업의 산출물이다. 원본 복원과 OCR은 별도 로컬 환경에서 관리한다. 현재 절차는 [오프라인 인계](UPDATE_IMPACT_KO.md)를 따른다.
 
 - `pixels/`: 크기와 RGBA 픽셀 해시로 관리하는 원본 이미지. 수정 금지.
 - `selected/ocr/`: OCR에서 문자를 검출한 후보.

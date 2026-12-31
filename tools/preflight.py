@@ -9,8 +9,7 @@ from novel_workflow import POLICY_SHA256, policy
 from translation_knowledge import load_current
 
 ROOT = Path(__file__).resolve().parents[1]
-SUITES = [('extractor', 'test_core.py'), ('extractor', 'test_configuration.py'),
-          ('extractor', 'test_novel_intake.py'), ('tools', 'test_novel_workflow.py'),
+SUITES = [('tools', 'test_novel_input.py'), ('tools', 'test_novel_workflow.py'),
           ('tools', 'test_novel_api.py'), ('tools', 'test_novel_efficiency.py'), ('tools', 'test_novel_r1_1.py'), ('tools', 'test_novel_maintenance.py')]
 
 
@@ -25,6 +24,8 @@ def main():
         raise ValueError('Invalid current Names')
     results = []
     for directory, pattern in SUITES:
+        if not (ROOT / directory / pattern).is_file():
+            raise ValueError("Required suite missing: " + pattern)
         result = subprocess.run([sys.executable, '-X', 'utf8', '-m', 'unittest', 'discover', '-s', directory,
                                  '-p', pattern, '-v'], cwd=ROOT)
         results.append({'directory': directory, 'pattern': pattern, 'exit_code': result.returncode})

@@ -3,9 +3,6 @@
 The output is evidence for a local catalog build. No edits to inputs or publication.
 """
 
-import argparse
-from collections import Counter
-import gc
 import json
 from pathlib import Path
 import struct
@@ -76,105 +73,6 @@ def recover(flipped, rd, width, height):
         alpha_bounds=canvas.getchannel("A").getbbox(),
     )
     return geom, canvas
-
-
-def inventory(path, atlas_name, out, tag, *, save_canvases=True):
-    import UnityPy
-    from PIL import Image
-
-    file_sha = ir.sha(path.read_bytes())
-    if path.suffix == ".assets":
-        env = UnityPy.load(str(path))
-    else:
-        env = UnityPy.Environment()
-        env.load_file(path.read_bytes(), name=path.name)
-    objs = list(env.objects)
-    (atlas,) = [o for o in objs if o.type.name == "SpriteAtlas" and o.read().m_Name == atlas_name]
-    atlas_data = atlas.read_typetree()
-    regions = {json.dumps(k, sort_keys=True): v for k, v in atlas_data["m_RenderDataMap"]}
-    containers = {}
-    logical = path.name
-    for o in objs:
-        if o.type.name == "AssetBundle":
-            bundle = o.read()
-            logical = bundle.m_Name
-            # UnityPy 1.25 preserves duplicate keys as pairs, 1.10 returns a dict.
-            pairs = bundle.m_Container
-            for key, info in (pairs.items() if isinstance(pairs, dict) else pairs):
-                containers[info.asset.path_id] = key
-    tex_by_id = {o.path_id: o for o in objs if o.type.name == "Texture2D"}
-    decoded = {}
-    items = {}
-    if save_canvases:
-        (out / tag).mkdir(parents=True, exist_ok=True)
-    for obj in objs:
-        if obj.type.name != "Sprite":
-            continue
-        s = obj.read_typetree()
-        ptr = s.get("m_SpriteAtlas") or {}
-        if ptr.get("m_PathID") != atlas.path_id or ptr.get("m_FileID"):
-            continue
-        rd = regions[json.dumps(s["m_RenderDataKey"], sort_keys=True)]
-        if rd["texture"]["m_FileID"] or (rd.get("alphaTexture") or {}).get("m_PathID"):
-            raise ValueError("Unexpected external/split-alpha texture")
-        tid = rd["texture"]["m_PathID"]
-        if tid not in decoded:
-            t = tex_by_id[tid].read()
-            # A streamed atlas has an empty inline field. Hash its actual mip chain.
-            raw = t.get_image_data()
-            if not raw:
-                raise ValueError("Empty texture data: " + t.m_Name)
-            raw_sha = ir.sha(raw)
-            del raw
-            flipped = t.image.convert("RGBA").transpose(Image.Transpose.FLIP_TOP_BOTTOM)
-            decoded[tid] = (t.m_Name, raw_sha, flipped)
-        texture, raw_sha, flipped = decoded[tid]
-        name = s["m_Name"]
-        if name in items:
-            raise ValueError("Multiple sprites with the same name in " + tag + ": " + name)
-        width, height = (s["m_Rect"][k] for k in ("width", "height"))
-        # Unity serializes these in float32 (e.g. Event's 511.0000305175781).
-        if max(abs(width - round(width)), abs(height - round(height))) > 0.0001:
-            raise ValueError("Non-integral sprite canvas")
-        width, height = round(width), round(height)
-        row = dict(
-            name=name,
-            texture=texture,
-            tw=flipped.width,
-            th=flipped.height,
-            width=width,
-            height=height,
-            path_id=str(obj.path_id),
-            texture_path_id=str(tid),
-            atlas_path_id=str(atlas.path_id),
-            logical_bundle=logical,
-            bundle_sha256=file_sha,
-            asset_path=containers.get(obj.path_id),
-            raw_sha256=raw_sha,
-        )
-        try:
-            geom, canvas = recover(flipped, rd, width, height)
-        except (KeyError, ValueError) as exc:
-            row["error"] = str(exc)
-        else:
-            row.update(geom)
-            if save_canvases:
-                row["file"] = f"{tag}/{obj.path_id}.png"
-                canvas.save(out / row["file"], compress_level=1)
-        items[name] = row
-    if len(items) != len(atlas_data["m_PackedSprites"]):
-        raise ValueError(f"Missing sprites in {tag}")
-    ir.write(
-        out / (tag + ".json"),
-        dict(
-            source=str(path),
-            atlas=atlas_name,
-            logical_bundle=logical,
-            bundle_sha256=file_sha,
-            entries=list(items.values()),
-        ),
-    )
-    return items
 
 
 def region_matches(s, row):
@@ -355,34 +253,3 @@ def compare(old, new, builtin, catalog, approvals, out):
         )
         records.append(row)
     return records
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    for k in ("old", "builtin", "new", "catalog", "out"):
-        parser.add_argument("--" + k, required=True, type=Path)
-    parser.add_argument("--atlas", default="Common")
-    parser.add_argument("--reviews", type=Path)
-    args = parser.parse_args()
-    args.out.mkdir(exist_ok=True, parents=True)
-    inventories = {}
-    for tag in ("old", "new", "builtin"):
-        inventories[tag] = inventory(getattr(args, tag), args.atlas, args.out, tag)
-        gc.collect()
-    approvals = ir.read(args.reviews) if args.reviews else {}
-    records = compare(**inventories, catalog=args.catalog, approvals=approvals, out=args.out)
-    summary = dict(
-        atlas=args.atlas,
-        inventory={k: len(v) for k, v in inventories.items()},
-        decisions=dict(Counter(r["decision"] for r in records)),
-        catalog_sha256=ir.sha(args.catalog.read_bytes()),
-    )
-    ir.write(args.out / "decisions.json", dict(summary=summary, entries=records))
-    from image_atlas_report import render
-
-    render(args.out)
-    print(json.dumps(summary, ensure_ascii=False))
-
-
-if __name__ == "__main__":
-    main()

@@ -19,12 +19,12 @@
 workspace 루트에서 다음 Python을 사용한다. 이 문서의 모든 명령은 오프라인이다. 출력 경로는 기존 것이 없는 새 경로로 정한다.
 
 ```powershell
-extractor/.venv/Scripts/python.exe -X utf8 -m unittest discover -s tools -p test_novel_efficiency.py -v
-extractor/.venv/Scripts/python.exe -X utf8 tools/preflight.py
-extractor/.venv/Scripts/python.exe -X utf8 tools/novel_efficiency_replay.py --out work/novels/replay-new/report.json
-extractor/.venv/Scripts/python.exe -X utf8 tools/novel_api.py plan --comparison --scenario 10109C0_Nml --run work/novels/compact-offline-new --wire-format compact_v2 --wire-layout stable --chunk-rows 32 --budget-usd 0 --max-calls 4
-extractor/.venv/Scripts/python.exe -X utf8 tools/novel_batch.py export --run work/novels/compact-offline-new --out work/novels/batch-offline-new
-extractor/.venv/Scripts/python.exe -X utf8 tools/novel_batch.py import-fixture --out work/novels/batch-offline-new --phase pending
+python -X utf8 -m unittest discover -s tools -p test_novel_efficiency.py -v
+python -X utf8 tools/preflight.py
+python -X utf8 tools/novel_efficiency_replay.py --out work/novels/replay-new/report.json
+python -X utf8 tools/novel_api.py plan --comparison --scenario 10109C0_Nml --run work/novels/compact-offline-new --wire-format compact_v2 --wire-layout stable --chunk-rows 32 --budget-usd 0 --max-calls 4
+python -X utf8 tools/novel_batch.py export --run work/novels/compact-offline-new --out work/novels/batch-offline-new
+python -X utf8 tools/novel_batch.py import-fixture --out work/novels/batch-offline-new --phase pending
 ```
 
 Batch 어댑터는 로컬 export/import만 구현한다. JSONL과 opaque custom_id manifest는 동일 request builder/map/plan에 binding한다. 역순 결과는 ID로 연결하고 중복·다른 run·변조를 거절한다. `import-fixture --file <로컬 output.jsonl> --file <로컬 error.jsonl> --phase completed|expired|cancelled|failed`로 성공/실패/미완료를 구분한다. raw 저장 후 중단하면 같은 명령 또는 file 없는 명령으로 재생한다. 성공 기록은 재수입하지 않으며 실패·미완료 custom_id만 unfinished에 남긴다. 자동 재제출은 없다. 취소·오류는 무료라고 추정하지 않는다.
@@ -58,8 +58,8 @@ PRO의 CHANGES_REQUESTED에 따라 예외 경로만 보완했다. 종료 상태�
 T1 제안은 같은 승인 문맥의 53행, fresh legacy/compact 두 run, 기본4생성·추가포함6생성·계수포함12HTTP·제안$4를 **두 run 전체의 공통 한도**로 유지한다. 예산 승인 상태는 false/$0이다. 승인 후 새 campaign을 만들 때만 `campaign-create --budget-usd 4 --max-generation-calls 6 --max-http-calls 12`를 사용하고 두 plan에 같은 campaign을 지정한다. T1은 지침/입력/출력 구성을 함께 바꾼 실용 비교이며 short ID만의 인과 효과로 해석하지 않는다.
 
 ```powershell
-extractor/.venv/Scripts/python.exe -X utf8 -m unittest discover -s tools -p test_novel_r1_1.py -v
-extractor/.venv/Scripts/python.exe -X utf8 tools/preflight.py
+python -X utf8 -m unittest discover -s tools -p test_novel_r1_1.py -v
+python -X utf8 tools/preflight.py
 ```
 
 새 결과의 rollback은 `assert` 대신 명시적 검사로 작성하여 기본/-O 모두 전체 사전검증을 수행한다. 다른 workspace 쓰기를 중단한 상태에서 사용한다. R1.1 rollback과 보강한 R1 rollback은 별도 manifest를 사용한다. R1.1→R1 순서 없이 기존 R1 rollback으로 현재 코드를 되돌리려 하면 이후 편집으로 감지하여 중단한다. 원래 R1 ZIP과 과거 rollback 파일은 증거로 보존한다.

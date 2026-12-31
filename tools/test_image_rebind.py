@@ -80,22 +80,6 @@ class ImageRebindTests(unittest.TestCase):
                 self.assertEqual(row['kind'], other.kind)
                 self.assertNotIn('source_rgba', row)
 
-    def test_reuse_decoded_inventory_and_detect_stale_index(self):
-        self.args.remote = self.root
-        self.args.game_data = None
-        self.args.extra_bundle = []
-        self.args.containers = self.root / 'containers.jsonl'
-        self.args.containers.write_text('{"sha256":"x","types":{"Texture2D":1}}\n', encoding='utf-8')
-        receipt = self.root / 'acquisition-final.jsonl'
-        receipt.write_text('{"sha256":"x","path":"unused"}\n', encoding='utf-8')
-        active, stats = builder.current_inventory(self.args, {'x': [self.source]})
-        self.assertEqual(active, [self.source])
-        self.assertEqual(stats['reused_inventory'], 1)
-        with receipt.open('a', encoding='utf-8') as stream:
-            stream.write('{"sha256":"new"}\n')
-        with self.assertRaisesRegex(ValueError, 'Container index'):
-            builder.current_inventory(self.args, {'x': [self.source]})
-
     def test_no_guess_on_changed_atlas(self):
         old = builder.Source('old', 'sprite', 'Button', 64, 32, self.source.pixel, 'sactx-old', 128, 128)
         new = builder.Source('new', 'sprite', 'Button', 64, 32, 'abc', 'sactx-new', 128, 128)

@@ -4,7 +4,7 @@
 
 아래 명령은 저장소 루트에서 실행한다. 문서 안의 파일 경로도 저장소 루트를 기준으로 한다.
 
-크롤러 결과와 로컬 이미지 번역본을 연결하는 `image-rebind`, `image-stage` 사용법은 [이미지 카탈로그 갱신과 실기용 패키지 구성](IMAGE_REBIND_KO.md)을 따른다.
+게임 원본을 받는 도구는 별도 로컬 환경에서 관리한다. [오프라인 인계](UPDATE_IMPACT_KO.md)와 [이미지 재연결](IMAGE_REBIND_KO.md)을 참고한다.
 
 ## 작업 경로
 
@@ -16,32 +16,22 @@
 
 ## 새 환경 구성
 
-Python **3.14 이상**을 사용한다. 번역 입력·Novel 작업·오프라인 테스트에는 표준 라이브러리만 필요하다. Unity 추출을 실행할 때 추가 의존성을 설치한다.
+Python **3.14 이상**을 사용한다. 기본 사전 검사는 표준 라이브러리만 사용한다.
 
 ```powershell
 git clone https://github.com/kekwkekw/monmusu-td-ko.git
 cd monmusu-td-ko
-py -3.14 -m venv extractor/.venv
-& 'extractor/.venv/Scripts/Activate.ps1'
+py -3.14 -m venv .venv
+& '.venv/Scripts/Activate.ps1'
 python -X utf8 tools/update/cli.py preflight
 ```
 
-Unity 추출을 사용할 때는 다음을 추가 실행하고 `extractor/sources.json`의 `game_root`를 실제 게임 폴더로 수정한다.
-
-```powershell
-python -m pip install -r extractor/requirements.lock.txt
-Copy-Item extractor/sources.example.json extractor/sources.json
-```
-
-기존 workspace에는 로컬 설정이 있으므로 덮어쓰지 않는다. 설정의 상대 경로는 설정 파일이 있는 폴더 기준이며 `${game_root}`는 게임 경로로 치환된다. 공개 참고 자료의 clone 위치와 전체 추출 명령은 [추출기 안내](../extractor/README.md)를 따른다.
-
 ## 정상 Novel 흐름
 
-검증된 추출 스냅샷이 `extractor/output/`에 있을 때의 예시다. 새 추출의 기본 출력인 `extractor/output-current/`를 사용할 때는 intake와 init에 `--snapshot extractor/output-current`를 추가한다.
+새 작업 폴더에 정규화된 전체 입력을 전달받았을 때 사용한다. 이미 번역하는 중이라면 기존 배치에서 이어간다.
 
 ```powershell
-python -X utf8 tools/update/cli.py intake generate
-python -X utf8 tools/update/cli.py novel init
+python -X utf8 tools/update/cli.py novel init --snapshot local-input/novel
 python -X utf8 tools/update/cli.py novel prepare --batch work/novels/first --scenario 10001A0_Nml
 # TASK.md, source/, context.json, HOLD_POLICY.md를 읽고 draft.json에 초벌 작성
 python -X utf8 tools/update/cli.py novel checkpoint --batch work/novels/first
@@ -68,7 +58,7 @@ python -X utf8 tools/update/cli.py novel verify
 | `translation/knowledge.jsonl`, `translation/holds.jsonl` | 현재 승인 지식과 확정된 행별 HOLD |
 | `translations/ko/names.json`, `translations/ko/novels/` | 검수 승인된 로컬 결과 |
 | `knowledge-layer/provenance/current-changes/` | 지식 변경 전후 근거 |
-| `extractor/` | 전체 수집·추출 후 분류와 검증, Novel 입력 생성 |
+| `local-input/` | 로컬 전용 인계 자료. 공개판 빌드에 필요하지 않음 |
 | `plugin/` | IL2CPP/BepInEx 플러그인, 독립적인 행 치환 core, 오프라인 검사 및 빌드 |
 | `tools/mod_package.py` | 검수된 행과 Names를 해시 manifest가 있는 로컬 runtime 패키지로 export |
 | [translation/ui/README_KO.md](../translation/ui/README_KO.md) | UI 원문 선정, 검수와 배포 운영 |
@@ -81,11 +71,12 @@ CI는 Windows와 Linux에서 동결 정책과 합성 데이터 테스트를 검�
 
 ## 게임 적용 준비
 
-0.9.10 [통합 설치기 빌드와 검증](RELEASE_KO.md)은 0.9.8 번역 데이터를 그대로 사용한다. 패키지에는 시나리오 4,262장면·164,090행, UI 1,204건, Master 76,829키와 Names 825건, 검수된 이미지 1,945개 규칙 및 폰트 4종을 포함한다.
+[통합 설치기 빌드와 검증](RELEASE_KO.md)에 필요한 로더 의존성을 먼저 준비한다. 0.9.11 동봉본에는 시나리오 4,296장면·165,378행, UI 1,206건, Master 77,520키, Names 831건과 이미지 2,008개 규칙·PNG 1,308개, 폰트 번들 4개가 있다. 이후 데이터 갱신분은 해당 판의 manifest를 확인한다.
 
 ```powershell
 python -X utf8 tools/build_manifests.py --check
-python -X utf8 tools/update/cli.py mod-package --published
+python -X utf8 tools/update/cli.py mod-package --published --out dist/check/data
+python -X utf8 tools/setup_package.py --fetch
 pwsh -File plugin/Build.ps1 -GameDir (Join-Path $HOME 'mnms_td_r18') -Published
 ```
 

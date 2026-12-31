@@ -13,7 +13,6 @@ import novel_maintenance as maintenance
 import novel_storage as storage
 import novel_workflow as flow
 import test_novel_workflow as fixtures
-from core import book_rows
 
 
 class MaintenanceTests(unittest.TestCase):
@@ -24,30 +23,23 @@ class MaintenanceTests(unittest.TestCase):
     record = fixtures.WorkflowTests.record
 
     def snapshot_update(self, *, change=False, new_identity=False, replace_scene=False):
-        snapshot = self.root / 'extractor/new-snapshot'
+        snapshot = self.root / 'new-input'
         shutil.copytree(self.snapshot, snapshot)
-        index_path = snapshot / 'indexes/scenario-variants.jsonl'
-        entries = [json.loads(line) for line in index_path.read_text().splitlines()]
-        entry = entries[0]
-        old_variant = copy.deepcopy(entry['variants'][0])
-        variant = entry['variants'][0]
-        old_sha, old_object = old_variant['source_id'].split(':')
-        folder = snapshot / 'kept/scenario_books' / old_sha[:2] / old_sha / old_object
-        book = storage.read_json(folder / 'book.json')
+        manifest = storage.read_json(snapshot/'manifest.json')
+        first = manifest['scenarios'][0]
+        path = snapshot/first['file']
+        doc = storage.read_json(path)
         if change:
-            book['importGridList'][0]['rows'][1]['strings'][2] += '追加。'
-        if new_identity or replace_scene:
-            variant['source_id'] = 'c' * 64 + ':' + old_object
-            entry['preferred_source_id'] = variant['source_id']
-            folder = snapshot / 'kept/scenario_books/cc' / ('c' * 64) / old_object
+            row = doc['rows'][0]
+            row['jp'] += '追加。'
+            row['source_cells'][2] = row['jp']
+            row['jp_sha256'] = storage.digest(row['jp'].encode())
+            doc['grid_sha256'] = 'e'*64
         if replace_scene:
-            entry['scenario_name'] = 'New_Nml'
-            variant['name'] = book['m_Name'] = 'New_Nml.book'
-        variant['grid_sha256'] = hashlib.sha256(json.dumps(book['importGridList'], ensure_ascii=True,
-            sort_keys=True, separators=(',', ':')).encode()).hexdigest()
-        self.save(folder / 'book.json', book)
-        (folder / 'rows.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in book_rows(book, variant['source_id'])), encoding='utf-8')
-        index_path.write_text(''.join(json.dumps(e) + '\n' for e in entries), encoding='utf-8')
+            path.unlink()
+        manifest['scenarios'][0] = fixtures.save_scene(snapshot, doc,
+            'c' if new_identity or replace_scene else 'a', 'New_Nml' if replace_scene else first['scenario_name'])
+        self.save(snapshot/'manifest.json', manifest)
         return snapshot
 
     def plan(self, **kwargs):
