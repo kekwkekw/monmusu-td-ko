@@ -58,11 +58,11 @@ work/image-tools-venv/Scripts/python.exe tools/render_ui_images.py
 
 이후 채택된 첫 10개 선택본은 **2026-11-03 정본 비율 보존 후보**다. `work/images/first10/canonical-handoff-20261103/candidate/png/`를 로컬 `images-canonical-20261103`으로 설치했고, 두 창 크기에서 홈·도감·정렬 팝업·상점 왕복과 10개 교체를 확인했다. 당시 제작 기준과 실기는 `handover/IMAGES_CANONICAL_20261103.md`, 개별 해시와 상태는 `work/images/first10/canonical-runtime-20261103/result.json`을 따른다. 정본 전체 도안의 동일 X/Y 배율을 유지하며, 구 일본어 알파 동일성 조건이나 강제 글자 폭 맞춤을 다시 적용하지 않는다.
 
-## 초기 구현과 GCMod 비교
+## 이미지 교체 기능의 출처
 
-gctrans-crawler 저장소의 `source/GCMod.Candidate/`에 있는 ImagePatch, ImageCatalog, ImageCache를 참고했다. 원본 AssetBundle/공유 Texture를 수정하지 않고 Image의 sprite/overrideSprite 또는 RawImage의 texture 참조를 바꾸는 방식, PNG 검증, 재사용 cache, override가 없을 때 새 override를 만들지 않는 처리를 적용했다. 관련 MIT 고지는 `plugin/THIRD_PARTY/`에 보존했다.
+초기 이미지 교체 기능은 걸크리 한글판 gctrans에서 자체 개발한 [ImagePatch, ImageCatalog, ImageCache](https://github.com/kekwkekw/gctrans/commit/bd0e418162ff9ef124e8e53c5bd5f1c905137557)를 참고했다. 원본 AssetBundle과 공유 텍스처를 그대로 두고 Image의 sprite·overrideSprite 또는 RawImage의 texture 참조를 바꾼다. PNG 검증, 캐시 재사용, 기존 override가 없을 때 새 override를 만들지 않는 처리도 이 구현을 참고했다.
 
-몬타디에서는 이름·크기 외에 실제 UI 경로와 원본 texture 이름/크기를 함께 비교한다. 중복되는 selector가 둘 이상이면 임의로 하나를 선택하지 않는다. catalog 수량에 GCMod의 256개 제한을 가져오지 않았다. 원본 객체 ID는 제작 출처이며 런타임에서 직접 얻는 ID로 오인하지 않는다. 향후 같은 화면·같은 텍스처 식별값을 공유하는 동적 배너는 로드 경로/픽셀 식별을 추가해야 한다.
+몬타디에서는 이미지 이름·크기 외에 실제 UI 경로와 원본 텍스처의 이름·크기도 비교한다. 대상이 하나로 좁혀지지 않으면 원본을 유지한다. 제작 시 기록한 원본 객체 ID는 런타임 식별에 쓰지 않는다. 현행 판별 방법은 [이미지 재연결 기준](IMAGE_REBIND_KO.md)에 정리했다.
 
 초기 PackageCache는 descriptor와 PNG를 모두 받은 뒤 완성된 버전만 선택했다. Unity Texture/Sprite 생성은 Unity UI callback에서 필요한 항목에 한해 수행한다. RawImage의 부분 UV와 SpriteRenderer/Spine/커스텀 material은 이 첫 UI 교체 구현의 적용 범위 밖이다. 해당 사용처는 별도 구현·검증한다. XUnity는 계속 비활성으로 유지한다.
 

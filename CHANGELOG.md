@@ -2,6 +2,10 @@
 
 [최신 설치 파일](https://github.com/kekwkekw/monmusu-td-ko/releases/latest) · [설치 및 복원](README.md#설치-방법)
 
+## 0.9.12 · 배포 준비 중
+
+- 이미지 교체·캐시의 출처를 걸크리 한글판 gctrans의 자체 구현으로 바로잡고 설치 파일과 동봉 소스의 외부 고지 목록을 정리한다. 기존 릴리스는 그대로 유지한다.
+
 ## [0.9.11](https://github.com/kekwkekw/monmusu-td-ko/releases/tag/v0.9.11) · 2026-12-30 UTC
 
 - 12월 29일 새해 업데이트의 시나리오 34편 1,288행을 번역한다. 0.9.10 대비 캐릭터·적·보상 등 Master 번역 691쌍과 로그인 보상 안내 2건을 추가한다. 새해 이벤트의 미션 조건과 보상은 기존 UI 번역을 활용한다.

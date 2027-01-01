@@ -7,6 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 NOTICES = ('LICENSE', 'THIRD_PARTY.md', 'docs/LICENSING_KO.md')
+PLUGIN_NOTICES = ('Maple-notice.txt', 'RHR-OFL.txt', 'README.md')
 CODE = {'.cs', '.csproj', '.cpp', '.py', '.ps1', '.psm1', '.props', '.targets'}
 # Private migration scripts explicitly excluded from the public project.
 PRIVATE_TOOLS = {'tools/audit_project_data.py', 'tools/audit_transfer.py', 'tools/finalize_transfer.py'}
@@ -29,7 +30,9 @@ def source_paths():
                                    'docs', 'README.md', 'HOLD_POLICY.md', 'LICENSE', 'THIRD_PARTY.md',
                                    'CHANGELOG.md', 'SECURITY.md', 'CONTRIBUTING.md')
     names = raw.decode('utf-8').split('\0')
+    # An unstaged deletion remains in ls-files until the next commit.
     return [name for name in names if name and not name.startswith(('plugin/Fonts/Runtime/', 'docs/screenshots/'))
+            and (not name.startswith('plugin/THIRD_PARTY/') or (ROOT / name).exists())
             and Path(name).suffix.lower() in CODE | {'', '.json', '.md', '.txt', '.sha256', '.gitignore'}]
 
 
@@ -51,6 +54,10 @@ def check_coverage(root, names):
 
 def verified_sources():
     names = source_paths()
+    notices = {n for n in names if n.startswith('plugin/THIRD_PARTY/')}
+    expected = {'plugin/THIRD_PARTY/' + name for name in PLUGIN_NOTICES}
+    if notices != expected:
+        raise ValueError(f'Plugin notice inventory mismatch: {sorted(notices ^ expected)}')
     forbidden = {'tools/ui_intake.py', 'tools/update/impact.py', 'tools/update/round_inputs.py',
                  'tools/image_texture_evidence.py', 'tools/image_fixed_atlas.py', 'tools/image_intake.py'}
     if git_output('ls-files', '-z', '--', 'extractor') or forbidden.intersection(names):

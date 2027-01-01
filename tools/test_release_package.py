@@ -149,8 +149,16 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual((notices / 'LICENSE').read_bytes(), license_text)
             payload = {name: src for src, name in release.assets()}
             self.assertEqual(payload['THIRD_PARTY/LICENSE'].read_bytes(), license_text)
+            fonts = {'Maple-notice.txt', 'RHR-OFL.txt', 'README.md'}
+            self.assertEqual({n for n in payload if n.startswith('THIRD_PARTY/')},
+                             {'THIRD_PARTY/' + n for n in fonts | {'LICENSE'}})
             with ZipFile(notices / 'MonmusuMod-source.zip') as archive:
                 self.assertIsNone(archive.testzip())
+                self.assertEqual({n for n in archive.namelist() if n.startswith('plugin/THIRD_PARTY/')},
+                                 {'plugin/THIRD_PARTY/' + n for n in fonts})
+                for name in fonts:
+                    self.assertEqual(archive.read('plugin/THIRD_PARTY/' + name),
+                                     payload['THIRD_PARTY/' + name].read_bytes())
                 self.assertIn('tools/novel_input.py', archive.namelist())
                 self.assertIn('tools/update/round_pipeline.py', archive.namelist())
                 self.assertFalse(any(k.startswith(('extractor/', 'local-input/', 'tools/update/impact.',

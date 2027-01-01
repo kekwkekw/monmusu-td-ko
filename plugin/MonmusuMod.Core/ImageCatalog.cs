@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace MonmusuMod.Core;
 
-// Adapted from the user's GCMod ImageCatalog/ImageCache design. See plugin/THIRD_PARTY.
+// Adapted from the Korean gctrans image catalog and cache. See docs/IMAGE_PIPELINE_KO.md.
 // Authoring provenance identifies original records; runtime selectors use observed
 // component context and source texture identity as well as the sprite name/size.
 public sealed partial class ImageCatalog

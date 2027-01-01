@@ -6,7 +6,7 @@
 
 1. Git이 설치된 깨끗한 체크아웃에서 빌드한다. 자체 코드 및 빌드 입력은 커밋된 파일을 기준으로 한다. 새 소스는 먼저 Git 추적 대상에 추가한다. 빌드 후 배포 태그가 그 소스와 같은 커밋을 가리키는지 확인한다.
 2. [소스 수집기](../tools/release_sources.py)가 추적 파일 중 플러그인·설치기·빌더·도구·문서와 고지를 `notices/MonmusuMod-source.zip`에 담는다. 게임 참조 DLL, 로컬 설정, 작업 폴더와 번역 데이터는 이 소스 모음에 넣지 않는다. 전체 빌드에는 같은 태그의 공개 데이터와 폰트가 필요하다.
-3. 설치 ZIP의 `notices/`에 `LICENSE`, `THIRD_PARTY.md`, `LICENSING_KO.md`, `SOURCE_KO.md`와 기존 로더 고지·소스 ZIP이 있는지 확인한다. 설치 후에도 `payload/THIRD_PARTY/LICENSE`가 플러그인 폴더에 남는다. 설치기 내부의 파일 목록과 ZIP 전체 검증은 구분된다.
+3. 설치 ZIP의 `notices/`에 `LICENSE`, `THIRD_PARTY.md`, `LICENSING_KO.md`, `SOURCE_KO.md`와 기존 로더 고지·소스 ZIP이 있는지 확인한다. 설치 후에도 `payload/THIRD_PARTY/LICENSE`가 플러그인 폴더에 남는다. 설치용 `payload/THIRD_PARTY/`와 소스 ZIP의 `plugin/THIRD_PARTY/`에 같은 폰트 고지와 안내문이 들어가는지 확인한다. 공통 목록은 `tools/release_sources.py`의 `PLUGIN_NOTICES`에 있다.
 4. GitHub Release의 설치 파일 링크 옆에 같은 버전의 전체 소스와 빌드 안내 링크를 함께 게시한다. 배포본을 받을 수 있는 동안 해당 소스도 계속 받을 수 있도록 유지한다. 소스·태그가 달라지는 경우에는 새 버전으로 배포한다.
 
 루트 README는 **공개된 최신 버전**을, 플러그인 안내는 **빌드 대상 버전**을 가리킨다. 배포 전 두 값이 다를 수 있다. 릴리스가 공개된 뒤 README의 설치 ZIP과 체크섬 링크를 동시에 변경한다.
@@ -16,12 +16,12 @@
 `-Published`는 승인된 번역 데이터를 선택한다. 미커밋 변경이 있는 로컬 검증용 ZIP도 만들 수 있다. 이 경우 빌드에 경고가 표시되며 공개할 수 없다. 최종 커밋을 깨끗하게 체크아웃하고 같은 환경에서 다시 빌드한 뒤 아래 명령으로 확인한다.
 
 ```powershell
-python -B -X utf8 tools/release_package.py --verify-release dist/MonmusuMod-0.9.11.zip
+python -B -X utf8 tools/release_package.py --verify-release dist/MonmusuMod-0.9.12.zip
 ```
 
 검사기는 ZIP 체크섬, BUILD.json의 git_commit과 git_dirty, 동봉 매니페스트, 대응 소스 ZIP의 source_archive_sha256과 소스별 실제 내용을 대조한다. 출력한 커밋과 배포 태그의 대상이 일치하는지 확인한다. 과거 ZIP을 재검증할 때는 해당 태그를 사용한다. 후속 문서 커밋이나 체크아웃의 줄바꿈 차이도 소스 바이트 대조에 영향을 준다. 공개 CDN 매니페스트가 동봉본과 일치한 뒤 자동 갱신을 켜고 두 번 기동해 확인한다.
 
-## 0.9.11 통합 설치기
+## 0.9.12 통합 설치기
 
 일반 사용자는 설치용 ZIP 전체를 게임 폴더 밖에 풀고 `Setup.exe`를 실행한다. [설치 및 복원 안내](../plugin/README_KO.md)를 참고한다.
 
@@ -97,7 +97,7 @@ ZIP의 `payload/`에는 설치할 모드 파일만 둔다. 루트에는 `Setup.e
 powershell.exe -NoProfile -File plugin/Test-Install.ps1
 pwsh -NoProfile -File plugin/Test-Install.ps1
 $testPackage = Join-Path 'work' ('release-check-' + [guid]::NewGuid().ToString('N'))
-Expand-Archive -LiteralPath 'dist/MonmusuMod-0.9.11.zip' -DestinationPath $testPackage -ErrorAction Stop
+Expand-Archive -LiteralPath 'dist/MonmusuMod-0.9.12.zip' -DestinationPath $testPackage -ErrorAction Stop
 powershell.exe -NoProfile -File plugin/Test-Install.ps1 -PackageDir $testPackage
 pwsh -NoProfile -File plugin/Test-Install.ps1 -PackageDir $testPackage
 ```

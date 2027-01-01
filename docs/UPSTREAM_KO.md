@@ -21,4 +21,6 @@
 
 추출기 구조 참고 자료는 [MonmusuPlayer](https://github.com/BithreenGirlen/MonmusuPlayer), [DataTable](https://github.com/PackageInstaller/DataTable/tree/game/MonmusuTDx), [몬무스 데이터 사이트](https://github.com/monmusu-td-db/monmusu-td-db.github.io)다. 게임의 원본 번들과 추출 결과, 참고 저장소 clone은 로컬에 보존하며 이 소스 저장소에 넣지 않는다.
 
-UI/master는 gctrans의 현행 `GCMod.Candidate` 구조를 기준으로 비교했다. table/field/JP→KO master, 독립 exact UI 사전, 원문 위치와 disposition 기록, hash/size UI descriptor를 유지한다. 몬타디에서만 필요한 차이는 JSON 로더 대신 ScriptableObject field/array 대조, native class binding, IL2CPP의 유효한 비제네릭 API 사용, Utage UI 보호다. 초기에는 개인 설치의 TMP 번들을 참고했다. 현재 [폰트 번들 4종](../plugin/Fonts/README_KO.md)은 저장소와 설치 ZIP에 포함하고 번역 CDN과 분리한다.
+UI/master는 도입 당시 걸크리 한글판 gctrans 7.2.1의 `GCMod.Candidate` 구조를 기준으로 비교했다. table/field/JP→KO master, 독립 exact UI 사전, 원문 위치와 disposition 기록, hash/size UI descriptor를 유지한다. 몬타디에서만 필요한 차이는 JSON 로더 대신 ScriptableObject field/array 대조, native class binding, IL2CPP의 유효한 비제네릭 API 사용, Utage UI 보호다. 초기에는 개인 설치의 TMP 번들을 참고했다. 현재 [폰트 번들 4종](../plugin/Fonts/README_KO.md)은 저장소와 설치 ZIP에 포함하고 번역 CDN과 분리한다.
+
+이미지 교체와 캐시는 gctrans 한글판에서 자체 추가한 구현을 참고했다. [이미지 도입 기록](IMAGE_PIPELINE_KO.md#이미지-교체-기능의-출처)에서 초기 구현과 몬타디의 판별 방식을 확인할 수 있다.

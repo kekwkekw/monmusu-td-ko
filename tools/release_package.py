@@ -15,7 +15,7 @@ from zipfile import BadZipFile, ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 from ui_font_corpus import build
 from setup_package import compile_setup, loader_files
-from release_sources import git_state, verified_sources, write_sources
+from release_sources import PLUGIN_NOTICES, git_state, verified_sources, write_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / 'plugin'
@@ -143,7 +143,7 @@ def assets():
                 raise ValueError('Invalid metrics: ' + name)
             yield metrics, 'fonts/' + metrics.name
     yield ROOT / 'LICENSE', 'THIRD_PARTY/LICENSE'
-    for name in ('GCMod-upstream-LICENSE', 'Maple-notice.txt', 'RHR-OFL.txt', 'README.md'):
+    for name in PLUGIN_NOTICES:
         path = PLUGIN / 'THIRD_PARTY' / name
         if not path.stat().st_size:
             raise ValueError('Empty attribution: ' + name)

@@ -1,12 +1,8 @@
-# Image replacement references
+# MonmusuMod licenses
 
-The MonmusuMod image integration refers to the user's local GCMod Candidate implementation:
-
-- `GCMod.Patches/ImagePatch.cs`: UI component reference replacement, overrideSprite handling, object cache and main-thread PNG loading.
-- `GCMod.Services/ImageCatalog.cs`: content-addressed image descriptors and PNG validation.
-- `GCMod.Services/ImageCache.cs`: validated cache publication and separation of downloads from Unity object creation.
-
-MonmusuMod adds context and original texture selectors and uses its existing complete-package cache for publication. It does not import GCMod's fixed catalog limits or patch Unity AssetBundle getters. The corresponding upstream MIT notice (`GCMod-upstream-LICENSE`) is retained here.
+`LICENSE` contains the GNU Affero General Public License, version 3, for
+MonmusuMod's own code. See `notices/LICENSING_KO.md` in the installation
+archive for the scope of this license and `notices/THIRD_PARTY.md` for credits.
 
 ## Bundled fonts
 

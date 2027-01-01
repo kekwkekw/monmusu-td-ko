@@ -4,8 +4,7 @@ MonmusuMod 자체 저작물은 [AGPL-3.0-only](LICENSE)를 따른다. [적용 �
 
 | 구성요소 | 사용처 | 고지 및 출처 |
 |---|---|---|
-| [gctrans / GCCanvas](https://github.com/kekwkekw/gctrans) | Novel 운영 흐름, 이식한 지식 처리 모듈, 폰트 글자 목록 | [도입 당시 파일 식별값](docs/upstream-reference.json) · [적용 범위](docs/UPSTREAM_KO.md) |
-| GCMod, Jitsu | 이미지 교체·캐시 구현 참고 | [MIT 원문](plugin/THIRD_PARTY/GCMod-upstream-LICENSE) · [참고 범위](plugin/THIRD_PARTY/README.md) |
+| [gctrans / GCCanvas](https://github.com/kekwkekw/gctrans) | Novel 운영 흐름, 이식한 지식 처리 모듈, 걸크리 한글판에서 자체 개발한 이미지 교체·캐시 구현 참고, 폰트 글자 목록 | [도입 기록](docs/UPSTREAM_KO.md) · [이미지 구현](docs/IMAGE_PIPELINE_KO.md#이미지-교체-기능의-출처) |
 | BepInEx Unity IL2CPP x64 | 통합 설치기의 원본 로더 | [LGPL-2.1](plugin/Setup/licenses/BepInEx-LICENSE.txt) |
 | Il2CppInterop | Unity IL2CPP 연동 | [LGPL-3.0](plugin/Setup/licenses/Il2CppInterop-LICENSE.txt) |
 | UnityDoorstop | 로더 기동 | [LGPL-2.1](plugin/Setup/licenses/UnityDoorstop-LICENSE.txt) |
